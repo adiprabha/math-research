@@ -121,6 +121,11 @@ def commB (ac ad bc bd : Bool) : Bool := (ac && bc) || ((ad && bd) || ((ac && ad
 section
 variable {V : Type*} (β : V → V → Bool)
 
+theorem injL {n : ℕ} (L : List (Fin n → Fin n))
+    (h : (L.all fun s => decide (∀ i j, s i = s j → i = j)) = true) :
+    ∀ s ∈ L, Function.Injective s :=
+  fun s hs i j e => of_decide_eq_true (List.all_eq_true.1 h s hs) i j e
+
 /-- `B` is `K₄`-free. -/
 def HK : Prop := ∀ a b c d, k4B (β a b) (β a c) (β a d) (β b c) (β b d) (β c d) = true
 /-- The claw condition on `B`. -/
@@ -248,10 +253,8 @@ out.append(f"""def perms15 : List (Fin 6 → Fin 6) :=
   [{", ".join(vec([v for p in m for v in p]) for m in M)}]
 def perms10 : List (Fin 6 → Fin 6) :=
   [{", ".join(vec(spl(t)[0]+spl(t)[1]) for t in SP)}]
-theorem perms15_inj : ∀ s ∈ perms15, Function.Injective s := fun s hs i j h =>
-  (by decide +kernel : ∀ s ∈ perms15, ∀ i j, s i = s j → i = j) s hs i j h
-theorem perms10_inj : ∀ s ∈ perms10, Function.Injective s := fun s hs i j h =>
-  (by decide +kernel : ∀ s ∈ perms10, ∀ i j, s i = s j → i = j) s hs i j h
+theorem perms15_inj : ∀ s ∈ perms15, Function.Injective s := injL _ (by decide +kernel)
+theorem perms10_inj : ∀ s ∈ perms10, Function.Injective s := injL _ (by decide +kernel)
 def Phi6 {{V : Type*}} (β : V → V → Bool) (f : Fin 6 → V) : Bool :=
   phi3 (β (f 0) (f 1)) (β (f 2) (f 3)) (β (f 4) (f 5))
     (β (f 0) (f 2)) (β (f 0) (f 3)) (β (f 1) (f 2)) (β (f 1) (f 3))
@@ -294,10 +297,8 @@ out.append(f"""def perms3 : List (Fin 4 → Fin 4) :=
   [{", ".join(vec([v for p in m for v in p]) for m in M4)}]
 def perms4 : List (Fin 4 → Fin 4) :=
   [{", ".join(vec(t+tuple(v for v in range(4) if v not in t)) for t in T4)}]
-theorem perms3_inj : ∀ s ∈ perms3, Function.Injective s := fun s hs i j h =>
-  (by decide +kernel : ∀ s ∈ perms3, ∀ i j, s i = s j → i = j) s hs i j h
-theorem perms4_inj : ∀ s ∈ perms4, Function.Injective s := fun s hs i j h =>
-  (by decide +kernel : ∀ s ∈ perms4, ∀ i j, s i = s j → i = j) s hs i j h
+theorem perms3_inj : ∀ s ∈ perms3, Function.Injective s := injL _ (by decide +kernel)
+theorem perms4_inj : ∀ s ∈ perms4, Function.Injective s := injL _ (by decide +kernel)
 def Phi4 {{V : Type*}} (β : V → V → Bool) (f : Fin 4 → V) : Bool :=
   phi2 (β (f 0) (f 1)) (β (f 2) (f 3))
     (β (f 0) (f 2)) (β (f 0) (f 3)) (β (f 1) (f 2)) (β (f 1) (f 3))

@@ -34,6 +34,11 @@ def commB (ac ad bc bd : Bool) : Bool := (ac && bc) || ((ad && bd) || ((ac && ad
 section
 variable {V : Type*} (β : V → V → Bool)
 
+theorem injL {n : ℕ} (L : List (Fin n → Fin n))
+    (h : (L.all fun s => decide (∀ i j, s i = s j → i = j)) = true) :
+    ∀ s ∈ L, Function.Injective s :=
+  fun s hs i j e => of_decide_eq_true (List.all_eq_true.1 h s hs) i j e
+
 /-- `B` is `K₄`-free. -/
 def HK : Prop := ∀ a b c d, k4B (β a b) (β a c) (β a d) (β b c) (β b d) (β c d) = true
 /-- The claw condition on `B`. -/
