@@ -1,0 +1,914 @@
+% Part B: connected claw-free, net-free graphs with independence number at least 4, and the assembly.
+\providecommand{\hCLAW}{\textbf{[CLAW]}}
+\providecommand{\hNET}{\textbf{[NET]}}
+\providecommand{\hALPHA}{\textbf{[ALPHA$\ge$4]}}
+\providecommand{\hCONN}{\textbf{[CONN]}}
+\providecommand{\Arc}{\operatorname{Arc}}
+\providecommand{\clawof}[2]{\mathrm{claw}(#1;\,#2)}
+\providecommand{\netof}[2]{\mathrm{net}(#1;\,#2)}
+\providecommand{\Nout}{N^{+}}
+\providecommand{\Nin}{N^{-}}
+\providecommand{\trS}{\operatorname{tr}}
+\providecommand{\blow}[2]{#1^{(#2)}}
+
+\emergencystretch=3em
+\section{Blow-ups, homogeneous pairs, and the statement of Theorem B}
+\label{B:sec:prelim}
+
+Throughout, graphs are finite and simple, and $u\sim v$ and $u\nadj v$ denote adjacency and non-adjacency of
+distinct vertices. The empty set counts as a clique and as a stable set. For disjoint vertex sets $P,Q$ we say that
+$P$ is \emph{complete} to $Q$ if every vertex of $P$ is adjacent to every vertex of $Q$, and \emph{anticomplete} to
+$Q$ if there is no edge between $P$ and $Q$; for a single vertex $u$ we write ``$u$ is complete to $Q$'' instead of
+``$\{u\}$ is complete to $Q$''. A vertex $u\notin Q$ is \emph{mixed} on $Q$ if it has both a neighbour and a
+non-neighbour in $Q$.
+
+We write $\clawof{c}{x,y,z}$ for the graph in which $c$ is adjacent to $x,y,z$ and $x,y,z$ are pairwise
+non-adjacent, and $\netof{p,q,r}{x,y,z}$ for the graph in which $p,q,r$ are pairwise adjacent, $x\sim p$, $y\sim q$,
+$z\sim r$, and there are no other edges. Whenever we say that a graph \emph{contains}
+$\clawof{c}{x,y,z}$ or $\netof{p,q,r}{x,y,z}$ we mean that the named vertices are distinct and induce exactly this
+graph. The four hypotheses of Theorem~\ref{B:thm:B} are marked at each place where they are used:
+\hCLAW{} (no induced claw), \hNET{} (no induced net), \hALPHA{} ($\alpha(G)\ge4$), \hCONN{} ($G$ is connected).
+
+\begin{definition}[blow-up]\label{B:def:blowup}
+Let $G=(V,E)$ be a graph. A \emph{multiplicity vector} on $V$ is a function $\mu:V\to\Z_{\ge0}$. The
+\emph{(clique) blow-up} $\blow G\mu$ is the graph with vertex set $\{(v,i): v\in V,\ 1\le i\le \mu(v)\}$ in which
+two distinct vertices $(v,i)$ and $(w,j)$ are adjacent if and only if $v=w$ or $v\sim w$. The graph $G$ is called the
+\emph{base graph} of the blow-up. Multiplicity $0$ amounts to deleting the vertex, and $\blow G\mu\cong G$ if
+$\mu\equiv1$.
+\end{definition}
+
+\begin{definition}[homogeneous pair of cliques, crossing]\label{B:def:hom}
+Let $G=(V,E)$ be a graph and let $A,B\subseteq V$ be disjoint cliques. The pair $(A,B)$ is a \emph{homogeneous pair
+of cliques} if no vertex of $V\setminus(A\cup B)$ is mixed on $A$ and no vertex of $V\setminus(A\cup B)$ is mixed on
+$B$. A \emph{crossing} of $(A,B)$ is a quadruple $(a_1,a_2,b_1,b_2)$ with $a_1,a_2\in A$, $b_1,b_2\in B$ and
+\[
+ a_1\sim b_1,\qquad a_2\sim b_2,\qquad a_1\nadj b_2,\qquad a_2\nadj b_1 .
+\]
+Then necessarily $a_1\ne a_2$ and $b_1\ne b_2$. The pair is \emph{crossing} if it has a crossing.
+\end{definition}
+
+The edges between $A$ and $B$ are arbitrary in this definition. If $(a_1,a_2,b_1,b_2)$ is a crossing of $(A,B)$, then
+$(b_1,b_2,a_1,a_2)$ is a crossing of $(B,A)$, because the four conditions are the same.
+
+\begin{definition}[induced $C_4$, dominating]\label{B:def:C4}
+An \emph{induced $C_4$} of $G$ is a sequence $C=c_1c_2c_3c_4$ of four distinct vertices with
+$c_1\sim c_2\sim c_3\sim c_4\sim c_1$, $c_1\nadj c_3$, $c_2\nadj c_4$. Indices of the $c_i$ are read modulo $4$. We
+also write $C$ for the set $\{c_1,c_2,c_3,c_4\}$. It is \emph{dominating} if every vertex of $V\setminus C$ has a
+neighbour in $C$. An \emph{induced $C_5$} is a sequence $h_1\dots h_5$ of distinct vertices in which $h_i\sim h_j$ if
+and only if $i-j\equiv\pm1 \pmod 5$.
+\end{definition}
+
+If $(a_1,a_2,b_1,b_2)$ is a crossing of a pair of disjoint cliques, then $a_1a_2b_2b_1$ is an induced $C_4$, because
+$a_1\sim a_2\sim b_2\sim b_1\sim a_1$, $a_1\nadj b_2$ and $a_2\nadj b_1$.
+
+\begin{theorem}[Theorem B]\label{B:thm:B}
+Assume that every proper circular arc graph is $e$-positive \EXT{V}. Let $G$ be a connected graph with no induced
+claw, no induced net, and $\alpha(G)\ge4$. Then for every multiplicity vector $\mu:V(G)\to\Z_{\ge0}$ the blow-up
+$\blow G\mu$ is $e$-positive. In particular $G$ itself is $e$-positive.
+\end{theorem}
+
+The connectedness and the bound on $\alpha$ are required of the base graph $G$ only; $\blow G\mu$ may be
+disconnected, may be empty, and may have a smaller independence number. The proof is given in
+Section~\ref{B:sec:reduction}. It uses the averaging identity of Section~\ref{B:sec:averaging} and the structure
+theorem, Theorem~\ref{B:thm:structure}, whose proof occupies Sections~\ref{B:sec:C4} and~\ref{B:sec:arcs}.
+
+We now record the two closure properties of the class of proper circular arc (PCA) graphs that are needed. For
+$x,y\in\R/\Z$ let $\operatorname{dist}(x,y)$ be the minimum of $|\tilde x-\tilde y|$ over all real representatives
+$\tilde x,\tilde y$ of $x,y$. Recall that $\Arc(s,l)$, for $0\le l<1$, is the image in $\R/\Z$ of $[s,s+l]$.
+
+\begin{lemma}\label{B:lem:pca-sub}
+Every induced subgraph of a PCA graph is a PCA graph.
+\end{lemma}
+\begin{proof}
+Restrict $s$ and $l$ to the smaller vertex set. Conditions (i) and (ii) in the definition of a PCA graph are
+conditions on pairs of vertices, so they remain true.
+\end{proof}
+
+\begin{lemma}\label{B:lem:pca-blow}
+If $G$ is a PCA graph and $\mu$ is a multiplicity vector on $V(G)$, then $\blow G\mu$ is a PCA graph.
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{Reduction to adding one twin.} For a graph $H$ and $v\in V(H)$ let $H^{+v}$ be the graph obtained by
+adding one new vertex $v'$ with $v'\sim v$ and, for $u\ne v$, $v'\sim u$ if and only if $v\sim u$. Let $G_0$ be the
+subgraph of $G$ induced by $\{v:\mu(v)\ge1\}$. It is PCA by Lemma~\ref{B:lem:pca-sub}, and it is isomorphic to the
+blow-up of $G$ with multiplicities $\min(\mu(v),1)$. If $\nu(v)\ge1$, then raising $\nu(v)$ by one changes
+$\blow G\nu$ into a graph isomorphic to $(\blow G\nu)^{+(v,1)}$, because the new vertex $(v,\nu(v)+1)$ is adjacent
+to $(v,1)$ and has the same other neighbours as $(v,1)$. Hence $\blow G\mu$ is obtained from $G_0$ by finitely many
+operations $H\mapsto H^{+v}$, and it suffices to prove: if $H$ is PCA and $v\in V(H)$, then $H^{+v}$ is PCA.
+
+\Step{2} \emph{Thickening.} Let $s,l$ represent $H$ as in the definition of a PCA graph, and write $I_u=\Arc(s(u),l(u))$. For $\delta>0$ with
+$l(u)+2\delta<1$ for all $u$ put $I_u^\delta=\Arc(s(u)-\delta,\,l(u)+2\delta)$; this is the set of all points at
+distance at most $\delta$ from $I_u$. We claim that for all sufficiently small $\delta>0$ the arcs $I^\delta_u$ again
+represent $H$, that is, satisfy (i) and (ii).
+If $u\ne w$, then $I_u\not\subseteq I_w$, so there is a point $x\in I_u\setminus I_w$; as $I_w$ is closed, $x$ has
+positive distance from $I_w$, and if $\delta$ is smaller than this distance then $x\in I_u\subseteq I_u^\delta$ and
+$x\notin I_w^\delta$, so $I_u^\delta\not\subseteq I_w^\delta$. If $I_u\cap I_w=\emptyset$, then the two compact sets
+have positive distance, and $I^\delta_u\cap I^\delta_w=\emptyset$ if $2\delta$ is smaller than it. If
+$I_u\cap I_w\neq\emptyset$, then $I^\delta_u\cap I^\delta_w\ne\emptyset$. There are finitely many pairs $(u,w)$, so
+one $\delta>0$ serves for all of them. Fix it.
+
+\Step{3} \emph{The arc of the twin.} Let $L=l(v)+2\delta$, so $0<L<1$. For $\varepsilon>0$ let
+$I'=\Arc(s(v)-\delta+\varepsilon,\,L)$ be the arc $I_v^\delta$ shifted by $\varepsilon$. We assign $I'$ to $v'$ and
+$I_u^\delta$ to $u\in V(H)$, and check that (i) and (ii) hold for $H^{+v}$ if $\varepsilon$ is small enough. Again
+finitely many conditions on $\varepsilon$ occur.
+\begin{itemize}
+\item \emph{Condition (i) for $v,v'$.} Let $0<\varepsilon<\min(L,1-L)$, and put $t=s(v)-\delta$. The point $t$ of $I_v^\delta$ is
+not in $I'$: otherwise $t+k\in[t+\varepsilon,t+\varepsilon+L]$ for some integer $k$, but $k\le0$ is impossible because
+$\varepsilon>0$ and $k\ge1$ is impossible because $\varepsilon+L<1$. The point $t+\varepsilon+L$ of $I'$ is not in
+$I_v^\delta$: otherwise $t+\varepsilon+L+k\in[t,t+L]$ for some integer $k$, but $k\ge0$ is impossible because
+$\varepsilon>0$ and $k\le-1$ is impossible because $\varepsilon+L<1$. So neither arc contains the other.
+\item \emph{Condition (ii) for $v,v'$.} The point $t+\varepsilon$ lies in both arcs because $\varepsilon<L$, and
+$v\sim v'$.
+\item \emph{Condition (i) for $u\ne v$ and $v'$.} There is a point $x\in I^\delta_u\setminus I^\delta_v$; it has
+positive distance from $I^\delta_v$, and if $\varepsilon$ is smaller than this distance then $x\notin I'$. So
+$I_u^\delta\not\subseteq I'$. There is a point $y\in I^\delta_v\setminus I^\delta_u$, at positive distance from
+$I^\delta_u$; if $\varepsilon$ is smaller than this distance then $y+\varepsilon\in I'\setminus I_u^\delta$. So
+$I'\not\subseteq I_u^\delta$.
+\item \emph{Condition (ii) for $u\ne v$ and $v'$.} If $u\sim v$, there is $x\in I_u\cap I_v$, and for $\varepsilon\le\delta$ the point $x+\varepsilon$ is
+at distance at most $\delta$ from $x\in I_u$, so it lies in $I_u^\delta$, and it lies in $I'$ because $x\in
+I_v\subseteq I_v^\delta$. So $I'$ meets $I_u^\delta$, as required since $u\sim v'$. If $u\nadj v$, then
+$I_u^\delta$ and $I_v^\delta$ are disjoint compact sets, and $I'\cap I_u^\delta=\emptyset$ as soon as $\varepsilon$ is
+smaller than their distance, as required since $u\nadj v'$.
+\end{itemize}
+For pairs of vertices of $H$ conditions (i) and (ii) hold by Step~2. So $H^{+v}$ is PCA.
+\end{proof}
+
+\section{The averaging identity for a homogeneous pair of cliques}
+\label{B:sec:averaging}
+
+No hypothesis on claws, nets, $\alpha$ or connectedness is used in this section.
+
+\medskip\noindent\textbf{Setting.}
+Let $G=(V,E)$ be a graph and $(A,B)$ a homogeneous pair of cliques of $G$ with $p=|A|\le q=|B|$. The value $p=0$ is
+allowed. The bipartite graph between $A$ and $B$ is arbitrary. Let
+\[
+D=\{(a,b)\in A\times B:\ a\nadj b\}
+\]
+be the set of non-adjacent pairs. For an arbitrary set $D'\subseteq A\times B$ let $G\langle D'\rangle$ be the graph
+on $V$ in which $a\in A$ and $b\in B$ are adjacent if and only if $(a,b)\notin D'$, and in which every other pair of
+vertices is adjacent if and only if it is adjacent in $G$. So $G\langle D\rangle=G$. Fix an enumeration $a^1,\dots,a^p$
+of $A$ and for $0\le k\le p$ put
+\[
+ D_k=\{a^1,\dots,a^k\}\times B,\qquad G_k=G\langle D_k\rangle .
+\]
+So in $G_k$ the $k$ vertices $a^1,\dots,a^k$ are anticomplete to $B$ and the other $p-k$ vertices of $A$ are complete
+to $B$. For an injection $\varphi:A\to B$ let
+\[
+h(\varphi)=\#\{a\in A:\ (a,\varphi(a))\in D\}.
+\]
+The number of injections $A\to B$ is $q!/(q-p)!\geq 1$. For $0\le k\le p$ let
+\[
+ w_k=\frac{(q-p)!}{q!}\;\#\{\varphi:A\to B\text{ injective},\ h(\varphi)=k\}.
+\]
+Thus $w_0,\dots,w_p$ are non-negative rational numbers with sum $1$: they are the probabilities of the events $h=k$
+if $\varphi$ is chosen uniformly at random among all injections $A\to B$.
+
+\begin{theorem}[averaging identity]\label{B:thm:avg}
+In this setting $X_G=\sum_{k=0}^{p} w_k\,X_{G_k}$. Omitting the terms with $w_k=0$, this expresses $X_G$ as a convex
+combination, with positive rational weights of sum $1$, of functions $X_{G_k}$. In particular
+$c_\lambda(G)=\sum_k w_k\,c_\lambda(G_k)$ for every partition $\lambda$ of $|V|$.
+\end{theorem}
+\begin{proof}
+For $D'\subseteq A\times B$ and $j\ge0$, a \emph{$j$-matching} in $D'$ is a set of $j$ elements of $D'$ no two of which
+have the same first entry or the same second entry. Let $m_j(D')$ be the number of $j$-matchings in $D'$. In
+particular $m_0(D')=1$ and $m_j(D')=0$ for $j>p$.
+
+\Step{1} \emph{There are formal power series $\Phi_0,\dots,\Phi_p$, not depending on $D'$, with
+$X_{G\langle D'\rangle}=\sum_{j=0}^p m_j(D')\,\Phi_j$ for every $D'\subseteq A\times B$.}
+
+Put $U=V\setminus(A\cup B)$. Call a triple $(\rho,S,T)$ \emph{admissible} if $\rho$ is a proper colouring of $G[U]$ with
+colours in $\Z_{>0}$; $S,T\subseteq\Z_{>0}$ with $|S|=p$, $|T|=q$; $\rho(u)\notin S$ for every $u\in U$ that is
+complete to $A$; and $\rho(u)\notin T$ for every $u\in U$ that is complete to $B$. Admissibility does not depend on
+$D'$.
+
+Let $\kappa$ be a proper colouring of $G\langle D'\rangle$. Put $\rho=\kappa|_U$, $S=\kappa(A)$, $T=\kappa(B)$. Since $A$ and
+$B$ are cliques, $\kappa$ is injective on $A$ and on $B$, so $|S|=p$ and $|T|=q$; and a vertex of $U$ that is complete
+to $A$ (to $B$) has a colour outside $S$ (outside $T$). So $(\rho,S,T)$ is admissible. Conversely fix an admissible
+$(\rho,S,T)$ and count the proper colourings $\kappa$ of $G\langle D'\rangle$ with $\kappa|_U=\rho$, $\kappa(A)=S$,
+$\kappa(B)=T$. Such a $\kappa$ is given by a pair of bijections $\kappa_A:A\to S$, $\kappa_B:B\to T$. Given any pair of bijections, the resulting colouring is
+proper on edges inside $U$, inside $A$ and inside $B$. It is proper on edges between $U$ and $A$: by homogeneity every
+$u\in U$ is complete or anticomplete to $A$, and in the first case $\rho(u)\notin S$. It is proper on edges between
+$U$ and $B$: every $u\in U$ is complete or anticomplete to $B$, and in the first case $\rho(u)\notin T$. So
+it is proper for $G\langle D'\rangle$ if and only if the set
+\[
+M(\kappa_A,\kappa_B)=\{(a,b)\in A\times B:\ \kappa_A(a)=\kappa_B(b)\}
+\]
+is contained in $D'$. Let $j=|S\cap T|$. Each colour in $S\cap T$ is used by exactly one vertex of $A$ and exactly one
+vertex of $B$, and distinct colours are used by distinct vertices. Hence $M(\kappa_A,\kappa_B)$ is a $j$-matching.
+For a given $j$-matching $M$, the pairs with $M(\kappa_A,\kappa_B)=M$ are obtained by choosing a bijection from $M$ to
+$S\cap T$ (the common colour of each pair in $M$), a bijection from the $p-j$ vertices of $A$ not in $M$ to
+$S\setminus T$, and a bijection from the $q-j$ vertices of $B$ not in $M$ to $T\setminus S$; every such choice gives
+$M(\kappa_A,\kappa_B)=M$ because $S\setminus T$ and $T\setminus S$ are disjoint from each other and from $S\cap T$.
+So there are $j!\,(p-j)!\,(q-j)!$ pairs for each $M$, and in total $j!\,(p-j)!\,(q-j)!\,m_j(D')$ proper colourings
+belong to $(\rho,S,T)$. For all of them the monomial $\prod_{v}x_{\kappa(v)}$ equals
+$\prod_{u\in U}x_{\rho(u)}\prod_{s\in S}x_s\prod_{t\in T}x_t$. Summing over all admissible triples gives the claim with
+\[
+\Phi_j=j!\,(p-j)!\,(q-j)!\sum_{\substack{(\rho,S,T)\text{ admissible}\\ |S\cap T|=j}}\ \prod_{u\in U}x_{\rho(u)}
+\prod_{s\in S}x_s\prod_{t\in T}x_t .
+\]
+This is a well defined formal power series, since every monomial arises from finitely many triples.
+
+\Step{2} \emph{$m_j(D_k)=\binom kj\,\frac{q!}{(q-j)!}$ for $0\le j,k\le p$.} A $j$-matching in
+$D_k=\{a^1,\dots,a^k\}\times B$ is obtained by choosing the $j$ vertices of $\{a^1,\dots,a^k\}$ which occur in it and an
+injection from this set to $B$. For $j>k$ both sides are $0$.
+
+\Step{3} \emph{$\sum_{k=0}^p w_k\,m_j(D_k)=m_j(D)$ for $0\le j\le p$.} By definition of $w_k$ and by Step~2,
+\[
+\sum_{k}w_k\,m_j(D_k)=\frac{q!}{(q-j)!}\sum_k w_k\binom kj=\frac{q!}{(q-j)!}\cdot\frac{(q-p)!}{q!}
+\sum_{\varphi}\binom{h(\varphi)}j ,
+\]
+the last sum being over all injections $\varphi:A\to B$. The number $\binom{h(\varphi)}{j}$ is the number of
+$j$-subsets $K$ of $\{a\in A:(a,\varphi(a))\in D\}$, and $K\mapsto\{(a,\varphi(a)):a\in K\}$ is a bijection from these
+subsets to the $j$-matchings $M$ in $D$ which are contained in the graph $\{(a,\varphi(a)):a\in A\}$ of $\varphi$. So
+$\sum_\varphi\binom{h(\varphi)}j$ is the number of pairs $(M,\varphi)$ where $M$ is a $j$-matching in $D$ and $\varphi$
+is an injection with $\varphi(a)=b$ for all $(a,b)\in M$. For fixed $M$ these $\varphi$ correspond to the injections from
+the remaining $p-j$ vertices of $A$ to the remaining $q-j$ vertices of $B$, and there are $(q-j)!/(q-p)!$ of
+them. Hence
+\[
+\sum_kw_k\,m_j(D_k)=\frac{q!}{(q-j)!}\cdot\frac{(q-p)!}{q!}\cdot m_j(D)\,\frac{(q-j)!}{(q-p)!}=m_j(D).
+\]
+
+\Step{4} \emph{Conclusion.} By Step~1 for $D'=D_k$, Step~3, and Step~1 for $D'=D$,
+\[
+\sum_kw_kX_{G_k}=\sum_j\Big(\sum_kw_k\,m_j(D_k)\Big)\Phi_j=\sum_jm_j(D)\,\Phi_j=X_{G\langle D\rangle}=X_G .
+\]
+The statement about $c_\lambda$ follows since $c_\lambda$ is the coefficient of $X$ with respect to the basis
+$(e_\lambda)$ and so is linear in $X$.
+\end{proof}
+
+\begin{remark}\label{B:rem:swap}
+If $|A|>|B|$, then Theorem~\ref{B:thm:avg} applies to the pair $(B,A)$, which is a homogeneous pair of cliques if and
+only if $(A,B)$ is. In this case $\varphi$ is a random injection $B\to A$, and it is the vertices of $B$ that become
+complete or anticomplete to $A$. In all cases the vertices of the \emph{smaller} side are split into two groups.
+\end{remark}
+
+\section{Induced 4-cycles and forced closure}
+\label{B:sec:C4}
+
+\begin{lemma}[the $C_4$ lemma]\label{B:lem:C4}
+Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)\ge4$. Let $C=c_1c_2c_3c_4$ be an induced
+$C_4$ of $G$. For $u\in V\setminus C$ let $N_C(u)=N(u)\cap C$. Put
+\begin{gather*}
+E_i=\{u\in V\setminus C: N_C(u)=\{c_i,c_{i+1}\}\}\quad(i\in\Z/4),\qquad E_*=E_1\cup E_2\cup E_3\cup E_4,\\
+D_*=\{u\in V\setminus C:|N_C(u)|\ge3\},\qquad Z=\{u\in V\setminus C:N_C(u)=\emptyset\}.
+\end{gather*}
+Then $V=C\cup D_*\cup E_*\cup Z$, there is no edge between $Z$ and $D_*$, each $E_i$ is a clique, and exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item Exactly one of the sets $E_1\cup E_3$, $E_2\cup E_4$ is non-empty, and some vertex of $Z$ is adjacent to some
+vertex of $E_*$.
+\item $E_1,E_2,E_3,E_4$ are all non-empty, $Z=\emptyset$, $\alpha(G)=4$, and every stable set with at least four
+elements is of the form $\{e_1,e_2,e_3,e_4\}$ with $e_i\in E_i$.
+\end{enumerate}
+Consequently \textup{(I)} holds if and only if $C$ is not dominating, and \textup{(II)} holds if and only if $C$ is dominating.
+\end{lemma}
+\begin{proof}
+The sets $C,D_*,E_1,\dots,E_4,Z$ are pairwise disjoint by definition.
+
+\Step{1} \emph{$V=C\cup D_*\cup E_*\cup Z$.} Let $u\in V\setminus C$. If $u$ is in none of the other sets, then
+$N_C(u)$ is $\{c_i\}$ or $\{c_i,c_{i+2}\}$ for some $i$. In both cases $u\sim c_i$, $u\nadj c_{i-1}$, $u\nadj c_{i+1}$,
+and $c_{i-1}\nadj c_{i+1}$, so $G$ contains $\clawof{c_i}{u,c_{i-1},c_{i+1}}$, a contradiction \hCLAW.
+
+\Step{2} \emph{Each $E_i$ is a clique.} If $e,e'\in E_i$ are distinct and non-adjacent, then $c_i$ is adjacent to $e$,
+$e'$, $c_{i-1}$, and $c_{i-1}$ is adjacent to neither $e$ nor $e'$; so $G$ contains $\clawof{c_i}{e,e',c_{i-1}}$, a
+contradiction \hCLAW.
+
+\Step{3} \emph{There is no edge between $Z$ and $D_*$.} Let $u\in D_*$. At most one vertex of $C$ is not in $N_C(u)$, so for some
+$i$ both $c_i$ and $c_{i+2}$ are in $N_C(u)$. If $z\in Z$ and $z\sim u$, then $G$ contains
+$\clawof{u}{z,c_i,c_{i+2}}$, a contradiction \hCLAW.
+
+\Step{4} \emph{Every stable set $P\subseteq C\cup D_*$ has $|P|\le2$.} A stable subset of $C$ is empty, a single vertex, or
+$\{c_i,c_{i+2}\}$ for some $i$.
+\begin{itemize}
+\item If $P\cap C=\{c_i,c_{i+2}\}$: every $u\in D_*$ misses at most one vertex of $C$, hence is adjacent to $c_i$ or
+to $c_{i+2}$ and is not in $P$. So $|P|=2$.
+\item If $P\cap C=\{c_i\}$: every $u\in P\cap D_*$ misses $c_i$, so $N_C(u)=C\setminus\{c_i\}\ni c_{i+1}$. If there
+were two such vertices $u,u'$, then $G$ would contain $\clawof{c_{i+1}}{c_i,u,u'}$ \hCLAW. So $|P|\le2$.
+\item If $P\cap C=\emptyset$ and $|P|\ge3$: three members of $P$ have together at least $9$ incidences with the four
+vertices of $C$, so some $c_i$ is adjacent to all three, and these three vertices are the leaves of an induced claw with
+centre $c_i$, a contradiction \hCLAW.
+\end{itemize}
+
+\Step{5} \emph{$E_*\ne\emptyset$.} Suppose $E_*=\emptyset$. By Step~1, $V=C\cup D_*\cup Z$. There is no edge between
+$Z$ and $C$ by definition and none between $Z$ and $D_*$ by Step~3. As $G$ is connected and $C\neq\emptyset$, $Z=\emptyset$ \hCONN. So $V=C\cup D_*$ and $\alpha(G)\le2$ by
+Step~4, a contradiction \hALPHA.
+
+\Step{6} \emph{If $P$ is a stable set with $P\cap Z=\emptyset$ and $|P|\ge4$, then $|P|=4$ and $|P\cap E_i|=1$ for
+every $i$.} If $c_i\notin P$, then $c_i$ has at most two neighbours in $P$, since three of them would be the leaves of an
+induced claw with centre $c_i$ \hCLAW. Every member of $P\setminus C$ is in $D_*\cup E_*$ and so has at least two neighbours in $C$.
+\begin{itemize}
+\item \emph{Case $P\cap C=\emptyset$.} The number $J$ of pairs $(u,c_i)$ with $u\in P$, $u\sim c_i$ satisfies
+$2|P|\le J\le 8$. So $|P|=4$, $J=8$, and every $u\in P$ has exactly two neighbours in $C$. Thus
+$P\subseteq E_*$. By Step~2, $|P\cap E_i|\le1$ for each $i$, and since $|P|=4$ equality holds for each $i$.
+\item \emph{Case $P\cap C=\{c_i\}$.} Every $u\in P\setminus\{c_i\}$ misses $c_i$ and has at least two neighbours among
+$c_{i+1},c_{i+2},c_{i+3}$. The vertex $c_{i+1}$ has at most two neighbours in $P$, one of which is $c_i$; so it has at
+most one neighbour in $P\setminus\{c_i\}$. The vertex $c_{i+3}$ has at most two neighbours in $P$, one of which is
+$c_i$; so it also has at most one neighbour in $P\setminus\{c_i\}$. The vertex $c_{i+2}$ has at most two. So
+$2|P\setminus\{c_i\}|\le1+2+1=4$ and $|P|\le3$, a contradiction.
+\item \emph{Case $P\cap C=\{c_i,c_{i+2}\}$.} A vertex $u\in P\setminus C$ would have $N_C(u)\subseteq\{c_{i+1},c_{i+3}\}$
+and $|N_C(u)|\ge2$, so $N_C(u)=\{c_{i+1},c_{i+3}\}$. Such a vertex is in none of $C,D_*,E_*,Z$, contrary to Step~1. So
+$|P|=2$, a contradiction.
+\end{itemize}
+
+\Step{7} \emph{If $E_i$ and $E_{i+1}$ are both non-empty for some $i$, then \textup{(II)} holds.}
+
+\emph{(7a) Let $z\in Z$, $x\in E_j$, $z\sim x$, and let $y\in E_{j+1}\cup E_{j-1}$. Then $z\sim y$.} Suppose
+$z\nadj y$. First let $y\in E_{j+1}$. We have $N_C(x)=\{c_j,c_{j+1}\}$ and $N_C(y)=\{c_{j+1},c_{j+2}\}$. If $x\sim y$, then $G$
+contains $\clawof{x}{z,y,c_j}$ \hCLAW. If $x\nadj y$, then $G$ contains $\netof{x,c_j,c_{j+1}}{z,c_{j-1},y}$: the
+required edges are present, $c_{j-1}$ is adjacent to neither $x$ nor $c_{j+1}$ nor $y$, $y$ is adjacent to neither $x$ nor $c_j$, and $z$ is
+adjacent to none of $c_j,c_{j+1},c_{j-1},y$ \hNET. Now let $y\in E_{j-1}$, so $N_C(y)=\{c_{j-1},c_j\}$. If $x\sim y$, then $G$ contains
+$\clawof{x}{z,y,c_{j+1}}$ \hCLAW. If $x\nadj y$, then $G$ contains $\netof{x,c_{j+1},c_j}{z,c_{j+2},y}$: the required
+edges are present, $c_{j+2}$ is adjacent to neither $x$ nor $c_j$ nor $y$, $y$ is adjacent to neither $x$ nor $c_{j+1}$, and $z$ is adjacent to none of
+$c_{j+1},c_j,c_{j+2},y$ \hNET. All cases are contradictory.
+
+\emph{(7b) A vertex $z\in Z$ with a neighbour in $E_*$ is complete to $E_*$.} Let
+$J=\{i\in\Z/4:E_i\ne\emptyset\}$. The set $J$ contains two consecutive elements, so the subgraph of the cycle
+$\Z/4$ (with $i$ joined to $i\pm1$) induced by $J$ is connected: it is one edge, a path with three vertices, or the
+whole cycle. Suppose $z$ is adjacent to $x\in E_j$. If $j'\in J$ is a neighbour of $j$ in the cycle, then $z$ is complete
+to $E_{j'}$ by (7a). Applying (7a) along paths in $J$, and using that each $E_{j'}$ with $j'\in J$ is non-empty, we find that $z$ is complete to
+$E_{j'}$ for each $j'\in J\setminus\{j\}$. Since $|J|\geq 2$ and $J$ is connected, $j$ has a neighbour $j'$ in $J$, and (7a), applied to $z$ and a vertex
+of $E_{j'}$, shows that $z$ is complete to $E_j$ as well.
+
+\emph{(7c) $Z$ is complete to $E_*$.} Let $Z_1$ be the set of vertices of $Z$ with a neighbour in $E_*$, and
+$Z_0=Z\setminus Z_1$. By (7b) $Z_1$ is complete to $E_*$. Suppose $Z_0\ne\emptyset$. Vertices of $Z_0$ have no neighbours in
+$C$, in $D_*$ (Step~3), or in $E_*$. Since $G$ is connected, some $z'\in Z_0$ is adjacent to some $z\in Z_1$ \hCONN. Choose
+$x\in E_i$ and $y\in E_{i+1}$. Then $z\sim x,y$ and $z'\nadj x,y$. If $x\nadj y$, then $G$ contains $\clawof{z}{z',x,y}$ \hCLAW. If $x\sim y$, then
+$G$ contains $\netof{z,x,y}{z',c_i,c_{i+2}}$: indeed $x\sim c_i$, $y\sim c_{i+2}$, $c_i$ is adjacent to neither $y$ nor $z$ nor $z'$ nor $c_{i+2}$, and
+$c_{i+2}$ is adjacent to neither $x$ nor $z$ nor $z'$ \hNET. Both are contradictory. So $Z_0=\emptyset$.
+
+\emph{(7d) $Z$ is a clique.} If $z,z'\in Z$ are distinct and non-adjacent, take $x\in E_i$; by (7c) $G$ contains
+$\clawof{x}{z,z',c_i}$ \hCLAW, a contradiction.
+
+\emph{(7e) Conclusion.} Let $P$ be a stable set with $|P|\ge4$; it exists \hALPHA. Suppose $P\cap Z\ne\emptyset$.
+Then $|P\cap Z|=1$ by (7d), $P\cap E_*=\emptyset$ by (7c), and $|P\cap(C\cup D_*)|\le2$ by Step~4, so $|P|\le3$, a
+contradiction. So $P\cap Z=\emptyset$ and Step~6 gives $P=\{e_1,e_2,e_3,e_4\}$ with $e_i\in E_i$. As this holds for
+every stable set with at least four elements, $\alpha(G)=4$, and all $E_i$ are non-empty. If $z\in Z$, then by (7c) $G$ contains
+$\clawof{z}{e_1,e_2,e_3}$, a contradiction \hCLAW. So $Z=\emptyset$, and (II) holds.
+
+\Step{8} \emph{If there is no $i$ with $E_i$ and $E_{i+1}$ both non-empty, then \textup{(I)} holds.} By Step~5 some
+$E_j$ is non-empty. Then $E_{j-1}=E_{j+1}=\emptyset$, so exactly one of $E_1\cup E_3$, $E_2\cup E_4$ is non-empty. Let $P$ be a
+stable set with $|P|\ge4$ \hALPHA. If $Z$ were empty, Step~6 would give that all $E_i$ are non-empty, which is false. So $Z\neq\emptyset$. As $G$ is
+connected and $V\setminus Z\supseteq C\ne\emptyset$, there is an edge between $Z$ and $V\setminus Z$ \hCONN. It has no end in $C$ by definition of $Z$
+and none in $D_*$ by Step~3; so it joins $Z$ to $E_*$. This is (I).
+
+\Step{9} \emph{The last statements.} (I) and (II) exclude each other, and by Steps~7 and~8 one of them holds. In case (I) $Z\ne\emptyset$, so
+$C$ is not dominating; in case (II) $Z=\emptyset$, so $C$ is dominating.
+\end{proof}
+
+We say that an induced $C_4$ is of \emph{type I} or \emph{type II} according to the alternative of
+Lemma~\ref{B:lem:C4} that holds for it. So type I means non-dominating.
+
+\begin{lemma}[forced closure]\label{B:lem:closure}
+Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)\ge4$. If $G$ has an induced $C_4$ which is
+not dominating, then $G$ has a crossing homogeneous pair of cliques.
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{Start.} Let $c_1c_2c_3c_4$ be a non-dominating induced $C_4$. By Lemma~\ref{B:lem:C4} it is of type~I
+\hCLAW{} \hNET{} \hALPHA{} \hCONN, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
+the sequence $c_1c_2c_3c_4$ by its cyclic shift $c_jc_{j+1}c_{j+2}c_{j+3}$, which is again an induced $C_4$ with the
+same vertex set, we may assume $j=1$: $x$ is adjacent to $c_1,c_2$ and not to $c_3,c_4$. Put $A_0=\{c_1,c_2\}$, $B_0=\{c_3,c_4\}$.
+
+\Step{2} \emph{Invariants.} Let $A,B$ be disjoint cliques. Two vertices $a,a'\in A$ are \emph{incomparable} if neither of
+$N(a)\cap B$, $N(a')\cap B$ contains the other. Two vertices $b,b'\in B$ are \emph{incomparable} if neither of
+$N(b)\cap A$, $N(b')\cap A$ contains the other. We consider pairs $(A,B)$ with $A_0\subseteq A$, $B_0\subseteq B$ and the following properties.
+\begin{itemize}
+\item[(J1)] $A$ and $B$ are disjoint cliques; $x,z\notin A\cup B$; $x$ is complete to $A$ and anticomplete to $B$; $z$
+is anticomplete to $A\cup B$.
+\item[(J2)] The graph on $A$ whose edges are the incomparable pairs is connected, and the graph on $B$ whose edges are
+the incomparable pairs is connected.
+\end{itemize}
+The pair $(A_0,B_0)$ has these properties. For (J2) note $N(c_1)\cap B_0=\{c_4\}$, $N(c_2)\cap B_0=\{c_3\}$,
+$N(c_3)\cap A_0=\{c_2\}$, $N(c_4)\cap A_0=\{c_1\}$.
+
+\Step{3} \emph{Key fact.} Let $(A,B)$ satisfy (J1), let $a,a'\in A$, $b,b'\in B$ with $a\sim b$, $a'\sim b'$,
+$a\nadj b'$, $a'\nadj b$. Then $C'=a\,a'\,b'\,b$ is an induced $C_4$. By (J1) $z$ has no neighbour in $C'$, so $C'$ is not dominating and is of type I
+by Lemma~\ref{B:lem:C4} \hCLAW{} \hNET{} \hALPHA{} \hCONN. By (J1) the neighbours of $x$ in $C'$ are exactly $a$ and $a'$. So, by the first
+statement in (I), no vertex outside $C'$ has $\{a',b'\}$ or $\{a,b\}$ as its set of neighbours in $C'$. We claim:
+\begin{quote}
+$(\ast)$ if $u\notin C'$ is mixed on $\{a,a'\}$ or mixed on $\{b,b'\}$, then $u$ is adjacent to exactly three
+vertices of $C'$, and $u\nadj z$.
+\end{quote}
+By Lemma~\ref{B:lem:C4} the set $N_{C'}(u)$ is empty, one of the four sides, or has at least three elements. It is not empty, not $\{a,a'\}$ and
+not $\{b,b'\}$ because $u$ is mixed on one of these two sets, and it is not $\{a',b'\}$ or $\{a,b\}$ as just shown. So it has
+at least three elements, and not four because $u$ is mixed. Lemma~\ref{B:lem:C4} says that there is no edge between a vertex with at least three neighbours in $C'$ and a vertex
+with none, so $u\nadj z$ if $u\neq z$; and $u\ne z$ since $z$ has no neighbour in $C'$.
+
+Moreover, if $b_1,b_2\in B$ are incomparable, there are $a_1\in N(b_1)\cap A\setminus N(b_2)$ and $a_2\in
+N(b_2)\cap A\setminus N(b_1)$; then $a_1\sim b_1$, $a_2\sim b_2$, $a_1\nadj b_2$, $a_2\nadj b_1$. If
+$a,a'\in A$ are incomparable, there are $b\in N(a)\cap B\setminus N(a')$ and $b'\in N(a')\cap B\setminus N(a)$; then
+$a\sim b$, $a'\sim b'$, $a\nadj b'$, $a'\nadj b$. So in both cases the key fact applies.
+
+\Step{4} \emph{Enlargement.} Suppose $(A,B)$ satisfies (J1) and (J2) and is not a homogeneous pair of cliques. Then
+there is $u\notin A\cup B$ which is mixed on $A$ or mixed on $B$. By (J1) $u\ne x$ and $u\ne z$. We show that
+$(A,B\cup\{u\})$ or $(A\cup\{u\},B)$ satisfies (J1) and (J2).
+
+\emph{(4a) A consequence of $u$ being mixed on $B$.} Suppose $u$ is mixed on $B$. The graph of incomparable pairs on $B$ is connected and
+both $B\cap N(u)$ and $B\setminus N(u)$ are non-empty, so there are incomparable $b_1,b_2\in B$ with $u\sim b_1$,
+$u\nadj b_2$. Choose $a_1,a_2$ as in Step~3. By $(\ast)$ for $C'=a_1a_2b_2b_1$ we get $u\sim a_1$, $u\sim a_2$ and $u\nadj z$. If
+$u\nadj x$, then $G$ contains $\clawof{a_2}{x,u,b_2}$: $a_2\sim x$ by (J1), $a_2\sim u$, $a_2\sim b_2$, $x\nadj b_2$ by (J1), and
+$u\nadj b_2$ \hCLAW. So $u\sim x$.
+
+\emph{(4b) Case: $u$ is mixed on $A$.} The graph of incomparable pairs on $A$ is connected and both $A\cap N(u)$ and
+$A\setminus N(u)$ are non-empty, so there are incomparable $a,a'\in A$ with $u\sim a$, $u\nadj a'$. Choose $b,b'$ as in Step~3. By $(\ast)$, $u\sim b$, $u\sim b'$ and
+$u\nadj z$. If $u\sim x$, then $G$ contains $\clawof{x}{z,u,a'}$: $x\sim z$, $x\sim a'$ by (J1), $z\nadj u$, $z\nadj a'$ by (J1), $u\nadj a'$
+\hCLAW. So $u\nadj x$. By (4a), $u$ is not mixed on $B$; since $u\sim b$, $u$ is complete to $B$. Put $B^+=B\cup\{u\}$. Then
+(J1) holds for $(A,B^+)$: $B^+$ is a clique disjoint from $A$, $u\ne x,z$, $x\nadj u$, $z\nadj u$. Also (J2) holds: if two vertices of $A$ are
+incomparable with respect to $B$, they are incomparable with respect to $B^+$, because the vertices of $B$ witnessing the
+incomparability are still there; so the graph on $A$ is still connected. For old vertices of $B$ the sets
+$N(\cdot)\cap A$ are unchanged, so the graph on $B$ is unchanged and connected; and $u$ is incomparable to $b'$, because
+$a\in N(u)\setminus N(b')$ and $a'\in N(b')\setminus N(u)$. So the graph on $B^+$ is connected.
+
+\emph{(4c) Case: $u$ is not mixed on $A$.} Then $u$ is mixed on $B$. Let $b_1,b_2,a_1,a_2$ be as in (4a); then
+$u\sim a_1$, $u\sim a_2$, $u\nadj z$, $u\sim x$. Since $u$ is not mixed on $A$ and $u\sim a_1$, $u$ is complete to $A$. Put $A^+=A\cup\{u\}$. Then (J1)
+holds for $(A^+,B)$: $A^+$ is a clique disjoint from $B$, $u\ne x,z$, $x\sim u$, $z\nadj u$. Also (J2) holds: if two vertices of $B$ are incomparable
+with respect to $A$, they are incomparable with respect to $A^+$, because the witnessing vertices of $A$ are still there; so
+the graph on $B$ is still connected. For old vertices of $A$ the sets $N(\cdot)\cap B$ are unchanged; and $u$ is
+incomparable to $a_2$, because $b_1\in N(u)\setminus N(a_2)$ and $b_2\in N(a_2)\setminus N(u)$. So the graph on $A^+$ is connected.
+
+\Step{5} \emph{End.} Each enlargement adds a vertex to $A\cup B$, and $V$ is finite. So after finitely many enlargements,
+starting from $(A_0,B_0)$, we reach a pair $(A,B)$ satisfying (J1) which is a homogeneous pair of cliques. Since $c_1,c_2\in A$, $c_4,c_3\in B$, $c_1\sim c_4$, $c_2\sim c_3$, $c_1\nadj c_3$ and
+$c_2\nadj c_4$, the quadruple $(c_1,c_2,c_4,c_3)$ is a crossing of $(A,B)$.
+\end{proof}
+
+\section{Graphs in which every induced 4-cycle is dominating}
+\label{B:sec:arcs}
+
+The goal of this section is the following proposition. Its proof is divided into several lemmas which share the notation introduced on
+the way.
+
+\begin{proposition}\label{B:prop:arc}
+Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)\ge4$. If every induced $C_4$ of $G$ is
+dominating, then $G$ is a proper circular arc graph.
+\end{proposition}
+
+\noindent\textbf{Standing assumptions of this section.} $G=(V,E)$ is a connected graph with no induced claw and no
+induced net, $m:=\alpha(G)\ge4$, every induced $C_4$ of $G$ is dominating, and $S$ is a fixed stable set with $|S|=m$.
+
+\begin{lemma}[two tools]\label{B:lem:tools}
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item If $C$ is an induced $C_4$ of $G$, then $C\cap S=\emptyset$ and every vertex of $S$ has a neighbour in $C$.
+\item If $h_1h_2h_3h_4h_5$ is an induced $C_5$ of $G$ with vertex set $H$, then every vertex of $V\setminus H$ has a neighbour in $H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{(T1).} $C$ is dominating, so it is of type II (Lemma~\ref{B:lem:C4}) \hCLAW{} \hNET{} \hALPHA{} \hCONN. As
+$|S|\ge4$, $S=\{e_1,\dots,e_4\}$ with $e_i\in E_i$. The $e_i$ are outside $C$ and have neighbours in $C$.
+
+\Step{2} \emph{(T2).} Suppose some vertex of $V\setminus H$ has no neighbour in $H$. As $G$ is connected, a shortest path from
+such a vertex to $H$ has length at least $2$, and its last vertices before $H$ provide $z'\in V\setminus H$ without neighbours in $H$ and
+$y\in V\setminus H$ with $z'\sim y$ such that $Y:=N(y)\cap H\ne\emptyset$ \hCONN. Indices of the $h_i$ are read modulo $5$.
+
+If $h_i\in Y$ and $h_{i-1},h_{i+1}\notin Y$ for some $i$, then $G$ contains $\clawof{h_i}{y,h_{i-1},h_{i+1}}$ \hCLAW, a contradiction. So with each $h_i$ the set $Y$ contains $h_{i-1}$ or $h_{i+1}$. If $Y$ contains two non-adjacent vertices $h,h'$, then $G$ contains
+$\clawof{y}{z',h,h'}$ \hCLAW, a contradiction. So $Y$ is a clique of the 5-cycle with at least two elements, and $Y=\{h_i,h_{i+1}\}$
+for some $i$. Then $G$ contains $\netof{y,h_i,h_{i+1}}{z',h_{i-1},h_{i+2}}$: $h_{i-1}$ and $h_{i+2}$ are not in $Y$, $h_{i-1}\nadj h_{i+1}$,
+$h_{i+2}\nadj h_i$, $h_{i-1}\nadj h_{i+2}$ because $(i+2)-(i-1)=3$, and $z'$ has no neighbour in $H$ \hNET. This is a contradiction.
+\end{proof}
+
+\noindent\textbf{Traces and classes.} For $v\in V$ let $\trS(v)=N[v]\cap S$. For $s\in S$ let
+$V_s=\{v:\trS(v)=\{s\}\}$, and for distinct $s,t\in S$ let $W_{st}=W_{ts}=\{v:\trS(v)=\{s,t\}\}$. Since $S$ is stable, $\trS(s)=\{s\}$ and so $s\in V_s$; and vertices of $W_{st}$ are not in $S$.
+
+\begin{lemma}\label{B:lem:classes}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $1\le|\trS(v)|\le2$ for every $v\in V$. So $V$ is the disjoint union of the sets $V_s$ and $W_{st}$.
+\item Every $V_s$ and every $W_{st}$ is a clique.
+\item If $v\sim w$ and $\trS(v)\cap\trS(w)=\emptyset$, then $|\trS(v)|=|\trS(w)|=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{(a).} If $\trS(v)=\emptyset$, then $S\cup\{v\}$ is a stable set with $m+1$ elements, contrary to $|S|=\alpha(G)$. If $|\trS(v)|\ge3$, then
+$v\notin S$ and three elements of $\trS(v)$ are the leaves of an induced claw with centre $v$ \hCLAW.
+
+\Step{2} \emph{(b) for $V_s$.} Let $v,v'\in V_s$ be distinct and non-adjacent. Every element of $V_s$ other than $s$ is adjacent to $s$, so $v,v'\neq s$. Then $(S\setminus\{s\})\cup\{v,v'\}$ is a stable set with $m+1$
+elements, a contradiction.
+
+\Step{3} \emph{(b) for $W_{st}$.} Let $w,w'\in W_{st}$ be distinct and non-adjacent. Then $s\,w\,t\,w'$ is an induced $C_4$ which contains
+$s\in S$, contrary to (T1).
+
+\Step{4} \emph{(c).} Suppose $|\trS(w)|=2$, $\trS(w)=\{s,t\}$. Then $w\notin S$ and $w\sim s,t$. As $s,t\notin\trS(v)$, $v$ is different from
+and not adjacent to $s$ and $t$. So $G$ contains $\clawof{w}{s,t,v}$, a contradiction \hCLAW. Hence $|\trS(w)|=1$. The hypothesis of (c) is symmetric in $v$ and $w$, so exchanging the names $v$ and $w$ gives $|\trS(v)|=1$.
+\end{proof}
+
+\noindent\textbf{The linking graph.} Let $L$ be the graph with vertex set $S$ in which distinct $s,t$ are joined (\emph{linked}) if $W_{st}\neq\emptyset$
+or there is an edge of $G$ between $V_s$ and $V_t$.
+
+\begin{lemma}\label{B:lem:linking}
+$L$ is connected, and every vertex of $L$ has degree at most $2$. So $L$ is a path or a cycle on $m\geq4$ vertices.
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{$L$ is connected.} Suppose $S=S'\cup S''$ with $S',S''$ disjoint and non-empty and no $s'\in S'$ linked to an $s''\in S''$.
+A vertex $v$ with $\trS(v)=\{s',s''\}$, $s'\in S'$, $s''\in S''$, does not exist, since it would link $s'$ and $s''$. So $V$ is the disjoint union of
+$V'=\{v:\trS(v)\subseteq S'\}\supseteq S'$ and $V''=\{v:\trS(v)\subseteq S''\}\supseteq S''$. As $G$ is connected, there are $v'\in V'$, $v''\in V''$ with
+$v'\sim v''$ \hCONN. Their traces are disjoint, so by Lemma~\ref{B:lem:classes}(c) $v'\in V_{s'}$, $v''\in V_{s''}$ with $s'\in S'$,
+$s''\in S''$, and these are linked, a contradiction.
+
+\Step{2} \emph{If $v\in V_s$ and $t,t'\in S\setminus\{s\}$ are distinct, then $v$ does not have both a neighbour $q\in V_t$ and a neighbour $q'\in V_{t'}$.} Suppose it does.
+Then $v\ne s$, because $s\notin\trS(q)$ gives $s\nadj q$. Also $q\ne t$ because $t\notin\trS(v)$, and $q'\neq t'$ because $t'\notin\trS(v)$. If $q\nadj q'$, then
+$G$ contains $\clawof{v}{s,q,q'}$ \hCLAW. If $q\sim q'$, then $G$ contains $\netof{v,q,q'}{s,t,t'}$, because each of $v,q,q'$ is
+adjacent to exactly one of $s,t,t'$ and $s,t,t'$ are pairwise non-adjacent \hNET. Both are contradictory.
+
+\Step{3} \emph{Setting for the degree bound.} Suppose $s\in S$ is linked to three distinct $t_1,t_2,t_3\in S$. For $j=1,2,3$ choose
+$p_j,q_j$ as follows. If $W_{st_j}\ne\emptyset$, let $p_j\in W_{st_j}$ and $q_j=t_j$ (\emph{first kind}). Otherwise let $p_j\in V_s$, $q_j\in V_{t_j}$
+with $p_j\sim q_j$ (\emph{second kind}). In both kinds $\trS(q_j)=\{t_j\}$ and $p_j\sim q_j$. Also $p_j\ne s$: this is clear from the trace for the first kind, and for the second kind it follows
+from $q_j\nadj s$. So $p_j\sim s$. For the second kind $q_j\ne t_j$, because $t_j\nadj p_j$. Since $\trS(q_j)=\{t_j\}$, $q_j\ne s$ and $q_j\nadj s$, and the vertices $q_1,q_2,q_3$ are
+distinct. No $q_j$ equals a $p_k$, because $s\in\trS(p_k)$.
+
+\Step{4} \emph{$p_1,p_2,p_3$ are distinct, and $p_k\nadj q_j$ for $j\ne k$.} Let $j\ne k$. Suppose $p_j=p_k$. The trace of $p_j$ is $\{s\}$ or $\{s,t_j\}$, the trace of $p_k$ is $\{s\}$ or $\{s,t_k\}$, and $t_j\ne t_k$; so the common trace is $\{s\}$,
+$p_j$ and $p_k$ are both of the second kind, and $p_j\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2. Suppose $p_k\sim q_j$. If $p_k$ is of the
+first kind, then $\trS(p_k)=\{s,t_k\}$ and $\trS(q_j)=\{t_j\}$ are disjoint, contrary to Lemma~\ref{B:lem:classes}(c). If $p_k$ is of the second kind,
+then $p_k\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2.
+
+\Step{5} \emph{$q_1,q_2,q_3$ are pairwise non-adjacent.} Let $j\neq k$ and suppose $q_j\sim q_k$. The trace of $q_k$ does not contain $t_j$, so
+$q_j\ne t_j$, and $q_j$ is of the second kind; so $p_j\in V_s$, $p_j\nadj t_j$, and $q_j\sim t_j$. Then $G$ contains $\clawof{q_j}{t_j,p_j,q_k}$, since
+$t_j\nadj q_k$ and $p_j\nadj q_k$ (Step~4) \hCLAW, a contradiction.
+
+\Step{6} \emph{Contradiction.} By Steps 3--5: $s\sim p_1,p_2,p_3$; $s\nadj q_1,q_2,q_3$; $p_j\sim q_j$; $p_k\nadj q_j$ for $k\ne j$; and the $q_j$ are pairwise non-adjacent. Consider the number of
+adjacent pairs among $p_1,p_2,p_3$.
+\begin{itemize}
+\item Three: $G$ contains $\netof{p_1,p_2,p_3}{q_1,q_2,q_3}$ \hNET.
+\item Two: say $p_i\sim p_j$, $p_j\sim p_k$, $p_i\nadj p_k$ with $\{i,j,k\}=\{1,2,3\}$. Then $G$ contains $\clawof{p_j}{p_i,p_k,q_j}$ \hCLAW.
+\item One: say $p_i\sim p_j$, $p_k\nadj p_i$, $p_k\nadj p_j$. Then $G$ contains $\netof{s,p_i,p_j}{p_k,q_i,q_j}$ \hNET.
+\item None: $G$ contains $\clawof{s}{p_1,p_2,p_3}$ \hCLAW.
+\end{itemize}
+So every vertex of $L$ has degree at most $2$. A connected graph with at least three vertices and all degrees at most $2$ is a path or a cycle.
+\end{proof}
+
+\noindent\textbf{Cyclic clique arrangement.} Number $S$ as $s_1,\dots,s_m$ along the path or cycle $L$, and read the indices modulo $m$. Then
+\begin{equation}\label{B:eq:N}
+\text{if $s_i$ and $s_j$ are linked, then } j\equiv i+1\text{ or }j\equiv i-1 \pmod m .
+\end{equation}
+Any numbering of $S$ by $\Z/m$ which satisfies \eqref{B:eq:N} is called \emph{admissible}. (If $L$ is a path, then $s_m$ and $s_1$ are not linked;
+this is permitted.) If $s_1,\dots,s_m$ is admissible, then so is the \emph{reflected} numbering $s'_i=s_{-i}$, because \eqref{B:eq:N} is invariant under $i\mapsto-i$. For an admissible numbering write $V_i=V_{s_i}$ and $W_{i,i+1}=W_{s_is_{i+1}}$, and define for $c\in\Z/2m$
+\[
+K_{2i-1}=V_i,\qquad K_{2i}=W_{i,i+1}\qquad(i\in\Z/m).
+\]
+So the cyclic order of the classes is $V_1,W_{1,2},V_2,W_{2,3},\dots,V_m,W_{m,1}$. Since $m\ge4$, the pairs $\{i,i+1\}$ are pairwise distinct \hALPHA. A non-empty $W_{st}$ links $s$ and
+$t$. So by \eqref{B:eq:N} and Lemma~\ref{B:lem:classes}, $V$ is the disjoint union of the cliques $K_1,\dots,K_{2m}$, some of which may be empty.
+If $v\in K_c$ and $w\in K_d$ are adjacent, then
+\begin{equation}\label{B:eq:dist}
+d-c\in\{-2,-1,0,1,2\}\pmod{2m}.
+\end{equation}
+Indeed, if the traces are disjoint, then $v\in V_i$, $w\in V_j$ by Lemma~\ref{B:lem:classes}(c), $s_i$ and $s_j$ are linked, $j=i\pm1$ and $d-c=\pm2$. If the traces
+intersect, the possibilities are: both in $V_i$ ($d-c=0$); one in $V_i$ and the other in $W_{i,i+1}$ or $W_{i-1,i}$ ($d-c=\pm1$); one in $W_{i,i+1}$
+and the other in $W_{i,i+1}$, $W_{i-1,i}$ or $W_{i+1,i+2}$ ($d-c\in\{0,\pm2\}$).
+
+Since $2m\ge8$ \hALPHA, the residues $-2,-1,0,1,2$ are distinct modulo $2m$. For $v\in K_c$ let
+\[
+\Nout(v)=N(v)\cap(K_{c+1}\cup K_{c+2}),\qquad \Nin(v)=N(v)\cap(K_{c-1}\cup K_{c-2}).
+\]
+These sets are disjoint, $N(v)\setminus K_c=\Nout(v)\cup\Nin(v)$, and $w\in\Nout(v)$ if and only if $v\in\Nin(w)$. Explicitly:
+\begin{equation}\label{B:eq:outin}
+\begin{aligned}
+v\in V_i&:& \Nout(v)&\subseteq W_{i,i+1}\cup V_{i+1},& \Nin(v)&\subseteq W_{i-1,i}\cup V_{i-1};\\
+v\in W_{i,i+1}&:& \Nout(v)&\subseteq V_{i+1}\cup W_{i+1,i+2},& \Nin(v)&\subseteq V_i\cup W_{i-1,i}.
+\end{aligned}
+\end{equation}
+Passing to the reflected numbering replaces $V_i$ by $V_{-i}$, $W_{i,i+1}$ by $W_{-i-1,-i}$, and hence $K_c$ by $K_{-2-c}$. So it leaves the
+set of classes unchanged, reverses their cyclic order and exchanges $\Nout(v)$ and $\Nin(v)$ for every $v$. All statements proved
+below for an arbitrary admissible numbering may therefore be applied to the reflected one.
+
+For $u,v$ in the same class define
+\[
+u\preceq v\quad:\Longleftrightarrow\quad \Nout(u)\subseteq\Nout(v)\ \text{ and }\ \Nin(v)\subseteq\Nin(u).
+\]
+This relation is reflexive and transitive.
+
+\begin{lemma}\label{B:lem:compare}
+If $u,v$ are in the same class, then $u\preceq v$ or $v\preceq u$.
+\end{lemma}
+\begin{proof}
+Let $u\ne v$ be in the class $K_c$. Then $u\sim v$ by Lemma~\ref{B:lem:classes}(b).
+
+\Step{1} \emph{There are no $w^+\in\Nout(v)$, $w^-\in\Nin(v)$ with $u\nadj w^+$ and $u\nadj w^-$.} Suppose there are. If $w^+\nadj w^-$, then
+$G$ contains $\clawof{v}{u,w^+,w^-}$ \hCLAW, a contradiction. So $w^+\sim w^-$. Let $w^+\in K_{c+d}$, $w^-\in K_{c-d'}$ with $d,d'\in\{1,2\}$. By \eqref{B:eq:dist}, $d+d'$ is
+congruent to one of $-2,\dots,2$ modulo $2m$, and $2\le d+d'\le4\le 2m-4$, so $d+d'=2$ \hALPHA. So $w^+\in K_{c+1}$ and $w^-\in K_{c-1}$.
+
+\emph{Case $K_c=V_i$.} Then $w^+\in W_{i,i+1}$ and $w^-\in W_{i-1,i}$. The graph $G$ contains
+\[\netof{v,w^+,w^-}{u,s_{i+1},s_{i-1}}:\]
+the edges $v\sim w^+$, $v\sim w^-$, $w^+\sim w^-$,
+$u\sim v$, $s_{i+1}\sim w^+$, $s_{i-1}\sim w^-$ are present; $u$ is adjacent to neither $w^+$ nor $w^-$; $u,v\in V_i$ are not adjacent to
+$s_{i\pm1}$; $s_{i+1}\nadj w^-$ and $s_{i-1}\nadj w^+$ because $s_{i-1},s_i,s_{i+1}$ are distinct; and $s_{i+1}\nadj s_{i-1}$ \hNET. This is a contradiction.
+
+\emph{Case $K_c=W_{i,i+1}$.} Then $w^+\in V_{i+1}$, $w^-\in V_i$. We have $u\sim s_i$, $u\sim s_{i+1}$, so $w^-\ne s_i$ and $w^+\ne s_{i+1}$. Hence $s_i\sim w^-$, $w^-\sim w^+$, $w^+\sim s_{i+1}$,
+$s_{i+1}\sim u$, $u\sim s_i$, while $s_i\nadj w^+$, $s_i\nadj s_{i+1}$, $w^-\nadj s_{i+1}$, $w^-\nadj u$, $w^+\nadj u$. So $s_i\,w^-\,w^+\,s_{i+1}\,u$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so
+$s_{i+2}$ is not one of them and has no neighbour among them, contrary to (T2).
+
+\Step{2} \emph{$\Nout(u)\subseteq\Nout(v)$ or $\Nout(v)\subseteq\Nout(u)$.} Suppose there are $w\in\Nout(v)\setminus\Nout(u)$ and
+$w'\in\Nout(u)\setminus\Nout(v)$. As $w,w'\in K_{c+1}\cup K_{c+2}$, this means $w\nadj u$ and $w'\nadj v$. So $u\sim v$, $v\sim w$, $u\sim w'$, $u\nadj w$, $v\nadj w'$, and $w\ne w'$.
+
+\emph{Case $w\sim w'$.} Then $C=u\,v\,w\,w'$ is an induced $C_4$. By \eqref{B:eq:outin} the traces of its vertices are contained in $\{s_i,s_{i+1}\}$ if
+$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. So $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1).
+
+\emph{Case $w\nadj w'$.} Since classes are cliques, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
+assume $w\in K_{c+1}$ and $w'\in K_{c+2}$.
+
+If $K_c=V_i$, then $w\in W_{i,i+1}$ and $w'\in V_{i+1}$. We have $w\sim s_{i+1}$ and $w\nadj w'$, so $w'\ne s_{i+1}$ and $w'\sim s_{i+1}$. So
+$u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. So
+$u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them and has no neighbour among them, contrary to (T2).
+
+If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. Then $G$ contains
+$\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct; and
+$s_i,s_{i+1},s_{i+2}$ are pairwise non-adjacent \hNET. This is a contradiction.
+
+\Step{3} \emph{$\Nin(u)\subseteq\Nin(v)$ or $\Nin(v)\subseteq\Nin(u)$.} This is Step~2 for the reflected numbering, in which $u$ and $v$ are still in the same class and in which
+$\Nin$ takes the role of $\Nout$.
+
+\Step{4} \emph{Conclusion.} Suppose neither $u\preceq v$ nor $v\preceq u$. From $u\not\preceq v$ we have (1) $\Nout(u)\not\subseteq\Nout(v)$ or (2) $\Nin(v)\not\subseteq\Nin(u)$.
+From $v\not\preceq u$ we have ($1'$) $\Nout(v)\not\subseteq\Nout(u)$ or ($2'$) $\Nin(u)\not\subseteq\Nin(v)$. The combination (1),($1'$) contradicts Step~2, and (2),($2'$) contradicts Step~3. If (1) and ($2'$)
+hold, there are $w^+\in\Nout(u)\setminus\Nout(v)$ and $w^-\in\Nin(u)\setminus\Nin(v)$. Then $w^+,w^-\nadj v$, contrary to Step~1 with $u$ and $v$ exchanged. If (2)
+and ($1'$) hold, there are $w^+\in\Nout(v)\setminus\Nout(u)$ and $w^-\in\Nin(v)\setminus\Nin(u)$. Then $w^+,w^-\nadj u$, contrary to Step~1.
+\end{proof}
+
+\noindent\textbf{The cyclic order.} By Lemma~\ref{B:lem:compare} the relation $\preceq$ is a total preorder on each class. So each class can be listed in such a way that $u\preceq v$ whenever $u$ is listed before $v$; fix such a list (the order of vertices with $u\preceq v\preceq u$ is chosen arbitrarily). Concatenate the lists of
+$K_1,K_2,\dots,K_{2m}$ to a list $v_1,\dots,v_n$ of $V$, $n=|V|$. Extend it to all $i\in\Z$ by $v_{i+n}=v_i$. For $1\le i\le n$ let $\gamma(i)\in\{1,\dots,2m\}$ be the index with $v_i\in K_{\gamma(i)}$, and extend
+this to $\Z$ by $\gamma(i+n)=\gamma(i)+2m$. Then $\gamma:\Z\to\Z$ is non-decreasing, and $v_i\in K_{\gamma(i)}$ for all $i$, where the index of $K$ is read modulo $2m$. If $i<j$ and $\gamma(i)=\gamma(j)$, then $i$ and $j$ lie in the same
+block of $n$ consecutive integers $kn+1,\dots,kn+n$, so
+\begin{equation}\label{B:eq:order}
+i<j,\ \gamma(i)=\gamma(j)\ \Longrightarrow\ v_i\ne v_j,\ v_i\sim v_j,\ v_i\preceq v_j .
+\end{equation}
+
+For integers $i<j$ write $i\to j$ if $\gamma(j)-\gamma(i)\le2$ and $v_i\sim v_j$. Note that $i\to j$ implies $j<i+n$, because $j\ge i+n$ would give $\gamma(j)\ge\gamma(i)+2m\geq \gamma(i)+8$. Also $i\to j$ if and only if $i+n\to j+n$. If $i<j$ and
+$\gamma(j)-\gamma(i)\in\{1,2\}$, then $i\to j$ is equivalent to $v_j\in\Nout(v_i)$ and to $v_i\in\Nin(v_j)$.
+
+\begin{lemma}\label{B:lem:edges}
+Let $v,w\in V$ be distinct. Then $v\sim w$ if and only if there are integers $i<j$ with $i\to j$ and $\{v_i,v_j\}=\{v,w\}$.
+\end{lemma}
+\begin{proof}
+\Step{1} ``If'' holds by definition of $\to$.
+
+\Step{2} ``Only if'': let $v\sim w$. If $v,w$ are in the same class, then $v=v_i$, $w=v_j$ with $1\le i,j\le n$ and $\gamma(i)=\gamma(j)$, and $i\to j$ or $j\to i$ according to whether $i<j$ or $j<i$. Otherwise, by
+\eqref{B:eq:dist}, one of $w\in\Nout(v)$, $v\in\Nout(w)$ holds. Let $\{v,w\}=\{y,y'\}$ with $y'\in\Nout(y)$. Choose $i$ with $v_i=y$. There is an integer $j$ with $v_j=y'$ and
+$\gamma(j)-\gamma(i)\in\{1,2\}$, because $\gamma$ takes on the set $\{j:v_j=y'\}$ exactly the values in one residue class modulo $2m$, and by $y'\in\Nout(y)$ this class contains $\gamma(i)+1$ or $\gamma(i)+2$. Since $\gamma$ is non-decreasing, $j>i$. So $i\to j$.
+\end{proof}
+
+\begin{lemma}\label{B:lem:interval}
+If $i<t<j$ and $i\to j$, then $i\to t$ and $t\to j$.
+\end{lemma}
+\begin{proof}
+We have $\gamma(i)\le\gamma(t)\le\gamma(j)\le\gamma(i)+2$, so it remains to show $v_i\sim v_t$ and $v_t\sim v_j$.
+
+\Step{1} \emph{Case $\gamma(t)=\gamma(i)$.} By \eqref{B:eq:order} $v_i\sim v_t$ and $v_i\preceq v_t$. If $\gamma(j)=\gamma(i)$, then $\gamma(t)=\gamma(j)$ and $v_t\sim v_j$ by \eqref{B:eq:order}. Otherwise $v_j\in\Nout(v_i)\subseteq\Nout(v_t)$, so $v_t\sim v_j$.
+
+\Step{2} \emph{Case $\gamma(i)<\gamma(t)=\gamma(j)$.} By \eqref{B:eq:order} $v_t\sim v_j$ and $v_t\preceq v_j$. So $v_i\in\Nin(v_j)\subseteq\Nin(v_t)$, and $v_i\sim v_t$.
+
+\Step{3} \emph{Case $\gamma(i)<\gamma(t)<\gamma(j)$.} Then $\gamma(t)=\gamma(i)+1$ and $\gamma(j)=\gamma(i)+2$. Write $v=v_i$, $y=v_j$, $t$ also for the vertex $v_t$. We know $v\sim y$ and must show $v\sim t$ and $t\sim y$.
+
+\emph{(3a) $v\in V_a$, $t\in W_{a,a+1}$, $y\in V_{a+1}$ for some $a\in\Z/m$.} Here $v\ne s_a$, since $s_a\notin\trS(y)$, and $y\neq s_{a+1}$, since $s_{a+1}\notin\trS(v)$. So $v\sim s_a$, $y\sim s_{a+1}$, $v\nadj s_{a+1}$, $y\nadj s_a$, and $t\sim s_a,s_{a+1}$.
+
+Suppose $v\nadj t$. If $t\sim y$, then $s_a\sim v\sim y\sim t\sim s_a$, $s_a\nadj y$, $v\nadj t$, so $s_a\,v\,y\,t$ is an induced $C_4$ containing $s_a\in S$, contrary to (T1). If $t\nadj y$, then
+$s_a\sim v\sim y\sim s_{a+1}\sim t\sim s_a$ and $s_a\nadj y$, $s_a\nadj s_{a+1}$, $v\nadj s_{a+1}$, $v\nadj t$, $y\nadj t$, so $s_a\,v\,y\,s_{a+1}\,t$ is an induced $C_5$. The traces of its vertices are contained in $\{s_a,s_{a+1}\}$, so $s_{a+2}$ is not one of them and has no neighbour among them,
+contrary to (T2). So $v\sim t$.
+
+Suppose $t\nadj y$. Then $s_{a+1}\sim y\sim v\sim t\sim s_{a+1}$, $s_{a+1}\nadj v$, $y\nadj t$, so $s_{a+1}\,y\,v\,t$ is an induced $C_4$ containing $s_{a+1}\in S$, contrary to (T1). So $t\sim y$.
+
+\emph{(3b) $v\in W_{a,a+1}$, $t\in V_{a+1}$, $y\in W_{a+1,a+2}$ for some $a\in\Z/m$.} The elements $s_a,s_{a+1},s_{a+2}$ are distinct.
+
+Suppose $v\nadj t$. If $t\sim y$, then $G$ contains $\clawof{y}{t,v,s_{a+2}}$, because $y\sim t$, $y\sim v$, $y\sim s_{a+2}$, $t\nadj v$, $t\nadj s_{a+2}$, $v\nadj s_{a+2}$ \hCLAW. If $t\nadj y$, then, since $v\sim s_{a+1}$ and $v\nadj t$, $t\neq s_{a+1}$ and $t\sim s_{a+1}$, and $G$ contains
+$\netof{s_{a+1},v,y}{t,s_a,s_{a+2}}$: the edges $s_{a+1}\sim v$, $s_{a+1}\sim y$, $v\sim y$, $t\sim s_{a+1}$, $s_a\sim v$, $s_{a+2}\sim y$ are present; $t\nadj v$, $t\nadj y$, $t\nadj s_a$, $t\nadj s_{a+2}$, $s_a\nadj y$, $s_{a+2}\nadj v$; and $s_a,s_{a+1},s_{a+2}$ are pairwise non-adjacent \hNET. Both are contradictory. So $v\sim t$.
+
+Suppose $t\nadj y$. Then $G$ contains $\clawof{v}{t,y,s_a}$, because $v\sim t$, $v\sim y$, $v\sim s_a$, $t\nadj y$, $t\nadj s_a$, $y\nadj s_a$ \hCLAW, a contradiction. So $t\sim y$.
+
+Since the classes with odd index are the $V_a$ and those with even index are the $W_{a,a+1}$, (3a) and (3b) cover all cases.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{B:prop:arc}]
+\Step{1} \emph{The reach function.} For $i\in\Z$ let $R(i)=\max(\{i\}\cup\{j>i:\ i\to j\})$. Then
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item $i\le R(i)\le i+n-1$ and $R(i+n)=R(i)+n$;
+\item for integers $i<j$: $i\to j$ if and only if $j\le R(i)$;
+\item $R(i)\le R(i+1)$.
+\end{enumerate}
+(R1) holds because $i\to j$ implies $j<i+n$, and $i\to j$ is equivalent to $i+n\to j+n$. In (R2), ``only if'' holds by definition; if $i<j\le R(i)$, then $i\to R(i)$, and Lemma~\ref{B:lem:interval} gives $i\to j$ (if $j=R(i)$ there is nothing to show). For (R3): if $R(i)\le i+1$, then $R(i)\le i+1\le R(i+1)$. If
+$R(i)>i+1$, then $i<i+1<R(i)$ and $i\to R(i)$, so $i+1\to R(i)$ by Lemma~\ref{B:lem:interval} and $R(i+1)\ge R(i)$.
+
+\Step{2} \emph{Strictly increasing right ends.} For $i\in\Z$ the set $\{i'\in\Z:R(i')=R(i)\}$ consists of consecutive integers by (R3), and it has at most $n$ elements, because $R(i'+n)=R(i')+n\neq R(i')$. Let $f(i)$ be its smallest element, and put
+\[
+\varepsilon_i=\frac{i-f(i)}{n+1},\qquad g(i)=R(i)+\varepsilon_i .
+\]
+Then $0\le i-f(i)\le n-1$, so $0\le\varepsilon_i<1$. We have $f(i+n)=f(i)+n$, so $\varepsilon_{i+n}=\varepsilon_i$ and $g(i+n)=g(i)+n$. Moreover $g(i)<g(i+1)$: if $R(i+1)=R(i)$, then $f(i+1)=f(i)$ and $\varepsilon_{i+1}>\varepsilon_i$; if $R(i+1)\neq R(i)$, then $R(i+1)\ge R(i)+1$ and
+$g(i+1)\ge R(i)+1>g(i)$. Finally $i\le R(i)\le g(i)<R(i)+1\le i+n$.
+
+\Step{3} \emph{The arcs.} For $v=v_i$ with $1\le i\le n$ let $s(v)=i/n$ and $l(v)=(g(i)-i)/n$. By Step~2, $0\le l(v)<1$. Let $I_v=\Arc(s(v),l(v))$. For $i\in\Z$ let $J_i=[i,g(i)]\subseteq\R$. Let $\pi:\R\to\R/\Z$ be the map $\pi(x)=x/n \bmod 1$. By $J_{i+n}=J_i+n$ we have
+$I_{v_i}=\pi(J_i)$ for all $i\in\Z$, and
+\begin{equation}\label{B:eq:lift}
+\pi^{-1}(I_{v_i})=\bigcup_{k\in\Z}J_{i+kn},
+\end{equation}
+where the intervals on the right are closed and pairwise disjoint and any two consecutive ones are separated by a gap of positive length, because $g(i)<i+n$.
+
+\Step{4} \emph{Condition \textup{(i)}: no arc is contained in another.} Let $v,w\in V$ be distinct and suppose $I_w\subseteq I_v$. Let $v=v_i$, $w=v_j$. The interval $J_j$ is connected and contained in $\pi^{-1}(I_v)$, so by \eqref{B:eq:lift} it is contained in $J_{i+kn}$ for
+some $k\in\Z$. Replacing $i$ by $i+kn$ we may assume $[j,g(j)]\subseteq[i,g(i)]$. So $i\le j$, and $i\ne j$ since $v\ne w$. So $i<j$ and $g(i)<g(j)$ by Step~2, a contradiction. This argument applies to all ordered pairs of distinct vertices, including pairs with $N[v]=N[w]$.
+
+\Step{5} \emph{Condition \textup{(ii)}: adjacency.} Let $v,w\in V$ be distinct. By \eqref{B:eq:lift}, $I_v$ and $I_w$ meet if and only if there are $i,j\in\Z$ with $v_i=v$, $v_j=w$ and $J_i\cap J_j\ne\emptyset$. Here $i\neq j$. If $i<j$, then $[i,g(i)]$ and $[j,g(j)]$ meet if and only if $j\le g(i)$; since $j$ is an integer and
+$R(i)\le g(i)<R(i)+1$, this holds if and only if $j\le R(i)$, that is, if and only if $i\to j$ by (R2). If $j<i$, then exchanging the names of $i$ and $j$ in the previous sentence shows that the intervals meet if and only if $j\to i$. So $I_v$ and $I_w$ meet if and only if there are integers $i<j$ with $i\to j$ and $\{v_i,v_j\}=\{v,w\}$. By
+Lemma~\ref{B:lem:edges} this holds if and only if $v\sim w$.
+
+So $s,l$ satisfy (i) and (ii), and $G$ is a proper circular arc graph.
+\end{proof}
+
+\section{The structure theorem, the reduction, and the proof of Theorem B}
+\label{B:sec:reduction}
+
+\begin{theorem}[structure theorem]\label{B:thm:structure}
+Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)\ge4$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $G$ is a proper circular arc graph;
+\item $G$ has no crossing homogeneous pair of cliques;
+\item every induced $C_4$ of $G$ is dominating.
+\end{enumerate}
+\end{theorem}
+
+Only the implication (b)$\Rightarrow$(a) is used in the proof of Theorem~\ref{B:thm:B}. It is the combination of (b)$\Rightarrow$(c) and (c)$\Rightarrow$(a). The implications (a)$\Rightarrow$(c)$\Rightarrow$(b) are proved for completeness.
+
+\begin{proof}
+\Step{1} \emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If (c) fails, $G$ has a non-dominating induced $C_4$, and Lemma~\ref{B:lem:closure} gives a crossing homogeneous pair of cliques, so (b) fails \hCLAW{} \hNET{} \hALPHA{} \hCONN.
+
+\Step{2} \emph{\textup{(c)}$\Rightarrow$\textup{(a)}.} This is Proposition~\ref{B:prop:arc} \hCLAW{} \hNET{} \hALPHA{} \hCONN.
+
+\Step{3} \emph{\textup{(a)}$\Rightarrow$\textup{(c)}} (no other hypothesis is used). Let $G$ be PCA with arcs $I_v$, let $C=c_1c_2c_3c_4$ be an induced $C_4$, and suppose that some $z\notin C$ has no neighbour in $C$. Then $I_z$ is disjoint from $I_{c_1},\dots,I_{c_4}$. Choose a point $x\in I_z$ and a representative
+$\tilde x\in\R$ of $x$. The arcs $I_{c_i}$ do not contain $x$, so each $I_{c_i}$ is the image of a closed interval $[l_i,r_i]\subset(\tilde x,\tilde x+1)$, and since $(\tilde x,\tilde x+1)$ is mapped injectively to $\R/\Z$, $I_{c_i}$ meets $I_{c_j}$ if and only if $[l_i,r_i]$ meets $[l_j,r_j]$. Let $i$ be such that $r_i$ is minimal among $r_1,\dots,r_4$. For $j=i-1$ and
+$j=i+1$ the intervals $[l_j,r_j]$ and $[l_i,r_i]$ meet, so $l_j\le r_i\le r_j$, that is, $r_i\in[l_j,r_j]$. So $I_{c_{i-1}}$ and $I_{c_{i+1}}$ meet, contrary to $c_{i-1}\nadj c_{i+1}$.
+
+\Step{4} \emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} Suppose (c) holds and $(A,B)$ is a homogeneous pair of cliques with a crossing $(a_1,a_2,b_1,b_2)$. Then $c_1c_2c_3c_4=a_1a_2b_2b_1$ is an induced $C_4$. It is dominating by (c), so it is of type II by Lemma~\ref{B:lem:C4} \hCLAW{} \hNET{} \hALPHA{} \hCONN, and there is
+a vertex $e\in E_2$: $e\notin\{a_1,a_2,b_1,b_2\}$, $e\sim a_2$, $e\sim b_2$, $e\nadj a_1$, $e\nadj b_1$. Since $A$ is a clique and $e\nadj a_1$, $e\notin A$. Since $B$ is a clique and $e\nadj b_1$, $e\notin B$. So $e\in V\setminus(A\cup B)$ is mixed on $A$, contrary to homogeneity.
+\end{proof}
+
+\begin{lemma}[reduction of a crossing homogeneous pair]\label{B:lem:reduction}
+Let $G=(V,E)$ be a graph and let $(A,B)$ be a homogeneous pair of cliques of $G$ with a crossing $(a_1,a_2,b_1,b_2)$. Put $U=V\setminus(A\cup B)$ and
+\[
+G'=G\big[U\cup\{a_1,a_2,b_1\}\big],\qquad G''=G\big[U\cup\{b_1,b_2,a_1\}\big].
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|V(G')|<|V(G)|$ and $|V(G'')|<|V(G)|$.
+\item $G'$ and $G''$ are induced subgraphs of $G$. So if $G$ has no induced claw and no induced net, then neither do $G'$ and $G''$.
+\item $\alpha(G')=\alpha(G'')=\alpha(G)$.
+\item If $G$ is connected, then $G'$ and $G''$ are connected.
+\item Let $\mu$ be a multiplicity vector on $V$, $p=\sum_{a\in A}\mu(a)$, $q=\sum_{b\in B}\mu(b)$. If $p\le q$, then $X_{\blow G\mu}$ is a convex combination, with positive rational weights, of functions $X_{\blow{(G')}{\nu}}$ with multiplicity vectors $\nu$ on $V(G')$. If $p>q$, then $X_{\blow G\mu}$ is a
+convex combination, with positive rational weights, of functions $X_{\blow{(G'')}{\nu}}$ with multiplicity vectors $\nu$ on $V(G'')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{Exchange of $A$ and $B$.} The map of names $(A,B,a_1,a_2,b_1,b_2)\mapsto(B,A,b_1,b_2,a_1,a_2)$ preserves the hypotheses: $(B,A)$ is a homogeneous pair of cliques, and $(b_1,b_2,a_1,a_2)$ is a crossing of it. Under this change of names $G'$ becomes $G''$. So for (a)--(d) it suffices to
+prove the statements on $G'$, and for (e) it suffices to prove the first sentence for all $\mu$ with $p\le q$: if $p>q$, then after the exchange the first sentence applies.
+
+\Step{2} \emph{(a).} $a_1\neq a_2$ and $b_1\ne b_2$, so $|A|+|B|\ge4$, whereas $V(G')\setminus U$ has $3$ elements.
+
+\Step{3} \emph{(b).} By definition $G'$ is an induced subgraph of $G$, and an induced subgraph of $G'$ is an induced subgraph of $G$.
+
+\Step{4} \emph{(c).} $\alpha(G')\le\alpha(G)$ because $G'$ is an induced subgraph. Conversely let $P$ be a stable set of $G$ with $|P|=\alpha(G)$ and let $Q=P\cap U$. Since $A$ and $B$ are cliques, $|P\cap A|\le1$ and $|P\cap B|\le1$. We define a stable set $P'$ of $G'$ with $|P'|=|P|$. Note that, by homogeneity, a vertex of $U$ which is
+not adjacent to some vertex of $A$ is anticomplete to $A$, and a vertex of $U$ which is not adjacent to some vertex of $B$ is anticomplete to $B$.
+\begin{itemize}
+\item If $P\cap A=P\cap B=\emptyset$, let $P'=P$.
+\item If $P\cap A\ne\emptyset$ and $P\cap B=\emptyset$, let $P'=Q\cup\{a_1\}$; it is stable because $Q$ is anticomplete to $A$.
+\item If $P\cap A=\emptyset$ and $P\cap B\ne\emptyset$, let $P'=Q\cup\{b_1\}$; it is stable because $Q$ is anticomplete to $B$.
+\item If $P\cap A\ne\emptyset$ and $P\cap B\neq\emptyset$, let $P'=Q\cup\{a_2,b_1\}$; it is stable because $Q$ is anticomplete to $A$ and to $B$ and $a_2\nadj b_1$.
+\end{itemize}
+
+\Step{5} \emph{(d).} Let $G$ be connected \hCONN. Define $\theta:V\to V(G')$ by $\theta(u)=u$ for $u\in U$, $\theta(a)=a_1$ for $a\in A$, $\theta(b)=b_1$ for $b\in B$. We check that $v\sim w$ in $G$ implies $\theta(v)=\theta(w)$ or $\theta(v)\sim\theta(w)$. If $v,w\in U$, then $\theta(v)=v\sim w=\theta(w)$. If $v,w\in A$, then $\theta(v)=\theta(w)=a_1$. If $v,w\in B$, then $\theta(v)=\theta(w)=b_1$. If $v\in A$ and $w\in B$, then $\theta(v)=a_1\sim b_1=\theta(w)$.
+If $v\in U$ and $w\in A$, then $v$ is complete to $A$ by homogeneity, so $v\sim a_1$. If $v\in U$ and $w\in B$, then $v$ is complete to $B$, so $v\sim b_1$. The remaining cases arise by exchanging the names $v$ and $w$. So $\theta$ maps walks in $G$ to walks (with possible repetitions) in $G'$, and any two vertices of $\theta(V)=U\cup\{a_1,b_1\}$ are joined by a walk in $G'$. Since $a_2\sim a_1$, $G'$ is connected.
+
+\Step{6} \emph{(e): the blown-up pair.} Let $p\le q$ and $J=\blow G\mu$. Let $\tilde A=\{(a,i)\in V(J):a\in A\}$ and $\tilde B=\{(b,i)\in V(J):b\in B\}$. These are disjoint cliques of $J$ with $|\tilde A|=p$ and $|\tilde B|=q$. A vertex $(u,i)$ of $J$ outside $\tilde A\cup\tilde B$ has $u\in U$. If $u$ is complete to $A$ in $G$, then $(u,i)$ is complete to $\tilde A$, and if $u$ is anticomplete to
+$A$, then $(u,i)$ is anticomplete to $\tilde A$; the same two statements hold with $A,\tilde A$ replaced by $B,\tilde B$. So $(\tilde A,\tilde B)$ is a homogeneous pair of cliques of $J$; one or both of its members may be empty. Theorem~\ref{B:thm:avg} gives $X_J=\sum_{k=0}^pw_kX_{J_k}$ with rational $w_k\ge0$ of sum $1$, where $J_k$ is the graph on $V(J)$ in which $k$ vertices of $\tilde A$ are anticomplete to $\tilde B$, the other $p-k$ vertices of
+$\tilde A$ are complete to $\tilde B$, and all other adjacencies are as in $J$. This is the place where $p\le q$, that is, the choice of the smaller blown-up side as the side to be split, is used.
+
+\Step{7} \emph{(e): the graphs $J_k$ are blow-ups of $G'$.} Let $\nu_k$ be the multiplicity vector on $V(G')$ with $\nu_k(u)=\mu(u)$ for $u\in U$, $\nu_k(a_1)=p-k$, $\nu_k(a_2)=k$, $\nu_k(b_1)=q$. We claim $J_k\cong\blow{(G')}{\nu_k}$. Map $(u,i)$ to $(u,i)$ for $u\in U$; map the $p-k$ vertices of $\tilde A$ which are complete to $\tilde B$ in $J_k$ bijectively to the copies of $a_1$, the other
+$k$ vertices of $\tilde A$ bijectively to the copies of $a_2$, and $\tilde B$ bijectively to the copies of $b_1$. We compare adjacencies.
+\begin{itemize}
+\item Two vertices outside $\tilde A\cup\tilde B$: they and their adjacency are the same in $J$, $J_k$ and $\blow{(G')}{\nu_k}$.
+\item Two vertices of $\tilde A$ are adjacent in $J_k$; their images are copies of $a_1$ or $a_2$ and are adjacent because $a_1\sim a_2$. Two vertices of $\tilde B$ are adjacent in $J_k$; their images are copies of $b_1$ and are adjacent.
+\item A vertex of $\tilde A$ and a vertex of $\tilde B$ are adjacent in $J_k$ if and only if the first is mapped to a copy of $a_1$, and $a_1\sim b_1$, $a_2\nadj b_1$.
+\item $(u,i)$ with $u\in U$ and a vertex $(a,i')$ of $\tilde A$ are adjacent in $J_k$ if and only if $u\sim a$ in $G$; by homogeneity this holds if and only if $u$ is complete to $A$, if and only if $u\sim a_1$, if and only if $u\sim a_2$.
+\item $(u,i)$ with $u\in U$ and a vertex $(b,i')$ of $\tilde B$ are adjacent in $J_k$ if and only if $u\sim b$ in $G$; by homogeneity this holds if and only if $u\sim b_1$.
+\end{itemize}
+So $X_{\blow G\mu}=\sum_kw_kX_{\blow{(G')}{\nu_k}}$; omit the terms with $w_k=0$.
+\end{proof}
+
+\begin{remark}\label{B:rem:twobases}
+Which of $G'$ and $G''$ occurs depends on $\mu$. This is why Theorem~\ref{B:thm:B} is proved by induction on the number of vertices of the base graph, for all multiplicity vectors at once. The number of vertices of the blow-up itself does not decrease: $\sum_v\nu_k(v)=\sum_v\mu(v)$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{B:thm:B}]
+Let $\mathcal C$ be the class of connected graphs with no induced claw, no induced net and independence number at least $4$. For $N\ge1$ let $\mathcal P(N)$ be the statement:
+\begin{quote}
+for every $G\in\mathcal C$ with $|V(G)|=N$ and \emph{every} multiplicity vector $\mu$ on $V(G)$, the graph $\blow G\mu$ is $e$-positive.
+\end{quote}
+We prove $\mathcal P(N)$ for all $N$ by strong induction on $N$. Let $G\in\mathcal C$ with $|V(G)|=N$, let $\mu$ be a multiplicity vector on $V(G)$, and assume $\mathcal P(N')$ for all $N'<N$. No separate base case is needed, since Case~1 below does not use the induction hypothesis and Case~2 exhibits smaller members of $\mathcal C$; in particular, for a member of $\mathcal C$ with the smallest possible number of vertices only Case~1 occurs.
+
+\Step{1} \emph{Case 1: $G$ is a proper circular arc graph.} By Lemma~\ref{B:lem:pca-blow}, $\blow G\mu$ is a proper circular arc graph (possibly disconnected, possibly with no vertices). By the external theorem \EXT{V} it is $e$-positive.
+
+\Step{2} \emph{Case 2: $G$ is not a proper circular arc graph.} By Theorem~\ref{B:thm:structure}, (b)$\Rightarrow$(a), $G$ has a homogeneous pair of cliques $(A,B)$ with a crossing $(a_1,a_2,b_1,b_2)$ \hCLAW{} \hNET{} \hALPHA{} \hCONN. Let $G',G''$ be as in Lemma~\ref{B:lem:reduction}. By parts (a)--(d) of that lemma, $G'$ and $G''$ are in $\mathcal C$
+and have fewer than $N$ vertices \hCLAW{} \hNET{} \hALPHA{} \hCONN. Let $H=G'$ if $\sum_{a\in A}\mu(a)\le\sum_{b\in B}\mu(b)$, and $H=G''$ otherwise. By part (e),
+\[
+X_{\blow G\mu}=\sum_kw_k\,X_{\blow H{\nu_k}}\qquad\text{with rational }w_k>0,\quad\sum_kw_k=1,
+\]
+and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathcal P(|V(H)|)$ each $\blow H{\nu_k}$ is $e$-positive. So $c_\lambda(\blow G\mu)=\sum_kw_k\,c_\lambda(\blow H{\nu_k})\ge0$ for every $\lambda$.
+
+This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\equiv1$, where $\blow G\mu\cong G$.
+\end{proof}
+
+\section{Where the hypotheses are used}
+\label{B:sec:hyp}
+
+The following table lists the direct uses of the four hypotheses. Steps which only quote an earlier lemma inherit its hypotheses and are listed in the last rows.
+
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.55\textwidth}cccc}
+\toprule
+Place & CLAW & NET & $\alpha\ge4$ & CONN\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{B:lem:pca-sub}, Lemma~\ref{B:lem:pca-blow}, Theorem~\ref{B:thm:avg} & -- & -- & -- & --\\
+Lemma~\ref{B:lem:C4}, Steps 1, 2, 3, 4 & yes & -- & -- & --\\
+Lemma~\ref{B:lem:C4}, Step 5 & -- & -- & yes & yes\\
+Lemma~\ref{B:lem:C4}, Step 6 & yes & -- & -- & --\\
+Lemma~\ref{B:lem:C4}, Step 7a & yes & yes & -- & --\\
+Lemma~\ref{B:lem:C4}, Step 7c & yes & yes & -- & yes\\
+Lemma~\ref{B:lem:C4}, Step 7d & yes & -- & -- & --\\
+Lemma~\ref{B:lem:C4}, Step 7e & yes & -- & yes & --\\
+Lemma~\ref{B:lem:C4}, Step 8 & -- & -- & yes & yes\\
+Lemma~\ref{B:lem:closure}, Steps 4a, 4b & yes & -- & -- & --\\
+Lemma~\ref{B:lem:tools}, (T2) & yes & yes & -- & yes\\
+Lemma~\ref{B:lem:classes}, (a) and (c) & yes & -- & -- & --\\
+Lemma~\ref{B:lem:linking}, Step 1 & -- & -- & -- & yes\\
+Lemma~\ref{B:lem:linking}, Steps 2, 6 & yes & yes & -- & --\\
+Lemma~\ref{B:lem:linking}, Step 5 & yes & -- & -- & --\\
+Cyclic clique arrangement, separation of $\Nout$ and $\Nin$ & -- & -- & yes & --\\
+Lemma~\ref{B:lem:compare}, Step 1 & yes & yes & yes & --\\
+Lemma~\ref{B:lem:compare}, Step 2 & -- & yes & yes & --\\
+Lemma~\ref{B:lem:interval}, Step 3b & yes & yes & -- & --\\
+Lemma~\ref{B:lem:reduction}, (d) & -- & -- & -- & yes\\
+\midrule
+Quoting Lemma~\ref{B:lem:C4}: Lemma~\ref{B:lem:closure} Steps 1, 3; Lemma~\ref{B:lem:tools} (T1); Theorem~\ref{B:thm:structure} Step 4 & yes & yes & yes & yes\\
+Quoting (T1): Lemma~\ref{B:lem:classes}(b) Step 3; Lemma~\ref{B:lem:compare} Step 2; Lemma~\ref{B:lem:interval} Step 3a & yes & yes & yes & yes\\
+Quoting (T2): Lemma~\ref{B:lem:compare} Steps 1, 2; Lemma~\ref{B:lem:interval} Step 3a & yes & yes & -- & yes\\
+Theorem~\ref{B:thm:structure} Steps 1, 2; Theorem~\ref{B:thm:B} Case 2 & yes & yes & yes & yes\\
+\end{longtable}
+\end{small}
+
+For each hypothesis we give a graph which satisfies the other three and for which the implication (b)$\Rightarrow$(a) of Theorem~\ref{B:thm:structure} fails. Each of these graphs has no induced $C_4$. So in each of them (c) holds trivially, and (b) holds as well, because a crossing yields an induced $C_4$. It then only has to be shown that the graph is not PCA.
+We use the following remark on arcs, valid for arcs $I,J$ of a PCA representation belonging to distinct vertices.
+\begin{equation}\label{B:eq:end}
+\text{If $I$ and $J$ meet, then $J$ contains an end point of $I$.}
+\end{equation}
+Indeed $J\not\subseteq I$ and $J\cap I\ne\emptyset$, so the connected set $J$ contains points of $I$ and points outside $I$, and hence a boundary point of $I$.
+
+\begin{example}[claw-freeness cannot be omitted]\label{B:ex:claw}
+Let $G=K_{1,4}$. It is connected, has no triangle and hence no induced net, $\alpha(G)=4$, and it has no cycle. It is not PCA: if $I$ is the arc of the centre and $J_1,J_2,J_3$ are the arcs of three leaves, then by \eqref{B:eq:end} each $J_k$ contains one of the at most two end points of $I$, so two of the $J_k$ meet, a contradiction.
+The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then $e_3=e_4=e_5=0$, while $e_1$ and $e_2$ remain algebraically independent, and $X_G$ becomes $x_1x_2^4+x_1^4x_2=e_2(e_1^3-3e_1e_2)$. So $c_{(2,2,1)}(G)=-3$.
+\end{example}
+
+\begin{example}[net-freeness cannot be omitted]\label{B:ex:net}
+Let $G$ be the graph with vertices $p,q,r,x,y,z,x'$ and edges $pq,pr,qr,px,qy,rz,xx'$, that is, a net with one leaf extended by a further vertex. It is connected. It has no induced claw: the neighbourhoods of $p$, $q$, $r$, $x$ are $\{q,r,x\}$, $\{p,r,y\}$, $\{p,q,z\}$, $\{p,x'\}$, and none of them contains three pairwise non-adjacent vertices. The set $\{p,x',y,z\}$ is stable, so $\alpha(G)\ge4$. The only cycle is the triangle $pqr$, so there is no induced $C_4$.
+It is not PCA, because the net $\netof{p,q,r}{x,y,z}$ is not. To see this, let $I_v$ be arcs of a PCA representation of the net. The arcs $I_x,I_y,I_z$ are pairwise disjoint, so the complement of their union consists of three open arcs, namely one gap $\Gamma_{xy}$ between $I_x$ and $I_y$, one gap $\Gamma_{yz}$ between $I_y$ and $I_z$, and one gap $\Gamma_{xz}$ between $I_x$ and $I_z$. The connected set $I_p$ meets $I_x$ and is disjoint from
+$I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
+$I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
+
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall that by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
+$\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
+$\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
+\end{example}
+
+\begin{example}[$\alpha\ge4$ and connectedness cannot be omitted in Theorem~\ref{B:thm:structure}]\label{B:ex:alpha}
+Let $H$ be the graph with vertices $w_0,\dots,w_4,h,x$ in which $w_0w_1w_2w_3w_4$ is an induced $C_5$, $h$ is adjacent to $w_0,\dots,w_4$, $x$ is adjacent to $w_0$ and $w_1$, and there are no other edges. It has $12$ edges.
+\begin{itemize}
+\item \emph{$H$ is connected and has no induced claw.} $N(h)$ induces a $C_5$ and has no stable set with three elements. $N(w_0)=\{w_1,w_4,h,x\}$ is covered by the cliques $\{w_4,h\}$, $\{w_1,x\}$; $N(w_1)=\{w_0,w_2,h,x\}$ is covered by $\{w_2,h\}$, $\{w_0,x\}$; the other neighbourhoods have the form $\{w_{i-1},w_{i+1},h\}$ with $h\sim w_{i-1}$ or are $\{w_0,w_1\}$.
+\item \emph{$H$ has no induced net.} A net has $6$ vertices and $6$ edges, so an induced net would arise by deleting a vertex of degree $12-6=6$ from $H$, but the largest degree in $H$ is $5$.
+\item \emph{$\alpha(H)=3$.} The set $\{x,w_2,w_4\}$ is stable. A stable set containing $h$ has at most two elements, and a stable set not containing $h$ has at most two elements among the $w_i$, so at most three in total.
+\item \emph{$H$ has no induced $C_4$.} In an induced $C_4$ every vertex has two non-adjacent neighbours. So $x$ is in none, because $w_0\sim w_1$. If $h$ were in one, then the opposite vertex would be a non-neighbour of $h$, that is, $x$. And $w_0,\dots,w_4$ induce a $C_5$.
+\item \emph{$H$ is not PCA.} Suppose it is, with arcs $I_v$. The arcs of $h,w_2,w_3,w_4$ are disjoint from $I_x$. Identify the complement of $I_x$ with an open interval $(0,\ell)$ of $\R$. The arc $I_{w_0}$ meets $I_x$; it contains neither $I_x$ nor (as $w_0\nadj w_2$) the whole complement of $I_x$, and it is not contained in $I_x$. So $I_{w_0}\setminus I_x$, as a subset of $(0,\ell)$, has the form $(0,a]$ or $[a,\ell)$ with $0<a<\ell$; reversing
+the orientation if necessary, we may assume that it is $(0,a]$. The arc $I_{w_1}$ meets $I_x$, contains neither $I_x$ nor (as $w_1\nadj w_3$) the complement of $I_x$, and is not contained in $I_x$. So $I_{w_1}\setminus I_x$ has the form $(0,b]$ or $[b,\ell)$. The first form is impossible: $w_4$ is adjacent to $w_0$ and not to $w_1$, so $b<a$, whereas $w_2$ is adjacent to $w_1$ and not to $w_0$, so $a<b$. So $I_{w_1}\setminus I_x=[b,\ell)$. The
+closed interval $I_{w_3}\subset(0,\ell)$ meets neither $I_{w_0}$ nor $I_{w_1}$, so $a<b$ and $I_{w_3}\subset(a,b)$. The closed interval $I_h\subset(0,\ell)$ meets $(0,a]$ and $[b,\ell)$, so it contains $[a,b]\supset I_{w_3}$, contrary to condition (i).
+\end{itemize}
+So $H$ satisfies all hypotheses of Theorem~\ref{B:thm:structure} except $\alpha\ge4$, and (b) and (c) hold but (a) fails.
+
+Let $2H$ be the disjoint union of two copies of $H$. It has no induced claw and no induced net, because these graphs are connected and $H$ contains neither; $\alpha(2H)=6$; it has no induced $C_4$, because $C_4$ is connected; and it is not PCA by Lemma~\ref{B:lem:pca-sub}. So it satisfies all hypotheses of Theorem~\ref{B:thm:structure} except connectedness, and (b) and (c) hold but (a) fails.
+\end{example}
+
+These two graphs show that the structure theorem fails, and hence that the reduction in the proof of Theorem~\ref{B:thm:B} cannot be carried out, without \hALPHA{} or without \hCONN. They do not show that the conclusion of Theorem~\ref{B:thm:B} fails: $H$ and, by multiplicativity, $2H$ are covered by Theorem~A.
+
+\section{Proof of the main theorem}
+\label{B:sec:assembly}
+
+\begin{lemma}\label{B:lem:mult}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $G$ is the disjoint union of graphs $G_1$ and $G_2$, then $X_G=X_{G_1}X_{G_2}$.
+\item If $G_1$ and $G_2$ are $e$-positive, then so is their disjoint union.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\Step{1} \emph{(a).} There is no edge between $V(G_1)$ and $V(G_2)$. So $\kappa\mapsto(\kappa|_{V(G_1)},\kappa|_{V(G_2)})$ is a bijection from the proper colourings of $G$ to the pairs of proper colourings of $G_1$ and $G_2$, and the monomial of $\kappa$ is the product of the monomials of its two restrictions.
+
+\Step{2} \emph{(b).} By definition $e_\lambda=\prod_ie_{\lambda_i}$, so $e_\lambda e_\mu=e_{\lambda\cup\mu}$, where $\lambda\cup\mu$ is the partition whose multiset of parts is the union, with multiplicities, of those of $\lambda$ and $\mu$. So a product of two linear combinations of the $e_\lambda$ with non-negative coefficients is again such a linear combination, and (a) applies.
+\end{proof}
+
+\begin{theorem}[main theorem]\label{B:thm:main}
+Assume that every proper circular arc graph is $e$-positive \EXT{V}. Then every graph with no induced claw and no induced net is $e$-positive.
+\end{theorem}
+\begin{proof}
+\Step{1} \emph{Components.} Let $G$ be a graph with no induced claw and no induced net. If $G$ has no vertices, then $X_G=1=e_\emptyset$. Otherwise let $G_1,\dots,G_r$ be its connected components. Each $G_i$ is an induced subgraph of $G$, so it has no induced claw and no induced net. By Lemma~\ref{B:lem:mult}(b) and induction on $r$ it suffices to show that each $G_i$ is $e$-positive.
+
+\Step{2} \emph{Components with $\alpha(G_i)\le3$.} Theorem~A states that every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive. So $G_i$ is $e$-positive. This case does not use \EXT{V}.
+
+\Step{3} \emph{Components with $\alpha(G_i)\ge4$.} $G_i$ is connected, so Theorem~\ref{B:thm:B} with $\mu\equiv1$ shows that $G_i$ is $e$-positive. This case uses \EXT{V}, through Case~1 of the proof of Theorem~\ref{B:thm:B}.
+
+Since $\alpha(G_i)\le3$ or $\alpha(G_i)\ge4$ for every $i$, the proof is complete.
+\end{proof}

@@ -1,0 +1,127 @@
+n=5 alpha=3: graphs 2, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 2
+n=5 clawOK alpha>=4: graphs 1, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 1
+     FAIL module       1  first D?{
+     FAIL T2.1repl     1  first D?{
+n=5 disconnected alpha>=4: graphs 3, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 3
+     FAIL module       3  first D??
+n=6 alpha=3: graphs 14, with nondom square 1, nondom squares 1, >=2 max pairs 0, replacement graphs tested 21
+     FAIL noSun        1  first EElw
+     FAIL T2.1repl     1  first EElw
+n=6 clawOK alpha>=4: graphs 14, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 14
+     FAIL module       14  first E?Bw
+     FAIL T2.1repl     14  first E?Bw
+n=6 disconnected alpha>=4: graphs 13, with nondom square 1, nondom squares 1, >=2 max pairs 1, replacement graphs tested 12
+     FAIL L2.4disj     1  first E?r?
+     FAIL module       13  first E???
+     FAIL T2.1repl     1  first E?r?
+n=7 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 3, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 3
+n=7 alpha=3: graphs 77, with nondom square 13, nondom squares 16, >=2 max pairs 0, replacement graphs tested 169
+     FAIL L2.2         2  first FEhbo
+     FAIL L2.3constr   2  first FEhbo
+     FAIL L2.3exists   2  first FEhbo
+     FAIL noSun        5  first FCZ\w
+     FAIL noW5         1  first FEhtw
+     FAIL domSqCenter  2  first FEh}w
+     FAIL T2.1repl     6  first FCZ\w
+n=7 clawOK alpha>=4: graphs 216, with nondom square 41, nondom squares 65, >=2 max pairs 1, replacement graphs tested 215
+     FAIL L2.3constr   41  first F?`f_
+     FAIL L2.3exists   39  first F?`f_
+     FAIL L2.4disj     1  first F?rFw
+     FAIL module       175  first F??Fw
+     FAIL noSun        3  first F?qjw
+     FAIL domSqCenter  13  first F?rNo
+     FAIL T2.1repl     216  first F??Fw
+n=7 disconnected alpha>=4: graphs 53, with nondom square 8, nondom squares 9, >=2 max pairs 5, replacement graphs tested 62
+     FAIL L2.2         1  first F?qbW
+     FAIL L2.3exists   1  first F?qbW
+     FAIL L2.4disj     5  first F?BE?
+     FAIL module       53  first F????
+     FAIL noSun        1  first F?qjW
+     FAIL longholeDom  3  first F?bAO
+     FAIL T2.1repl     10  first F?BE?
+n=7 netOK alpha>=4: graphs 2, with nondom square 0, nondom squares 0, >=2 max pairs 0, replacement graphs tested 2
+     FAIL T2.1repl     2  first F?qkw
+n=8 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 34, with nondom square 3, nondom squares 3, >=2 max pairs 0, replacement graphs tested 55
+n=8 alpha=3: graphs 371, with nondom square 91, nondom squares 147, >=2 max pairs 1, replacement graphs tested 1151
+     FAIL L2.2         16  first GCXets
+     FAIL L2.3constr   16  first GCXets
+     FAIL L2.3exists   16  first GCXets
+     FAIL noSun        46  first GCQr]{
+     FAIL noW5         15  first GCZTu{
+     FAIL domSqCenter  30  first GCZT}{
+     FAIL prism3dom    1  first GEhtuw
+     FAIL T2.1repl     50  first GCQr]{
+n=8 clawOK alpha>=4: graphs 4414, with nondom square 1939, nondom squares 3866, >=2 max pairs 18, replacement graphs tested 4397
+     FAIL L2.2         80  first G?bETw
+     FAIL L2.3constr   1937  first G?ABFo
+     FAIL L2.3exists   1881  first G?ABFo
+     FAIL L2.4disj     18  first G?BEF{
+     FAIL module       2622  first G???F{
+     FAIL noSun        176  first G?BDJ{
+     FAIL noW5         65  first G?bAV{
+     FAIL domSqCenter  769  first G?BENw
+     FAIL prism3dom    28  first G?bFrw
+     FAIL longholeDom  111  first G?`DBo
+     FAIL T2.1repl     4414  first G???F{
+n=8 disconnected alpha>=4: graphs 233, with nondom square 61, nondom squares 94, >=2 max pairs 22, replacement graphs tested 404
+     FAIL L2.2         15  first G?BDBK
+     FAIL L2.3constr   2  first G?qbBW
+     FAIL L2.3exists   15  first G?BDBK
+     FAIL L2.4disj     22  first G??EE?
+     FAIL module       233  first G?????
+     FAIL noSun        7  first G?BDJK
+     FAIL noW5         2  first G?bAU[
+     FAIL longholeDom  27  first G?AEAG
+     FAIL T2.1repl     63  first G??EE?
+n=8 netOK alpha>=4: graphs 27, with nondom square 5, nondom squares 5, >=2 max pairs 0, replacement graphs tested 27
+     FAIL L2.2         4  first G?qabW
+     FAIL L2.3constr   5  first G?qabW
+     FAIL L2.3exists   4  first G?qabW
+     FAIL noSun        3  first G?otRS
+     FAIL longholeDom  5  first G?qacg
+     FAIL T2.1repl     27  first G?b@dG
+n=9 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 242, with nondom square 39, nondom squares 45, >=2 max pairs 1, replacement graphs tested 591
+n=9 alpha=3: graphs 1797, with nondom square 560, nondom squares 1167, >=2 max pairs 9, replacement graphs tested 7607
+     FAIL L2.2         115  first HCQtezZ
+     FAIL L2.3constr   115  first HCQtezZ
+     FAIL L2.3exists   115  first HCQtezZ
+     FAIL noSun        345  first HCOetln
+     FAIL noW5         166  first HCQrUxn
+     FAIL domSqCenter  296  first HCQer]v
+     FAIL prism3dom    24  first HCZTuxm
+     FAIL T2.1repl     359  first HCOetln
+n=9 clawOK alpha>=4: graphs 125845, with nondom square 84925, nondom squares 226600, >=2 max pairs 231, replacement graphs tested 125639
+     FAIL L2.2         10830  first H?AEEI}
+     FAIL L2.3constr   84889  first H??CBB{
+     FAIL L2.3exists   83803  first H??CBB{
+     FAIL L2.4disj     230  first H??EEB~
+     FAIL module       51828  first H????B~
+     FAIL noSun        13600  first H??EDD~
+     FAIL noW5         8293  first H?AEAJ~
+     FAIL domSqCenter  44987  first H??EEF}
+     FAIL prism3dom    3659  first H?AEFx}
+     FAIL longholeDom  8979  first H?AAD@{
+     FAIL T2.1repl     125845  first H????B~
+n=9 disconnected alpha>=4: graphs 1019, with nondom square 391, nondom squares 785, >=2 max pairs 79, replacement graphs tested 2599
+     FAIL L2.2         143  first H??ED@b
+     FAIL L2.3constr   20  first H?BDB@e
+     FAIL L2.3exists   145  first H??ED@b
+     FAIL L2.4disj     78  first H???EB?
+     FAIL module       1019  first H??????
+     FAIL noSun        60  first H??EDDb
+     FAIL noW5         26  first H?AEAJF
+     FAIL longholeDom  205  first H??CE@A
+     FAIL T2.1repl     359  first H???EB?
+n=9 netOK alpha>=4: graphs 283, with nondom square 109, nondom squares 148, >=2 max pairs 0, replacement graphs tested 283
+     FAIL L2.2         95  first H?bB@bI
+     FAIL L2.3constr   107  first H?bB@bI
+     FAIL L2.3exists   95  first H?bB@bI
+     FAIL noSun        52  first H?b@bDR
+     FAIL noW5         3  first H?otSsv
+     FAIL domSqCenter  1  first H?otYxn
+     FAIL longholeDom  104  first H?bB@aS
+     FAIL T2.1repl     283  first H?BD?qT
+
+real	0m1.313s
+user	0m1.164s
+sys	0m0.008s

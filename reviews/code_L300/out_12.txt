@@ -1,0 +1,6 @@
+44704 L12a4
+n=12 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 44704, with nondom square 16584, nondom squares 34864, >=2 max pairs 1024, replacement graphs tested 315196
+
+real	0m3.078s
+user	0m2.796s
+sys	0m0.023s

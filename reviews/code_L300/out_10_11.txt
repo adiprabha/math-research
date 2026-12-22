@@ -1,0 +1,24 @@
+n=10 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 1510, with nondom square 352, nondom squares 494, >=2 max pairs 11, replacement graphs tested 5166
+n=10 alpha=3: graphs 8709, with nondom square 3112, nondom squares 8249, >=2 max pairs 82, replacement graphs tested 49266
+     FAIL L2.2         686  first I@RJput^W
+     FAIL L2.3constr   686  first I@RJput^W
+     FAIL L2.3exists   686  first I@RJput^W
+     FAIL noSun        2478  first I@K}EE~^w
+     FAIL noW5         1546  first I@\uUMylW
+     FAIL domSqCenter  2378  first I@K|||}^W
+     FAIL prism3dom    321  first I@\uMMymW
+     FAIL T2.1repl     2514  first I@K}EE~^w
+n=11 * HYPOTHESES (conn,claw-free,net-free,alpha>=4): graphs 8437, with nondom square 2555, nondom squares 4350, >=2 max pairs 116, replacement graphs tested 41238
+n=11 alpha=3: graphs 45288, with nondom square 17103, nondom squares 58069, >=2 max pairs 629, replacement graphs tested 333111
+     FAIL L2.2         4115  first J@LzuJBn\v_
+     FAIL L2.3constr   4115  first J@LzuJBn\v_
+     FAIL L2.3exists   4115  first J@LzuJBn\v_
+     FAIL noSun        18102  first J@K}EFBnz~_
+     FAIL noW5         13606  first J@MzuJBnZv_
+     FAIL domSqCenter  18387  first J@Kx|}~^r|_
+     FAIL prism3dom    4095  first J@Lz}JBm\r_
+     FAIL T2.1repl     18190  first J@K}EFBnz~_
+
+real	0m4.009s
+user	0m3.934s
+sys	0m0.040s
