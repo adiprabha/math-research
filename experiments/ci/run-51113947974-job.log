@@ -1,0 +1,1238 @@
+﻿2026-12-22T16:47:05.5962421Z Current runner version: '2.338.2'
+2026-12-22T16:47:05.5980038Z ##[group]Runner Image Provisioner
+2026-12-22T16:47:05.5980577Z Hosted Compute Agent
+2026-12-22T16:47:05.5981014Z Version: 20261207.648
+2026-12-22T16:47:05.5981443Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T16:47:05.5981878Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T16:47:05.5982328Z Worker ID: {add04d4d-0c6a-499d-9c82-77555673a79d}
+2026-12-22T16:47:05.5982752Z Region: northcentralus
+2026-12-22T16:47:05.5983100Z Cloud: Azure
+2026-12-22T16:47:05.5983471Z ##[endgroup]
+2026-12-22T16:47:05.5984239Z ##[group]Operating System
+2026-12-22T16:47:05.5984633Z Ubuntu
+2026-12-22T16:47:05.5985115Z 26.04.1
+2026-12-22T16:47:05.5985435Z LTS
+2026-12-22T16:47:05.5985847Z ##[endgroup]
+2026-12-22T16:47:05.5986186Z ##[group]Runner Image
+2026-12-22T16:47:05.5986577Z Image: ubuntu-26.04
+2026-12-22T16:47:05.5986934Z Version: 20261214.36.1
+2026-12-22T16:47:05.5987689Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T16:47:05.5988585Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T16:47:05.5989446Z ##[endgroup]
+2026-12-22T16:47:05.5990132Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T16:47:05.5991370Z Contents: read
+2026-12-22T16:47:05.5991763Z Metadata: read
+2026-12-22T16:47:05.5992103Z ##[endgroup]
+2026-12-22T16:47:05.5993384Z Secret source: Actions
+2026-12-22T16:47:05.5993933Z Cache mode: write
+2026-12-22T16:47:05.5994438Z Prepare workflow directory
+2026-12-22T16:47:05.7816537Z Prepare all required actions
+2026-12-22T16:47:05.7881999Z Getting action download info
+2026-12-22T16:47:06.1237512Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T16:47:06.8195248Z Complete job name: lean
+2026-12-22T16:47:06.8888017Z ##[group]Run actions/checkout@v4
+2026-12-22T16:47:06.8888852Z with:
+2026-12-22T16:47:06.8889452Z   repository: adiprabha/math-research
+2026-12-22T16:47:06.8895322Z   token: ***
+2026-12-22T16:47:06.8895885Z   ssh-strict: true
+2026-12-22T16:47:06.8896481Z   ssh-user: git
+2026-12-22T16:47:06.8897084Z   persist-credentials: true
+2026-12-22T16:47:06.8897740Z   clean: true
+2026-12-22T16:47:06.8898341Z   sparse-checkout-cone-mode: true
+2026-12-22T16:47:06.8899051Z   fetch-depth: 1
+2026-12-22T16:47:06.8899634Z   fetch-tags: false
+2026-12-22T16:47:06.8900239Z   show-progress: true
+2026-12-22T16:47:06.8900845Z   lfs: false
+2026-12-22T16:47:06.8901400Z   submodules: false
+2026-12-22T16:47:06.8902007Z   set-safe-directory: true
+2026-12-22T16:47:06.8902695Z   allow-unsafe-pr-checkout: false
+2026-12-22T16:47:06.8903487Z env:
+2026-12-22T16:47:06.8904115Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T16:47:06.8905112Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T16:47:06.8905988Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T16:47:06.8906716Z ##[endgroup]
+2026-12-22T16:47:06.9768221Z Syncing repository: adiprabha/math-research
+2026-12-22T16:47:06.9771310Z ##[group]Getting Git version info
+2026-12-22T16:47:06.9772963Z Working directory is '/home/runner/work/math-research/math-research'
+2026-12-22T16:47:06.9785033Z [command]/usr/bin/git version
+2026-12-22T16:47:06.9799150Z git version 2.56.1
+2026-12-22T16:47:06.9825277Z ##[endgroup]
+2026-12-22T16:47:06.9874123Z Temporarily overriding HOME='/home/runner/work/_temp/36dde832-c770-41a9-bb26-b7dfcb3f77e2' before making global git config changes
+2026-12-22T16:47:06.9878665Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T16:47:06.9881405Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-research/math-research
+2026-12-22T16:47:07.0034583Z Deleting the contents of '/home/runner/work/math-research/math-research'
+2026-12-22T16:47:07.0036908Z ##[group]Initializing the repository
+2026-12-22T16:47:07.0057434Z [command]/usr/bin/git init /home/runner/work/math-research/math-research
+2026-12-22T16:47:07.0120062Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T16:47:07.0139415Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T16:47:07.0150081Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T16:47:07.0175507Z hint: call:
+2026-12-22T16:47:07.0176960Z hint:
+2026-12-22T16:47:07.0195063Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T16:47:07.0203985Z hint:
+2026-12-22T16:47:07.0205626Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T16:47:07.0207765Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T16:47:07.0225563Z hint:
+2026-12-22T16:47:07.0229732Z hint: 	git branch -m <name>
+2026-12-22T16:47:07.0230912Z hint:
+2026-12-22T16:47:07.0232388Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T16:47:07.0234980Z Initialized empty Git repository in /home/runner/work/math-research/math-research/.git/
+2026-12-22T16:47:07.0275973Z [command]/usr/bin/git remote add origin https://github.com/adiprabha/math-research
+2026-12-22T16:47:07.0280494Z ##[endgroup]
+2026-12-22T16:47:07.0282499Z ##[group]Disabling automatic garbage collection
+2026-12-22T16:47:07.0284158Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T16:47:07.0288044Z ##[endgroup]
+2026-12-22T16:47:07.0289963Z ##[group]Setting up auth
+2026-12-22T16:47:07.0292003Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T16:47:07.0323458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T16:47:07.0819807Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T16:47:07.0860272Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T16:47:07.1105004Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T16:47:07.1134183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T16:47:07.1353732Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T16:47:07.1387987Z ##[endgroup]
+2026-12-22T16:47:07.1389769Z ##[group]Fetching the repository
+2026-12-22T16:47:07.1396526Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +32bb1054937f17613633c98f72c2683d04371ea1:refs/remotes/origin/claude/round-1
+2026-12-22T16:47:07.9524368Z From https://github.com/adiprabha/math-research
+2026-12-22T16:47:07.9538756Z  * [new ref]         32bb1054937f17613633c98f72c2683d04371ea1 -> origin/claude/round-1
+2026-12-22T16:47:07.9540947Z ##[endgroup]
+2026-12-22T16:47:07.9541798Z ##[group]Determining the checkout info
+2026-12-22T16:47:07.9542462Z ##[endgroup]
+2026-12-22T16:47:07.9543151Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T16:47:07.9544884Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T16:47:07.9547131Z ##[group]Checking out the ref
+2026-12-22T16:47:07.9547849Z [command]/usr/bin/git checkout --progress --force -B claude/round-1 refs/remotes/origin/claude/round-1
+2026-12-22T16:47:07.9823939Z Switched to a new branch 'claude/round-1'
+2026-12-22T16:47:07.9828191Z branch 'claude/round-1' set up to track 'origin/claude/round-1'.
+2026-12-22T16:47:07.9832295Z ##[endgroup]
+2026-12-22T16:47:08.0063202Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T16:47:08.0068699Z 32bb1054937f17613633c98f72c2683d04371ea1
+2026-12-22T16:47:08.0189817Z ##[group]Run set -eu
+2026-12-22T16:47:08.0190220Z [36;1mset -eu[0m
+2026-12-22T16:47:08.0190552Z [36;1mfor d in lean/TheoremA lean/FHM lean/FHM/final; do[0m
+2026-12-22T16:47:08.0191204Z [36;1m  test "$(cat $d/lean-toolchain)" = "$TOOLCHAIN"[0m
+2026-12-22T16:47:08.0191644Z [36;1m  grep -q "\"rev\": \"$MATHLIB_REV\"" $d/lake-manifest.json[0m
+2026-12-22T16:47:08.0192001Z [36;1mdone[0m
+2026-12-22T16:47:08.0192323Z [36;1mgrep -q "\"rev\": \"$PCA_REV\"" lean/FHM/final/lake-manifest.json[0m
+2026-12-22T16:47:08.0192848Z [36;1m# no sorry, no added axiom, no native_decide, no unsafe/implemented_by in our sources[0m
+2026-12-22T16:47:08.0193449Z [36;1mif grep -rnE '\bsorry\b|^\s*axiom\b|native_decide|implemented_by|^\s*unsafe\b|ofReduceBool' \[0m
+2026-12-22T16:47:08.0194201Z [36;1m     --include='*.lean' lean/TheoremA/TheoremA lean/TheoremA/TheoremA.lean lean/FHM/FHM lean/FHM/FHM.lean lean/FHM/final; then[0m
+2026-12-22T16:47:08.0195058Z [36;1m  echo "forbidden token found in the sources"; exit 1[0m
+2026-12-22T16:47:08.0195423Z [36;1mfi[0m
+2026-12-22T16:47:08.0195675Z [36;1mdf -h . | tail -1[0m
+2026-12-22T16:47:08.0243780Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:47:08.0244103Z env:
+2026-12-22T16:47:08.0244412Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T16:47:08.0244990Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T16:47:08.0245341Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T16:47:08.0245891Z ##[endgroup]
+2026-12-22T16:47:08.0554089Z /dev/root        72G   59G   14G  82% /
+2026-12-22T16:47:08.0588830Z ##[group]Run set -eu
+2026-12-22T16:47:08.0589144Z [36;1mset -eu[0m
+2026-12-22T16:47:08.0589649Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh[0m
+2026-12-22T16:47:08.0590220Z [36;1msh elan-init.sh -y --default-toolchain none[0m
+2026-12-22T16:47:08.0590575Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-22T16:47:08.0590910Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-22T16:47:08.0591214Z [36;1mcd lean/FHM/final[0m
+2026-12-22T16:47:08.0591482Z [36;1mlean --version[0m
+2026-12-22T16:47:08.0591732Z [36;1mlake --version[0m
+2026-12-22T16:47:08.0626884Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:47:08.0627074Z env:
+2026-12-22T16:47:08.0627310Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T16:47:08.0627560Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T16:47:08.0627806Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T16:47:08.0628029Z ##[endgroup]
+2026-12-22T16:47:08.1083689Z info: downloading installer
+2026-12-22T16:47:08.6976341Z info: downloading https://releases.lean-lang.org/lean4/v4.34.0/lean-4.34.0-linux.tar.zst
+2026-12-22T16:47:19.1343255Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.0
+2026-12-22T16:47:40.3061645Z Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+2026-12-22T16:47:40.3566236Z Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+2026-12-22T16:47:40.3773307Z ##[group]Run set -eu
+2026-12-22T16:47:40.3773657Z [36;1mset -eu[0m
+2026-12-22T16:47:40.3773886Z [36;1mcd lean/FHM/final[0m
+2026-12-22T16:47:40.3774232Z [36;1mcp lake-manifest.json /tmp/manifest.before[0m
+2026-12-22T16:47:40.3774588Z [36;1mlake exe cache get[0m
+2026-12-22T16:47:40.3775039Z [36;1mcmp lake-manifest.json /tmp/manifest.before[0m
+2026-12-22T16:47:40.3775460Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"[0m
+2026-12-22T16:47:40.3775928Z [36;1mtest "$(git -C .lake/packages/ProperCircularArc rev-parse HEAD)" = "$PCA_REV"[0m
+2026-12-22T16:47:40.3776321Z [36;1mcd "$GITHUB_WORKSPACE"[0m
+2026-12-22T16:47:40.3776598Z [36;1mmkdir -p lean/TheoremA/.lake lean/FHM/.lake[0m
+2026-12-22T16:47:40.3777038Z [36;1mln -s "$GITHUB_WORKSPACE/lean/FHM/final/.lake/packages" lean/TheoremA/.lake/packages[0m
+2026-12-22T16:47:40.3777590Z [36;1mln -s "$GITHUB_WORKSPACE/lean/FHM/final/.lake/packages" lean/FHM/.lake/packages[0m
+2026-12-22T16:47:40.3778023Z [36;1mdf -h . | tail -1[0m
+2026-12-22T16:47:40.3815285Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:47:40.3815459Z env:
+2026-12-22T16:47:40.3815775Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T16:47:40.3815992Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T16:47:40.3816182Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T16:47:40.3816353Z ##[endgroup]
+2026-12-22T16:47:40.4609798Z info: ProperCircularArc: cloning https://github.com/goombamaui/ProperCircularArcGraphs
+2026-12-22T16:47:41.5572328Z info: ProperCircularArc: checking out revision '9c0f9ab3b479150f811577d9d851c03d122e938f'
+2026-12-22T16:47:41.5673347Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-22T16:48:17.2148582Z info: mathlib: checking out revision '5ed2965256430c3649e86755f9576b54eca72435'
+2026-12-22T16:48:18.8116275Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-22T16:48:20.3063510Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+2026-12-22T16:48:20.3175741Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-22T16:48:20.6112277Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+2026-12-22T16:48:20.6235568Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-22T16:48:20.9615947Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+2026-12-22T16:48:20.9791072Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-22T16:48:21.5506646Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+2026-12-22T16:48:21.9796229Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-22T16:48:22.5396105Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+2026-12-22T16:48:22.5577132Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-22T16:48:23.0711755Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+2026-12-22T16:48:23.0835755Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-22T16:48:26.9756239Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+2026-12-22T16:48:27.0043287Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-22T16:48:27.3185357Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+2026-12-22T16:48:28.1366324Z ✔ [2/6] Built Cache.Cli (447ms)
+2026-12-22T16:48:28.2350578Z ✔ [3/6] Built Cache.Lean (486ms)
+2026-12-22T16:48:30.3404654Z ✔ [7/13] Built Cache.Env (453ms)
+2026-12-22T16:48:30.9426103Z ✔ [9/43] Built Cache.Infra (562ms)
+2026-12-22T16:48:31.0431304Z ✔ [10/43] Built Cache.Cli:c.o (133ms)
+2026-12-22T16:48:31.2456340Z ✔ [11/43] Built Cache.Lean:c.o (162ms)
+2026-12-22T16:48:31.4436303Z ✔ [13/43] Built Cache.Env:c.o (187ms)
+2026-12-22T16:48:31.5426596Z ✔ [14/43] Built Cache.IO (1.7s)
+2026-12-22T16:48:31.6438102Z ✔ [15/43] Built Cache.Infra:c.o (217ms)
+2026-12-22T16:48:32.6528167Z ✔ [16/43] Built Cache.Hashing (1.1s)
+2026-12-22T16:48:33.0701143Z ✔ [17/43] Built Cache.IO:c.o (1.4s)
+2026-12-22T16:48:33.1535377Z ✔ [18/43] Built Cache.Hashing:c.o (436ms)
+2026-12-22T16:48:34.4607014Z ✔ [19/43] Built Cache.Requests (1.5s)
+2026-12-22T16:48:35.1606153Z ✔ [20/43] Built Cache.Marker (721ms)
+2026-12-22T16:48:35.2906475Z ✔ [21/43] Built Cache.Marker:c.o (114ms)
+2026-12-22T16:48:36.3636180Z ✔ [22/43] Built Cache.Query (1.0s)
+2026-12-22T16:48:36.9646071Z ✔ [23/43] Built Cache.Requests:c.o (2.5s)
+2026-12-22T16:48:37.1645875Z ✔ [24/43] Built Cache.Upload.Dest (874ms)
+2026-12-22T16:48:37.2640104Z ✔ [25/43] Built Cache.Query:c.o (261ms)
+2026-12-22T16:48:37.3646314Z ✔ [26/43] Built Cache.Upload.Dest:c.o (163ms)
+2026-12-22T16:48:38.0656462Z ✔ [27/43] Built Cache.Warning (852ms)
+2026-12-22T16:48:38.2654116Z ✔ [28/43] Built Cache.Upload.Rclone (877ms)
+2026-12-22T16:48:38.4657048Z ✔ [29/43] Built Cache.Warning:c.o (231ms)
+2026-12-22T16:48:38.5656940Z ✔ [30/43] Built Cache.Upload.Rclone:c.o (156ms)
+2026-12-22T16:48:38.7659659Z ✔ [31/43] Built Cache.Upload.Curl (700ms)
+2026-12-22T16:48:38.9662250Z ✔ [32/43] Built Cache.Upload.Curl:c.o (166ms)
+2026-12-22T16:48:39.5676306Z ✔ [33/43] Built Cache.Upload.Azure (755ms)
+2026-12-22T16:48:39.6671348Z ✔ [34/43] Built Cache.Upload.Azure:c.o (127ms)
+2026-12-22T16:48:39.7716690Z ✔ [35/43] Built Cache.Upload.S3 (815ms)
+2026-12-22T16:48:40.0696202Z ✔ [36/43] Built Cache.Upload.S3:c.o (318ms)
+2026-12-22T16:48:40.3707101Z ✔ [37/43] Built Cache.Upload.Defs (628ms)
+2026-12-22T16:48:40.5708066Z ✔ [38/43] Built Cache.Upload.Defs:c.o (143ms)
+2026-12-22T16:48:40.9789602Z ✔ [39/43] Built Cache.Upload (559ms)
+2026-12-22T16:48:41.0756133Z ✔ [40/43] Built Cache.Upload:c.o (128ms)
+2026-12-22T16:48:41.8761580Z ✔ [41/43] Built Cache.Main (878ms)
+2026-12-22T16:48:42.3769700Z ✔ [42/43] Built Cache.Main:c.o (555ms)
+2026-12-22T16:48:43.1789954Z ✔ [43/43] Built cache:exe (773ms)
+2026-12-22T16:48:45.3735835Z Current branch: HEAD
+2026-12-22T16:48:45.3736406Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-22T16:48:45.3737317Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-22T16:48:45.6164591Z 
+2026-12-22T16:48:45.7196049Z Downloaded: 1 file(s) [attempted 1/8908 = 0%, 351 KB/s], Decompressed: 0
+2026-12-22T16:48:45.8236126Z Downloaded: 149 file(s) [attempted 149/8908 = 1%, 1513 KB/s], Decompressed: 1
+2026-12-22T16:48:45.9237150Z Downloaded: 280 file(s) [attempted 280/8908 = 3%, 1210 KB/s], Decompressed: 1
+2026-12-22T16:48:46.0305065Z Downloaded: 433 file(s) [attempted 433/8908 = 4%, 363 KB/s], Decompressed: 51
+2026-12-22T16:48:46.1303704Z Downloaded: 584 file(s) [attempted 584/8908 = 6%, 814 KB/s], Decompressed: 51
+2026-12-22T16:48:46.2308802Z Downloaded: 692 file(s) [attempted 692/8908 = 7%, 2334 KB/s], Decompressed: 51
+2026-12-22T16:48:46.3336569Z Downloaded: 795 file(s) [attempted 795/8908 = 8%, 708 KB/s], Decompressed: 51
+2026-12-22T16:48:46.4356117Z Downloaded: 861 file(s) [attempted 861/8908 = 9%, 580 KB/s], Decompressed: 51
+2026-12-22T16:48:46.5353040Z Downloaded: 926 file(s) [attempted 926/8908 = 10%, 70 KB/s], Decompressed: 51
+2026-12-22T16:48:46.6365812Z Downloaded: 1008 file(s) [attempted 1008/8908 = 11%, 61 KB/s], Decompressed: 51
+2026-12-22T16:48:46.7350707Z Downloaded: 1115 file(s) [attempted 1115/8908 = 12%, 427 KB/s], Decompressed: 51
+2026-12-22T16:48:46.8355384Z Downloaded: 1218 file(s) [attempted 1218/8908 = 13%, 1018 KB/s], Decompressed: 51
+2026-12-22T16:48:46.9389740Z Downloaded: 1319 file(s) [attempted 1319/8908 = 14%, 1957 KB/s], Decompressed: 51
+2026-12-22T16:48:47.0390402Z Downloaded: 1422 file(s) [attempted 1422/8908 = 15%, 608 KB/s], Decompressed: 51
+2026-12-22T16:48:47.1475286Z Downloaded: 1536 file(s) [attempted 1536/8908 = 17%, 1524 KB/s], Decompressed: 51
+2026-12-22T16:48:47.2465900Z Downloaded: 1639 file(s) [attempted 1639/8908 = 18%, 2147 KB/s], Decompressed: 51
+2026-12-22T16:48:47.3647611Z Downloaded: 1719 file(s) [attempted 1719/8908 = 19%, 829 KB/s], Decompressed: 51
+2026-12-22T16:48:47.4687845Z Downloaded: 1806 file(s) [attempted 1806/8908 = 20%, 567 KB/s], Decompressed: 51
+2026-12-22T16:48:47.5752187Z Downloaded: 1923 file(s) [attempted 1923/8908 = 21%, 2965 KB/s], Decompressed: 358
+2026-12-22T16:48:47.6785803Z Downloaded: 2012 file(s) [attempted 2012/8908 = 22%, 1169 KB/s], Decompressed: 358
+2026-12-22T16:48:47.7790416Z Downloaded: 2102 file(s) [attempted 2102/8908 = 23%, 553 KB/s], Decompressed: 358
+2026-12-22T16:48:47.8757344Z Downloaded: 2145 file(s) [attempted 2145/8908 = 24%, 1495 KB/s], Decompressed: 358
+2026-12-22T16:48:47.9784642Z Downloaded: 2239 file(s) [attempted 2239/8908 = 25%, 4644 KB/s], Decompressed: 358
+2026-12-22T16:48:48.1766615Z Downloaded: 2381 file(s) [attempted 2381/8908 = 26%, 893 KB/s], Decompressed: 358
+2026-12-22T16:48:48.2806709Z Downloaded: 2447 file(s) [attempted 2447/8908 = 27%, 436 KB/s], Decompressed: 358
+2026-12-22T16:48:48.4102731Z Downloaded: 2552 file(s) [attempted 2552/8908 = 28%, 157 KB/s], Decompressed: 358
+2026-12-22T16:48:48.8666022Z Downloaded: 2621 file(s) [attempted 2621/8908 = 29%, 507 KB/s], Decompressed: 358
+2026-12-22T16:48:48.9839861Z Downloaded: 2623 file(s) [attempted 2623/8908 = 29%, 178 KB/s], Decompressed: 358
+2026-12-22T16:48:49.0938789Z Downloaded: 2683 file(s) [attempted 2683/8908 = 30%, 326 KB/s], Decompressed: 358
+2026-12-22T16:48:49.1916317Z Downloaded: 2756 file(s) [attempted 2756/8908 = 30%, 847 KB/s], Decompressed: 358
+2026-12-22T16:48:49.2906207Z Downloaded: 2836 file(s) [attempted 2836/8908 = 31%, 112 KB/s], Decompressed: 358
+2026-12-22T16:48:49.3896514Z Downloaded: 2956 file(s) [attempted 2956/8908 = 33%, 2205 KB/s], Decompressed: 358
+2026-12-22T16:48:49.4905402Z Downloaded: 3083 file(s) [attempted 3083/8908 = 34%, 3114 KB/s], Decompressed: 358
+2026-12-22T16:48:49.5929037Z Downloaded: 3165 file(s) [attempted 3165/8908 = 35%, 1604 KB/s], Decompressed: 358
+2026-12-22T16:48:49.6941478Z Downloaded: 3303 file(s) [attempted 3303/8908 = 37%, 514 KB/s], Decompressed: 358
+2026-12-22T16:48:49.8089262Z Downloaded: 3422 file(s) [attempted 3422/8908 = 38%, 1787 KB/s], Decompressed: 358
+2026-12-22T16:48:49.9209118Z Downloaded: 3532 file(s) [attempted 3532/8908 = 39%, 1299 KB/s], Decompressed: 358
+2026-12-22T16:48:50.0263012Z Downloaded: 3586 file(s) [attempted 3586/8908 = 40%, 758 KB/s], Decompressed: 358
+2026-12-22T16:48:50.1482917Z Downloaded: 3689 file(s) [attempted 3689/8908 = 41%, 624 KB/s], Decompressed: 358
+2026-12-22T16:48:50.2633046Z Downloaded: 3792 file(s) [attempted 3792/8908 = 42%, 343 KB/s], Decompressed: 358
+2026-12-22T16:48:50.3726027Z Downloaded: 3902 file(s) [attempted 3902/8908 = 43%, 728 KB/s], Decompressed: 358
+2026-12-22T16:48:50.4865899Z Downloaded: 4012 file(s) [attempted 4012/8908 = 45%, 1607 KB/s], Decompressed: 358
+2026-12-22T16:48:50.5857140Z Downloaded: 4117 file(s) [attempted 4117/8908 = 46%, 527 KB/s], Decompressed: 358
+2026-12-22T16:48:50.6918145Z Downloaded: 4234 file(s) [attempted 4234/8908 = 47%, 486 KB/s], Decompressed: 358
+2026-12-22T16:48:50.7956087Z Downloaded: 4330 file(s) [attempted 4330/8908 = 48%, 734 KB/s], Decompressed: 358
+2026-12-22T16:48:50.9036571Z Downloaded: 4444 file(s) [attempted 4444/8908 = 49%, 1920 KB/s], Decompressed: 358
+2026-12-22T16:48:51.0036217Z Downloaded: 4563 file(s) [attempted 4563/8908 = 51%, 266 KB/s], Decompressed: 358
+2026-12-22T16:48:51.1056008Z Downloaded: 4698 file(s) [attempted 4698/8908 = 52%, 179 KB/s], Decompressed: 358
+2026-12-22T16:48:51.2046173Z Downloaded: 4815 file(s) [attempted 4815/8908 = 54%, 121 KB/s], Decompressed: 358
+2026-12-22T16:48:51.3066640Z Downloaded: 4923 file(s) [attempted 4923/8908 = 55%, 715 KB/s], Decompressed: 358
+2026-12-22T16:48:51.4054650Z Downloaded: 5000 file(s) [attempted 5000/8908 = 56%, 559 KB/s], Decompressed: 358
+2026-12-22T16:48:51.5216023Z Downloaded: 5103 file(s) [attempted 5103/8908 = 57%, 676 KB/s], Decompressed: 358
+2026-12-22T16:48:51.6241349Z Downloaded: 5204 file(s) [attempted 5204/8908 = 58%, 2014 KB/s], Decompressed: 358
+2026-12-22T16:48:51.7248552Z Downloaded: 5314 file(s) [attempted 5314/8908 = 59%, 1438 KB/s], Decompressed: 358
+2026-12-22T16:48:51.8257543Z Downloaded: 5422 file(s) [attempted 5422/8908 = 60%, 843 KB/s], Decompressed: 358
+2026-12-22T16:48:51.9274029Z Downloaded: 5506 file(s) [attempted 5506/8908 = 61%, 785 KB/s], Decompressed: 358
+2026-12-22T16:48:52.0854526Z Downloaded: 5572 file(s) [attempted 5572/8908 = 62%, 3123 KB/s], Decompressed: 358
+2026-12-22T16:48:52.1882687Z Downloaded: 5636 file(s) [attempted 5636/8908 = 63%, 1532 KB/s], Decompressed: 358
+2026-12-22T16:48:52.2852540Z Downloaded: 5757 file(s) [attempted 5757/8908 = 64%, 2640 KB/s], Decompressed: 358
+2026-12-22T16:48:52.3886343Z Downloaded: 5890 file(s) [attempted 5890/8908 = 66%, 135 KB/s], Decompressed: 358
+2026-12-22T16:48:52.4886378Z Downloaded: 6014 file(s) [attempted 6014/8908 = 67%, 2396 KB/s], Decompressed: 358
+2026-12-22T16:48:52.5929374Z Downloaded: 6157 file(s) [attempted 6157/8908 = 69%, 1568 KB/s], Decompressed: 358
+2026-12-22T16:48:52.6965093Z Downloaded: 6311 file(s) [attempted 6311/8908 = 70%, 1046 KB/s], Decompressed: 358
+2026-12-22T16:48:52.9430496Z Downloaded: 6446 file(s) [attempted 6446/8908 = 72%, 3333 KB/s], Decompressed: 358
+2026-12-22T16:48:53.1235884Z Downloaded: 6554 file(s) [attempted 6554/8908 = 73%, 240 KB/s], Decompressed: 358
+2026-12-22T16:48:53.2546295Z Downloaded: 6625 file(s) [attempted 6625/8908 = 74%, 135 KB/s], Decompressed: 358
+2026-12-22T16:48:53.3677485Z Downloaded: 6682 file(s) [attempted 6682/8908 = 75%, 2086 KB/s], Decompressed: 358
+2026-12-22T16:48:53.5316237Z Downloaded: 6728 file(s) [attempted 6728/8908 = 75%, 1474 KB/s], Decompressed: 358
+2026-12-22T16:48:53.6385879Z Downloaded: 6794 file(s) [attempted 6794/8908 = 76%, 253 KB/s], Decompressed: 358
+2026-12-22T16:48:53.8256080Z Downloaded: 6860 file(s) [attempted 6860/8908 = 77%, 404 KB/s], Decompressed: 358
+2026-12-22T16:48:53.9945841Z Downloaded: 6913 file(s) [attempted 6913/8908 = 77%, 361 KB/s], Decompressed: 358
+2026-12-22T16:48:54.1585798Z Downloaded: 6966 file(s) [attempted 6966/8908 = 78%, 3419 KB/s], Decompressed: 358
+2026-12-22T16:48:54.3293357Z Downloaded: 7018 file(s) [attempted 7018/8908 = 78%, 613 KB/s], Decompressed: 358
+2026-12-22T16:48:54.4583195Z Downloaded: 7085 file(s) [attempted 7085/8908 = 79%, 993 KB/s], Decompressed: 358
+2026-12-22T16:48:54.6194452Z Downloaded: 7130 file(s) [attempted 7130/8908 = 80%, 736 KB/s], Decompressed: 358
+2026-12-22T16:48:54.7448681Z Downloaded: 7188 file(s) [attempted 7188/8908 = 80%, 376 KB/s], Decompressed: 358
+2026-12-22T16:48:54.8730189Z Downloaded: 7261 file(s) [attempted 7261/8908 = 81%, 213 KB/s], Decompressed: 358
+2026-12-22T16:48:55.0375350Z Downloaded: 7341 file(s) [attempted 7341/8908 = 82%, 186 KB/s], Decompressed: 358
+2026-12-22T16:48:55.1476944Z Downloaded: 7426 file(s) [attempted 7426/8908 = 83%, 317 KB/s], Decompressed: 358
+2026-12-22T16:48:55.2614247Z Downloaded: 7512 file(s) [attempted 7512/8908 = 84%, 147 KB/s], Decompressed: 358
+2026-12-22T16:48:55.4269660Z Downloaded: 7558 file(s) [attempted 7558/8908 = 84%, 285 KB/s], Decompressed: 358
+2026-12-22T16:48:55.5567369Z Downloaded: 7641 file(s) [attempted 7641/8908 = 85%, 312 KB/s], Decompressed: 358
+2026-12-22T16:48:55.7164522Z Downloaded: 7732 file(s) [attempted 7732/8908 = 86%, 1504 KB/s], Decompressed: 358
+2026-12-22T16:48:55.8476256Z Downloaded: 7789 file(s) [attempted 7789/8908 = 87%, 518 KB/s], Decompressed: 358
+2026-12-22T16:48:56.0414352Z Downloaded: 7876 file(s) [attempted 7876/8908 = 88%, 1244 KB/s], Decompressed: 358
+2026-12-22T16:48:56.1439556Z Downloaded: 7901 file(s) [attempted 7901/8908 = 88%, 176 KB/s], Decompressed: 358
+2026-12-22T16:48:56.3426094Z Downloaded: 8036 file(s) [attempted 8036/8908 = 90%, 98 KB/s], Decompressed: 358
+2026-12-22T16:48:56.5072195Z Downloaded: 8105 file(s) [attempted 8105/8908 = 90%, 1317 KB/s], Decompressed: 358
+2026-12-22T16:48:56.6077520Z Downloaded: 8206 file(s) [attempted 8206/8908 = 92%, 1323 KB/s], Decompressed: 358
+2026-12-22T16:48:56.7267291Z Downloaded: 8274 file(s) [attempted 8274/8908 = 92%, 72 KB/s], Decompressed: 358
+2026-12-22T16:48:56.9068724Z Downloaded: 8322 file(s) [attempted 8322/8908 = 93%, 2070 KB/s], Decompressed: 358
+2026-12-22T16:48:57.0828606Z Downloaded: 8373 file(s) [attempted 8373/8908 = 93%, 1511 KB/s], Decompressed: 358
+2026-12-22T16:48:57.2275803Z Downloaded: 8451 file(s) [attempted 8451/8908 = 94%, 277 KB/s], Decompressed: 358
+2026-12-22T16:48:57.3736004Z Downloaded: 8531 file(s) [attempted 8531/8908 = 95%, 1246 KB/s], Decompressed: 358
+2026-12-22T16:48:57.5806848Z Downloaded: 8615 file(s) [attempted 8615/8908 = 96%, 121 KB/s], Decompressed: 358
+2026-12-22T16:48:57.6968305Z Downloaded: 8695 file(s) [attempted 8695/8908 = 97%, 277 KB/s], Decompressed: 358
+2026-12-22T16:48:57.8476470Z Downloaded: 8794 file(s) [attempted 8794/8908 = 98%, 2803 KB/s], Decompressed: 358
+2026-12-22T16:48:57.8799608Z Downloaded: 8874 file(s) [attempted 8874/8908 = 99%, 152 KB/s], Decompressed: 358
+2026-12-22T16:48:57.8801339Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 152 KB/s], Decompressed: 358
+2026-12-22T16:50:13.5649729Z Decompressed 8908 file(s)
+2026-12-22T16:50:13.5650345Z Already decompressed 8908 file(s)
+2026-12-22T16:50:13.6510707Z /dev/root        72G   70G  1.8G  98% /
+2026-12-22T16:50:13.6547511Z ##[group]Run set -eu
+2026-12-22T16:50:13.6547700Z [36;1mset -eu[0m
+2026-12-22T16:50:13.6547834Z [36;1mcd lean/TheoremA[0m
+2026-12-22T16:50:13.6548060Z [36;1mcp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m[0m
+2026-12-22T16:50:13.6867800Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:50:13.6867988Z env:
+2026-12-22T16:50:13.6868151Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T16:50:13.6868365Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T16:50:13.6868569Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T16:50:13.6868734Z ##[endgroup]
+2026-12-22T16:51:23.0027501Z ✔ [8924/8943] Built TheoremA.SqFree (58s)
+2026-12-22T16:51:23.0032994Z ✔ [8925/8943] Built TheoremA.Roots (58s)
+2026-12-22T16:51:34.1425349Z ✔ [8926/8943] Built TheoremA.Statement (11s)
+2026-12-22T16:51:34.5218265Z ⚠ [8927/8943] Built TheoremA.Heap (11s)
+2026-12-22T16:51:34.5238138Z warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+2026-12-22T16:51:34.5289474Z   true_and
+2026-12-22T16:51:34.5343156Z 
+2026-12-22T16:51:34.5345099Z Hint: Omit it from the simp argument list.
+2026-12-22T16:51:34.5347063Z   [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+2026-12-22T16:51:34.5347475Z 
+2026-12-22T16:51:34.5405834Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-22T16:51:41.3529291Z ✔ [8928/8943] Built TheoremA.FinBase (7.2s)
+2026-12-22T16:51:45.4567743Z ✔ [8929/8943] Built TheoremA.Chrom (10s)
+2026-12-22T16:51:50.3696353Z ✔ [8930/8943] Built TheoremA.PowerSums (9.0s)
+2026-12-22T16:51:51.4701867Z ⚠ [8931/8943] Built TheoremA.Finite5 (5.9s)
+2026-12-22T16:51:51.4718693Z warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+2026-12-22T16:51:51.4735221Z 
+2026-12-22T16:51:51.4755485Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T16:51:51.4765283Z   [apply] _hs
+2026-12-22T16:51:51.4785000Z 
+2026-12-22T16:51:51.4814969Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T16:51:51.4815604Z warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T16:51:51.4835180Z 
+2026-12-22T16:51:51.4835815Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T16:51:51.4942418Z   [apply] _hC
+2026-12-22T16:51:51.4954964Z 
+2026-12-22T16:51:51.4994962Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T16:51:51.4997173Z warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+2026-12-22T16:51:51.4997851Z 
+2026-12-22T16:51:51.5015434Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T16:51:51.5035121Z   [apply] _hs
+2026-12-22T16:51:51.5054927Z 
+2026-12-22T16:51:51.5055318Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T16:51:51.5094955Z warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T16:51:51.5095367Z 
+2026-12-22T16:51:51.5114931Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T16:51:51.5115752Z   [apply] _hC
+2026-12-22T16:51:51.5135235Z 
+2026-12-22T16:51:51.5145243Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T16:52:15.9815686Z ✔ [8932/8943] Built TheoremA.Finite8 (25s)
+2026-12-22T16:55:50.1948310Z ✔ [8933/8943] Built TheoremA.Finite4 (214s)
+2026-12-22T17:00:20.2391341Z ✔ [8934/8943] Built TheoremA.Tuples (270s)
+2026-12-22T17:04:59.9627730Z ⚠ [8935/8943] Built TheoremA.Sanity (279s)
+2026-12-22T17:04:59.9633561Z warning: TheoremA/Sanity.lean:132:41: This simp argument is unused:
+2026-12-22T17:04:59.9662425Z   hp
+2026-12-22T17:04:59.9663686Z 
+2026-12-22T17:04:59.9665210Z Hint: Omit it from the simp argument list.
+2026-12-22T17:04:59.9667483Z   [apply] simp only [MvPolynomial.aeval_X]
+2026-12-22T17:04:59.9668387Z 
+2026-12-22T17:04:59.9670836Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-22T17:06:13.8949178Z ⚠ [8936/8943] Built TheoremA.Finite6 (862s)
+2026-12-22T17:06:13.8953410Z warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:06:13.8954959Z 
+2026-12-22T17:06:13.8956748Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:06:13.8957350Z   [apply] _hC
+2026-12-22T17:06:13.8958799Z 
+2026-12-22T17:06:13.8959068Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:06:56.4343455Z ✔ [8937/8943] Built TheoremA.PairSums (42s)
+2026-12-22T17:07:03.4467272Z ✔ [8938/8943] Built TheoremA.PairHeap (7.1s)
+2026-12-22T17:07:09.4635545Z ✔ [8939/8943] Built TheoremA.Step (6.1s)
+2026-12-22T17:07:17.3785988Z ✔ [8940/8943] Built TheoremA.Insertion (7.9s)
+2026-12-22T17:07:23.0900883Z ✔ [8941/8943] Built TheoremA.Main (5.8s)
+2026-12-22T17:07:27.0941338Z ✔ [8942/8943] Built TheoremA (3.4s)
+2026-12-22T17:07:27.4025564Z Build completed successfully (8943 jobs).
+2026-12-22T17:07:27.6969574Z ##[group]Run set -eu
+2026-12-22T17:07:27.6973706Z [36;1mset -eu[0m
+2026-12-22T17:07:27.6975902Z [36;1mcd lean/FHM[0m
+2026-12-22T17:07:27.6976317Z [36;1mcp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m[0m
+2026-12-22T17:07:27.8189367Z shell: /usr/bin/bash -e {0}
+2026-12-22T17:07:27.8189652Z env:
+2026-12-22T17:07:27.8191753Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T17:07:27.8194217Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T17:07:27.8196141Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T17:07:27.8197950Z ##[endgroup]
+2026-12-22T17:07:39.9749230Z ⚠ [8927/8965] Replayed TheoremA.Heap
+2026-12-22T17:07:39.9755474Z warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+2026-12-22T17:07:39.9763224Z   true_and
+2026-12-22T17:07:39.9766083Z 
+2026-12-22T17:07:39.9766271Z Hint: Omit it from the simp argument list.
+2026-12-22T17:07:39.9769570Z   [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+2026-12-22T17:07:39.9771636Z 
+2026-12-22T17:07:39.9772458Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-22T17:07:39.9778380Z ⚠ [8933/8965] Replayed TheoremA.Finite6
+2026-12-22T17:07:39.9780266Z warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:07:39.9781064Z 
+2026-12-22T17:07:39.9782217Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:07:39.9785420Z   [apply] _hC
+2026-12-22T17:07:39.9788199Z 
+2026-12-22T17:07:39.9788428Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:07:39.9790801Z ⚠ [8938/8965] Replayed TheoremA.Finite5
+2026-12-22T17:07:39.9792914Z warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+2026-12-22T17:07:39.9793277Z 
+2026-12-22T17:07:39.9793720Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:07:39.9796851Z   [apply] _hs
+2026-12-22T17:07:39.9796997Z 
+2026-12-22T17:07:39.9799640Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:07:39.9801683Z warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:07:39.9802083Z 
+2026-12-22T17:07:39.9802464Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:07:39.9805155Z   [apply] _hC
+2026-12-22T17:07:39.9806778Z 
+2026-12-22T17:07:39.9807098Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:07:39.9809458Z warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+2026-12-22T17:07:39.9809791Z 
+2026-12-22T17:07:39.9811613Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:07:39.9812278Z   [apply] _hs
+2026-12-22T17:07:39.9814965Z 
+2026-12-22T17:07:39.9815196Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:07:39.9817650Z warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:07:39.9818009Z 
+2026-12-22T17:07:39.9820011Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:07:39.9822778Z   [apply] _hC
+2026-12-22T17:07:39.9822936Z 
+2026-12-22T17:07:39.9823195Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:07:44.1836215Z ✔ [8942/8965] Built FHM.B.Defs (4.2s)
+2026-12-22T17:07:50.8170599Z ✔ [8943/8965] Built FHM.B.Components (6.7s)
+2026-12-22T17:07:53.7180110Z ✔ [8944/8965] Built FHM.B.Basics (9.6s)
+2026-12-22T17:07:58.9395644Z ℹ [8945/8965] Built FHM.B.PCABlow (8.1s)
+2026-12-22T17:07:58.9408335Z info: FHM/B/PCABlow.lean:186:0: 'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:01.1418314Z ℹ [8946/8965] Built FHM.B.Averaging (7.4s)
+2026-12-22T17:08:01.1425336Z info: FHM/B/Averaging.lean:231:0: 'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:05.2550129Z ✔ [8947/8965] Built FHM.B.Reduction (6.3s)
+2026-12-22T17:08:08.4586238Z ✔ [8948/8965] Built FHM.B.Structure (7.2s)
+2026-12-22T17:08:11.9656221Z ℹ [8949/8965] Built FHM.B.C4Stable (6.7s)
+2026-12-22T17:08:11.9715111Z info: FHM/B/C4Stable.lean:166:0: 'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:20.1878944Z ℹ [8950/8965] Built FHM.B.PathOrCycle (8.3s)
+2026-12-22T17:08:20.1884402Z info: FHM/B/PathOrCycle.lean:150:0: 'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:25.4087633Z ✔ [8951/8965] Built FHM.B.C5Dom (16s)
+2026-12-22T17:08:26.1137910Z ✔ [8952/8965] Built FHM.B.TraceTools (5.9s)
+2026-12-22T17:08:32.6296080Z ℹ [8953/8965] Built FHM.B.OrderToPCA (6.5s)
+2026-12-22T17:08:32.6795977Z info: FHM/B/OrderToPCA.lean:198:0: 'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:32.8367260Z ℹ [8954/8965] Built FHM.B.ClassesToOrder (7.5s)
+2026-12-22T17:08:32.8374916Z info: FHM/B/ClassesToOrder.lean:259:0: 'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:38.3423273Z ✔ [8955/8965] Built FHM.B.Assembly (5.5s)
+2026-12-22T17:08:38.5389834Z ℹ [8956/8965] Built FHM.B.ReductionClass (5.9s)
+2026-12-22T17:08:38.5467797Z info: FHM/B/ReductionClass.lean:136:0: 'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:45.2526841Z ✔ [8957/8965] Built FHM.B.LinkingGraph (6.7s)
+2026-12-22T17:08:47.1616304Z ℹ [8958/8965] Built FHM.B.C4Sides (8.8s)
+2026-12-22T17:08:47.1655044Z info: FHM/B/C4Sides.lean:199:0: 'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:08:50.3635257Z ✔ [8959/8965] Built FHM.B.Between (5.1s)
+2026-12-22T17:08:52.1643182Z ✔ [8960/8965] Built FHM.B.CompareOut (5.0s)
+2026-12-22T17:08:55.7768453Z ✔ [8961/8965] Built FHM.B.CompareMixed (5.4s)
+2026-12-22T17:08:57.9804467Z ℹ [8962/8965] Built FHM.B.ForcedClosure (5.8s)
+2026-12-22T17:08:57.9807491Z info: FHM/B/ForcedClosure.lean:293:0: 'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:01.3863685Z ✔ [8963/8965] Built FHM.Main (3.4s)
+2026-12-22T17:09:05.1913057Z ✔ [8964/8965] Built FHM (3.3s)
+2026-12-22T17:09:05.4811215Z Build completed successfully (8965 jobs).
+2026-12-22T17:09:05.7988536Z ##[group]Run set -eu
+2026-12-22T17:09:05.7992146Z [36;1mset -eu[0m
+2026-12-22T17:09:05.7992462Z [36;1mcd lean/FHM/final[0m
+2026-12-22T17:09:05.7994450Z [36;1mcp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m[0m
+2026-12-22T17:09:05.7997423Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"[0m
+2026-12-22T17:09:05.7999617Z [36;1mtest "$(git -C .lake/packages/ProperCircularArc rev-parse HEAD)" = "$PCA_REV"[0m
+2026-12-22T17:09:05.9441496Z shell: /usr/bin/bash -e {0}
+2026-12-22T17:09:05.9443011Z env:
+2026-12-22T17:09:05.9444943Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T17:09:05.9447411Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T17:09:05.9449655Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T17:09:05.9449994Z ##[endgroup]
+2026-12-22T17:09:19.3915730Z ⚠ [8928/8970] Replayed TheoremA.Heap
+2026-12-22T17:09:19.3938368Z warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+2026-12-22T17:09:19.3976760Z   true_and
+2026-12-22T17:09:19.3995051Z 
+2026-12-22T17:09:19.3995242Z Hint: Omit it from the simp argument list.
+2026-12-22T17:09:19.4015255Z   [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+2026-12-22T17:09:19.4035008Z 
+2026-12-22T17:09:19.4035327Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-22T17:09:19.4054973Z ✔ [8931/8970] Built ProperCircularArc.Laurent (2.1s)
+2026-12-22T17:09:20.0935345Z ⚠ [8934/8972] Replayed TheoremA.Finite6
+2026-12-22T17:09:20.0955052Z warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:09:20.0955610Z 
+2026-12-22T17:09:20.0956410Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:20.0975605Z   [apply] _hC
+2026-12-22T17:09:20.0995344Z 
+2026-12-22T17:09:20.1015464Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:20.1018188Z ⚠ [8937/8972] Replayed TheoremA.Finite5
+2026-12-22T17:09:20.1054952Z warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+2026-12-22T17:09:20.1055478Z 
+2026-12-22T17:09:20.1060994Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:20.1061662Z   [apply] _hs
+2026-12-22T17:09:20.1076377Z 
+2026-12-22T17:09:20.1076648Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:20.1079304Z warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:09:20.1079790Z 
+2026-12-22T17:09:20.1082311Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:20.1084603Z   [apply] _hC
+2026-12-22T17:09:20.1085128Z 
+2026-12-22T17:09:20.1085394Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:20.1089527Z warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+2026-12-22T17:09:20.1092308Z 
+2026-12-22T17:09:20.1093193Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:20.1095477Z   [apply] _hs
+2026-12-22T17:09:20.1095793Z 
+2026-12-22T17:09:20.1097994Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:20.1100299Z warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+2026-12-22T17:09:20.1103499Z 
+2026-12-22T17:09:20.1103903Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:20.1108267Z   [apply] _hC
+2026-12-22T17:09:20.1108447Z 
+2026-12-22T17:09:20.1113365Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:20.1114156Z ✔ [8938/8972] Built ProperCircularArc.Coefficients (2.8s)
+2026-12-22T17:09:26.5024661Z ⚠ [8940/8973] Built ProperCircularArc.ScalarIdentities (6.4s)
+2026-12-22T17:09:26.5027969Z warning: ProperCircularArc/ScalarIdentities.lean:158:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-22T17:09:26.5067292Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-22T17:09:26.5084917Z ```
+2026-12-22T17:09:26.5085237Z open Lean.Parser.Tactic in
+2026-12-22T17:09:26.5090742Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-22T17:09:26.5125116Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-22T17:09:26.5144961Z ```
+2026-12-22T17:09:26.5145597Z warning: ProperCircularArc/ScalarIdentities.lean:171:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-22T17:09:26.5148384Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-22T17:09:26.5185073Z ```
+2026-12-22T17:09:26.5187332Z open Lean.Parser.Tactic in
+2026-12-22T17:09:26.5189526Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-22T17:09:26.5225112Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-22T17:09:26.5228535Z ```
+2026-12-22T17:09:29.5095316Z ✔ [8942/8975] Built ProperCircularArc.Color (10s)
+2026-12-22T17:09:29.7086711Z ⚠ [8944/8975] Built ProperCircularArc.Block (3.3s)
+2026-12-22T17:09:29.7107250Z warning: ProperCircularArc/Block.lean:43:18: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+2026-12-22T17:09:29.7115342Z warning: ProperCircularArc/Block.lean:103:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:29.7135318Z warning: ProperCircularArc/Block.lean:155:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:29.7147054Z warning: ProperCircularArc/Block.lean:188:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:29.7175092Z warning: ProperCircularArc/Block.lean:190:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:32.5146324Z ✔ [8947/8979] Built ProperCircularArc.PowerSum (2.8s)
+2026-12-22T17:09:33.8185300Z ⚠ [8949/8981] Built ProperCircularArc.Tableau (4.3s)
+2026-12-22T17:09:33.8200690Z warning: ProperCircularArc/Tableau.lean:257:29: Variable name `i` is not explicitly referenced.
+2026-12-22T17:09:33.8214932Z 
+2026-12-22T17:09:33.8275510Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:33.8295492Z   [apply] _i
+2026-12-22T17:09:33.8355276Z 
+2026-12-22T17:09:33.8375350Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:35.3195174Z ✔ [8950/8981] Built ProperCircularArc.Specialize (2.8s)
+2026-12-22T17:09:38.1256177Z ℹ [8958/9003] Replayed FHM.B.Averaging
+2026-12-22T17:09:38.1285153Z info: FHM/B/Averaging.lean:231:0: 'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1292547Z ℹ [8959/9003] Replayed FHM.B.PCABlow
+2026-12-22T17:09:38.1298600Z info: FHM/B/PCABlow.lean:186:0: 'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1315024Z ℹ [8960/9003] Replayed FHM.B.ReductionClass
+2026-12-22T17:09:38.1315740Z info: FHM/B/ReductionClass.lean:136:0: 'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1335399Z ℹ [8961/9003] Replayed FHM.B.C4Stable
+2026-12-22T17:09:38.1338241Z info: FHM/B/C4Stable.lean:166:0: 'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1340469Z ℹ [8962/9003] Replayed FHM.B.C4Sides
+2026-12-22T17:09:38.1341210Z info: FHM/B/C4Sides.lean:199:0: 'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1344029Z ℹ [8963/9003] Replayed FHM.B.ForcedClosure
+2026-12-22T17:09:38.1355763Z info: FHM/B/ForcedClosure.lean:293:0: 'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1358552Z ℹ [8966/9003] Replayed FHM.B.PathOrCycle
+2026-12-22T17:09:38.1360970Z info: FHM/B/PathOrCycle.lean:150:0: 'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1361707Z ℹ [8971/9003] Replayed FHM.B.ClassesToOrder
+2026-12-22T17:09:38.1364575Z info: FHM/B/ClassesToOrder.lean:259:0: 'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1367182Z ℹ [8972/9003] Replayed FHM.B.OrderToPCA
+2026-12-22T17:09:38.1385083Z info: FHM/B/OrderToPCA.lean:198:0: 'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:09:38.1392199Z ⚠ [8974/9003] Built ProperCircularArc.Rank (4.3s)
+2026-12-22T17:09:38.1392844Z warning: ProperCircularArc/Rank.lean:69:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1395623Z warning: ProperCircularArc/Rank.lean:77:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1402218Z warning: ProperCircularArc/Rank.lean:129:16: `ite_cond_eq_true` has been deprecated: Use `ite_eq_left_of_eq_true` instead
+2026-12-22T17:09:38.1410190Z warning: ProperCircularArc/Rank.lean:136:16: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+2026-12-22T17:09:38.1411119Z warning: ProperCircularArc/Rank.lean:150:16: `ite_cond_eq_true` has been deprecated: Use `ite_eq_left_of_eq_true` instead
+2026-12-22T17:09:38.1414210Z warning: ProperCircularArc/Rank.lean:191:43: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1417713Z warning: ProperCircularArc/Rank.lean:204:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1420328Z warning: ProperCircularArc/Rank.lean:212:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1422878Z warning: ProperCircularArc/Rank.lean:235:70: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1423644Z warning: ProperCircularArc/Rank.lean:270:70: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1426276Z warning: ProperCircularArc/Rank.lean:299:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1428835Z warning: ProperCircularArc/Rank.lean:360:38: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1431253Z warning: ProperCircularArc/Rank.lean:382:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1433935Z warning: ProperCircularArc/Rank.lean:384:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1434704Z warning: ProperCircularArc/Rank.lean:399:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:38.1457329Z warning: ProperCircularArc/Rank.lean:407:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1459185Z warning: ProperCircularArc/Rank.lean:409:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:38.1461921Z warning: ProperCircularArc/Rank.lean:342:40: this tactic is never executed
+2026-12-22T17:09:38.1462324Z 
+2026-12-22T17:09:38.1462589Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:09:38.1465139Z warning: ProperCircularArc/Rank.lean:342:40: Unused tactic linter: `omega` does nothing
+2026-12-22T17:09:38.1467250Z 
+2026-12-22T17:09:38.1467565Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:09:41.3271684Z ⚠ [8975/9003] Built ProperCircularArc.TableauIdentities (6.0s)
+2026-12-22T17:09:41.3275944Z warning: ProperCircularArc/TableauIdentities.lean:34:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:41.3278985Z warning: ProperCircularArc/TableauIdentities.lean:34:28: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:41.3281753Z warning: ProperCircularArc/TableauIdentities.lean:35:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:09:41.3282699Z warning: ProperCircularArc/TableauIdentities.lean:35:28: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:09:44.3349936Z ⚠ [8976/9003] Built ProperCircularArc.Construction (2.0s)
+2026-12-22T17:09:44.3352588Z warning: ProperCircularArc/Construction.lean:55:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:44.3363518Z warning: ProperCircularArc/Construction.lean:55:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:44.3386049Z warning: ProperCircularArc/Construction.lean:93:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:44.3396849Z warning: ProperCircularArc/Construction.lean:121:5: Variable name `hv` is not explicitly referenced.
+2026-12-22T17:09:44.3416754Z 
+2026-12-22T17:09:44.3455557Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:09:44.3468756Z   [apply] _hv
+2026-12-22T17:09:44.3475006Z 
+2026-12-22T17:09:44.3527107Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:09:44.3595052Z warning: ProperCircularArc/Construction.lean:173:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:44.3617826Z warning: ProperCircularArc/Construction.lean:173:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:44.3665722Z warning: ProperCircularArc/Construction.lean:185:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:44.3671035Z warning: ProperCircularArc/Construction.lean:185:23: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:09:44.3718309Z warning: ProperCircularArc/Construction.lean:192:11: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:09:44.3742580Z warning: ProperCircularArc/Construction.lean:197:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:44.3785528Z warning: ProperCircularArc/Construction.lean:261:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:47.4446121Z ✔ [8977/9003] Built ProperCircularArc.Span (3.1s)
+2026-12-22T17:09:48.5506349Z ⚠ [8978/9003] Built ProperCircularArc.Admissible (4.2s)
+2026-12-22T17:09:48.5535591Z warning: ProperCircularArc/Admissible.lean:66:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:48.5575667Z warning: ProperCircularArc/Admissible.lean:70:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:48.5597994Z warning: ProperCircularArc/Admissible.lean:70:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:09:48.5637107Z warning: ProperCircularArc/Admissible.lean:73:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:48.5675494Z warning: ProperCircularArc/Admissible.lean:73:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:09:51.4506355Z ✔ [8979/9003] Built ProperCircularArc.Intertwine (4.1s)
+2026-12-22T17:09:53.6549522Z ⚠ [8980/9003] Built ProperCircularArc.FiniteColor (5.1s)
+2026-12-22T17:09:53.6554830Z warning: ProperCircularArc/FiniteColor.lean:114:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+2026-12-22T17:09:53.6555545Z 
+2026-12-22T17:09:53.6555737Z Note: The updated constant has a different type:
+2026-12-22T17:09:53.6558017Z   ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+2026-12-22T17:09:53.6560225Z instead of
+2026-12-22T17:09:53.6565269Z   ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+2026-12-22T17:09:53.6567697Z     (p + q).coeff m = p.coeff m + q.coeff m
+2026-12-22T17:09:53.6567912Z 
+2026-12-22T17:09:53.6568425Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+2026-12-22T17:09:56.1583452Z ⚠ [8981/9003] Built ProperCircularArc.FiniteU (2.6s)
+2026-12-22T17:09:56.1586211Z warning: ProperCircularArc/FiniteU.lean:60:4: Try this: 
+2026-12-22T17:09:56.1606108Z   haveI̵
+2026-12-22T17:09:56.1606318Z 
+2026-12-22T17:09:56.1608405Z The goal is a proposition, so `have` is preferred over `haveI`.
+2026-12-22T17:09:56.1610469Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+2026-12-22T17:09:56.1610975Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-22T17:09:56.1613026Z 
+2026-12-22T17:09:56.1613283Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-22T17:09:56.1615648Z warning: ProperCircularArc/FiniteU.lean:131:22: `if_true` has been deprecated: Use `ite_true` instead
+2026-12-22T17:09:56.1618113Z warning: ProperCircularArc/FiniteU.lean:198:26: `if_true` has been deprecated: Use `ite_true` instead
+2026-12-22T17:09:56.1620297Z warning: ProperCircularArc/FiniteU.lean:199:26: `if_false` has been deprecated: Use `ite_false` instead
+2026-12-22T17:09:59.2627349Z ⚠ [8982/9003] Built ProperCircularArc.Invertible (3.1s)
+2026-12-22T17:09:59.2630151Z warning: ProperCircularArc/Invertible.lean:66:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:59.2632439Z warning: ProperCircularArc/Invertible.lean:73:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:59.2635636Z warning: ProperCircularArc/Invertible.lean:94:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:09:59.2636411Z warning: ProperCircularArc/Invertible.lean:304:26: `if_true` has been deprecated: Use `ite_true` instead
+2026-12-22T17:09:59.2638697Z warning: ProperCircularArc/Invertible.lean:331:26: `if_false` has been deprecated: Use `ite_false` instead
+2026-12-22T17:10:00.9686678Z ⚠ [8983/9003] Built ProperCircularArc.Trace (1.7s)
+2026-12-22T17:10:00.9690025Z warning: ProperCircularArc/Trace.lean:68:4: Try this: 
+2026-12-22T17:10:00.9695651Z   haveI̵
+2026-12-22T17:10:00.9695843Z 
+2026-12-22T17:10:00.9698791Z The goal is a proposition, so `have` is preferred over `haveI`.
+2026-12-22T17:10:00.9699378Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+2026-12-22T17:10:00.9701756Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-22T17:10:00.9703634Z 
+2026-12-22T17:10:00.9703863Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-22T17:10:02.9714899Z ⚠ [8984/9003] Built ProperCircularArc.Positivity (2.0s)
+2026-12-22T17:10:02.9718990Z warning: ProperCircularArc/Positivity.lean:132:23: `AddMonoidAlgebra.coeff_single_apply` has been deprecated: Use `Finsupp.single_apply` instead
+2026-12-22T17:10:02.9722201Z 
+2026-12-22T17:10:02.9722389Z Note: The updated constant has a different type:
+2026-12-22T17:10:02.9725175Z   ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {a a' : α} {b : M} [inst_1 : Decidable (a = a')],
+2026-12-22T17:10:02.9728168Z     (fun₀ | a => b) a' = if a = a' then b else 0
+2026-12-22T17:10:02.9730541Z instead of
+2026-12-22T17:10:02.9731060Z   ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {a a' : M} {b : R} [inst_1 : Decidable (a = a')],
+2026-12-22T17:10:02.9735159Z     (single a b).coeff a' = if a = a' then b else 0
+2026-12-22T17:10:02.9735384Z 
+2026-12-22T17:10:02.9735845Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_single_apply` to `Finsupp.single_apply x`).
+2026-12-22T17:10:02.9736659Z warning: ProperCircularArc/Positivity.lean:135:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:02.9737628Z warning: ProperCircularArc/Positivity.lean:135:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:02.9738402Z warning: ProperCircularArc/Positivity.lean:137:72: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+2026-12-22T17:10:02.9738861Z 
+2026-12-22T17:10:02.9739058Z Note: The updated constant has a different type:
+2026-12-22T17:10:02.9740297Z   ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : R[M]), (x + y).coeff = x.coeff + y.coeff
+2026-12-22T17:10:02.9740740Z instead of
+2026-12-22T17:10:02.9741213Z   ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+2026-12-22T17:10:02.9741675Z     (p + q).coeff m = p.coeff m + q.coeff m
+2026-12-22T17:10:03.1099295Z 
+2026-12-22T17:10:03.1099787Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `coeff_add x`).
+2026-12-22T17:10:04.8732865Z ✔ [8985/9003] Built ProperCircularArc.TraceEpos (1.9s)
+2026-12-22T17:10:08.8783989Z ⚠ [8986/9003] Built ProperCircularArc.Graphs (3.9s)
+2026-12-22T17:10:08.8795752Z warning: ProperCircularArc/Graphs.lean:169:18: Variable name `r` is not explicitly referenced.
+2026-12-22T17:10:08.8796276Z 
+2026-12-22T17:10:08.8796919Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:08.8797703Z   [apply] _r
+2026-12-22T17:10:08.8797949Z 
+2026-12-22T17:10:08.8798299Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:08.8798957Z warning: ProperCircularArc/Graphs.lean:169:20: Variable name `s` is not explicitly referenced.
+2026-12-22T17:10:08.8799417Z 
+2026-12-22T17:10:08.8799913Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:08.8800566Z   [apply] _s
+2026-12-22T17:10:08.8800812Z 
+2026-12-22T17:10:08.8801157Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:08.8801842Z warning: ProperCircularArc/Graphs.lean:257:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:08.8802565Z warning: ProperCircularArc/Graphs.lean:261:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:08.8803280Z warning: ProperCircularArc/Graphs.lean:389:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:08.8804002Z warning: ProperCircularArc/Graphs.lean:390:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:08.8805040Z warning: ProperCircularArc/Graphs.lean:392:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:08.8805774Z warning: ProperCircularArc/Graphs.lean:395:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:08.8806475Z warning: ProperCircularArc/Graphs.lean:397:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:08.8807178Z warning: ProperCircularArc/Graphs.lean:410:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:10.6807865Z ⚠ [8987/9003] Built ProperCircularArc.TraceGraph (1.8s)
+2026-12-22T17:10:10.6825561Z warning: ProperCircularArc/TraceGraph.lean:49:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:10:10.6835516Z warning: ProperCircularArc/TraceGraph.lean:55:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:10.6855513Z warning: ProperCircularArc/TraceGraph.lean:65:15: Variable name `p` is not explicitly referenced.
+2026-12-22T17:10:10.6875053Z 
+2026-12-22T17:10:10.6875803Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:10.6895199Z   [apply] _p
+2026-12-22T17:10:10.6913127Z 
+2026-12-22T17:10:10.6915430Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:10.6918025Z warning: ProperCircularArc/TraceGraph.lean:65:17: Variable name `q` is not explicitly referenced.
+2026-12-22T17:10:10.6918507Z 
+2026-12-22T17:10:10.6919088Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:10.6920012Z   [apply] _q
+2026-12-22T17:10:10.6920251Z 
+2026-12-22T17:10:10.6921332Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:10.6922028Z warning: ProperCircularArc/TraceGraph.lean:66:19: Variable name `p` is not explicitly referenced.
+2026-12-22T17:10:10.6922519Z 
+2026-12-22T17:10:10.6923005Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:10.6923662Z   [apply] _p
+2026-12-22T17:10:10.6923912Z 
+2026-12-22T17:10:10.6924242Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:10.6925092Z warning: ProperCircularArc/TraceGraph.lean:134:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:10.6925889Z warning: ProperCircularArc/TraceGraph.lean:135:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:10.6926700Z warning: ProperCircularArc/TraceGraph.lean:137:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:10.6927475Z warning: ProperCircularArc/TraceGraph.lean:141:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:10.6928263Z warning: ProperCircularArc/TraceGraph.lean:142:43: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:12.0846200Z ✔ [8988/9003] Built ProperCircularArc.MainWord (1.4s)
+2026-12-22T17:10:14.9882848Z ⚠ [8989/9003] Built ProperCircularArc.NUIG (2.9s)
+2026-12-22T17:10:14.9884177Z warning: ProperCircularArc/NUIG.lean:257:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:14.9885185Z warning: ProperCircularArc/NUIG.lean:263:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:14.9885945Z warning: ProperCircularArc/NUIG.lean:263:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:14.9886654Z warning: ProperCircularArc/NUIG.lean:308:78: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:14.9887475Z warning: ProperCircularArc/NUIG.lean:364:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:14.9888312Z warning: ProperCircularArc/NUIG.lean:422:12: this tactic is never executed
+2026-12-22T17:10:14.9888707Z 
+2026-12-22T17:10:14.9889063Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:14.9889798Z warning: ProperCircularArc/NUIG.lean:422:12: Unused tactic linter: `simp [e.toEquiv.symm_apply_apply]` does nothing
+2026-12-22T17:10:14.9890326Z 
+2026-12-22T17:10:14.9890641Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:16.5912268Z ⚠ [8990/9003] Built ProperCircularArc.PCATrace (1.5s)
+2026-12-22T17:10:16.5913134Z warning: ProperCircularArc/PCATrace.lean:30:15: Variable name `p` is not explicitly referenced.
+2026-12-22T17:10:16.5913886Z 
+2026-12-22T17:10:16.5914472Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:16.5915559Z   [apply] _p
+2026-12-22T17:10:16.5915869Z 
+2026-12-22T17:10:16.5916440Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:16.5917202Z warning: ProperCircularArc/PCATrace.lean:30:17: Variable name `q` is not explicitly referenced.
+2026-12-22T17:10:16.5917884Z 
+2026-12-22T17:10:16.5918461Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:16.5919341Z   [apply] _q
+2026-12-22T17:10:16.5919619Z 
+2026-12-22T17:10:16.5920177Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:16.5920909Z warning: ProperCircularArc/PCATrace.lean:31:19: Variable name `p` is not explicitly referenced.
+2026-12-22T17:10:16.5921609Z 
+2026-12-22T17:10:16.5922176Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:16.5923545Z   [apply] _p
+2026-12-22T17:10:16.5924020Z 
+2026-12-22T17:10:16.5924633Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:16.5925555Z warning: ProperCircularArc/PCATrace.lean:80:25: `Fin.coe_cast` has been deprecated: Use `Fin.val_cast` instead
+2026-12-22T17:10:16.5926549Z warning: ProperCircularArc/PCATrace.lean:81:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-22T17:10:16.5927320Z warning: ProperCircularArc/PCATrace.lean:85:25: `Fin.coe_cast` has been deprecated: Use `Fin.val_cast` instead
+2026-12-22T17:10:16.5928300Z warning: ProperCircularArc/PCATrace.lean:86:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-22T17:10:19.2959856Z ⚠ [8991/9003] Built ProperCircularArc.Arcs (2.8s)
+2026-12-22T17:10:19.2961017Z warning: ProperCircularArc/Arcs.lean:49:15: Variable name `u` is not explicitly referenced.
+2026-12-22T17:10:19.2961434Z 
+2026-12-22T17:10:19.2961895Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2962528Z   [apply] _u
+2026-12-22T17:10:19.2962713Z 
+2026-12-22T17:10:19.2962989Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.2963545Z warning: ProperCircularArc/Arcs.lean:49:17: Variable name `v` is not explicitly referenced.
+2026-12-22T17:10:19.2963912Z 
+2026-12-22T17:10:19.2964322Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2965058Z   [apply] _v
+2026-12-22T17:10:19.2965238Z 
+2026-12-22T17:10:19.2965493Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.2966053Z warning: ProperCircularArc/Arcs.lean:50:19: Variable name `u` is not explicitly referenced.
+2026-12-22T17:10:19.2966413Z 
+2026-12-22T17:10:19.2966838Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2967402Z   [apply] _u
+2026-12-22T17:10:19.2967577Z 
+2026-12-22T17:10:19.2967834Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.2968440Z warning: ProperCircularArc/Arcs.lean:59:22: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-22T17:10:19.2969136Z warning: ProperCircularArc/Arcs.lean:98:22: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-22T17:10:19.2969788Z warning: ProperCircularArc/Arcs.lean:182:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.2970398Z warning: ProperCircularArc/Arcs.lean:182:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.2971001Z warning: ProperCircularArc/Arcs.lean:183:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.2971600Z warning: ProperCircularArc/Arcs.lean:184:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.2972215Z warning: ProperCircularArc/Arcs.lean:187:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.2972846Z warning: ProperCircularArc/Arcs.lean:187:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.2973455Z warning: ProperCircularArc/Arcs.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.2976551Z warning: ProperCircularArc/Arcs.lean:190:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.2978216Z warning: ProperCircularArc/Arcs.lean:191:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.2978766Z warning: ProperCircularArc/Arcs.lean:192:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.2979508Z warning: ProperCircularArc/Arcs.lean:224:15: Variable name `u` is not explicitly referenced.
+2026-12-22T17:10:19.2980898Z 
+2026-12-22T17:10:19.2981710Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2984351Z   [apply] _u
+2026-12-22T17:10:19.2984460Z 
+2026-12-22T17:10:19.2984657Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.2990880Z warning: ProperCircularArc/Arcs.lean:224:17: Variable name `v` is not explicitly referenced.
+2026-12-22T17:10:19.2996879Z 
+2026-12-22T17:10:19.2997259Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2997761Z   [apply] _v
+2026-12-22T17:10:19.2997876Z 
+2026-12-22T17:10:19.2998065Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.2998564Z warning: ProperCircularArc/Arcs.lean:225:19: Variable name `u` is not explicitly referenced.
+2026-12-22T17:10:19.2998868Z 
+2026-12-22T17:10:19.2999221Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-22T17:10:19.2999724Z   [apply] _u
+2026-12-22T17:10:19.2999827Z 
+2026-12-22T17:10:19.3000018Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-22T17:10:19.3000521Z warning: ProperCircularArc/Arcs.lean:243:58: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3001071Z warning: ProperCircularArc/Arcs.lean:244:58: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3001618Z warning: ProperCircularArc/Arcs.lean:245:53: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3002163Z warning: ProperCircularArc/Arcs.lean:245:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3002705Z warning: ProperCircularArc/Arcs.lean:245:53: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3003253Z warning: ProperCircularArc/Arcs.lean:245:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3003802Z warning: ProperCircularArc/Arcs.lean:253:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3004355Z warning: ProperCircularArc/Arcs.lean:254:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3005016Z warning: ProperCircularArc/Arcs.lean:255:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3005562Z warning: ProperCircularArc/Arcs.lean:255:65: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3006112Z warning: ProperCircularArc/Arcs.lean:255:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3006664Z warning: ProperCircularArc/Arcs.lean:255:65: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3007212Z warning: ProperCircularArc/Arcs.lean:265:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3007768Z warning: ProperCircularArc/Arcs.lean:265:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3008318Z warning: ProperCircularArc/Arcs.lean:269:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3008862Z warning: ProperCircularArc/Arcs.lean:269:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3009404Z warning: ProperCircularArc/Arcs.lean:307:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3009955Z warning: ProperCircularArc/Arcs.lean:310:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3010503Z warning: ProperCircularArc/Arcs.lean:310:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:19.3011056Z warning: ProperCircularArc/Arcs.lean:316:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3011605Z warning: ProperCircularArc/Arcs.lean:319:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:19.3012817Z warning: ProperCircularArc/Arcs.lean:319:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1029364Z ⚠ [8992/9003] Built ProperCircularArc.Hikita (2.8s)
+2026-12-22T17:10:22.1030216Z warning: ProperCircularArc/Hikita.lean:77:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1031048Z warning: ProperCircularArc/Hikita.lean:111:41: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1031868Z warning: ProperCircularArc/Hikita.lean:132:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1032562Z warning: ProperCircularArc/Hikita.lean:136:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1033283Z warning: ProperCircularArc/Hikita.lean:181:43: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+2026-12-22T17:10:22.1034044Z warning: ProperCircularArc/Hikita.lean:184:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1034956Z warning: ProperCircularArc/Hikita.lean:213:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1035686Z warning: ProperCircularArc/Hikita.lean:213:38: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1036376Z warning: ProperCircularArc/Hikita.lean:219:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1037144Z warning: ProperCircularArc/Hikita.lean:219:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1037856Z warning: ProperCircularArc/Hikita.lean:221:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1038547Z warning: ProperCircularArc/Hikita.lean:277:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1039232Z warning: ProperCircularArc/Hikita.lean:281:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1039912Z warning: ProperCircularArc/Hikita.lean:282:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:22.1040603Z warning: ProperCircularArc/Hikita.lean:284:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1041287Z warning: ProperCircularArc/Hikita.lean:287:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1041972Z warning: ProperCircularArc/Hikita.lean:289:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:22.1042670Z warning: ProperCircularArc/Hikita.lean:310:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:24.2086233Z ⚠ [8993/9003] Built ProperCircularArc.Tableaux (2.1s)
+2026-12-22T17:10:24.2095439Z warning: ProperCircularArc/Tableaux.lean:103:15: `if_true` has been deprecated: Use `ite_true` instead
+2026-12-22T17:10:24.2115245Z warning: ProperCircularArc/Tableaux.lean:106:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:24.2125212Z warning: ProperCircularArc/Tableaux.lean:154:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:24.2145243Z warning: ProperCircularArc/Tableaux.lean:188:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-22T17:10:24.2165150Z warning: ProperCircularArc/Tableaux.lean:191:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-22T17:10:28.1208182Z ✔ [8994/9003] Built ProperCircularArc.DeletionContraction (3.8s)
+2026-12-22T17:10:28.2179074Z ✔ [8995/9003] Built ProperCircularArc.Probability (3.0s)
+2026-12-22T17:10:31.4277061Z ✔ [8996/9003] Built ProperCircularArc.Infinite (3.2s)
+2026-12-22T17:10:32.1307269Z ✔ [8997/9003] Built ProperCircularArc.Gluing (4.0s)
+2026-12-22T17:10:47.2486302Z ⚠ [8998/9003] Built ProperCircularArc.ExamplesMatrices (15s)
+2026-12-22T17:10:47.2505488Z warning: ProperCircularArc/ExamplesMatrices.lean:98:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-22T17:10:47.2525016Z 
+2026-12-22T17:10:47.2545293Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-22T17:10:53.8593406Z ⚠ [8999/9003] Built ProperCircularArc.ExamplesCertificates (22s)
+2026-12-22T17:10:53.8594554Z warning: ProperCircularArc/ExamplesCertificates.lean:70:12: this tactic is never executed
+2026-12-22T17:10:53.8595000Z 
+2026-12-22T17:10:53.8605426Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8606173Z warning: ProperCircularArc/ExamplesCertificates.lean:70:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8606872Z 
+2026-12-22T17:10:53.8607260Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8607956Z warning: ProperCircularArc/ExamplesCertificates.lean:114:12: this tactic is never executed
+2026-12-22T17:10:53.8608450Z 
+2026-12-22T17:10:53.8608799Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8609573Z warning: ProperCircularArc/ExamplesCertificates.lean:114:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8610132Z 
+2026-12-22T17:10:53.8610496Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8611191Z warning: ProperCircularArc/ExamplesCertificates.lean:136:12: this tactic is never executed
+2026-12-22T17:10:53.8611679Z 
+2026-12-22T17:10:53.8612040Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8612815Z warning: ProperCircularArc/ExamplesCertificates.lean:136:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8613383Z 
+2026-12-22T17:10:53.8613710Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8614425Z warning: ProperCircularArc/ExamplesCertificates.lean:147:12: this tactic is never executed
+2026-12-22T17:10:53.8615033Z 
+2026-12-22T17:10:53.8615392Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8616171Z warning: ProperCircularArc/ExamplesCertificates.lean:147:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8616742Z 
+2026-12-22T17:10:53.8617084Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8617779Z warning: ProperCircularArc/ExamplesCertificates.lean:161:14: this tactic is never executed
+2026-12-22T17:10:53.8618282Z 
+2026-12-22T17:10:53.8618638Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8619417Z warning: ProperCircularArc/ExamplesCertificates.lean:161:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8619985Z 
+2026-12-22T17:10:53.8620316Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8621008Z warning: ProperCircularArc/ExamplesCertificates.lean:218:12: this tactic is never executed
+2026-12-22T17:10:53.8621506Z 
+2026-12-22T17:10:53.8621864Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8622636Z warning: ProperCircularArc/ExamplesCertificates.lean:218:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8623190Z 
+2026-12-22T17:10:53.8623527Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8624222Z warning: ProperCircularArc/ExamplesCertificates.lean:240:12: this tactic is never executed
+2026-12-22T17:10:53.8624721Z 
+2026-12-22T17:10:53.8625164Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8626001Z warning: ProperCircularArc/ExamplesCertificates.lean:240:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8626553Z 
+2026-12-22T17:10:53.8628715Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8632573Z warning: ProperCircularArc/ExamplesCertificates.lean:251:12: this tactic is never executed
+2026-12-22T17:10:53.8632936Z 
+2026-12-22T17:10:53.8633154Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8634211Z warning: ProperCircularArc/ExamplesCertificates.lean:251:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8634626Z 
+2026-12-22T17:10:53.8634969Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8635525Z warning: ProperCircularArc/ExamplesCertificates.lean:265:14: this tactic is never executed
+2026-12-22T17:10:53.8635887Z 
+2026-12-22T17:10:53.8636100Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8636744Z warning: ProperCircularArc/ExamplesCertificates.lean:265:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8637171Z 
+2026-12-22T17:10:53.8637373Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8637922Z warning: ProperCircularArc/ExamplesCertificates.lean:344:12: this tactic is never executed
+2026-12-22T17:10:53.8638274Z 
+2026-12-22T17:10:53.8638494Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8639135Z warning: ProperCircularArc/ExamplesCertificates.lean:344:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8639553Z 
+2026-12-22T17:10:53.8639747Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8640297Z warning: ProperCircularArc/ExamplesCertificates.lean:366:12: this tactic is never executed
+2026-12-22T17:10:53.8640661Z 
+2026-12-22T17:10:53.8640877Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8641566Z warning: ProperCircularArc/ExamplesCertificates.lean:366:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8641979Z 
+2026-12-22T17:10:53.8642179Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8642731Z warning: ProperCircularArc/ExamplesCertificates.lean:377:12: this tactic is never executed
+2026-12-22T17:10:53.8643088Z 
+2026-12-22T17:10:53.8643310Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8643982Z warning: ProperCircularArc/ExamplesCertificates.lean:377:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8644404Z 
+2026-12-22T17:10:53.8644602Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8645330Z warning: ProperCircularArc/ExamplesCertificates.lean:391:14: this tactic is never executed
+2026-12-22T17:10:53.8645719Z 
+2026-12-22T17:10:53.8645963Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8646658Z warning: ProperCircularArc/ExamplesCertificates.lean:391:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8647103Z 
+2026-12-22T17:10:53.8647340Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8647930Z warning: ProperCircularArc/ExamplesCertificates.lean:492:12: this tactic is never executed
+2026-12-22T17:10:53.8648327Z 
+2026-12-22T17:10:53.8648564Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8649241Z warning: ProperCircularArc/ExamplesCertificates.lean:492:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8649715Z 
+2026-12-22T17:10:53.8649916Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8650531Z warning: ProperCircularArc/ExamplesCertificates.lean:514:12: this tactic is never executed
+2026-12-22T17:10:53.8650924Z 
+2026-12-22T17:10:53.8651183Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8651860Z warning: ProperCircularArc/ExamplesCertificates.lean:514:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8652310Z 
+2026-12-22T17:10:53.8652549Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8653218Z warning: ProperCircularArc/ExamplesCertificates.lean:525:12: this tactic is never executed
+2026-12-22T17:10:53.8653709Z 
+2026-12-22T17:10:53.8653933Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8654630Z warning: ProperCircularArc/ExamplesCertificates.lean:525:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8659550Z 
+2026-12-22T17:10:53.8659772Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8660391Z warning: ProperCircularArc/ExamplesCertificates.lean:539:14: this tactic is never executed
+2026-12-22T17:10:53.8662839Z 
+2026-12-22T17:10:53.8663099Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8663817Z warning: ProperCircularArc/ExamplesCertificates.lean:539:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8664239Z 
+2026-12-22T17:10:53.8664445Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8665174Z warning: ProperCircularArc/ExamplesCertificates.lean:618:12: this tactic is never executed
+2026-12-22T17:10:53.8665528Z 
+2026-12-22T17:10:53.8665752Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8666387Z warning: ProperCircularArc/ExamplesCertificates.lean:618:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8666808Z 
+2026-12-22T17:10:53.8667015Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8667574Z warning: ProperCircularArc/ExamplesCertificates.lean:632:14: this tactic is never executed
+2026-12-22T17:10:53.8667928Z 
+2026-12-22T17:10:53.8668143Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8668781Z warning: ProperCircularArc/ExamplesCertificates.lean:632:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8669210Z 
+2026-12-22T17:10:53.8669412Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8669975Z warning: ProperCircularArc/ExamplesCertificates.lean:678:12: this tactic is never executed
+2026-12-22T17:10:53.8670328Z 
+2026-12-22T17:10:53.8670544Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8671165Z warning: ProperCircularArc/ExamplesCertificates.lean:678:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8671647Z 
+2026-12-22T17:10:53.8671842Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8672393Z warning: ProperCircularArc/ExamplesCertificates.lean:689:12: this tactic is never executed
+2026-12-22T17:10:53.8672752Z 
+2026-12-22T17:10:53.8672966Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8673598Z warning: ProperCircularArc/ExamplesCertificates.lean:689:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8674017Z 
+2026-12-22T17:10:53.8674223Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8674867Z warning: ProperCircularArc/ExamplesCertificates.lean:703:14: this tactic is never executed
+2026-12-22T17:10:53.8675209Z 
+2026-12-22T17:10:53.8675429Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8676058Z warning: ProperCircularArc/ExamplesCertificates.lean:703:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8676486Z 
+2026-12-22T17:10:53.8676681Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8677234Z warning: ProperCircularArc/ExamplesCertificates.lean:771:12: this tactic is never executed
+2026-12-22T17:10:53.8677598Z 
+2026-12-22T17:10:53.8677814Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8678437Z warning: ProperCircularArc/ExamplesCertificates.lean:771:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8679101Z 
+2026-12-22T17:10:53.8679304Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8679849Z warning: ProperCircularArc/ExamplesCertificates.lean:782:12: this tactic is never executed
+2026-12-22T17:10:53.8680207Z 
+2026-12-22T17:10:53.8680415Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8681052Z warning: ProperCircularArc/ExamplesCertificates.lean:782:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8681484Z 
+2026-12-22T17:10:53.8681691Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8682250Z warning: ProperCircularArc/ExamplesCertificates.lean:796:14: this tactic is never executed
+2026-12-22T17:10:53.8682613Z 
+2026-12-22T17:10:53.8682836Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8683493Z warning: ProperCircularArc/ExamplesCertificates.lean:796:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8683930Z 
+2026-12-22T17:10:53.8684125Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8684683Z warning: ProperCircularArc/ExamplesCertificates.lean:864:12: this tactic is never executed
+2026-12-22T17:10:53.8685634Z 
+2026-12-22T17:10:53.8685858Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8686502Z warning: ProperCircularArc/ExamplesCertificates.lean:864:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8686979Z 
+2026-12-22T17:10:53.8687183Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8687744Z warning: ProperCircularArc/ExamplesCertificates.lean:878:14: this tactic is never executed
+2026-12-22T17:10:53.8688114Z 
+2026-12-22T17:10:53.8688335Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8688992Z warning: ProperCircularArc/ExamplesCertificates.lean:878:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8689426Z 
+2026-12-22T17:10:53.8689624Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8690192Z warning: ProperCircularArc/ExamplesCertificates.lean:935:12: this tactic is never executed
+2026-12-22T17:10:53.8690553Z 
+2026-12-22T17:10:53.8690777Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8691426Z warning: ProperCircularArc/ExamplesCertificates.lean:935:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8691867Z 
+2026-12-22T17:10:53.8692070Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8692631Z warning: ProperCircularArc/ExamplesCertificates.lean:949:14: this tactic is never executed
+2026-12-22T17:10:53.8693005Z 
+2026-12-22T17:10:53.8693230Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8693892Z warning: ProperCircularArc/ExamplesCertificates.lean:949:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8694320Z 
+2026-12-22T17:10:53.8694525Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8695222Z warning: ProperCircularArc/ExamplesCertificates.lean:1006:12: this tactic is never executed
+2026-12-22T17:10:53.8695585Z 
+2026-12-22T17:10:53.8695809Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8696462Z warning: ProperCircularArc/ExamplesCertificates.lean:1006:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8696860Z 
+2026-12-22T17:10:53.8697045Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8697566Z warning: ProperCircularArc/ExamplesCertificates.lean:1020:14: this tactic is never executed
+2026-12-22T17:10:53.8698034Z 
+2026-12-22T17:10:53.8698347Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8699002Z warning: ProperCircularArc/ExamplesCertificates.lean:1020:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8699429Z 
+2026-12-22T17:10:53.8699637Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8700200Z warning: ProperCircularArc/ExamplesCertificates.lean:1036:14: this tactic is never executed
+2026-12-22T17:10:53.8700574Z 
+2026-12-22T17:10:53.8700788Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8701434Z warning: ProperCircularArc/ExamplesCertificates.lean:1036:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8701870Z 
+2026-12-22T17:10:53.8702077Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8702668Z warning: ProperCircularArc/ExamplesCertificates.lean:1106:14: this tactic is never executed
+2026-12-22T17:10:53.8703041Z 
+2026-12-22T17:10:53.8703267Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8703914Z warning: ProperCircularArc/ExamplesCertificates.lean:1106:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8704350Z 
+2026-12-22T17:10:53.8704549Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8708166Z warning: ProperCircularArc/ExamplesCertificates.lean:1155:14: this tactic is never executed
+2026-12-22T17:10:53.8708552Z 
+2026-12-22T17:10:53.8708777Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8709433Z warning: ProperCircularArc/ExamplesCertificates.lean:1155:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8709867Z 
+2026-12-22T17:10:53.8710069Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8710647Z warning: ProperCircularArc/ExamplesCertificates.lean:1226:14: this tactic is never executed
+2026-12-22T17:10:53.8711019Z 
+2026-12-22T17:10:53.8711237Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8711890Z warning: ProperCircularArc/ExamplesCertificates.lean:1226:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8712322Z 
+2026-12-22T17:10:53.8712526Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8713106Z warning: ProperCircularArc/ExamplesCertificates.lean:1286:14: this tactic is never executed
+2026-12-22T17:10:53.8713476Z 
+2026-12-22T17:10:53.8713704Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8714352Z warning: ProperCircularArc/ExamplesCertificates.lean:1286:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8714935Z 
+2026-12-22T17:10:53.8715136Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8715704Z warning: ProperCircularArc/ExamplesCertificates.lean:1335:14: this tactic is never executed
+2026-12-22T17:10:53.8716073Z 
+2026-12-22T17:10:53.8716290Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8716946Z warning: ProperCircularArc/ExamplesCertificates.lean:1335:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8717376Z 
+2026-12-22T17:10:53.8717582Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8718145Z warning: ProperCircularArc/ExamplesCertificates.lean:1384:14: this tactic is never executed
+2026-12-22T17:10:53.8718514Z 
+2026-12-22T17:10:53.8718741Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8719380Z warning: ProperCircularArc/ExamplesCertificates.lean:1384:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8719970Z 
+2026-12-22T17:10:53.8720268Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8720824Z warning: ProperCircularArc/ExamplesCertificates.lean:1470:14: this tactic is never executed
+2026-12-22T17:10:53.8721201Z 
+2026-12-22T17:10:53.8721421Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8722078Z warning: ProperCircularArc/ExamplesCertificates.lean:1470:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8722510Z 
+2026-12-22T17:10:53.8722716Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8723274Z warning: ProperCircularArc/ExamplesCertificates.lean:1560:12: this tactic is never executed
+2026-12-22T17:10:53.8723644Z 
+2026-12-22T17:10:53.8723858Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8724494Z warning: ProperCircularArc/ExamplesCertificates.lean:1560:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8725176Z 
+2026-12-22T17:10:53.8725386Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8725954Z warning: ProperCircularArc/ExamplesCertificates.lean:1582:12: this tactic is never executed
+2026-12-22T17:10:53.8726318Z 
+2026-12-22T17:10:53.8726537Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8727172Z warning: ProperCircularArc/ExamplesCertificates.lean:1582:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8727607Z 
+2026-12-22T17:10:53.8727804Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8728366Z warning: ProperCircularArc/ExamplesCertificates.lean:1593:12: this tactic is never executed
+2026-12-22T17:10:53.8728731Z 
+2026-12-22T17:10:53.8728955Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8729602Z warning: ProperCircularArc/ExamplesCertificates.lean:1593:2: Unused tactic linter: `all_goals ring` does nothing
+2026-12-22T17:10:53.8730035Z 
+2026-12-22T17:10:53.8730240Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8730814Z warning: ProperCircularArc/ExamplesCertificates.lean:1607:14: this tactic is never executed
+2026-12-22T17:10:53.8731184Z 
+2026-12-22T17:10:53.8731396Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8732046Z warning: ProperCircularArc/ExamplesCertificates.lean:1607:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8732488Z 
+2026-12-22T17:10:53.8732687Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8733246Z warning: ProperCircularArc/ExamplesCertificates.lean:1678:14: this tactic is never executed
+2026-12-22T17:10:53.8733609Z 
+2026-12-22T17:10:53.8733828Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8734476Z warning: ProperCircularArc/ExamplesCertificates.lean:1678:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8735004Z 
+2026-12-22T17:10:53.8735199Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8735761Z warning: ProperCircularArc/ExamplesCertificates.lean:1749:14: this tactic is never executed
+2026-12-22T17:10:53.8736136Z 
+2026-12-22T17:10:53.8736355Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8737013Z warning: ProperCircularArc/ExamplesCertificates.lean:1749:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8737443Z 
+2026-12-22T17:10:53.8737653Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:53.8738221Z warning: ProperCircularArc/ExamplesCertificates.lean:1765:14: this tactic is never executed
+2026-12-22T17:10:53.8738588Z 
+2026-12-22T17:10:53.8739036Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-22T17:10:53.8739685Z warning: ProperCircularArc/ExamplesCertificates.lean:1765:4: Unused tactic linter: `all_goals tauto` does nothing
+2026-12-22T17:10:53.8740123Z 
+2026-12-22T17:10:53.8740320Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-22T17:10:57.1656580Z ✔ [9000/9003] Built ProperCircularArc.Examples (3.2s)
+2026-12-22T17:10:58.4653679Z ✔ [9001/9003] Built ProperCircularArc (1.3s)
+2026-12-22T17:11:02.0708938Z ✔ [9002/9003] Built FHMFinal (3.5s)
+2026-12-22T17:11:02.0805858Z Build completed successfully (9003 jobs).
+2026-12-22T17:11:02.1392203Z ##[group]Run set -eu
+2026-12-22T17:11:02.1392396Z [36;1mset -eu[0m
+2026-12-22T17:11:02.1392531Z [36;1mcd lean/FHM/final[0m
+2026-12-22T17:11:02.1392710Z [36;1mlake env lean Audit.lean | tee /tmp/audit.out[0m
+2026-12-22T17:11:02.1393023Z [36;1mgrep -Fx "'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/audit.out[0m
+2026-12-22T17:11:02.1393388Z [36;1mif grep -q "sorryAx" /tmp/audit.out; then echo "sorryAx found"; exit 1; fi[0m
+2026-12-22T17:11:02.1393619Z [36;1m{[0m
+2026-12-22T17:11:02.1393811Z [36;1m  echo '### Statement and axioms (output of lean/FHM/final/Audit.lean)'[0m
+2026-12-22T17:11:02.1394054Z [36;1m  echo '```'; cat /tmp/audit.out; echo '```'[0m
+2026-12-22T17:11:02.1394243Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-22T17:11:02.1436562Z shell: /usr/bin/bash -e {0}
+2026-12-22T17:11:02.1436717Z env:
+2026-12-22T17:11:02.1436872Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T17:11:02.1437147Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T17:11:02.1437343Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T17:11:02.1437507Z ##[endgroup]
+2026-12-22T17:11:06.2877011Z FHM.fhm : ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+2026-12-22T17:11:06.2877658Z   FHM.ClawFree G → FHM.NetFree G → FHM.EPositive G
+2026-12-22T17:11:06.2878290Z def FHM.EPositive.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop :=
+2026-12-22T17:11:06.2878911Z fun {V} [Fintype V] [DecidableEq V] G =>
+2026-12-22T17:11:06.2879299Z   ∃ P,
+2026-12-22T17:11:06.2879668Z     (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧
+2026-12-22T17:11:06.2880243Z       ∀ (N : ℕ), (MvPolynomial.aeval fun j => MvPolynomial.esymm (Fin N) ℚ (j + 1)) P = FHM.chromSym N G
+2026-12-22T17:11:06.2880855Z def FHM.ClawFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+2026-12-22T17:11:06.2881398Z fun {V} G => ¬FHM.HasInduced FHM.claw G
+2026-12-22T17:11:06.2881914Z def FHM.NetFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+2026-12-22T17:11:06.2882365Z fun {V} G => ¬FHM.HasInduced FHM.net G
+2026-12-22T17:11:06.2882793Z 'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:11:06.2883324Z 'FHM.pcaPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:11:06.2884242Z 'FHM.conditionalMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:11:06.2885107Z 'FHM.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:11:06.6835720Z 'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-22T17:11:06.6929923Z ##[group]Run set -eu
+2026-12-22T17:11:06.6930179Z [36;1mset -eu[0m
+2026-12-22T17:11:06.6930413Z [36;1mmods() { ( cd "$1" && find . -name '*.olean' | sed -e 's|^\./||' -e 's|\.olean$||' -e 's|/|.|g' | sort ); }[0m
+2026-12-22T17:11:06.6930673Z [36;1m{[0m
+2026-12-22T17:11:06.6930819Z [36;1m  mods lean/TheoremA/.lake/build/lib/lean[0m
+2026-12-22T17:11:06.6931014Z [36;1m  mods lean/FHM/.lake/build/lib/lean[0m
+2026-12-22T17:11:06.6931259Z [36;1m  mods lean/FHM/final/.lake/packages/ProperCircularArc/.lake/build/lib/lean[0m
+2026-12-22T17:11:06.6931515Z [36;1m  mods lean/FHM/final/.lake/build/lib/lean[0m
+2026-12-22T17:11:06.6931693Z [36;1m} > /tmp/modules.txt[0m
+2026-12-22T17:11:06.6931848Z [36;1mwc -l < /tmp/modules.txt[0m
+2026-12-22T17:11:06.6932023Z [36;1mtest "$(wc -l < /tmp/modules.txt)" -ge 40[0m
+2026-12-22T17:11:06.6932344Z [36;1mgrep -Fxq FHMFinal /tmp/modules.txt[0m
+2026-12-22T17:11:06.6932524Z [36;1mcd lean/FHM/final[0m
+2026-12-22T17:11:06.6932683Z [36;1mfail=0[0m
+2026-12-22T17:11:06.6932817Z [36;1mwhile read -r m; do[0m
+2026-12-22T17:11:06.6933095Z [36;1m  if lake env leanchecker "$m"; then echo "leanchecker $m: ok"; else echo "leanchecker $m: FAILED"; fail=1; fi[0m
+2026-12-22T17:11:06.6933375Z [36;1mdone < /tmp/modules.txt[0m
+2026-12-22T17:11:06.6933526Z [36;1m{[0m
+2026-12-22T17:11:06.6933655Z [36;1m  echo "### leanchecker"[0m
+2026-12-22T17:11:06.6933871Z [36;1m  echo "$(wc -l < /tmp/modules.txt) modules re-checked; failures: $fail"[0m
+2026-12-22T17:11:06.6934102Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-22T17:11:06.6934257Z [36;1mexit $fail[0m
+2026-12-22T17:11:06.6965392Z shell: /usr/bin/bash -e {0}
+2026-12-22T17:11:06.6965546Z env:
+2026-12-22T17:11:06.6965701Z   MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+2026-12-22T17:11:06.6965923Z   PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+2026-12-22T17:11:06.6966117Z   TOOLCHAIN: leanprover/lean4:v4.34.0
+2026-12-22T17:11:06.6966291Z ##[endgroup]
+2026-12-22T17:11:06.7237881Z 79
+2026-12-22T17:31:56.2390460Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-22T17:31:57.2029605Z ##[error]The operation was canceled.
+2026-12-22T17:31:57.2686092Z Cleaning up orphan processes
+2026-12-22T17:31:57.4128467Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

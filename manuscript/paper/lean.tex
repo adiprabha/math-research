@@ -156,13 +156,23 @@ that the document states for the claw, the net, $P_7$ and $C_8$ were recomputed 
 \end{itemize}
 
 \paragraph{Limits.}
-All checks listed here, except the outside audit, whose origin is not on record, were made on one day (22~December 2026), on one machine, by automated agents. The run of nanoda on \texttt{FHM.fhm} was made once, by the auditing agent. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
+All checks listed here, except the outside audit, whose origin is not on record, were made on one day (22~December 2026) by automated agents, on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, by the auditing agent. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
 it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
 occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
 \emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
 binaries was not checked, nor was the source code of these programs audited.
 
-% CI-RESULT: to be filled by the director
+\paragraph{A build on a second machine.}
+A workflow in the repository (\path{.github/workflows/lean.yml}) repeats the build from a fresh checkout on a machine
+hosted by GitHub. It installs the pinned toolchain, fetches Mathlib and the third-party library at the pinned commits
+(Mathlib in compiled form), builds the three projects, prints the axioms of \texttt{FHM.fhm} and fails unless they are exactly
+the three standard ones, and runs \texttt{leanchecker} on every module of the four code bases that contains declarations.
+It was run twice on 22~December 2026. In the first run the three builds and the axiom check succeeded, and the run then
+ended with a failure: the machine was shut down while \texttt{leanchecker} was processing a file that only imports the other modules,
+and the same call exhausts the memory of our own machine. The workflow was changed to check that the three such files contain only imports and to
+pass the remaining 76 modules to \texttt{leanchecker}. The second run succeeded in all steps: three builds
+(8{,}943, 8{,}965 and 9{,}003 jobs), the expected axiom list, and 76 modules accepted by \texttt{leanchecker}. This run did not use nanoda,
+and it was started and read by the same automated agents.
 
 \subsection{Where the formal proof departs from the text}\label{L:sec:departures}
 

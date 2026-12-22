@@ -1,28 +1,27 @@
 # State
 
-**No error in the mathematics or in the formalization has been found (phase 2 and Stage 1).** CI (item D): first run FAILED at 17:31 UTC for a resource reason (leanchecker out of memory on an import-only root file; all builds and the axiom check had passed); workflow fixed, second run https://github.com/adiprabha/math-research/actions/runs/51125069747 started 17:36 UTC — RESULT PENDING. Nothing announced,
-nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, the affected
-lemmas are downgraded, and Stage 2 is not started / its drafts are discarded.)
+**No error in the mathematics or in the formalization has been found (phase 2, Stage 1, Stage 2).** Nothing announced,
+nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
+lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 16:59 UTC (director). Current task (owner, 22 Dec): STAGE 1 = process three outside
-review documents (referee report + test archive, Lean statement audit, priority search) and add a CI workflow;
-STAGE 2 = publication-style paper `manuscript/fhm-paper.tex/.pdf` + arXiv source archive. Owner's later instruction:
-draft Stage 2 sections in parallel while CI runs, but do NOT finalize or build fhm-paper.pdf in the repo until every
-Stage 1 item has passed.
+Last rewritten: 2026-12-22 18:00 UTC (director). The owner's task of 22 Dec (STAGE 1: process three outside review
+documents + CI workflow; STAGE 2: publication-style paper + arXiv archive) is COMPLETE. Deliverables:
+`manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp.) · `manuscript/fhm-paper.pdf` (paper, 73 pp.;
+source `fhm-paper.tex`; `manuscript/fhm-paper-arxiv.tar.gz`) · `manuscript/verification-report.pdf` (17 pp.).
 
-## Stage 1 — status (details: LOG.md entry 16:57 UTC; verification report §11 = manuscript/vr-stage1.tex)
+## Stage 1 — outcome (details: LOG.md entries 16:31, 16:57, 17:3x, 17:5x UTC; verification report §11)
 
-| item | status |
+| item | outcome |
 |---|---|
 | 1 / A. File attachments | DONE: reviews/outside/{FHM-referee-report.pdf, FHM-referee-tests.zip, FHM-Lean-Statement-Audit.md}, literature/outside-priority-search-2026-12-22.md |
-| 2. Referee's defects against the source | DONE, `reviews/outside/referee-report-check.md`: all 10 items real as wording/presentation defects; no statement wrong. Two in proofs (Lemma 13.2 Step 5: image of a walk is not a walk; Lemma 6.15 Step 1: "it need not be good" inaccurate and unused); repairs correct; Lean relies on neither sentence |
-| 3. Manuscript fixed | DONE: **version 3**, `manuscript/fhm-proof.pdf` (49 pp.), change list `manuscript/CHANGES-v3.md` (15 items). Fresh blind review of the changed passages: no error (`reviews/check8-v3-repairs.md`) |
-| 4. Referee's test archive | DONE: 12/12 programs pass, 12/12 outputs byte-identical (`experiments/outside-referee/`) |
-| 5. Lemma 12.5 Step 2, one more blind review | DONE: no error (`reviews/check7-lemma12.5-step2.md`) |
-| B. Statement audit | DONE, `reviews/outside/statement-audit-check.md`: every finding confirmed; IsExpansion / C8 / P7 located (experiments/lean-full/audit/Bridge5.lean l.18, DefTests.lean l.75–76) and mean what was assumed |
-| C. Priority search | DONE, `literature/R3-outside-search-check.md`, `literature/R3-verified-citations.md`: no priority-relevant claim wrong; Brandstädt–Dragan 2003 and Nobili–Sassano read; relation to Theorem B stated; closest earlier work found (below) |
-| D. CI workflow | `.github/workflows/lean.yml`. Run 1 (https://github.com/adiprabha/math-research/actions/runs/51113947974): builds of all three projects and the axiom check PASSED; then the runner was shut down in the leanchecker step (out of memory on the import-only root file `TheoremA`; reproduced locally; LOG). Workflow fixed (a49f690). **Run 2 IN PROGRESS** since 17:36 UTC: https://github.com/adiprabha/math-research/actions/runs/51125069747 — check with `gh api repos/adiprabha/math-research/actions/runs/51125069747` |
-| 6. LOG + verification report | LOG done; report §11 drafted (`manuscript/vr-stage1.tex`; the macro `\CIresult` in it must be filled with the CI result, then rebuild `verification-report.pdf`: pdflatex twice in manuscript/, remove aux/log/out, check 0 overfull) |
+| 2. Referee's defects against the source | `reviews/outside/referee-report-check.md`: all 10 items real as wording/presentation defects; no statement wrong. Two in proofs (Lemma 13.2 Step 5: image of a walk is not a walk; Lemma 6.15 Step 1: "it need not be good" inaccurate and unused); repairs correct; Lean relies on neither sentence |
+| 3. Manuscript fixed | **version 3**, change list `manuscript/CHANGES-v3.md` (20 items; no statement changed). Fresh blind review of nine changed passages: no error (`reviews/check8-v3-repairs.md`); later small additions not re-reviewed |
+| 4. Referee's test archive | 12/12 programs pass, 12/12 outputs byte-identical (`experiments/outside-referee/`) |
+| 5. Lemma 12.5 Step 2, one more blind review | no error (`reviews/check7-lemma12.5-step2.md`) |
+| 6. LOG + verification report | done (report §11 = `manuscript/vr-stage1.tex`, rows S1–S9 + errata to §§0–10) |
+| B. Statement audit | `reviews/outside/statement-audit-check.md`: every finding confirmed; IsExpansion / C8 / P7 located (experiments/lean-full/audit/Bridge5.lean l.18, DefTests.lean l.75–76) and mean what was assumed |
+| C. Priority search | `literature/R3-outside-search-check.md`, `literature/R3-verified-citations.md`: no priority-relevant claim wrong; Brandstädt–Dragan 2003 and Nobili–Sassano read; relation to Theorem B stated; closest earlier work found (below) |
+| D. CI workflow | `.github/workflows/lean.yml` (push to claude/round-1 + manual). Run 1 https://github.com/adiprabha/math-research/actions/runs/51113947974 FAILED for a resource reason (builds + axiom check passed; runner shut down in leanchecker on the import-only root file `TheoremA`, out of memory; reproduced locally). Workflow fixed. **Run 2 SUCCESS**: https://github.com/adiprabha/math-research/actions/runs/51125069747 (commit a49f690): three builds, axioms of FHM.fhm exactly [propext, Classical.choice, Quot.sound], leanchecker ok on 76/76 modules. Logs: `experiments/ci/`. Manual trigger not exercised (button needs the workflow on the default branch) |
 
 **Findings that change what may be claimed (not errors in proofs):**
 - The averaging identity (manuscript Theorem 10.1) is KNOWN in substance: Guay-Paquet arXiv:1306.2400 Props 3.1/4.1;
@@ -30,26 +29,28 @@ Stage 1 item has passed.
   cliques → averaging) is Crew et al.'s (Lemma 28 for (3+1)-free posets; §6 suggests the extension).
 - "(b) ⇒ (a)" of the structure theorem is close to a Chudnovsky–Seymour theorem (seen only as quoted in King–Reed
   arXiv:1102.0805 Thm 4): connected quasi-line, no nonlinear (= crossing) homogeneous pair of cliques ⇒ circular
-  interval (= PCA) or composition of linear interval strips; our class is quasi-line (Nobili–Sassano Lemma 4.2). Present
-  it as a self-contained sharpening inside the class. Equivalence (a)⇔(b)⇔(c) not found in the literature consulted.
-- `memos/writeup/PACKET.md` Part 4 is superseded on these points and has errors (1912.09717 is Li–Yang; Hamel–Hoàng–Tuero
-  is not a special case of Theorem A; Stanley 1998 item numbers unconfirmed). Use the two R3 files instead.
-- Errata to the verification report (void negative control "HasInduced without injectivity"; unlogged leanchecker
-  rejection; line count 5,010; others): listed in vr-stage1.tex.
+  interval (= PCA) or composition of linear interval strips; our class is quasi-line (Nobili–Sassano Lemma 4.2).
+  Equivalence (a)⇔(b)⇔(c) not found in the literature consulted.
+- The owner-supplied starting archive `kit/` (unknown authorship) already contained the plan of Part B incl. the use of
+  Vailaya's theorem, the averaging identity, the two-part reduction and the suggestion of heaps. The paper says so.
+- `memos/writeup/PACKET.md` Part 4 is superseded and has errors (see LOG 16:57). Use the two R3 files instead.
+- Errata to the verification report §§0–10 (void negative control; unlogged leanchecker rejection; line count; others)
+  are listed in vr-stage1.tex. The calibration reviewers (check 3) had missed the two faulty sentences.
 
-## Stage 2 — status
+## Stage 2 — outcome
 
-Drafts by four fresh agents in `manuscript/paper/` (BRIEF.md, abstract-intro.tex, related.tex, overview.tex, lean.tex,
-produced.tex, refs.tex = bibliography built only from verified records). `manuscript/assemble-paper.sh [outdir]`
-assembles `fhm-paper.tex` from these + front.tex (from "Statements" on, minus the %%BEGIN/END-PROOF-ONLY block) +
-part-A.tex + part-B.tex, compiles, and packs `fhm-paper-arxiv.tar.gz`. Test build in the scratchpad only: 71 pages,
-no undefined reference, 2 slightly overfull lines in the Lean section. Three fresh reviewers of the assembled draft are
-running (over-claims; citations; overview vs proofs) — reports expected under
-/tmp/claude-0/s/469761105518/scratchpad/papertest/{r1,r2/,r3/work}/REPORT.md (scratchpad is temporary). TO DO: apply
-their findings; fill `% CI-RESULT` in paper/lean.tex; ONLY AFTER CI HAS PASSED run `sh manuscript/assemble-paper.sh`
-(writes manuscript/fhm-paper.tex/.pdf and the archive), file the reviews under reviews/paper/, commit, push.
-Open points for the owner in the draft: author line and acknowledgements blank; `% OWNER: confirm availability
-statement` in produced.tex; who or what produced `kit/` and the three outside documents is not on record; title.
+`manuscript/fhm-paper.tex/.pdf` is built by `sh manuscript/assemble-paper.sh` from `manuscript/paper/*.tex` (abstract +
+introduction, related work, overview, Lean section, how-produced, bibliography of 39 entries taken from verified
+records) + front.tex (from "Statements"; the %%BEGIN/END-PROOF-ONLY block removed) + part-A.tex + part-B.tex — the proof
+text is identical to fhm-proof v3. Title carries the condition; author line and acknowledgements blank (owner). The
+script also packs `fhm-paper-arxiv.tar.gz` (single .tex; tested from an empty directory).
+Three fresh reviews of the draft (`reviews/paper/`, RESPONSE.md): no error in any theorem, proof, number or quotation;
+their corrections to the new sections were applied and NOT reviewed again.
+Open points for the owner: author line, acknowledgements, availability statement (the paper now says the repository is
+private); whether to name the AI systems as the paper does (Claude; "ChatGPT Astra Pro"; "Codex" produced nothing on
+record); who or what produced `kit/` and the three outside documents is not on record; title wording.
+BEFORE ANY ANNOUNCEMENT OR SUBMISSION: CLAUDE.md rule 5 (full literature re-check from an unrestricted network), and a
+human reading of the proofs — no human has read or checked anything as far as the records show.
 
 ## Where the result stands (unchanged since 08:07 UTC except as noted)
 
@@ -60,8 +61,8 @@ No sorry, no added axiom, no native_decide; axioms [propext, Classical.choice, Q
 (lean/TheoremA), `FHM.conditionalMain` (lean/FHM) and Vailaya's formal theorem
 `ProperCircularArc.pca_graph_epositive_infinite` (third-party library, commit 9c0f9ab; NOT ours). Evidence: three
 builds and an independent audit on one machine on 22 Dec (reviews/lean-fhm-audit.md; nanoda 31,931 declarations;
-leanchecker 77 modules; textbook form derived in Lean, 55,089 declarations), all by automated agents; plus the CI run
-above once it finishes. Written proof: `manuscript/fhm-proof.pdf` v3, conditional on Vailaya's preprint
+leanchecker 77 modules; textbook form derived in Lean, 55,089 declarations), all by automated agents; plus the CI
+build above on a GitHub-hosted machine (run 2). Written proof: `manuscript/fhm-proof.pdf` v3, conditional on Vailaya's preprint
 (arXiv:2609.33124v3, Lemma 6 + Theorem 21). NOT read by any human as far as the records show; not announced.
 Weakest links: verification report §10 and §11 ("Still unchecked").
 
@@ -87,27 +88,24 @@ Weakest links: verification report §10 and §11 ("Still unchecked").
    Added: 55-minute blind review of the weighted-insertion section of Part A (v2) with computation up to 20 vertices:
    no break (`reviews/check7-partA-insertion.md`).
 
-## Running now (16:59 UTC)
+## Running now (18:00 UTC)
 
-- CI run 51113947974 (see table). PR #1 and #2 are subscribed, so CI events arrive as PR activity.
-- Three paper reviewers (fresh agents). Nothing else.
+Nothing. PR #1 and #2 remain subscribed (events arrive as PR activity); never merge either.
 
 ## If you are resuming with no other context
 
 1. Read PROBLEM.md, this file, the last 25 lines of LOG.md. `git log --oneline | head -20` shows the milestones.
-2. Finish Stage 1 item D: get the CI result (link above). If it FAILED, report the first error; if the failure is a
-   real error in the formalization, apply the stop rule (top of this file). If it is an infrastructure problem
-   (network, disk, timeout), fix the workflow and re-run; say so honestly.
-3. Fill `\CIresult` (manuscript/vr-stage1.tex) and `% CI-RESULT` (manuscript/paper/lean.tex); rebuild the report.
-4. Finish Stage 2 as described above. Final message to the owner must give: outcome of each Stage 1 item (1–6, A–D,
-   with the Actions result and link), any error found, the list of manuscript changes, and the paths
-   manuscript/fhm-proof.pdf, manuscript/fhm-paper.pdf, manuscript/verification-report.pdf, the arXiv archive.
-5. Lean toolchain locally: `. experiments/lean-full/audit/env.sh` (scratchpad paths; temporary). On a new machine:
-   `cd lean/FHM/final && lake exe cache get && lake build` (the workflow file shows every step).
-6. Rules that still bind: CLAUDE.md; branch `claude/round-1`; PR #2 (draft) and PR #1 exist — never merge; announce and
+2. Rebuild documents: `cd manuscript && sh assemble.sh` (fhm-proof), `sh assemble-paper.sh` (paper + archive),
+   `pdflatex verification-report.tex` twice. Remove aux/log/out files; check 0 overfull lines.
+3. Lean locally: `. experiments/lean-full/audit/env.sh` (scratchpad paths; temporary). On a new machine:
+   `cd lean/FHM/final && lake exe cache get && lake build`; the workflow file shows every step. Do NOT call
+   `leanchecker` on the import-only root files (TheoremA, FHM, ProperCircularArc): it exhausts memory.
+4. Rules that still bind: CLAUDE.md; branch `claude/round-1`; PR #2 (draft) and PR #1 exist — never merge; announce and
    post nothing; subagents on Opus; reviewers in fresh contexts; LOG.md append-only with times from `date -u`; commit
-   and push after each stage; rewrite this file each time. Commit messages of documentation-only pushes may carry
-   `[skip ci]` to avoid a redundant 40-minute build; the final push must not.
+   and push after each stage; rewrite this file each time. A push that does not touch lean/ or the workflow may carry
+   `[skip ci]`; a push that does must not.
+5. If any check finds a real error: stop, downgrade the affected lemmas and everything depending on them, put the error
+   at the top of this file.
 
 ## Collaboration (unchanged)
 
@@ -164,7 +162,7 @@ c_(n−2,2) ≥ 0 for claw-free graphs (three proofs, no reference found); the t
 
 manuscript/ (front.tex, part-A.tex, part-B.tex, assemble.sh → fhm-proof.tex/.pdf v3; CHANGES-v3.md; verification-report.tex
 + vr-*.tex → verification-report.pdf; paper/ + assemble-paper.sh → fhm-paper.*) · lean/TheoremA/ · lean/FHM/ (+ final/) ·
-.github/workflows/lean.yml · reviews/ (outside/, check1/ … check8-…, L5–L14, L300–L307, lean-fhm-audit.md) ·
-experiments/ (check1A … check5, check2B-ext, lean-full, outside-referee, outside-statement-audit) · literature/
+.github/workflows/lean.yml · reviews/ (outside/, paper/, check1/ … check8-…, L5–L14, L300–L307, lean-fhm-audit.md) ·
+experiments/ (check1A … check5, check2B-ext, lean-full, outside-referee, outside-statement-audit, ci) · literature/
 (R1–R3 files, outside-priority-search-2026-12-22.md, src/) · lemmas/ · memos/ · kit/.
 PRs: #2 (claude/round-1 → main, draft), #1 (claude/collab-setup); both watched; never merge.

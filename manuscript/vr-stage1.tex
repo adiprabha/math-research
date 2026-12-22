@@ -1,4 +1,4 @@
-\providecommand{\CIresult}{\textbf{in progress when this report was built} (steps passed so far: pins, toolchain, dependencies at the pinned commits). No result is claimed.}
+\providecommand{\CIresult}{\textbf{failed} at 17:31 UTC, not through a Lean error: all three builds (8,943, 8,965, 9,003 jobs) and the axiom check passed; then the runner was shut down in the \texttt{leanchecker} step, before any module was reported (first error in the log: ``The runner has received a shutdown signal''). Cause, reproduced locally: \texttt{leanchecker} called on the import-only root file \texttt{TheoremA} needs more than 13\,GB. The workflow was corrected (the three root files are asserted to be import-only; the 76 modules with declarations are re-checked). \textbf{Second run} \url{https://github.com/adiprabha/math-research/actions/runs/51125069747} (commit a49f690, 17:37--17:55 UTC): \textbf{success} in every step: pins, toolchain v4.34.0, dependencies at the pinned commits, three builds, \texttt{'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]}, \texttt{leanchecker} ok on 76 of 76 modules. Job logs of both runs: \path{experiments/ci/}. Not done in CI: nanoda; a rebuild of Mathlib from source. The manual trigger was not exercised.}
 \section*{11. Outside review documents and the checks made on them (22 December 2026, from 16:14 UTC)}
 
 After \S\S0--10 were written, the owner supplied three outside documents. Each was treated as unverified until
@@ -65,6 +65,7 @@ entries of \p{memos/writeup/PACKET.md} Part~4 are inaccurate (authors of arXiv:1
 Hamel--Ho\`ang--Tuero; item numbers in Stanley 1998).\\
 S8 & Continuous-integration build from a fresh checkout (\p{.github/workflows/lean.yml}) & machine-checked (second
 machine) & Run \url{https://github.com/adiprabha/math-research/actions/runs/51113947974}, started 16:47 UTC: \CIresult\\
+S9 & Three fresh reviews of the draft of \p{manuscript/fhm-paper.tex} (over-claims; citations; overview against the proofs; \p{reviews/paper/}) & AI-reviewed & No error reported in a theorem, proof, worked number or quotation. Two sentences of the new overview were false as written (explicit counterexamples to the sentences, not to the lemmas they summarize); several statements of status were too strong; the starting archive \p{kit/} was under-described; the calibration reviewers (\S5) had not reported the two faulty sentences of S1 although these were in the unmodified copies. All corrected (\p{reviews/paper/RESPONSE.md}); the corrected sentences were not reviewed again.\\
 \bottomrule
 \end{longtable}
 
