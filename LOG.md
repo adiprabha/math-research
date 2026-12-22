@@ -86,3 +86,8 @@
     #3's three-sun expansion confirmed.
   - 02:18:45 UTC director's re-run of Astra #1's verify13 finished: all 24,638,648 connected CN-free graphs n ≤ 13
     pass (same code as Astra's; reproduction).
+  - 02:21 UTC owner approved adding cache.mathlib.org to the environment's allowed hosts; director started the Lean
+    build of Vailaya's repository (scratchpad/vailaya_build/drive.sh; prebuilt Mathlib only).
+  - 02:22 UTC referee_alpha3 (blind, own code) returned: no break in L10, L11, L12 or the theorem; four corrections
+    to the write-up (memo §4 "explicit formula" false as a plain count — block-topped pairs count 3). L12 → verified.
+    Owner: Astra usage fell from 59% to 44% for six prompts — conserve; no further Astra prompts planned.

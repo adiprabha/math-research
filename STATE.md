@@ -23,17 +23,19 @@ and none with α ≥ 3 on 14 vertices (Astra's run, not reproduced).
 
 ## Before any claim (none made so far)
  1. Priority re-check #2 (agent running, scratchpad/literature2/) — rule 5.
- 2. referee_alpha3 report on the Hall-injection proof (L12; same construction as L301/L302/L305/L306/L307) — running.
- 3. Statement-level blind review of L13 (assembly) — NOT launched yet; launch when an agent slot frees.
- 4. Decide trust in Vailaya: build the Lean development (needs cache.mathlib.org allowed — ask owner) and/or a second
-    independent audit (Astra prompt offered to the owner; unanswered).
+ 2. DONE 02:22: referee_alpha3 found no break in the Hall-injection proof ⇒ L12 verified (Theorem A now has two
+    independently reviewed proofs).
+ 3. Statement-level blind review of L13 (assembly) — launched 02:24 (scratchpad/referee_l13/REVIEW.md).
+ 4. Vailaya's Lean proof: owner allowed cache.mathlib.org at 02:21; build running in background
+    (scratchpad/vailaya_build/drive.log; driver drive.sh). Owner wants Astra usage conserved: no new Astra prompts.
  5. Statement-only referee packet, numbered proof, novelty comparison, dependency table, reproduction instructions.
  6. Counterexample engineer's report (scratchpad/cex/REPORT.md) — running.
  Not needed for A or B but still `claimed`: L1–L4, L9, L15, L16, L6(c).
 
 ## Lemma status
-verified: L5 (averaging), L7 (structure α ≥ 4), L8 rev.2 (reduction; (b) conditional), L10, L11, L14 (Theorem A).
-claimed (ours): L1, L2, L3, L4, L6, L9, L12, L13, L15, L16.
+verified: L5 (averaging), L7 (structure α ≥ 4), L8 rev.2 (reduction; (b) conditional), L10, L11 (each reviewed twice),
+  L12 (Theorem A, Hall-injection proof; reviews/L12.md), L14 (Theorem A, weighted-insertion proof).
+claimed (ours): L1, L2, L3, L4, L6, L9, L13, L15, L16.
 claimed (Astra, five independent full drafts — all same α ≤ 3 construction, four different α ≥ 4 routes):
   L300/L301 (#2 structural), L302/L303/L304 (#1 full; L304 = exhaustive n ≤ 13, reproduced by director 02:18),
   L305 (#4 bijective; scripts re-run, identical output), L306 (#3 symmetric functions; script not delivered),

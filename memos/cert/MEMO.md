@@ -135,3 +135,13 @@ First unproved step for the full conjecture: alpha(G) >= 4 (parts of lambda up t
 ## Commands (run in this directory)
 python3 gen.py 8; python3 gamma.py; python3 verify.py; python3 inject.py; python3 gtypes.py; python3 inj9.py; python3 tight.py; python3 plus.py; python3 cores.py; python3 n9.py
 Python 3.13, networkx 3.7, nauty-labelg. Seeds fixed in verify.py (1), inject.py (5), inj9.py (9, time-limited so coverage varies).
+
+
+---
+## Errata from the blind review (added by the director, 2026-12-22; see reviews/L12.md)
+1. §4 "Explicit formula: c_(b+c,b) = #(pairs in L_c × R_b not in the image)" is false as a plain count: pairs whose ρ
+   has a block on top count 3 (weighted number).
+2. The heap identity for mixed piece sizes should be derived in Z[z][[t]] and then mapped to R; fix a vertex order for
+   the block label j.
+3. "Only α ≤ 3 used" is true of the maps; the reading of the target via L_c R_b needs Prop R (CN-free).
+4. L4(b) uses that the CN-free class is closed under true-twin blow-up.
