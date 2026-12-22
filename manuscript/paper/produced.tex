@@ -1,0 +1,204 @@
+\section{How this work was produced}\label{H:sec:produced}
+
+The proofs, their reviews, the computations and the formalization in this work were produced by large language model
+systems. This section describes the process, separates the kinds of checking that were done, and lists what has not been
+checked. Dates and figures come from the project's log and reports. All times are UTC.
+
+\subsection*{Timeline}
+The project files were created on 21 December 2026 (local time of the owner), and the work started on 22 December 2026 at
+01:16. Apart from the starting archive and
+five outside drafts, dated 21~December, everything described here was done on that one day.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{Round 1} (01:16 to about 02:40). First proofs of Theorems~\ref{F:thm:A} and~\ref{F:thm:B}, first reviews, and
+two literature searches.
+\item \emph{Hardening phase} (from 04:48). The proof text was assembled at 04:58 (version~1) and went through seven checks,
+completed by 06:30; version~2 dates from 05:33. Theorem~\ref{F:thm:A} was formalized in Lean by 05:41. Theorem~\ref{F:thm:B}
+and the full statement followed between 06:12 and 06:36 and were audited by 07:10. The exhaustive computations for Part~B
+were extended until 08:05.
+\item \emph{Outside documents} (from 16:15). A referee report on version~2 with a test archive, a priority search and an
+audit of the Lean statement were filed and checked. Version~3 of the proof text, which corrects the defects reported by
+the referee, was completed at about 17:00.
+\end{itemize}
+The interval from the start of the work to version~3 is about sixteen hours. This is short for a proof of this
+length, and the reader should take it into account.
+
+\subsection*{Division of labour}
+A human owner chose the problem, set the rules and the phases of the work, and supplied documents from outside the
+repository. One of these was a starting archive of unverified notes. It already contained the averaging identity for
+homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}) and the reduction to two-part coefficients when the independence
+number is at most three. The project records do not say who or what wrote that archive.
+
+Three AI systems are named in the records.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Anthropic's Claude models, running as coding agents, did the work in the repository: the proofs given in this
+paper, the text, the programs, the internal reviews and our part of the Lean development. One agent acted as director and
+started the others.
+\item ``ChatGPT Astra Pro'', operated by the owner, supplied five drafts, each proposing a full proof conditional on the
+theorem on proper circular arc graphs, and one report on our proof of Theorem~\ref{F:thm:A}. The drafts are kept as
+separate, unverified claims, and no proof in this paper depends on them. Their overall architecture is similar to ours.
+The project records do not contain the prompts that produced the five drafts, so we cannot say how independent the drafts
+are of the starting archive.
+\item ``Codex'' was assigned a role in the collaboration rules, but the records contain no result from it.
+\end{itemize}
+
+The following rules were meant to limit self-confirmation.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item A statement counts as ``verified'' only after a separate agent, which has not seen the proof being written, has tried
+to break it and failed. A refutation needs an explicit counterexample or a named gap in a named step.
+\item Agreement between agents is not verification, and confidence votes are not used.
+\item Reviewers start with a fresh context and are not shown earlier verdicts. In round~1 they wrote down what a proof would
+have to establish before opening it.
+\item The log is append-only and records failed approaches.
+\end{itemize}
+
+The reviewing procedure was calibrated once. Eight copies of the manuscript, each with one planted error, and two unmodified
+copies were given to ten fresh reviewers in two rounds. All eight errors were found, and nothing was reported against the
+unmodified copies. This is weak evidence. The planted errors were local slips, each review took between 1.5 and 4 minutes,
+and in the first round the instructions contained a checklist naming the kinds of slip that had been planted.
+
+\textbf{Authors and reviewers were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
+are not independent in the sense in which a human referee is independent.
+
+\subsection*{What was checked, and how}
+\emph{Machine-checked.} The statement that every finite graph with no induced claw and no induced net is $e$-positive is
+accepted by the Lean kernel and by a second kernel, nanoda (31{,}931 declarations, no errors). The proof has no
+\texttt{sorry} and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It includes the
+theorem on proper circular arc graphs through Vailaya's own formalization, which is not our work. The Lean proofs depart from
+the written proofs in several places, so they certify the theorems and not each sentence of Parts~A and~B.
+
+\emph{Exhaustively computed.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
+support the general statements but do not prove them.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Theorem~\ref{F:thm:A}: all graphs in its scope with at most 10 vertices; the weighted insertion, all with at most~9.
+\item The structural statements of Part~B: all connected claw-free, net-free graphs with independence number at least~4 and
+at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). At 15 vertices the coverage is reduced: one starting point of
+the cyclic numbering was used, and one implication of Theorem~\ref{B:thm:structure} was not tested. The lists for 14 and
+15 vertices rest on a short lemma that was not reviewed separately.
+\item The averaging identity: all graphs with at most 7 vertices, and part of the case of 8 vertices.
+\item The conjecture itself: no negative coefficient for any connected claw-free, net-free graph with independence
+number at least~3 and at most 14 vertices.
+\end{itemize}
+
+\emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
+the manuscript. Almost all of these reviews were made on version~1. A longer review (about 55 minutes) covered the weighted
+insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
+steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
+Computations on samples belong to this group, not to the previous one.
+
+A further review in a fresh context (about 15 minutes) covered the passages of version~3 that had been repaired or
+changed, without being told which they were, and reported no error.
+
+\emph{Unchecked.} The records contain no blind review of the complete text of version~2 or version~3. The changes from
+version~1 to version~2 were compared mechanically and concern hypothesis tags, tables, citations and wording. The
+remaining gaps are listed at the end of this section.
+
+\subsection*{Errors found along the way}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{A gap in the reduction (round 1).} The first version used one smaller graph for all multiplicities. A reviewer
+found an explicit counterexample to that step. The corrected version uses one of two smaller graphs, depending on which
+side of the pair is smaller.
+\item \emph{A gap in the blow-up argument.} An internal note argued that blow-ups of proper circular arc graphs are again
+of this kind by copying an arc and shifting it. This fails for arcs of length zero and for arcs that meet in one point.
+Lemma~\ref{B:lem:pca-blow} contains the repaired proof.
+\item \emph{False intermediate statements.} Two claims in the internal write-up of Theorem~\ref{F:thm:A} were false as
+written: a counting formula, and a remark following a lemma on heaps. Neither was needed in that form, and both were corrected.
+\item \emph{Abandoned approaches.} These include the claim that every connected graph in the class with independence number
+at least~4 is a proper circular arc graph (false, with an 8-vertex example), a rooted cut inequality, a monotonicity
+statement for two-part coefficients, and an insertion with unit weights.
+\item \emph{Version 1 to version 2.} The text claimed that every use of a hypothesis was marked, which was false. An
+author's initial and a conjecture number were wrong. Three sentences in Part~B were imprecise.
+\item \emph{Version 2 to version 3.} The outside referee report identified two faulty sentences. In
+Lemma~\ref{B:lem:reduction}, Step~5, the image of a walk was called a walk although it can repeat a vertex; repeated terms
+are now deleted. In Lemma~\ref{A:lem:in}, Step~1, an unused remark was inaccurate. An internal reviewer had already reported
+the second sentence, and it had been left in place. The internal reviews had not reported the first.
+\item \emph{Process slips.} Several log entries carried estimated times, up to about 12 minutes ahead of the clock, and were
+corrected by later entries. Up to 14 agents ran at once, more than planned. Each of the four agents that proved the
+components of Theorem~\ref{F:thm:B} in Lean finished within about five minutes. The evidence for those proofs is their
+acceptance by the kernels, not the agents' reports.
+\end{itemize}
+
+\subsection*{What has not been checked by a human}
+As far as the project records show, no human has read the written proofs line by line, and none has read the Lean
+development. The three outside documents were supplied by the owner, and the records do not say who or what produced them.
+They are therefore not counted here as human checks. The referee report found no fatal gap and requested corrections. Its
+12 test programs were re-run and gave identical output.
+
+The following points are also open.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{The external theorem.} Vailaya's preprint \cite{Vailaya26} has not been refereed by this project and, as far as
+we know, has not yet been published in a journal.
+\item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
+publisher sites could not be reached from the project's environment. The originals of the following works were not seen
+and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{Macdonald95},
+\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An earlier resolution of the conjecture may have been missed.
+\end{itemize}
+
+A reader who wants to test the result should begin with the following items.
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \emph{The definitions behind the Lean statement.} No kernel can check that the formal statement is the conjecture.
+The definitions to read are those of the claw, the net, induced containment, the chromatic symmetric function as a sum
+over proper colourings, and $e$-positivity. They are in \path{lean/TheoremA/TheoremA/Statement.lean}; a textbook form
+is derived in \path{experiments/lean-full/audit/FinalStatement.lean}.
+\item \emph{The external theorem}, on which the written proof of the main theorem depends.
+\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular steps with three peelable pairs. These
+first occur on a path at 13 vertices, beyond the range of the exhaustive computation for Part~A. The project's records
+describe this as the part of Theorem~\ref{F:thm:A} least covered by computation.
+\item \emph{Step~2 of Lemma~\ref{B:lem:compare}}, which the outside referee report names as the step it trusts least,
+although it found no error there.
+\end{enumerate}
+
+\subsection*{Reproducibility}
+\begin{sloppypar}
+The repository contains the log (\texttt{LOG.md}), the statements and their reviews (\texttt{lemmas/}, \texttt{reviews/}),
+the programs and their outputs (\texttt{experiments/}), the Lean sources (\texttt{lean/TheoremA/}, \texttt{lean/FHM/},
+\texttt{lean/FHM/final/}) and a verification report with the commands to repeat each check
+(\path{manuscript/verification-report.pdf}). The repository is private at the time of writing.
+% OWNER: confirm availability statement
+The materials are available from the author.
+\end{sloppypar}
+
+% SOURCES: (paths relative to the repository root; VR = manuscript/verification-report.tex and the vr-*.tex it inputs)
+% Timeline:
+%  - scaffold 21 Dec 2026: LOG.md l.3; git log 8cd52df (20:04 -0500), 101ca4d (20:07 -0500). Start 01:16: LOG.md l.4.
+%  - drafts and archive dated 21 Dec: lemmas/L300.md l.5, L305.md; kit/README.md title; draft dates per memos/writeup/PACKET.md Part 4 (21-22 Dec).
+%  - round 1 end: LOG.md l.116 (02:39), git 31431c6 (02:40). Literature searches: LOG.md l.8, l.111.
+%  - phase 2 start 04:48, version 1 at 04:58: LOG.md l.122-128. Version 2 at 05:33: LOG.md l.172, git 04e547a.
+%  - seven checks completed by 06:30: LOG.md l.185 (06:12, check 5 audit), l.189 (06:30, addition to check 7).
+%  - Lean Theorem A compiled 05:41: LOG.md l.174. Theorem B: instruction 06:12 (l.175), builds 06:30-06:36 (l.194-206),
+%    audit 06:37-07:10 (l.208). Part B extension until 08:05: LOG.md l.222.
+%  - outside documents 16:15-16:36: git 73f0090, 1e8e397, 8373034. Version 3 at 16:46: git 32bb105.
+% Division of labour:
+%  - rules: CLAUDE.md; "Agreement is not verification": CLAUDE.md rule 2; no confidence votes: kit/Claude-FHM-Prompt.md sec. 3 (end).
+%  - starting archive: LOG.md l.4; kit/README.md; averaging identity: lemmas/L5.md l.5 (kit sec. 5C);
+%    two-part reduction: kit/Claude-FHM-Prompt.md sec. 5A, lemmas/L1.md, lemmas/L2.md author lines.
+%  - Claude agents: author/reviewer lines of lemmas/L5-L16 and reviews/; LOG.md l.7, l.124; AGENTS.md on claude/collab-setup.
+%  - Astra: lemmas/L300-L308 author lines; LOG.md l.29, l.58-86, l.106; STATE.md "Lemma status" (nothing of ours depends on them);
+%    same architecture: LOG.md l.58-75, memos/writeup/PACKET.md Part 4 (last items).
+%  - Codex: AGENTS.md and exchange/TO_CLAUDE.md on branch claude/collab-setup ("no entries yet"); STATE.md "Collaboration".
+%  - round-1 reviewers' requirements first: reviews/L12.md l.3, L13.md l.3, L14.md l.3, L5-L8.md l.3.
+%  - calibration: VR sec. 5; LOG.md l.137-146. Same model family: VR sec. 0, sec. 10.
+% What was checked:
+%  - machine-checked: VR sec. 2, sec. 7a (vr-leanfull-audit.tex); reviews/lean-fhm-audit.md; LOG.md l.208-216.
+%  - departures of the Lean proofs from the text: VR sec. 7 (vr-check5-section.tex), sec. 7a (vr-leanfull.tex).
+%  - Part A n<=10 and n<=9: vr-check2-exh.tex; LOG.md l.171. Part B n<=15 and limits: VR sec. 2; LOG.md l.222.
+%  - averaging identity n<=7, part of n=8: VR sec. 2. Conjecture n<=14, alpha>=3: LOG.md l.102-105; memos/cex/README.md.
+%  - reviews on version 1; mechanical comparison: VR sec. 0. 55-minute review: VR sec. 8, LOG.md l.189.
+%    12-minute review: LOG.md l.223, reviews/check7-lemma12.5-step2.md. Reading of Vailaya's proof: LOG.md l.79-81,
+%    literature/vailaya-audit/AUDIT.md. Version 2 not re-reviewed: VR sec. 2 "Unchecked"; version 3: no review file in reviews/.
+% Errors:
+%  - reduction gap: LOG.md l.30-33, lemmas/L8.md. Blow-up gap: LOG.md l.129-131, VR sec. 9 item 1.
+%  - false statements in the write-up: LOG.md l.91-92 (counting formula), l.106-108 (Consequence after Lemma 3).
+%  - abandoned approaches: LOG.md l.18, l.36-37, l.118-120; STATE.md "Falsified along the way".
+%  - version 1 to 2: VR sec. 9; LOG.md l.151-172; CHANGES-partA-v2.md, CHANGES-partB-v2.md. Version 2 to 3: CHANGES-v3.md;
+%    second sentence reported earlier: VR sec. 9 item 6, reviews/check7-partA-insertion.md remark 1;
+%    first sentence missed: no review file reports it; outside report p. 1.
+%  - process slips: LOG.md l.54-57, l.164, l.136, l.192-193.
+% Not checked by a human:
+%  - VR sec. 0, sec. 2 "Unchecked", sec. 10; STATE.md; manuscript/paper/BRIEF.md (status of outside documents).
+%  - outside report: reviews/outside/FHM-referee-report.pdf p. 1 (verdict, least trusted step); 12 programs: LOG.md l.223.
+%  - Vailaya, no journal reference: literature/R3-verified-citations.md A1; not known to be refereed: vailaya-audit/AUDIT.md.
+%  - unreachable sources: literature/R3-outside-search-check.md sec. 6 and table; R3-verified-citations.md "Not verifiable here";
+%    literature/R2-priority-check.md "Not checked".
+%  - reading order: VR sec. 10; LOG.md l.173 ("least covered by computation"), l.189 (13 vertices);
+%    reviews/check7-partA-insertion.md remark 3.
+% Reproducibility: directory listing; VR ("Reproduce" paragraphs).

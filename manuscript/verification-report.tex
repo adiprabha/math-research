@@ -26,9 +26,13 @@ repository branch \p{claude/round-1}; all paths below are relative to the reposi
 \section*{0. How to read this report}
 
 The manuscript claims: \emph{if} every proper circular arc graph is $e$-positive (external theorem \textsf{[EXT~V]},
-A.~Vailaya, arXiv:2609.33124v3, Theorem~21), \emph{then} every graph with no induced claw and no induced net is
+A.~Vailaya, arXiv:2609.33124v3, Lemma~6 with Theorem~21), \emph{then} every graph with no induced claw and no induced net is
 $e$-positive. Theorem~A (independence number $\le 3$) is unconditional; Theorem~B (connected, independence number
 $\ge 4$) uses \textsf{[EXT~V]}.
+
+\textbf{Added 22 December 2026, 17:00 UTC.} Three outside review documents were supplied and checked, the
+manuscript was corrected to version~3, and a continuous-integration build was added: see \S11, which also lists
+corrections to statements of \S\S0--10 (\S11, ``Errata'').
 
 \textbf{Added 22 December 2026, 06:40 UTC.} After the seven checks, Theorem~B and the assembly were formalized in Lean
 as well, and the full statement was derived in Lean from the formal proof of \textsf{[EXT~V]} (\S7a). The seven rows
@@ -151,8 +155,9 @@ manuscript relies on the formal statement, which is machine-checked.
 \item Macdonald's item number (2.4) for the fundamental theorem of symmetric functions (book not reachable; the statement was
 confirmed from another source and re-proved by the checker); the numbering of the conjecture in the journal version of
 Foley--Ho\`ang--Merkel.
-\item Graphs with 13 or more vertices are covered by the proofs only, not by exhaustive computation of the intermediate
-statements.
+\item Graphs with 16 or more vertices are covered by the proofs only, not by exhaustive computation of the intermediate
+statements (corrected 22 December, 17:00 UTC: this item said ``13 or more'' and had not been updated after the
+extension to 13, 14 and 15 vertices reported above; for Part~A the exhaustive range is still $n\le9$ or $10$).
 \item Priority: the literature search of the earlier phase could not reach MathOverflow, Google Scholar or citation
 indexes (\p{literature/R2-priority-check.md}).
 \end{itemize}
@@ -351,5 +356,7 @@ state; $e_i$, $c$, $H$ are overloaded). Renaming would have changed text that th
 
 \section*{10. Weakest remaining links}
 \input{vr-weakest}
+
+\input{vr-stage1}
 
 \end{document}

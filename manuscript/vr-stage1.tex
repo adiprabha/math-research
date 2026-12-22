@@ -1,0 +1,132 @@
+\providecommand{\CIresult}{\textbf{in progress when this report was built} (steps passed so far: pins, toolchain, dependencies at the pinned commits). No result is claimed.}
+\section*{11. Outside review documents and the checks made on them (22 December 2026, from 16:14 UTC)}
+
+After \S\S0--10 were written, the owner supplied three outside documents. Each was treated as unverified until
+checked. The project records do not say by whom or how they were produced. They are filed unchanged:
+\p{reviews/outside/FHM-referee-report.pdf} with \p{reviews/outside/FHM-referee-tests.zip} (a referee report on
+version~2 of the manuscript and its test programs), \p{reviews/outside/FHM-Lean-Statement-Audit.md} (an audit of the
+Lean statement), \p{literature/outside-priority-search-2026-12-22.md} (a priority search). The manuscript is now
+\textbf{version~3} (\p{manuscript/CHANGES-v3.md}); page and statement numbers in \S\S0--10 refer to version~2, whose
+statement numbers are unchanged in version~3.
+
+\textbf{Outcome in one sentence.} No error in a statement and no error in the formalization was found; two sentences
+of proofs were wrong on a literal reading and were repaired; credits to earlier work were missing and were added.
+
+\begin{longtable}{@{}L{0.5cm}L{3.6cm}L{2.3cm}L{8.7cm}@{}}
+\toprule
+ & Check & Kind of evidence & Result\\
+\midrule
+\endhead
+S1 & Referee report: each reported defect against the source (\p{reviews/outside/referee-report-check.md}) &
+AI-reviewed (director, by reading) &
+All ten reported items are real defects of wording or presentation. Two are in proofs: Lemma~13.2 Step~5 (the image
+of a walk under the collapsing map is not a walk; the statement is true; repair: delete repeated terms) and
+Lemma~6.15 Step~1 (the remark ``it need not be good'' is inaccurate and unused). Eight are cosmetic. All ten are
+changed in version~3. The Lean proofs use neither sentence (\p{lean/FHM/FHM/B/ReductionClass.lean},
+\texttt{redSet\_connected}: reflexive reachability; \p{lean/TheoremA/TheoremA/Insertion.lean}: no removal process).\\
+S2 & Referee's test archive re-run unmodified (\p{experiments/outside-referee/}) & exhaustively computed (their code,
+our machine) & 12 of 12 programs pass their assertions; 12 of 12 outputs byte-identical to the recorded outputs
+(9~min~37~s; Python 3.13.18, the archive was recorded with 3.12). The programs were read before running; they are
+pure computation. What each program covers is described in the archive; we did not review their coverage claims.\\
+S3 & Fresh blind review of Lemma~12.5 Step~2, named by the referee as the least trusted step
+(\p{reviews/check7-lemma12.5-step2.md}) & AI-reviewed, with exhaustive computation by the reviewer's own code &
+No error. All connected graphs with $n\le 11$ satisfying the hypotheses (237, 1{,}158 and 5{,}882 graphs for
+$n\le9$, $n=10$, $n=11$; 607, 4{,}508, 31{,}268 pairs $(G,S)$): 0 failures; negative controls fail as they should.
+Three terse sentences were noted; clarifications are in version~3.\\
+S4 & Fresh blind review of the repaired and changed passages of version~3 (\p{reviews/check8-v3-repairs.md}) &
+AI-reviewed, with exhaustive computation by the reviewer's own code & No error in the nine passages (the two repaired
+steps, Lemma~5.8, Lemma~6.14 Step~3, the case distinction in \S7, Lemma~12.5 Step~2, the examples of \S14, Lemma~2.7,
+the list of external inputs). Reduction lemma, connectedness: all connected graphs with $4\le n\le 8$, every crossing
+of a homogeneous pair of cliques (835 graphs, 23{,}460 crossings), for $G'$ and $G''$: 0 failures. Lemma~6.15: all
+348 claw-free, net-free graphs with $\alpha\le3$ and $n\le7$, every start, path and target; for $n=8,9$ (939 and
+4{,}259 graphs) the cases with at least two triples and bases made of pairs only: incoming weight $\le1$ always;
+goodness was preserved along the removal process; the regime with three peelable pairs did not occur at these sizes.
+Four sentences were true but not fully justified (N1--N4); they were then completed in the text (item~15 of
+\p{manuscript/CHANGES-v3.md}); those four small additions and the new subsection ``Earlier work'' were not
+re-reviewed.\\
+S5 & Statement audit: each finding (\p{reviews/outside/statement-audit-check.md},
+\p{experiments/outside-statement-audit/}) & machine-checked (Lean, first kernel only) and exhaustively computed &
+Every finding confirmed. \texttt{IsExpansion} (\p{experiments/lean-full/audit/Bridge5.lean}, l.~18), \texttt{P7},
+\texttt{C8} (\p{experiments/lean-full/audit/DefTests.lean}, l.~75--76) located; they mean what the audit assumed
+(partitions of $n$; products of elementary symmetric power series; $X_G$ in infinitely many variables; the path and the
+cycle, proved by \texttt{decide}). The audit's expansions of the claw, the net, $P_3$, $P_7$, $C_8$ were recomputed
+by enumerating all colourings: all agree. Two remarks of the audit corrected (pins and source of \texttt{FHM.fhm}
+exist in the repository).\\
+S6 & Priority search: key claims against sources (\p{literature/R3-outside-search-check.md}) & AI-reviewed (sources
+read; own scripts) & No checked claim that affects priority is wrong; six imprecisions listed. Brandst\"adt--Dragan
+2003 (published text) and Nobili--Sassano (arXiv v2) were read. \textbf{Omission found:} the closest earlier structure
+theory (Chudnovsky--Seymour as quoted by King--Reed; Hermelin et al.; Oriolo--Pietropaoli--Stauffer) is not among the
+search's findings. See below.\\
+S7 & Citations of the manuscript and of the novelty comparison (\p{literature/R3-verified-citations.md}) &
+AI-reviewed (sources read) & 19 works verified at the source; 6 originals not seen (Macdonald, Stanley 1995 and 1998,
+Viennot, Greene--Zaslavsky, Chudnovsky--Seymour~III). Corrections: Vailaya's theorem is Lemma~6 with Theorem~21;
+journal numbering of the conjectures is 21 and 22 (p.~17); the averaging identity is known in substance; several
+entries of \p{memos/writeup/PACKET.md} Part~4 are inaccurate (authors of arXiv:1912.09717; scope of
+Hamel--Ho\`ang--Tuero; item numbers in Stanley 1998).\\
+S8 & Continuous-integration build from a fresh checkout (\p{.github/workflows/lean.yml}) & machine-checked (second
+machine) & Run \url{https://github.com/adiprabha/math-research/actions/runs/51113947974}, started 16:47 UTC: \CIresult\\
+\bottomrule
+\end{longtable}
+
+\textbf{How Theorem~B and the structure theorem relate to the two papers named by the owner} (details and quotations
+in \p{literature/R3-outside-search-check.md}).
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Brandst\"adt--Dragan 2003, Theorem~2.8}: ``Every CN-free graph $G$ has an induced doubly dominating cycle
+or a dominating pair'' (graphs connected; the cycle may be a triangle). It holds for every connected graph of the
+class, whether or not it is a proper circular arc graph, so it implies none of the equivalences of the structure
+theorem and gives no reduction to proper circular arc graphs. Overlap: their Lemma~2.2 and the proof of Theorem~2.8
+contain the fact that a 4-cycle of the second type of our $C_4$ lemma dominates. Nothing in the paper concerns
+symmetric functions; Theorem~B does not follow from it and does not use it.
+\item \emph{Nobili--Sassano, arXiv:1501.05851v2, Theorem~4.3}: for $\alpha\ge4$ the graph has a clique $X$ such that
+$G-X$ is the union of at most two clique-strips whose consecutive cliques are ``square-semi-homogeneous''. This is a
+one-way decomposition of every graph of the class; it states neither the equivalence nor the alternative ``proper
+circular arc or crossing homogeneous pair''. Homogeneous implies semi-homogeneous but not conversely. Overlap: their
+Claims (iii.1)--(iii.2) are close to the second type of our $C_4$ lemma ($\alpha=4$, dominating square). Nothing
+concerns symmetric functions; Theorem~B does not follow from it and does not use it.
+\item \emph{Closest earlier result (not in the outside search's findings)}: a theorem of Chudnovsky and Seymour, seen
+only as quoted by King--Reed (arXiv:1102.0805v1, Theorem~4): a connected quasi-line graph with no nonlinear
+homogeneous pair of cliques is a circular interval graph or a composition of linear interval strips. ``Nonlinear''
+is our ``crossing''; circular interval graphs are the proper circular arc graphs; connected graphs of our class with
+$\alpha\ge4$ are quasi-line (Nobili--Sassano, Lemma~4.2). So the implication (b)$\Rightarrow$(a) of the structure
+theorem is a sharpening of that theorem inside our class, proved here independently; it must not be presented as a
+new kind of dichotomy. The equivalence of (a), (b), (c) was not found in the literature that could be consulted. The
+originals of Chudnovsky--Seymour were not seen.
+\end{itemize}
+
+\textbf{Consequences for claims of novelty.} The statements in \p{memos/writeup/PACKET.md} Part~4 that the averaging
+identity is ``an application/extension'' and that Crew et al.\ ``raise the idea without proof'' are superseded:
+the identity is known in substance (Guay-Paquet; Crew--Haithcock--Reynes--Spirkl, Section~5.3), and Crew et al.\
+prove the $C_4$-to-homogeneous-pair step for $(3+1)$-free posets (Lemma~28) and suggest the extension. Version~3 of
+the manuscript has a subsection ``Earlier work'' saying so. None of this affects the correctness of any proof.
+
+\textbf{Still unchecked after this section.} Everything listed as unchecked in \S2 and \S10 that is not named above;
+in addition: the coverage claims of the referee's test programs; the six originals not seen; journal data of works
+cited by arXiv number; whether the ``composition of linear interval strips'' case of the Chudnovsky--Seymour theorem
+can be excluded in our class by a short argument (which would make (b)$\Rightarrow$(a) a corollary of earlier work).
+No human has checked any of the above.
+
+\textbf{Errata to \S\S0--10} (found on 22 December by the agents that drafted the paper sections from this report
+and from the logs; none changes a result).
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \S0 says that all reviews and computations were made on version~1 of the manuscript. The 55-minute review of the
+weighted-insertion section (\S8) was made on version~2, and the reviews S3, S4 above on versions~2 and~3.
+\item \S2 said that graphs with 13 or more vertices are covered by the proofs only; corrected above.
+\item \S10 item~1 says in its heading that the full formal proof ``has been built once'', and in its text that it was
+built three times. The text is right; the build S8 is a further one, on a second machine.
+\item Where \S2 and \S4 speak of ``all graphs of the class'' for the Part~B checks, the lists are the \emph{connected}
+claw-free, net-free graphs with $\alpha\ge4$ (in the earlier two-implementation run: connected, $\alpha\ge3$).
+\item \S7a and \p{reviews/lean-fhm-audit.md} say that the negative control ``\p{HasInduced} without injectivity'' shows that
+the proof breaks. The log (\p{experiments/lean-full/audit/neg3.log}) shows only syntax errors caused by the changed
+shape of the definition; it does not show that injectivity is needed. That control is void.
+\item \S7a and the audit say that \p{leanchecker} as well as nanoda rejects the planted wrong proof of \p{False}, and that
+\p{#print axioms} shows nothing for it. Only the rejection by nanoda is logged
+(\p{experiments/lean-full/audit/nanoda-bad.log}); the other two statements rest on the audit report alone.
+\item \S2 gives 18 modules and 5{,}032 lines for \p{lean/TheoremA}. The count includes a 19th file, \p{Audit.lean}; the
+18 modules have 5{,}010 lines.
+\item \S6 says that truncation from infinitely many variables is not formalized. It has been since the audit of the
+full statement (\p{experiments/lean-full/audit/Bridge5.lean}, theorem \p{expansion_iff}).
+\item \S8 calls the five proof drafts received from the system ``Astra'' independent. The prompts given to that system
+are not all on file, so their independence cannot be judged from the records.
+\item \S8, check~6: the journal numbering of the conjectures is now known (21 and 22); Macdonald's item number is still
+unconfirmed by us.
+\end{itemize}

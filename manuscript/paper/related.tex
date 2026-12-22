@@ -1,0 +1,239 @@
+\section{Background and related work}\label{R:sec:related}
+
+This section compares the results of the paper with earlier work. We cite statements in the versions that were
+consulted, which for many papers is the arXiv version. Where an original was not accessible to us, we say so and name
+the source through which the statement was read.
+
+\subsection{Chromatic symmetric functions and \texorpdfstring{$e$}{e}-positivity}
+
+Stanley introduced the chromatic symmetric function in 1995 \cite{Stanley95}. The question which graphs are $e$-positive
+is mostly studied in connection with a conjecture of Stanley and Stembridge \cite{StanleyStembridge93,Stanley95}: the
+incomparability graph of a $(3+1)$-free poset is $e$-positive. Guay-Paquet reduced this conjecture to a smaller
+class \cite[Theorem~5.1]{GP13}: ``If every $(3+1)$- and $(2+2)$-free poset is $e$-positive, then every $(3+1)$-free
+poset is $e$-positive.'' Hikita proved the conjecture \cite[Corollary~1.8]{Hikita25}, using this reduction. Griffin, Mellit,
+Romero, Weigl and Wen \cite{GMRWW25} state in their abstract that they ``obtain another proof of the Stanley--Stembridge
+conjecture and rederive Hikita's formula''.
+
+For graphs that are not incomparability graphs the situation is less uniform. The claw is not $e$-positive; its expansion is
+$e_{(2,1,1)}-2e_{(2,2)}+5e_{(3,1)}+4e_{(4)}$ \cite[Example~2.4]{DFvW20}. Being claw-free is not sufficient: the net is claw-free
+and not $e$-positive. This example is attributed to Stanley's 1995 paper by Foley, Ho\`ang and Merkel \cite{FHM19} and by Bayer, Castellano
+and Celano \cite{BCC26}; we have not seen the original. Hamel, Ho\`ang and Tuero \cite[Lemma~3.1]{HHT17} show that being
+claw-free with independence number at most $3$ is not sufficient either. Their example is again the net, which they call the
+$3$-sun. So net-freeness cannot be dropped from Theorem~\ref{F:thm:A}.
+
+\subsection{The Foley--Ho\`ang--Merkel conjecture}
+
+Foley, Ho\`ang and Merkel \cite{FHM19} stated the conjecture considered here as Conjecture~22, and its version for strongly
+$e$-positive graphs as Conjecture~21. They write: ``All (claw, net)-free graphs up to and including $9$ vertices were verified by
+computer to be $e$-positive.'' A third conjecture of the same paper, Conjecture~23, says that adding a true twin of a vertex preserves
+$e$-positivity. It was disproved by Li, Li, Wang and Yang \cite{LLWY20}. This does not affect Conjectures~21 and~22.
+
+The following partial results were known.
+\begin{itemize}
+\item \emph{Independence number at most $2$.} These graphs are $e$-positive. Foley, Ho\`ang and Merkel list this as known
+\cite[Theorem~4, item~4]{FHM19} and attribute it to the second volume of Stanley's \emph{Enumerative Combinatorics}, which we have not
+% NEEDS-REF: Stanley, Enumerative Combinatorics vol. 2, p. 514 / Exercise 7.47(j) (as quoted in FHM19 and HHT17 Lemma 2.6); no key in the brief.
+seen; see also \cite[Lemma~2.6]{HHT17}. Crew and Zhang \cite{CZ22} obtain a simple proof as a corollary of a result on sums of coefficients. This
+is contained in Theorem~\ref{F:thm:A}.
+\item \emph{Forbidding a further graph.} Every (claw, co-claw)-free graph that is not isomorphic to the net is $e$-positive
+\cite[Corollary~17]{FHM19}; the proof is partly by computer. All (claw, paw)-free and all (claw, co-paw)-free graphs are
+$e$-positive \cite[Theorems~3.2 and~3.3]{HHT17}. The net contains an induced paw and an induced co-paw, so the last two classes consist of
+net-free graphs. They are subclasses of the class in the conjecture. Both contain graphs of arbitrarily large independence number, for example graphs without edges, so they are
+not special cases of Theorem~\ref{F:thm:A}.
+\item \emph{Two families of (claw, $2K_2$)-free graphs.} Li and Yang \cite{LiYang21} prove that generalized pyramid graphs and $2K_2$-free unit
+interval graphs are $e$-positive.
+\item \emph{Unit interval graphs with independence number $3$.} Cho and Hong \cite{ChoHong22} prove $e$-positivity for this class. Unit interval
+graphs are claw-free and net-free \cite{BD03}, so this is a special case of Theorem~\ref{F:thm:A}.
+\item \emph{Incomparability graphs of $(3+1)$-free posets,} by the theorem of Hikita \cite{Hikita25}, and \emph{proper circular
+arc graphs,} by the theorem of Vailaya \cite{Vailaya26} discussed in Section~\ref{R:sec:pca}.
+\end{itemize}
+
+Neither of the last two theorems contains Theorem~\ref{F:thm:A}. The cycle $C_7$ has independence number $3$, no
+induced claw and no induced net, and it is not an incomparability graph. (Cycles were already known to be $e$-positive \cite[Theorem~4, item~2]{FHM19}, and they are
+proper circular arc graphs.) The seven-vertex graph $H$ of Example~\ref{B:ex:alpha} has independence number $3$, no induced claw and no induced net, and it is not a proper
+circular arc graph. It is not an incomparability graph either, because it contains an induced $5$-cycle; the complement of a
+$5$-cycle is a $5$-cycle, and an odd cycle of length at least $5$ has no transitive orientation, since each of its vertices would have to be a source or a sink, alternately
+around the cycle. The graph $H$ is small enough to be covered by the computation of Foley, Ho\`ang and Merkel.
+It shows only that the two theorems together do not imply Theorem~\ref{F:thm:A}.
+
+The most recent statement on the status of the conjecture that we found is in the abstract of Bayer, Castellano and Celano, dated
+16~December 2026 \cite{BCC26}: ``It remains open whether graphs that are claw-free and net-free are $e$-positive (and hence
+Schur-positive), as conjectured by Foley--Ho\`ang--Merkel (2018).'' They prove that, for claw-free graphs, the coefficients of the Schur functions
+$s_\lambda$ with $\lambda=(\lambda_1,\lambda_2,1,\dots,1)$ are non-negative.
+
+A weaker property than $e$-positivity is Schur-positivity. It was conjectured to hold for all claw-free graphs, and this was refuted in 2026.
+Matherne and Morales \cite{MM26} gave two claw-free graphs on $12$ vertices that are not Schur-positive. Prajapati \cite{Prajapati26}
+reports that all connected claw-free graphs on at most $11$ vertices are Schur-positive and that exactly two on $12$ vertices are
+not. Wang, Zhang and Zhao \cite{WZZ26} construct two infinite families of counterexamples. These examples do not bear on the conjecture of
+Foley, Ho\`ang and Merkel, because all of them contain induced nets. For the two graphs on $12$ vertices this was checked by a
+computation made in the course of this work; the graphs in the infinite families contain one of these two graphs as an induced subgraph.
+
+\subsection{Proper circular arc graphs}\label{R:sec:pca}
+
+Vailaya \cite{Vailaya26} proves that every proper circular arc graph is $e$-positive. In the text of the preprint this is the combination of
+two statements. Lemma~6 says that every proper circular arc graph is the trace $\operatorname{tr}\mathbf G$ of a natural unit interval
+graph $G$ on $n+k$ vertices with marked first and last $k$ vertices, each of the two sets being a clique. Theorem~21 says that a proper circular arc graph presented in this
+way is $e$-positive. The introduction of the preprint adds that this establishes ``the $q=1$ case of the conjecture of Ellzey and of
+Alexandersson and Panova''. The preprint does not mention claws, nets, or the conjecture of Foley, Ho\`ang and Merkel.
+
+The preprint states that its change-of-basis theorem, $e$-positivity results and tableau formulas ``have been formalized in Lean~4'', and it links to a
+repository. In the formal statement the theorem on proper circular arc graphs has no hypothesis on a presentation as a trace, so it
+corresponds to Lemma~6 and Theorem~21 together. This is the statement that we use, with the definition of
+proper circular arc graphs given there (Definition~\ref{F:def:pca} and Remark~\ref{F:rem:formal}).
+
+The acknowledgements of the preprint contain the following statement on the use of AI systems: ``During the preparation of this manuscript, the author used Claude Opus 5.0, Opus~5.5,
+and GPT-6-Sol for exploratory discussion, computationally checking conjectures, and improving prose. All arguments presented above were
+independently verified by the author who assumes full responsibility for the mathematics in the paper.'' The corresponding
+statement for the present paper is in Section~\ref{H:sec:produced}.
+
+\subsection{The structure of claw-free, net-free graphs}
+
+Our Theorem~\ref{B:thm:structure} says that for a connected claw-free, net-free graph $G$ with $\alpha(G)\ge4$ the following are
+equivalent: (a) $G$ is a proper circular arc graph; (b) $G$ has no crossing homogeneous pair of cliques; (c) every induced $4$-cycle of $G$ is
+dominating. We did not find this three-way equivalence stated in the sources we consulted. It is, however, close to several known results.
+
+\paragraph{Brandst\"adt and Dragan.}
+All graphs in \cite{BD03} are connected, and a (claw, net)-free graph is called CN-free there. A set $S$ of vertices \emph{doubly dominates} $G$ if every vertex outside $S$ has at
+least two neighbours in $S$. A \emph{dominating pair} is a pair of vertices $u,v$ such that every induced path between $u$ and $v$
+dominates $G$. Theorem~2.8 of \cite{BD03} reads:
+\begin{quote}
+``Every CN-free graph $G$ has an induced doubly dominating cycle or a dominating pair.''
+\end{quote}
+Here a cycle may be a triangle, and in one case of the proof the cycle found is a triangle. Lemma~2.1 of \cite{BD03} says that every induced
+cycle of length at least $5$ doubly dominates $G$. The paper also notes that all proper circular arc graphs are CN-free.
+
+Condition (c) can be put in the same terms. In a claw-free graph a dominating induced $4$-cycle is doubly dominating: if a vertex $u$ had
+exactly one neighbour $c_i$ on the cycle, then $c_i$, $u$, $c_{i-1}$ and $c_{i+1}$ would induce a claw. Together with Lemma~2.1 of \cite{BD03}, condition (c)
+therefore says that \emph{every} induced cycle of length at least $4$ is doubly dominating. Theorem~2.8, in contrast, asserts the
+existence of one doubly dominating cycle or of a dominating pair. It holds for every connected graph of the class, whether or not the graph is a proper
+circular arc graph, and so it does not distinguish the two cases. For example, let $F$ be the graph with vertices $u',u,a_1,a_2,b_1,b_2,v,v'$ and edges
+$u'u$, $ua_1$, $ua_2$, $a_1a_2$, $a_1b_1$, $a_2b_2$, $b_1b_2$, $b_1v$, $b_2v$, $vv'$. It is connected, claw-free and net-free, and
+$\{u',v',a_1,b_2\}$ is a stable set. Its vertices $u',v'$ form a dominating pair, but the induced
+$4$-cycle $a_1a_2b_2b_1$ misses $u'$, so $F$ is not a proper circular arc graph, by (a)$\Rightarrow$(c). The path on seven vertices is a proper circular arc graph, and its end
+vertices form a dominating pair. The paper \cite{BD03} contains no reduction to proper circular arc graphs and does not mention homogeneous
+pairs. There is one overlap. In the case where the $4$-cycle is dominating, Lemma~\ref{B:lem:C4} finds a configuration (the graph $S_3^-$ of
+\cite{BD03}) which is doubly dominating by Lemma~2.2 of \cite{BD03}. Theorem~\ref{B:thm:B} has no counterpart there, since \cite{BD03} does not
+consider symmetric functions.
+
+\paragraph{Nobili and Sassano.}
+The paper \cite{NS15} treats the same class as Theorem~\ref{F:thm:B}: connected claw-free, net-free graphs with $\alpha(G)\ge4$. Lemma~4.2 of \cite{NS15}
+says that in such a graph the neighbourhood of every vertex is covered by two cliques, that is, the graph is \emph{quasi-line}. A
+\emph{clique-strip} is a connected graph with a partition of its vertex set into cliques $H_0,\dots,H_p$ such that $H_i$ is adjacent to $H_j$ only if $|i-j|=1$. A pair of cliques
+$(X,Y)$ is \emph{semi-homogeneous} if every other vertex is adjacent to all of $X$, or to all of $Y$, or to no vertex of
+$X\cup Y$. It is \emph{square-semi-homogeneous} if $X$ and $Y$ are disjoint and every induced $4$-cycle contained in $X\cup Y$ meets $X$ and $Y$ in a semi-homogeneous pair. The structural
+part of Theorem~4.3 of \cite{NS15} says that $G$ contains a clique $X$ such that $G-X$ is the union of at most two clique-strips, and that
+any two consecutive cliques in one of the clique-strips form a square-semi-homogeneous pair.
+
+This is a decomposition that holds for all graphs of the class. The paper does not mention proper circular arc graphs, states no converse, and
+does not state any of the equivalences of Theorem~\ref{B:thm:structure}. The notions of homogeneous and semi-homogeneous pair are related as follows. A homogeneous pair of cliques is
+semi-homogeneous, because a vertex that is adjacent to all or none of each clique satisfies one of the three alternatives. The converse fails: add to
+the graph $F$ above a vertex $a_3$ adjacent to $u,a_1,a_2,b_1$; then $(\{a_1,a_2\},\{b_1,b_2\})$ is semi-homogeneous, but $a_3$ is adjacent to $b_1$ and not to $b_2$.
+Lemma~\ref{B:lem:closure} enlarges a pair arising from a non-dominating $4$-cycle to a homogeneous one, and this step has no counterpart in \cite{NS15}. On the other hand, a
+part of our Lemma~\ref{B:lem:C4} is close to a claim in the proof of Theorem~4.3 of \cite{NS15}, where, in a certain
+situation, a dominating $4$-cycle is found and the stable set is shown to have exactly four elements. The paper contains no symmetric functions, and Theorem~\ref{B:thm:B} neither uses it nor
+follows from it.
+
+\paragraph{Quasi-line graphs and circular interval graphs.}
+The closest earlier results belong to the structure theory of claw-free graphs of Chudnovsky and Seymour \cite{CS08III}. We have not
+seen the original papers and rely on quotations. \emph{Circular interval graphs} are the same as proper circular arc graphs \cite[Section~2]{OPS11}. King and Reed
+\cite[Theorem~4]{KR11} attribute to Chudnovsky and Seymour the following theorem:
+\begin{quote}
+``Any connected quasi-line graph containing no nonlinear homogeneous pair of cliques is either a circular interval graph or a composition
+of linear interval strips.''
+\end{quote}
+A homogeneous pair of cliques $(A,B)$ is nonlinear if the subgraph induced on $A\cup B$ contains an induced $4$-cycle
+\cite[Section~3.1.3]{CKPS11}.
+Such a cycle has two vertices in each clique, so ``nonlinear'' means the same as ``crossing'' in Definition~\ref{B:def:hom}.
+
+Two further results are of the same kind. A \emph{proper W-join} is a homogeneous pair of cliques $(A,B)$ in which every vertex of $A$ has both a neighbour and a non-neighbour
+in $B$, and conversely. A graph has a crossing homogeneous pair of cliques if and only if it has a proper W-join. In one direction, a proper W-join contains
+an induced $4$-cycle \cite[Lemma~2.8]{OPS11}. In the other, delete repeatedly from $A$ and $B$ the vertices that are adjacent to all or none of the other clique; the pair stays homogeneous, and
+the four vertices of a crossing are never deleted. Oriolo, Pietropaoli and Stauffer \cite[Lemma~2.7]{OPS11} prove that a fuzzy circular interval graph without proper homogeneous pairs of cliques is a circular interval
+graph. Hermelin, Mnich, van Leeuwen and Woeginger \cite[Lemma~5.4]{HMLW19} prove: ``Let graph $G$ be a thickening of a circular interval trigraph. Then $G$ is a proper
+circular-arc graph or $G$ contains a proper W-join.'' Their Theorem~6.8 describes the connected claw-free graphs with $\alpha(G)>3$ that have neither twins nor proper W-joins: such a graph
+is a thickening of an XX-trigraph, or a proper circular arc graph, or admits a strip-structure with strips from an explicit list.
+
+\paragraph{What Theorem~\ref{B:thm:structure} adds.}
+By Lemma~4.2 of \cite{NS15} the graphs considered here are quasi-line. So the theorem quoted by King and Reed already gives that a graph of our class
+without a crossing homogeneous pair of cliques is a proper circular arc graph or a composition of linear interval strips. The implication (b)$\Rightarrow$(a) of Theorem~\ref{B:thm:structure}
+sharpens this within the class: the second outcome yields nothing beyond proper circular arc graphs. The proof given here is self-contained and does not use the structure theory of claw-free
+graphs. The theorem also adds the criterion (c) in terms of $4$-cycles. We do not claim a new kind of dichotomy, and we have not investigated
+whether the strip outcome can be excluded by a short argument from the known theorems.
+
+\subsection{Homogeneous pairs and the averaging identity}
+
+The identity of Theorem~\ref{B:thm:avg} is known in substance. Guay-Paquet \cite[Propositions~3.1 and~4.1]{GP13} proves it for incomparability graphs
+of $(3+1)$-free posets, where the weights are given by a random matching between the two sides. Crew, Haithcock, Reynes and Spirkl
+\cite{CHRS22} prove a general principle for lifting linear relations between chromatic symmetric functions to graphs with homogeneous sets (their Corollary~26). In their Section~5.3 they apply it to Guay-Paquet's
+relation. Their graph is there an incomparability graph, but the steps in question use only that the two sets form a homogeneous pair of cliques. What the present text
+adds is an explicit statement for arbitrary graphs and a direct proof by counting matchings.
+
+The strategy of Part~B is also theirs in outline. They prove \cite[Lemma~28]{CHRS22} that in the incomparability graph of a $(3+1)$-free poset every induced $4$-cycle extends to a homogeneous pair of cliques, and they combine this with
+the averaging argument. In their Section~6 they write that it ``seems plausible'' that their proof ``can work in a larger class of graphs'', and that for claw-free graphs the extension property ``may be
+true upon adding a much smaller number of forbidden induced subgraphs''. Part~B carries out this suggestion for connected claw-free, net-free graphs with independence number at least~$4$ and for
+$4$-cycles that are not dominating. For a dominating $4$-cycle no such extension exists, by the argument for (c)$\Rightarrow$(b) in the proof of Theorem~\ref{B:thm:structure}. Guay-Paquet's reduction ends at
+$(3+1)$- and $(2+2)$-free posets; here the induction ends at proper circular arc graphs.
+
+Replacing a homogeneous pair by a small one also has a precedent. Oriolo, Pietropaoli and Stauffer \cite[Theorem~4.3]{OPS11} replace a proper homogeneous pair of cliques by a fixed gadget
+on four vertices and show that this preserves, in both directions, the property of being a fuzzy circular interval graph. Our Lemma~\ref{B:lem:reduction} keeps three vertices of the pair,
+as an induced subgraph, and records multiplicities.
+
+\subsection{Techniques of Part~A}
+
+\paragraph{The square-zero ring.}
+Lemma~\ref{A:lem:coeff} is a special case of a method of Stanley \cite{Stanley98}. We have not seen the original; the method is described by Paunov \cite[Section~2]{Paunov17} and by Rok
+and Szenes \cite[Section~2]{RS23}. It sends the elementary symmetric function $e_i$ to the sum of the monomials of the stable sets
+with $i$ elements. Positivity properties of $X_G$ and of the graphs obtained from $G$ by replacing vertices by cliques are then expressed by the images of the monomial symmetric functions
+\cite[Theorem~2.2]{RS23}. We work modulo the squares of the variables, because only the square-free monomial containing every vertex once is needed. For two-part
+partitions, Rok and Szenes \cite[Section~4.1]{RS23} apply this homomorphism to the formula $m_{(n,k)}=p_np_k-p_{n+k}$. For independence number at most~$3$ we
+use a different expression, in Lemma~\ref{A:lem:twoparts}. For incomparability graphs of $(3+1)$-free posets, the non-negativity of $c_{(n-2,2)}$ and of some other families of coefficients is due to Paunov and Szenes \cite[Theorem~1.21]{PS17}.
+
+\paragraph{Heaps, acyclic orientations and sinks.}
+Heaps were introduced by Viennot \cite{Viennot86} (not seen by us; the main identities are restated by Bernardi and Nadeau \cite[Theorem~2.4]{BN20}).
+Bernardi and Nadeau use heaps whose pieces are vertices to interpret the chromatic polynomial and the chromatic symmetric function. Lemma~\ref{A:lem:log} counts acyclic orientations with one prescribed sink and
+shows that the number does not depend on the sink. This is related to a theorem of Greene and Zaslavsky \cite{GZ83}, which we know through Gebhard and Sagan \cite[Theorem~1.2]{GS00}, who give three further proofs.
+Hwang \cite{Hwang24} uses heaps to describe colourings of incomparability graphs of natural unit interval orders, and he gives combinatorial descriptions of the coefficients $c_\lambda$ for $\lambda$ of two-column or
+hook shape; the pieces there are the elements of the poset, that is, vertices. Josuat-Verg\`es \cite{JV13} specializes generators $x_{ij}$ indexed by pairs to products $a_ia_j$ of commuting variables with
+$a_i^2=0$. This is a precedent for heaps whose pieces are pairs in a square-zero ring, but the commutation rule there is different: it depends on whether two segments
+cross. In Part~A two disjoint non-adjacent pairs commute if their union contains three pairwise non-adjacent vertices.
+
+\paragraph{Coefficients for all graphs.}
+Kravitz \cite[Theorem~1.1]{Kravitz26} proves that the partitions $\lambda$ for which $c_\lambda(G)\ge0$ holds for every graph $G$ are exactly the hook partitions. So the cases $\lambda=(n)$ and $\lambda=(n-1,1)$ of
+Theorem~\ref{F:thm:A} need no hypothesis on the graph.
+
+\subsection{What is new here, to our knowledge}
+
+We are not aware of an earlier proof of Theorem~\ref{F:thm:A}, or of an earlier derivation of the conjecture of Foley, Ho\`ang and Merkel, or of its part with independence number at least $4$, from the
+$e$-positivity of proper circular arc graphs. In the sources we consulted we did not find heaps whose pieces are
+non-adjacent pairs with the commutation rule of Part~A, or the weighted insertion of Section~\ref{A:sec:insertion}, or the equivalence of Theorem~\ref{B:thm:structure} in the form
+stated. The averaging identity, the general strategy of Part~B, the homomorphism behind Part~A and the theorem on proper circular arc graphs are due to others, as described above.
+
+These statements are limited by the search on which they rest. A priority search dated 22~December 2026 found no complete proof, no disproof and no substantive announcement of a solution of the
+conjecture. The claims of that search that could be checked against arXiv and journal pages were confirmed, with minor
+corrections; citation indexes, MathOverflow and several other sites could not be reached for the check, and the search itself could not read the
+lists of citing papers in Google Scholar. The following works were not seen in the original and are cited through other sources: Stanley's papers of 1995 and 1998 and his \emph{Enumerative Combinatorics}, Macdonald's
+book, and the papers of Viennot, of Greene and Zaslavsky, and of Chudnovsky and Seymour. An earlier result under a different terminology may have been
+missed.
+
+% SOURCES (V = literature/R3-verified-citations.md, C = literature/R3-outside-search-check.md):
+% - Stanley--Stembridge conjecture, attribution: V A4. Guay-Paquet Thm 5.1: V B10, C 1(vii). Hikita Cor 1.8: V B5, C 1(viii).
+%   Griffin et al. abstract: C 1(xii).
+% - Claw expansion: V A4 (arXiv:1703.05770v3, Example 2.4). Net attribution: V A2, A4; C 1(xiii).
+% - HHT Lemma 3.1 (their "3-sun" is the net): C 1(iv).
+% - FHM Conjectures 21--23, 9-vertex sentence, Corollary 17: V A2; C 1(iii). LLWY20: C 1(vi).
+% - alpha <= 2: V A2, "Corrections" 7; C 1(xiii). Crew--Zhang: C 1(x).
+% - HHT Theorems 3.2, 3.3 and "subclasses": V B4; C 1(iv). Paw/co-paw in the net: elementary (triangle x1y1y2y3; path x1y1y2 plus x3).
+% - Li--Yang: V B3; C 1(v). Cho--Hong: V B2. Unit interval graphs and PCA graphs are CN-free: C section 2 (BD03 p. 287).
+% - C7: V B5 (non-incomparability checked by computer there; FHM Theorem 4(2) cycles). H: manuscript/part-B.tex, B:ex:alpha.
+% - BCC26 quotation and theorem: V B1; C 1(i). Schur-positivity counterexamples and nets: C 1(ix); V B1.
+% - Vailaya: V A1; C 1(ii). Formal statement without trace hypothesis: V A1 "Definition match".
+% - BD03: C section 2 (conventions p. 288, Lemmas 2.1, 2.2, Theorem 2.8; relation items 1--4; graph F = F8).
+% - NS15: C section 3.1--3.3 (F plus a3 = K9); V B8.
+% - King--Reed Thm 4, "nonlinear", circular interval = PCA, HMLW Lemma 5.4 / Thm 6.8, OPS Lemmas 2.7, 2.8: C 3.4; V B6, B7, B9.
+% - What the structure theorem adds: C 3.4 "Consequence"; V B6 "Consequence".
+% - Averaging identity: V B12. Strategy, Lemma 28, Section 6 quotation: V B11. OPS Theorem 4.3: V B7.
+% - Stanley 1998, Paunov, Rok--Szenes, Paunov--Szenes: V B13, B21, B22, "Corrections" 11--13.
+% - Viennot, Bernardi--Nadeau, Greene--Zaslavsky, Gebhard--Sagan, Hwang, Josuat-Verges, Kravitz: V B14--B20.
+% - Not found (Theorem A, reduction, pair heaps): memos/writeup/PACKET.md Part 4; literature/R2-priority-check.md (R3, R4 rows).
+% - Limits of the search: literature/outside-priority-search-2026-12-22.md ("Result", "Citation audit");
+%   C section 1 (last rows) and section 6; V "Not verifiable here".

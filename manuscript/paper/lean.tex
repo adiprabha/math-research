@@ -1,0 +1,274 @@
+\section{The Lean formalization}\label{L:sec:lean}
+
+% Characters used in the verbatim blocks below. \DeclareUnicodeCharacter is allowed in the preamble only;
+% these lines do the same for pdfLaTeX inside the document body. They may be moved to the preamble.
+\makeatletter
+\def\Lchar#1#2{\expandafter\gdef\csname u8:\detokenize{#1}\endcsname{\ensuremath{#2}}}
+\makeatother
+\Lchar{ℕ}{\N}\Lchar{ℚ}{\Q}\Lchar{κ}{\kappa}\Lchar{∑}{\textstyle\sum}\Lchar{∏}{\textstyle\prod}%
+\Lchar{∀}{\forall}\Lchar{∃}{\exists}\Lchar{→}{\to}\Lchar{↔}{\leftrightarrow}\Lchar{∧}{\wedge}%
+\Lchar{¬}{\neg}\Lchar{≠}{\neq}\Lchar{≤}{\le}\Lchar{∈}{\in}
+
+The conclusion of Theorem~\ref{F:thm:main} has also been proved in the proof assistant Lean~4 \cite{Lean4}, on top of the
+library Mathlib \cite{Mathlib}. In that proof the external input \EXT{V} is not a hypothesis: it is supplied by
+Vailaya's own Lean formalization \cite{Vailaya26}, which is imported. This section says what the formal statement is, how
+the development is built and was checked, and where the formal proof differs from Parts~A and~B.
+
+\subsection{The formal statement}\label{L:sec:statement}
+
+The definitions are in \texttt{lean/TheoremA/TheoremA/Statement.lean}. The following is copied from that file, without
+comments and without the line that makes classical logic available for the \texttt{if}.
+{\small
+\begin{verbatim}
+def chromSym {V : Type*} [Fintype V] [DecidableEq V] (N : ℕ) (G : SimpleGraph V) :
+    MvPolynomial (Fin N) ℚ :=
+  ∑ κ : V → Fin N, if ∀ u v, G.Adj u v → κ u ≠ κ v then ∏ v, X (κ v) else 0
+
+def EPositive {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Prop :=
+  ∃ P : MvPolynomial ℕ ℚ, (∀ d, 0 ≤ P.coeff d) ∧
+    ∀ N, aeval (fun j : ℕ => esymm (Fin N) ℚ (j + 1)) P = chromSym N G
+
+def claw : SimpleGraph (Fin 4) :=
+  SimpleGraph.fromRel fun i j => (i, j) ∈ [((0 : Fin 4), (1 : Fin 4)), (0, 2), (0, 3)]
+
+def net : SimpleGraph (Fin 6) :=
+  SimpleGraph.fromRel fun i j =>
+    (i, j) ∈ [((0 : Fin 6), (1 : Fin 6)), (1, 2), (0, 2), (0, 3), (1, 4), (2, 5)]
+
+def HasInduced {W V : Type*} (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=
+  ∃ f : W → V, Function.Injective f ∧ ∀ i j, H.Adj i j ↔ G.Adj (f i) (f j)
+
+def ClawFree {V : Type*} (G : SimpleGraph V) : Prop := ¬HasInduced claw G
+def NetFree {V : Type*} (G : SimpleGraph V) : Prop := ¬HasInduced net G
+\end{verbatim}
+}
+\noindent The final theorem, in \texttt{lean/FHM/final/FHMFinal.lean}, is
+{\small
+\begin{verbatim}
+theorem fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : ClawFree G)
+    (hn : NetFree G) : EPositive G
+\end{verbatim}
+}
+\noindent Its full name is \texttt{FHM.fhm}. In ordinary language:
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item \texttt{chromSym N G} is the polynomial $X_G(x_1,\dots,x_N)=\sum_\kappa\prod_vx_{\kappa(v)}$ over $\Q$, summed over
+the proper colourings of $G$ with $N$ colours. The colours are numbered from $0$, which is only a relabelling.
+\item \texttt{EPositive G} says that there is \emph{one} polynomial $P\in\Q[y_0,y_1,\dots]$ with non-negative
+coefficients such that for \emph{every} $N\ge0$ the substitution $y_j=e_{j+1}(x_1,\dots,x_N)$ turns $P$ into
+$X_G(x_1,\dots,x_N)$.
+\item \texttt{fromRel} makes a relation symmetric and removes loops, so \texttt{claw} has the edges $01,02,03$ and
+\texttt{net} is the triangle $012$ with the pendant edges $03,14,25$.
+\item \texttt{HasInduced H G} says that there is an injective map from the vertices of $H$ to those of $G$ which
+preserves adjacency and non-adjacency, that is, that $H$ is isomorphic to $G[S]$ for some $S$.
+\item \texttt{fhm}: every finite simple graph with no induced claw and no induced net satisfies \texttt{EPositive}. No
+other hypothesis (connectedness, independence number, non-emptiness) occurs.
+\end{itemize}
+
+\paragraph{Equivalence with Definition~\ref{F:def:epos}.}
+Lemma~\ref{F:lem:bridge} proves that \texttt{EPositive} implies $e$-positivity. The reason is that $P$ is fixed before
+$N$: if $N\ge|V|$ is larger than every index $j+1$ with $y_j$ in $P$, then $e_1,\dots,e_N$ are algebraically independent,
+so $P$ must be the polynomial obtained from $\sum_\lambda c_\lambda(G)e_\lambda$ by writing $y_{j}$ for $e_{j+1}$.
+Conversely, if all $c_\lambda(G)\ge0$, that polynomial is a valid $P$. Both directions have been proved in Lean as well, in
+two files of the audit described in Section~\ref{L:sec:audit}. There $X_G$ and $e_\lambda$ are formal power series in
+infinitely many variables (\texttt{Check5.XG}, \texttt{Check5.eInf}, \texttt{Check5.eLam}), and
+\texttt{Check5.IsExpansion G c} says $X_G=\sum_\lambda c_\lambda e_\lambda$, the sum being over the partitions of $|V|$.
+The theorem \texttt{Check5.bridge} (\texttt{Bridge5.lean}) states that \texttt{EPositive G} implies that such a family $c$
+exists, is unique, and has all $c_\lambda\ge0$; \texttt{AuditFHM.epositive\_iff} (\texttt{FinalStatement.lean}) states that
+\texttt{EPositive G} holds if and only if a non-negative expansion exists.
+
+\paragraph{Other forms of the statement.}
+The vertex type in \texttt{fhm} ranges over \texttt{Type}, the lowest universe of Lean. This excludes no finite graph up to
+isomorphism, since a graph with $n$ vertices is isomorphic to one on \texttt{Fin n}, and \texttt{chromSym} is invariant
+under isomorphism (\texttt{AuditFHM.chromSym\_iso}). Three further forms were derived from \texttt{fhm} in the audit:
+\texttt{fhm\_unfolded}, with every definition of the project written out; \texttt{fhm\_textbook},
+{\small
+\begin{verbatim}
+theorem fhm_textbook {V : Type*} [Fintype V] (G : SimpleGraph V)
+    (h1 : ¬(completeBipartiteGraph (Fin 1) (Fin 3)).IsIndContained G)
+    (h2 : ¬net.IsIndContained G) :
+    (∃! c, IsExpansion G c) ∧ ∀ c, IsExpansion G c → ∀ l, 0 ≤ c l
+\end{verbatim}
+}
+\noindent for a finite vertex type in any universe, with Mathlib's $K_{1,3}$ and Mathlib's induced containment; and
+\texttt{fhm\_manuscript}, where the hypotheses read ``no $G[S]$ is isomorphic to the claw (the net)'', as in
+Definition~\ref{F:def:clawnet}.
+
+\subsection{Structure, and what is not ours}\label{L:sec:structure}
+
+There are three Lake projects.
+\begin{enumerate}[itemsep=1pt,topsep=3pt]
+\item \texttt{lean/TheoremA}: the definitions above and Theorem~A, \texttt{FHM.theoremA}; 18 modules, 5{,}010 lines, of which
+five modules (1{,}208 lines) with finite case checks are generated by a script. The script need not be trusted, because its
+output is checked like any other Lean source.
+\item \texttt{lean/FHM}: Theorem~B and the assembly; 22 modules, 3{,}803 lines. Fourteen component statements are proved in
+separate files and combined to \texttt{FHM.conditionalMain}, which says: if every graph satisfying \texttt{IsPCA} is
+\texttt{EPositive}, then every finite graph with no induced claw and no induced net is \texttt{EPositive}. This is the formal
+counterpart of Theorem~\ref{F:thm:main}, and it uses nothing from the library in item~3.
+\item \texttt{lean/FHM/final}: one file of 59 lines, which combines \texttt{FHM.conditionalMain} with the third-party library
+\texttt{ProperCircularArc} and proves \texttt{FHM.fhm}.
+\end{enumerate}
+The line counts leave out the short files that only import modules or print axioms. All three projects use Lean~4.34.0 and
+Mathlib at commit \texttt{5ed2965256430c3649e86755f9576b54eca72435}.
+
+The library \texttt{ProperCircularArc} (36 modules, 10{,}479 lines) is Vailaya's formalization accompanying
+\cite{Vailaya26}, taken from \texttt{github.com/goombamaui/ProperCircularArcGraphs} at commit
+\texttt{9c0f9ab3b479150f811577d9d851c03d122e938f}. We did not write it and have not audited it line by line; it is compiled from source
+and its proofs are checked by the kernel like ours. One theorem of it is used,
+\texttt{ProperCircularArc.pca\_graph\_epositive\_infinite}: if $G$ is a proper circular arc graph in the sense of the library,
+then an explicit polynomial has non-negative coefficients and specializes to $X_G(x_1,\dots,x_N)$ for every $N$. Two short
+lemmas connect it with our definitions. \texttt{chromSym\_eq\_lib} proves that the two definitions of
+$X_G(x_1,\dots,x_N)$ agree. \texttt{isPCA\_to\_lib} proves that our \texttt{IsPCA} implies the library's: both ask for real
+numbers $s_v$ and $0\le\ell_v<1$ such that no closed arc $[s_v,s_v+\ell_v]$ of $\R/\Z$ contains another and distinct
+vertices are adjacent exactly when their arcs meet; the library stores the data in a structure, ours is an existential
+statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was proved in Lean separately
+(\texttt{manuscriptPCA\_iff}).
+
+\subsection{How it was checked}\label{L:sec:audit}
+
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item \emph{Builds.} \texttt{lean/FHM} was built from a clean copy of the sources twice, once by the agent directing the
+work and once by a separate auditing agent (8{,}965 build jobs each). The auditor also built \texttt{lean/FHM/final}
+(9{,}003 jobs), with the third-party library compiled from a fresh clone at the pinned commit. The SHA-256 sums of the 55
+source and configuration files that were audited equal those of the committed files. A search of the sources found no
+\texttt{sorry}, no added axiom, no \texttt{native\_decide} and no other device that bypasses the kernel.
+\item \emph{Axioms.} \texttt{\#print axioms FHM.fhm} lists \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, the standard axioms of Lean and Mathlib.
+\item \emph{A second kernel.} The checker nanoda, an independent implementation of Lean's kernel, accepted an export of
+\texttt{FHM.fhm} with everything it depends on, including the parts of Mathlib and of the third-party library that are
+used: ``Checked 31931 declarations with no errors''. It was set to reject any axiom other than the three above. A second
+export, with the forms of Section~\ref{L:sec:statement} and their dependencies, also passed (55{,}089 declarations).
+\item \emph{Replay.} The tool \texttt{leanchecker}, which passes compiled declarations to Lean's own kernel again, succeeded
+on all 77 modules of the four code bases ($18+22+36+1$). It was not run on Mathlib.
+\item \emph{Negative controls.} With one component proof replaced by \texttt{sorry}, the axiom list shows \texttt{sorryAx}
+and nanoda refuses the export. With the edge $25$ deleted from \texttt{net}, the proof no longer compiles, and the statement
+so weakened is proved false (\texttt{weak\_net\_false}). If either hypothesis of \texttt{fhm} is dropped, the resulting statement is refuted in Lean
+(\texttt{hyps\_used}), because the claw and the net are proved not to be \texttt{EPositive}.
+\item \emph{A limit of the axiom list.} A false proof of \texttt{False} was stored with the kernel check switched off. The
+command \texttt{\#print axioms} then reports no axioms at all, while nanoda rejects the export. So the output of
+\texttt{\#print axioms} alone is not sufficient evidence, and the result of the second kernel is the one to rely on.
+\item \emph{An outside audit of the statement.} A separate document supplied by the project owner examines the definitions
+and the statement, not the proof. It finds the unfolded statement to be the full conjecture and gives the verdict
+``faithful with caveats''. The main caveat was that it had not been given the files defining \texttt{IsExpansion} and the
+two test graphs \texttt{C8} and \texttt{P7}. These were then located and inspected: \texttt{IsExpansion} is as described
+above, and \texttt{C8} and \texttt{P7} are proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$. The $e$-expansions
+that the document states for the claw, the net, $P_7$ and $C_8$ were recomputed exactly by a different method and agree.
+\end{itemize}
+
+\paragraph{Limits.}
+All checks listed here were made on one day (22~December 2026), on one machine, by automated agents. Mathlib and the packages
+it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
+occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
+\emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
+binaries was not checked, nor was the source code of these programs audited.
+
+% CI-RESULT: to be filled by the director
+
+\subsection{Where the formal proof departs from the text}\label{L:sec:departures}
+
+The formal proof is not a line-by-line formalization of Parts~A and~B. It proves the same theorems with the same strategy,
+but a number of steps are different, and some statements of the text have no formal counterpart. The formal proof of
+Theorem~A follows an earlier internal write-up on which Part~A is based. The known differences are these.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
+\toprule
+item & text & formal proof\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Heaps (Section~\ref{A:sec:heaps}) & acyclic orientations with a unique sink; a general formula for $-\log\mathcal J$ & functions
+assigning a level to each piece; only the square-zero form of the identity that is needed, without the logarithm\\
+$i_3\le s_3^2$ (Lemma~\ref{A:lem:i3}) & comparison of coefficients in a table with five types & a finite search over adjacency
+patterns on six vertices, evaluated by the kernel; it does not use claw-freeness\\
+Big pieces (Definition~\ref{A:def:Mheap}) & as many copies of a $6$-set as the coefficient says & one piece for each $6$-tuple of vertices,
+with a non-negative rational weight\\
+Weighted insertion (Section~\ref{A:sec:insertion}) & weights of whole insertion paths, bounded below by Lemma~\ref{A:lem:out} and above by a random removal
+process (Lemma~\ref{A:lem:in}) & one insertion at a time: an inequality from $(b,d)$ to $(b+1,d+1)$, in which the weight of a
+state is divided equally among its peelable pairs, is iterated\\
+Averaging (Theorem~\ref{B:thm:avg}) & count of $j$-matchings; weights indexed by sizes $k$ & a sum over all permutations of $B$; weights indexed by
+subsets of $A$. Steps~1--3 of the text are not formalized\\
+Blow-ups of PCA graphs (Lemmas~\ref{B:lem:pca-sub}, \ref{B:lem:pca-blow}) & delete vertices, then add one twin at a time; small shifts exist by
+compactness & a blow-up is given by a map $W\to V$; all copies are placed at once, with an explicit distance bound; deletion needs no
+separate step\\
+$C_4$ lemma (Lemma~\ref{B:lem:C4}) & a full alternative (I)/(II) & the alternative is not formalized as stated, in particular not
+$\alpha(G)=4$ in type~II; only the parts used later are proved, and one incidence count replaces the cases of Step~6\\
+Forced closure (Lemma~\ref{B:lem:closure}) & the graphs of incomparable pairs on $A$ and on $B$ are connected & every division
+of $A$, or of $B$, into two non-empty parts is crossed by an incomparable pair\\
+Linking graph (Lemma~\ref{B:lem:linking}) & ``connected with all degrees at most $2$, so a path or a cycle'' is stated without proof & proved, from a
+path with the largest number of vertices\\
+Arc model (proof of Proposition~\ref{B:prop:arc}) & $\varepsilon_i=(i-f(i))/(n+1)$ with an auxiliary function $f$; each class is sorted by a
+total preorder & $\varepsilon_i=(i-R(i)+n)/(n+1)$, without $f$; each class is sorted by a count of neighbours, so transitivity is
+not used\\
+Structure theorem (Theorem~\ref{B:thm:structure}) & three equivalent conditions & only (b)$\Rightarrow$(a), the implication
+used for Theorem~B\\
+Reduction (Lemma~\ref{B:lem:reduction}) & $\alpha(G')=\alpha(G)$, by four cases & only that independence number at least $4$ is inherited, by one
+uniform replacement\\
+\end{longtable}
+}
+
+Two sentences of the text were repaired in the present version. Neither faulty sentence has a counterpart in the formal
+proof.
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item \emph{Lemma~\ref{B:lem:reduction}, Step~5.} An earlier version said that the collapsing map $\theta$ sends walks to walks.
+The formal proof uses the same map (\texttt{coll}) but not that sentence: \texttt{coll\_adj} states that adjacent vertices
+have equal or adjacent images, and \texttt{redSet\_connected} deduces by induction along a walk of $G$ that the images of
+connected vertices are connected in $G'$, with a separate case for equal images. This agrees with the repaired text.
+\item \emph{Lemma~\ref{A:lem:in}, Step~1.} An earlier version contained an inaccurate and unused remark on the states
+reached by the removal process. The formal proof has no removal process and no such remark; its inequality
+\texttt{step\_ineq} concerns a single insertion.
+\end{itemize}
+
+\subsection{What the formalization establishes}\label{L:sec:scope}
+
+A kernel checks that a proof proves a given formal statement. It does not check that the formal statement is the intended
+one. For \texttt{FHM.fhm} this has to be judged by reading a short list of definitions: \texttt{chromSym}, \texttt{EPositive},
+\texttt{claw}, \texttt{net}, \texttt{HasInduced}, \texttt{ClawFree} and \texttt{NetFree}, all displayed above, together with
+the Mathlib notions they use (simple graphs, \texttt{fromRel}, finite types, polynomials and their coefficients,
+\texttt{aeval}, \texttt{esymm}, finite sums and products). The definition of proper circular arc graphs is not on this list,
+because it does not occur in the statement of \texttt{FHM.fhm}. What must be trusted for the proof is a kernel, the three axioms and the
+programs that run them.
+
+The formal proof does not certify each sentence of Parts~A and~B, by Section~\ref{L:sec:departures}. The
+two results also differ in their hypotheses. In the text, Theorems~\ref{F:thm:B} and~\ref{F:thm:main} are conditional on
+\EXT{V}, which rests on a preprint whose written proof we have not refereed. In Lean the corresponding conditional statement is
+\texttt{FHM.conditionalMain}, and \texttt{FHM.fhm} has no such hypothesis; its proof depends instead on the
+imported formal proof of Vailaya's theorem, which is not our work.
+
+% SOURCES: (paths relative to the repository root)
+% - Definitions, Lean text: lean/TheoremA/TheoremA/Statement.lean lines 16-26, 37-55; lean/FHM/final/FHMFinal.lean (fhm, chromSym_eq_lib,
+%   isPCA_to_lib, pcaPositive).
+% - Equivalence theorems: experiments/lean-full/audit/Bridge5.lean (XG, eInf, eLam, IsExpansion, expansion_iff, exists_expansion,
+%   expansion_unique, bridge); experiments/lean-full/audit/FinalStatement.lean (epositive_iff, chromSym_iso, fhm_unfolded, fhm_textbook,
+%   fhm_manuscript, hyps_used, weak_net_false); axioms in finalstatement.log.
+% - Module and line counts: wc on the committed files, 22 Dec 2026. TheoremA/TheoremA/*.lean without Audit.lean: 18 files, 5,010 lines
+%   (5,032 with Audit.lean); FinBase+Finite4/5/6/8: 71+71+110+368+588 = 1,208. FHM/FHM/B/*.lean (21) + Main.lean: 3,803 lines.
+%   FHMFinal.lean: 59. ProperCircularArc: 36 files listed in experiments/lean-full/audit/thirdparty-sources.sha256 (all 36 sums match the
+%   local clone at 9c0f9ab, whose wc gives 10,479 lines).
+% - Generated finite checks, generator not trusted: lean/TheoremA/REPORT.md (after the table).
+% - Fourteen components: lean/FHM/FHM/B/Components.lean, lean/FHM/FHM/Main.lean, lean/FHM/PLAN.md.
+% - Pins: lean/*/lean-toolchain, lean/FHM/final/lean-toolchain, lakefile.toml and lake-manifest.json of the three projects.
+% - Library theorem and definitions: experiments/lean-full/audit/thirdparty.log.
+% - IsPCA equivalent to F:def:pca: experiments/check4/Fidelity.lean (manuscriptPCA_iff); reviews/check4-vailaya-fidelity.md;
+%   manuscript/verification-report.tex section 6.
+% - Job counts: experiments/lean-full/director-clean-build-FHM.log line 13 (8965); experiments/lean-full/audit/build-FHM.log line 88 (8965);
+%   experiments/lean-full/audit/build-final.log line 537 (9003), which also shows 36 "Built ProperCircularArc..." lines.
+% - Fresh clone, search for escape hatches: reviews/lean-fhm-audit.md ("Rebuild", "Escape hatches").
+% - 55 hashes: experiments/lean-full/audit/sources.sha256 (55 lines); comparison: LOG.md 07:11 UTC entry and manuscript/vr-leanfull-audit.tex;
+%   repeated while writing this section (55 of 55 equal).
+% - Axioms: experiments/lean-full/audit/build-final.log (end).
+% - nanoda: experiments/lean-full/audit/nanoda-fhm.log (31931), nanoda-textbook.log (55089), run_nanoda.sh, nanoda_config.sh (permitted axioms).
+% - leanchecker 77 modules = 18 TheoremA + 22 FHM + 36 ProperCircularArc + 1 FHMFinal: experiments/lean-full/audit/leanchecker.log.
+% - Negative controls: experiments/lean-full/audit/neg1-final.log, nanoda-neg1.log, neg2.log, nanoda-bad.log, BadKernel.lean,
+%   negative-controls.diff; reviews/lean-fhm-audit.md ("Negative controls"). "#print axioms shows nothing" for the false proof is taken from
+%   the audit report; no log of that output is filed.
+% - Outside statement audit: reviews/outside/FHM-Lean-Statement-Audit.md (sections 1-8, "Final assessment").
+% - Follow-up: experiments/outside-statement-audit/StatementAuditExtra.lean/.log (IsExpansion, C8_adj, P7_adj), check_audit.py/.log.
+% - Limits: reviews/lean-fhm-audit.md ("What is trusted", "Not checked"); mathlib-recompile.log (ten modules, all "same");
+%   manuscript/verification-report.tex section 6 (kernel sources not audited).
+% - Departures: manuscript/vr-leanfull.tex (section 7a), manuscript/vr-check5-section.tex, lean/FHM/PLAN.md ("Deviations"),
+%   lean/FHM/reports/bundle-I.md to bundle-IV.md, lean/TheoremA/REPORT.md; lean/FHM/FHM/B/Assembly.lean (pca_or_crossing);
+%   lean/TheoremA/TheoremA/Insertion.lean (step_ineq, iter_ineq), Heap.lean, PairHeap.lean (Pc).
+% - Two repaired sentences: manuscript/CHANGES-v3.md items 1-2; lean/FHM/FHM/B/ReductionClass.lean (coll, coll_adj, redSet_connected);
+%   lean/TheoremA/TheoremA/Insertion.lean, Step.lean.

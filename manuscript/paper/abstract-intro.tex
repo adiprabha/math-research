@@ -1,0 +1,129 @@
+%%% ABSTRACT
+Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and no induced net has an $e$-positive
+chromatic symmetric function. We prove this for graphs of independence number at most $3$. For connected graphs of
+independence number at least $4$ we prove that the conjecture follows from the $e$-positivity of proper circular arc
+graphs. That statement is a theorem of Vailaya (arXiv:2609.33124v3, Lemma~6 and Theorem~21), a preprint which we use
+and do not reprove. Together these results give the conjecture. The first part uses a square-zero ring,
+heaps and a weighted insertion. The second part reduces the remaining graphs to proper circular arc graphs, by an averaging
+identity for homogeneous pairs of cliques that is known in substance. The full
+statement has been checked by the kernel of Lean~4, with the standard axioms only; the formal proof imports Vailaya's own
+formalization of his theorem at a pinned commit. The written proofs were produced with AI systems and have not been checked
+line by line by a human.
+%%% INTRODUCTION
+\section{Introduction}\label{P:sec:intro}
+
+\subsection*{The conjecture}
+
+The chromatic symmetric function $X_G$ of a finite simple graph $G$ was introduced by Stanley \cite{Stanley95}. It is the
+sum, over all proper colourings of $G$ by positive integers, of the monomials that record how often each colour is
+used. It is a symmetric function, homogeneous of degree $|V(G)|$, and so it can be written in exactly one way as a
+linear combination $X_G=\sum_\lambda c_\lambda(G)\,e_\lambda$ of products $e_\lambda$ of elementary symmetric functions,
+where $\lambda$ runs over the partitions of $|V(G)|$. The graph $G$ is called \emph{$e$-positive} if no coefficient
+$c_\lambda(G)$ is negative. Formal definitions are given in Section~\ref{F:sec:defs}.
+
+The \emph{claw} is the star with three leaves. The \emph{net} is a triangle with one pendant vertex attached to
+each of its vertices. Foley, Ho\`ang and Merkel made the following conjecture \cite[Conjecture~22]{FHM19}, which is
+Conjecture~4.3 of the preprint version arXiv:1808.03391v1:
+\begin{quote}
+``If $G$ is not $e$-positive, then $G$ contains an induced claw or an induced net.''
+\end{quote}
+It is the contrapositive of one half of their Conjecture~21 (Conjecture~4.2 of the preprint). They call a graph
+\emph{strongly $e$-positive} if all its induced subgraphs are $e$-positive, and Conjecture~21 reads: ``A graph is strongly
+$e$-positive if and only if it is (claw, net)-free.'' The two conjectures are equivalent. An induced subgraph of a
+graph with no induced claw and no induced net again has neither, so Conjecture~22 gives one direction of Conjecture~21.
+The other direction holds because the claw and the net are not $e$-positive.
+
+The last fact is also the reason why these two graphs are excluded. The claw has $c_{(2,2)}=-2$. The net has no
+induced claw, and it has $c_{(3,3)}=-6$; both values are computed in Section~\ref{A:sec:hyp}. In the literature the claw is
+described as the smallest graph that is not $e$-positive \cite{Kravitz26}, and the net as the example, originally given by
+Stanley, of a claw-free graph that is not $e$-positive \cite{FHM19}. So excluding the claw alone is not enough, and a
+class of $e$-positive graphs that is closed under taking induced subgraphs can contain neither graph. The conjecture says that
+there is no further obstruction for such classes.
+
+\subsection*{Results}
+
+We prove three statements. Their precise forms are Theorems~\ref{F:thm:A}, \ref{F:thm:B} and~\ref{F:thm:main}.
+The \emph{independence number} of a graph is the largest number of pairwise non-adjacent vertices. A \emph{proper circular
+arc graph} is the intersection graph of finitely many arcs of a circle, none of which contains another
+(Definition~\ref{F:def:pca}).
+\begin{description}[leftmargin=1.6em]
+\item[Theorem A (Theorem~\ref{F:thm:A}).] Every graph with no induced claw, no induced net and independence number at
+most $3$ is $e$-positive.
+\item[Theorem B (Theorem~\ref{F:thm:B}).] If every proper circular arc graph is $e$-positive, then every connected graph with
+no induced claw, no induced net and independence number at least $4$ is $e$-positive.
+\item[Main theorem (Theorem~\ref{F:thm:main}).] If every proper circular arc graph is $e$-positive, then every graph with no induced claw
+and no induced net is $e$-positive.
+\end{description}
+Theorem~A does not depend on any result about proper circular arc graphs. The form of Theorem~B proved in the text is
+slightly stronger: it also covers all graphs obtained from $G$ by replacing vertices by cliques
+(Theorem~\ref{B:thm:B}). The main theorem follows from Theorems~A and~B, because the chromatic symmetric function is
+multiplicative over connected components.
+
+The hypothesis on proper circular arc graphs is a theorem of Vailaya \cite[Lemma~6 and Theorem~21]{Vailaya26}: Theorem~21
+there proves $e$-positivity for a proper circular arc graph presented as a trace of a natural unit interval graph, and Lemma~6
+shows that every proper circular arc graph has such a presentation. Thus the conjecture of Foley, Ho\`ang and Merkel is proved,
+given Vailaya's theorem. His paper is a preprint. We use its result as an external input, marked \EXT{V}, and neither reprove it
+nor claim to have refereed its written proof.
+
+\subsection*{What has been checked, and how}
+
+The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
+is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel, contains no unproved
+assumption, and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal
+proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's own Lean formalization, which our
+development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
+written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its
+definitions and its limits.
+
+The written proofs in this paper, and the Lean development, were produced with AI systems. As far as the records of the project
+show, no human has checked them line by line. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
+should take the written proofs as not yet refereed.
+
+\subsection*{Method}
+
+The two parts use different methods. In Part~A the independence number is at most $3$, so every colour class
+has at most three vertices. We express each coefficient $c_\lambda(G)$ as the coefficient of a square-free monomial in the ring generated by commuting
+variables $z_v$, one for each vertex, with $z_v^2=0$; this is a form of a homomorphism due to Stanley. Only partitions with at
+most three parts occur, partitions with exactly three parts reduce to smaller graphs, and the one-part case is a count of acyclic orientations with
+one sink. The main work concerns partitions with two parts. For these we use heaps, that is, sets of pieces with an acyclic orientation, whose
+pieces are pairs of non-adjacent vertices, together with some correction pieces on six vertices. The exclusion of the claw and
+the net is used to show that these pieces satisfy the identities needed, with correction pieces of non-negative multiplicity, and again in the
+insertion described next. The heaps give
+$c_{(b,b)}(G)\ge0$. For $\lambda=(b+d,b)$ with $d\geq 1$ the coefficient is a difference of two weighted counts of heaps. We bound it below by zero by a weighted
+insertion (Section~\ref{A:sec:insertion}): each object of the second kind is distributed over objects of the first
+kind, by inserting stable triples one at a time, and the weights are chosen so that every object of the first kind receives total
+weight at most one.
+
+In Part~B a \emph{homogeneous pair of cliques} is a pair of disjoint cliques $(A,B)$ such that every other vertex is adjacent to all or none of $A$, and to
+all or none of $B$. For a connected graph with no induced claw, no induced net and independence number at least
+$4$ we show that it is a proper circular arc graph unless it has a homogeneous pair of cliques that contains an induced $4$-cycle
+(Theorem~\ref{B:thm:structure}). In the second case an averaging identity (Theorem~\ref{B:thm:avg}) writes $X_G$ as a convex combination
+of functions $X_{G_k}$ in which the edges between $A$ and $B$ have been rearranged in a simple way. Each $G_k$ is obtained from a proper induced subgraph
+of $G$ by replacing vertices by cliques (Lemma~\ref{B:lem:reduction}), and an induction on the number of vertices of
+that subgraph ends at proper circular arc graphs. The averaging identity is not new in substance. It goes back to
+Guay-Paquet \cite{GP13}, and Crew, Haithcock, Reynes and Spirkl \cite{CHRS22} used it with homogeneous pairs of cliques arising from
+induced $4$-cycles and suggested extending this to further classes of graphs. The structural part is
+close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states these debts in detail.
+
+\subsection*{Organization of the paper}
+
+Section~\ref{R:sec:related} reviews the background and related work. Section~\ref{O:sec:overview} gives an overview of the proof.
+Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the conventions, the external results used and
+the definitions. Part~A proves Theorem~A, and Part~B proves Theorem~B and the main theorem. Section~\ref{L:sec:lean} describes the Lean
+formalization, and Section~\ref{H:sec:produced} describes how this work was produced.
+
+% NOTE TO DIRECTOR: labels defined elsewhere: O:sec:overview (guessed name), L:sec:lean, H:sec:produced, R:sec:related.
+%
+% SOURCES:
+% - Conjectures 21/22 = 4.2/4.3, quotations, "strongly e-positive": literature/R3-verified-citations.md A2;
+%   literature/R3-outside-search-check.md section 1 (iii).
+% - Equivalence of the two conjectures: manuscript/front.tex, section "Statements", paragraph after Theorem B.
+% - Claw smallest non-e-positive graph (Kravitz p. 2); net credited to Stanley by FHM p. 2: R3-verified-citations A2, A4.
+%   Values -2 and -6: manuscript/part-A.tex, section A:sec:hyp.
+% - Stanley 1995 introduced X_G: general attribution only; original not seen (R3-verified-citations A4).
+% - Vailaya, Lemma 6 and Theorem 21, preprint status: R3-verified-citations A1.
+% - Lean statement, axioms, imported library, pinned commit: BRIEF.md "What is proved"; STATE.md "Where things stand".
+% - AI production, no line-by-line human check: BRIEF.md "What is proved"; STATE.md ("not read by any human").
+% - Stanley's homomorphism: R3-verified-citations B13, B22.
+% - Averaging identity and 4-cycle strategy known: R3-verified-citations B10, B11, B12.
+% - Structure theorem close to known theorems: R3-outside-search-check section 3.4; R3-verified-citations B6, B7.

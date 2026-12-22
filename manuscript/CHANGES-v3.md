@@ -46,3 +46,15 @@ Numbering of statements is unchanged; version 3 has 49 pages (version 2: 47).
 11. **Lemma 12.5, Step 2** [p. 39]. Three clarifying sentences: s_{i+3} is not a vertex of the 4-cycle C; the
     five vertices of the 5-cycle are distinct; the six vertices of the net are distinct.
 12. Title block: "(version 3)".
+13. **New unnumbered subsection "Earlier work"** (end of Section 1). Credits that were missing in version 2 and
+    were found by the citation check `literature/R3-verified-citations.md` and the check of the outside priority
+    search `literature/R3-outside-search-check.md`: the averaging identity (Theorem 10.1) is known in substance
+    (Guay-Paquet; Crew–Haithcock–Reynes–Spirkl); the plan of Part B is that of Crew et al.; the implication
+    "no crossing homogeneous pair ⇒ proper circular arc" is to be compared with a theorem of Chudnovsky–Seymour as
+    quoted by King–Reed, and with Hermelin et al., Oriolo–Pietropaoli–Stauffer, Brandstädt–Dragan, Nobili–Sassano.
+    No proof uses these results; no statement changed.
+14. **Lemma 2.7, Step 3.** A second formula that ran into the margin is displayed (not in the referee's list).
+15. Four small additions suggested by the fresh review of version 3 (`reviews/check8-v3-repairs.md`), none changing a
+    statement: Lemma 6.14 Step 3 says why the base state is good; Example 14.2 cites Lemma 9.5 (induced subgraphs of
+    PCA graphs are PCA) and names Newton's identities; the two hypothesis tables of Section 14 list Lemma 12.3(a)
+    in the rows of Lemma 12.5.

@@ -75,6 +75,41 @@ chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5) and Newt
 it happens. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
 
+%%BEGIN-PROOF-ONLY
+\subsection*{Earlier work}
+
+The following results are not used in the proofs, which are self-contained apart from \EXT{V} and \EXT{Sym}; they are
+recorded so that the statements below are not mistaken for new ones where they are not.
+
+\emph{The averaging identity} (Theorem~\ref{B:thm:avg}) is known in substance. For incomparability graphs of
+$(3+1)$-free posets it is contained in M.~Guay-Paquet, \emph{A modular relation for the chromatic symmetric functions
+of $(3+1)$-free posets}, arXiv:1306.2400v1, Propositions~3.1 and~4.1. For a homogeneous pair of cliques it is obtained
+in Section~5.3 of L.~Crew, E.~Haithcock, J.~Reynes and S.~Spirkl, \emph{Homogeneous sets in graphs and a chromatic
+multisymmetric function}, arXiv:2209.14176v1, by means of their Corollary~26; it is not stated there as a numbered
+theorem. Part~B contains an explicit statement and a direct proof.
+
+\emph{The plan of Part~B} --- an induced $4$-cycle is extended to a homogeneous pair of cliques, to which the averaging
+identity is applied --- is that of Crew, Haithcock, Reynes and Spirkl. Their Lemma~28 proves the extension for
+incomparability graphs of $(3+1)$-free posets, and their Section~6 suggests that it may work for claw-free graphs
+with a small number of further forbidden induced subgraphs.
+
+\emph{The structure theorem} (Theorem~\ref{B:thm:structure}). Its implication ``no crossing homogeneous pair of cliques
+implies proper circular arc'' should be compared with a theorem of Chudnovsky and Seymour, which we have seen only as
+quoted in A.~D.~King and B.~Reed, \emph{Asymptotics of the chromatic number for quasi-line graphs},
+arXiv:1102.0805v1, Theorem~4: ``Any connected quasi-line graph containing no nonlinear homogeneous pair of cliques is
+either a circular interval graph or a composition of linear interval strips.'' There a homogeneous pair of cliques is
+nonlinear if it contains an induced $4$-cycle, which is what is called crossing here, and circular interval graphs are
+the proper circular arc graphs. Every connected claw-free, net-free graph with independence number at least $4$ is quasi-line
+(P.~Nobili and A.~Sassano, arXiv:1501.05851v2, Lemma~4.2). Related statements are Lemma~5.4 of D.~Hermelin,
+M.~Mnich, E.~J.~van Leeuwen and G.~J.~Woeginger, \emph{Domination when the stars are out}, arXiv:1012.0012v3, and
+Lemma~2.7 of G.~Oriolo, U.~Pietropaoli and G.~Stauffer, \emph{On the recognition of fuzzy circular interval graphs},
+arXiv:1104.2251v1. Other structural results on claw-free, net-free graphs are Theorem~2.8 of A.~Brandst\"adt and
+F.~F.~Dragan, \emph{On linear and circular structure of (claw, net)-free graphs}, Discrete Appl.\ Math.\ 129 (2003),
+285--303, and Theorem~4.3 of the paper of Nobili and Sassano; neither mentions proper circular arc graphs in its
+statement. We have not found the equivalence of the three conditions of Theorem~\ref{B:thm:structure} in the literature
+that we could consult.
+%%END-PROOF-ONLY
+
 \section{Definitions}\label{F:sec:defs}
 
 \begin{definition}[Graphs]\label{F:def:graph}

@@ -105,6 +105,41 @@ chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5) and Newt
 it happens. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
 
+%%BEGIN-PROOF-ONLY
+\subsection*{Earlier work}
+
+The following results are not used in the proofs, which are self-contained apart from \EXT{V} and \EXT{Sym}; they are
+recorded so that the statements below are not mistaken for new ones where they are not.
+
+\emph{The averaging identity} (Theorem~\ref{B:thm:avg}) is known in substance. For incomparability graphs of
+$(3+1)$-free posets it is contained in M.~Guay-Paquet, \emph{A modular relation for the chromatic symmetric functions
+of $(3+1)$-free posets}, arXiv:1306.2400v1, Propositions~3.1 and~4.1. For a homogeneous pair of cliques it is obtained
+in Section~5.3 of L.~Crew, E.~Haithcock, J.~Reynes and S.~Spirkl, \emph{Homogeneous sets in graphs and a chromatic
+multisymmetric function}, arXiv:2209.14176v1, by means of their Corollary~26; it is not stated there as a numbered
+theorem. Part~B contains an explicit statement and a direct proof.
+
+\emph{The plan of Part~B} --- an induced $4$-cycle is extended to a homogeneous pair of cliques, to which the averaging
+identity is applied --- is that of Crew, Haithcock, Reynes and Spirkl. Their Lemma~28 proves the extension for
+incomparability graphs of $(3+1)$-free posets, and their Section~6 suggests that it may work for claw-free graphs
+with a small number of further forbidden induced subgraphs.
+
+\emph{The structure theorem} (Theorem~\ref{B:thm:structure}). Its implication ``no crossing homogeneous pair of cliques
+implies proper circular arc'' should be compared with a theorem of Chudnovsky and Seymour, which we have seen only as
+quoted in A.~D.~King and B.~Reed, \emph{Asymptotics of the chromatic number for quasi-line graphs},
+arXiv:1102.0805v1, Theorem~4: ``Any connected quasi-line graph containing no nonlinear homogeneous pair of cliques is
+either a circular interval graph or a composition of linear interval strips.'' There a homogeneous pair of cliques is
+nonlinear if it contains an induced $4$-cycle, which is what is called crossing here, and circular interval graphs are
+the proper circular arc graphs. Every connected claw-free, net-free graph with independence number at least $4$ is quasi-line
+(P.~Nobili and A.~Sassano, arXiv:1501.05851v2, Lemma~4.2). Related statements are Lemma~5.4 of D.~Hermelin,
+M.~Mnich, E.~J.~van Leeuwen and G.~J.~Woeginger, \emph{Domination when the stars are out}, arXiv:1012.0012v3, and
+Lemma~2.7 of G.~Oriolo, U.~Pietropaoli and G.~Stauffer, \emph{On the recognition of fuzzy circular interval graphs},
+arXiv:1104.2251v1. Other structural results on claw-free, net-free graphs are Theorem~2.8 of A.~Brandst\"adt and
+F.~F.~Dragan, \emph{On linear and circular structure of (claw, net)-free graphs}, Discrete Appl.\ Math.\ 129 (2003),
+285--303, and Theorem~4.3 of the paper of Nobili and Sassano; neither mentions proper circular arc graphs in its
+statement. We have not found the equivalence of the three conditions of Theorem~\ref{B:thm:structure} in the literature
+that we could consult.
+%%END-PROOF-ONLY
+
 \section{Definitions}\label{F:sec:defs}
 
 \begin{definition}[Graphs]\label{F:def:graph}
@@ -1158,7 +1193,7 @@ summed over the valid choices $u$ for $T_{i+1}$ in $s_i$.
 \Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$ \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}, so the recursion gives
 $W(u_1,\dots,u_i)\ge1$.
 
-\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
+\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. The base $s_0$ is a good state, because each of its heaps is empty or connected (Definition~\ref{A:def:start}), so Lemma~\ref{A:lem:localsum} applies to it. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
 \end{proof}
 
 \begin{lemma}\label{A:lem:in}
@@ -2167,7 +2202,7 @@ Lemma~\ref{B:lem:classes}(b) & via (T1) & via (T1) & via (T1) & via (T1)\\
 Lemma~\ref{B:lem:classes}(c) & 4 & -- & -- & --\\
 Lemma~\ref{B:lem:linking} & 2, 5, 6; via \ref{B:lem:classes}(a),(c) & 2, 6 & 6 & 1\\
 Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking} & direct; via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
-Lemma~\ref{B:lem:compare} & 1; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2)\\
+Lemma~\ref{B:lem:compare} & 1; via \ref{B:lem:classes}(a),(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2)\\
 Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & direct; via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
 Lemma~\ref{B:lem:edges} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist}\\
 Lemma~\ref{B:lem:interval} & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3a, 3b; via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}, (T1), (T2)\\
@@ -2194,7 +2229,7 @@ Lemma~\ref{B:lem:classes}(a) & -- & 1\\
 Lemma~\ref{B:lem:classes}(b) & via (T1) & 2\\
 Lemma~\ref{B:lem:linking} & -- & via \ref{B:lem:classes}(a),(c)\\
 Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
-Lemma~\ref{B:lem:compare} & via \ref{B:lem:classes}(b), (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}\\
+Lemma~\ref{B:lem:compare} & via \ref{B:lem:classes}(b), (T1) & via \ref{B:lem:classes}(a),(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}\\
 Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
 Lemma~\ref{B:lem:edges} & -- & via \eqref{B:eq:dist}\\
 Lemma~\ref{B:lem:interval} & via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}\\
@@ -2227,12 +2262,12 @@ The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then 
 
 \begin{example}[net-freeness cannot be omitted]\label{B:ex:net}
 Let $G$ be the graph with vertices $p,q,r,x,y,z,x'$ and edges $pq,pr,qr,px,qy,rz,xx'$, that is, a net with one leaf extended by a further vertex. It is connected. It has no induced claw: the neighbourhoods of $p$, $q$, $r$, $x$ are $\{q,r,x\}$, $\{p,r,y\}$, $\{p,q,z\}$, $\{p,x'\}$, and none of them contains three pairwise non-adjacent vertices. The set $\{p,x',y,z\}$ is stable, so $\alpha(G)\ge4$. The only cycle is the triangle $pqr$, so there is no induced $C_4$.
-It is not PCA, because the net $\netof{p,q,r}{x,y,z}$ is not. To see this, let $I_v$ be arcs of a PCA representation of the net. The arcs $I_x,I_y,I_z$ are pairwise disjoint, so the complement of their union consists of three open arcs, namely one gap $\Gamma_{xy}$ between $I_x$ and $I_y$, one gap $\Gamma_{yz}$ between $I_y$ and $I_z$, and one gap $\Gamma_{xz}$ between $I_x$ and $I_z$. The connected set $I_p$ meets $I_x$ and is disjoint from
+It is not PCA, because its induced subgraph, the net $\netof{p,q,r}{x,y,z}$, is not (Lemma~\ref{B:lem:pca-sub}). To see this, let $I_v$ be arcs of a PCA representation of the net. The arcs $I_x,I_y,I_z$ are pairwise disjoint, so the complement of their union consists of three open arcs, namely one gap $\Gamma_{xy}$ between $I_x$ and $I_y$, one gap $\Gamma_{yz}$ between $I_y$ and $I_z$, and one gap $\Gamma_{xz}$ between $I_x$ and $I_z$. The connected set $I_p$ meets $I_x$ and is disjoint from
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
-$\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. Newton's identities, in the form $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log\sum_{k\ge0}e_kt^k$ (the logarithm of $\sum_{k\ge0}e_kt^k=\prod_i(1+x_it)$), become
+$\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ after the homomorphism is applied, and we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}
 
