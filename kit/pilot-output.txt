@@ -1,0 +1,5 @@
+control: 4 (2, 2) -2
+control: 6 (3, 3) -6
+seed bound 4 nonempty multiplicity vectors 78124
+coefficient tests 527344 {'zero': 101330, 'positive': 426014, 'full support tests': 139264}
+All two-part tests passed, no conclusion about unbounded multiplicity.
