@@ -1,0 +1,31 @@
+13-vertex graph
+  |V|=13 claws=0 nets=0 nets(second test)=0 alpha=3
+  move 1: {10,2} | 7: valid=True good=True peelable=1 weight=1 pairs: ({10,2},7) sinks: {10,2} 5
+  move 2: {0,8} | 3a: valid=True good=True peelable=1 weight=1 pairs: ({0,8},3a) sinks: {10,2} 5
+  move 3: {3b,9a} | 6: valid=True good=True peelable=2 weight=1/2 pairs: ({0,8},3a) ({3b,9a},6) sinks: {10,2} 5
+  move 4: {1,4} | 9b: valid=True good=True peelable=3 weight=1/3 pairs: ({0,8},3a) ({3b,9a},6) ({1,4},9b) sinks: {10,2} 5
+  support of state = 13 vertices; deg M = 4 deg D = 5 support==V: True
+16-vertex graph
+  |V|=16 claws=0 nets=0 nets(second test)=0 alpha=3
+  move 1: {10,2} | 7: valid=True good=True peelable=1 weight=1 pairs: ({10,2},7) sinks: {10,2} 5
+  move 2: {0,8} | 3a: valid=True good=True peelable=1 weight=1 pairs: ({0,8},3a) sinks: {10,2} 5
+  move 3: {3b,9a} | 6: valid=True good=True peelable=2 weight=1/2 pairs: ({0,8},3a) ({3b,9a},6) sinks: {10,2} 5
+  move 4: {1,4} | 9b: valid=True good=True peelable=3 weight=1/3 pairs: ({0,8},3a) ({3b,9a},6) ({1,4},9b) sinks: {10,2} 5
+  support of state = 13 vertices; deg M = 4 deg D = 5 support==V: False
+last three pairs commute mutually: True
+each fails to commute with {2,10}: [True, True, True]
+partners pairwise nonadjacent: True  neighbours of each in {5,7}: {'3a': ['5'], '6': ['5', '7'], '9b': ['7']}
+order [1, 2, 3, 4] counts [1, 1, 2, 3] weight 1/6 same target: True
+order [1, 2, 4, 3] counts [1, 1, 2, 3] weight 1/6 same target: True
+order [1, 3, 2, 4] counts [1, 1, 2, 3] weight 1/6 same target: True
+order [1, 3, 4, 2] counts [1, 1, 2, 3] weight 1/6 same target: True
+order [1, 4, 2, 3] counts [1, 1, 2, 3] weight 1/6 same target: True
+order [1, 4, 3, 2] counts [1, 1, 2, 3] weight 1/6 same target: True
+sum of the six weights: 1
+all paths into this target: 6 total incoming weight 1
+last three moves alone: support 9 peelable 3 sinks of M,D 3 3 (not good)
+16-vertex graph, fifth triple {10',2',7'} stable: True disjoint: True p before = 3
+  u=2': valid=True k(u)=3 good=True support==V: True deg M,D = 5,6; surviving old pairs: ['{3b,9a}|6', '{1,4}|9b']
+  u=7': valid=True k(u)=1 good=True support==V: True deg M,D = 5,6; surviving old pairs: []
+  u=10': valid=True k(u)=1 good=True support==V: True deg M,D = 5,6; surviving old pairs: []
+  local sum = 7/3

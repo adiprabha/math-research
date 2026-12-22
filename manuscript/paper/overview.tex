@@ -47,15 +47,18 @@ Homomorphisms of this kind go back to Stanley (\cite{Stanley98}, as quoted in \c
 the coefficient of $z^V$ in $\phi(m_\lambda)$, where $m_\lambda$ is the monomial symmetric polynomial. With $q_1=r_2r_3$, $q_2=r_1r_3$, $q_3=r_1r_2$ and
 $b,d\ge1$, the one- and two-part cases become (Lemmas~\ref{A:lem:Dheaps} and~\ref{A:lem:twoparts}):
 \[
-m_{(n)}=\sum_kr_k^n,\qquad m_{(b,b)}=\sum_kq_k^b,\qquad
-m_{(b+d,b)}=E-K,\quad E=\sum_kq_k^b\,\sum_kr_k^d,\quad K=\sum_kq_k^br_k^d .
+m_{(n)}=\sum_kr_k^n,\qquad m_{(b,b)}=\sum_kq_k^b,\qquad m_{(b+d,b)}=E-K,
+\]
+where $E$ and $K$ are the symmetric polynomials
+\[
+E=\sum_kq_k^b\,\sum_kr_k^d,\qquad K=\sum_kq_k^br_k^d .
 \]
 
 \paragraph{Heaps.} Power sums appear in logarithms: $-\log\prod_k(1-r_kt)=\sum_{d\ge1}\bigl(\sum_kr_k^d\bigr)t^d/d$. The
 coefficients of such logarithms can be counted. Suppose some \emph{pieces} are given, and it is specified which of them commute. A
 \emph{heap} is a set of pieces with disjoint supports, together with an acyclic orientation of the graph that joins
 non-commuting pieces. An arrow from $g$ to $h$ is pictured as $g$ lying above $h$. The heap is \emph{connected} if the orientation has exactly one sink, that is,
-one lowest piece. Each piece has a \emph{support}, a set of vertices, and a \emph{weight}, a positive integer; the \emph{degree} of a heap is the sum of the weights of its pieces. Proposition~\ref{A:prop:heaps} expresses $b$ times the coefficient of $t^b$ in minus the logarithm of the alternating sum over sets of pairwise commuting pieces as a sum over the connected heaps of degree $b$, each counted with the
+one lowest piece. This is the usage for heaps, and it is a condition on the orientation: it is stronger than connectedness of the graph that joins the non-commuting pieces of the heap. Each piece has a \emph{support}, a set of vertices, and a \emph{weight}, a positive integer; the \emph{degree} of a heap is the sum of the weights of its pieces. Proposition~\ref{A:prop:heaps} expresses $b$ times the coefficient of $t^b$ in minus the logarithm of the alternating sum over sets of pairwise commuting pieces as a sum over the connected heaps of degree $b$, each counted with the
 weight of its lowest piece. This belongs to the theory of heaps of pieces \cite{Viennot86} and of acyclic orientations with one
 sink (\cite{GZ83}, as quoted in \cite{GS00}); a complete proof is included. Two kinds of heaps are used.
 \begin{itemize}
@@ -69,29 +72,33 @@ $\phi(\sum_kq_k^b)$ counts connected pair heaps with $b$ pairs (Proposition~\ref
 $\sum_k(-1)^ki_kt^k$, where $i_k$ is the generating function of sets of $k$ disjoint, pairwise commuting pairs. Three facts are needed.
 First, $i_2=s_1s_3$ (Lemma~\ref{A:lem:i2}); this uses claw-freeness. Second, $i_3\le s_3^2$ coefficientwise
 (Lemma~\ref{A:lem:i3}). Third, $i_4=0$ (Lemma~\ref{A:lem:i4}). If two disjoint pairs commute, then a vertex of one of them forms a triple
-with the other, so one can draw an arrow from the first to the second; several pairwise commuting pairs thus give a tournament. Since $\alpha\le3$, no
+with the other, and we say that there is an arrow from the first pair to the second (Lemma~\ref{A:lem:arrows}); arrows in both directions may be present. For each two of several pairwise commuting pairs choose one of the available arrows. The chosen arrows form a tournament. Since $\alpha\le3$, no
 pair has more than two outgoing arrows. Up to naming there are only two such tournaments on four vertices
 (Lemma~\ref{A:lem:tournaments}), and both lead to a contradiction, in the end to a sun. A similar analysis of three pairs (Lemma~\ref{A:lem:split}), followed by a finite table
 (Lemma~\ref{A:lem:table}), gives $i_3\le s_3^2$. The difference $s_3^2-i_3$ need not vanish. As its coefficients are
 non-negative, it can be absorbed by adding \emph{big pieces} of weight three, each on six vertices, which commute with nothing
 (Definition~\ref{A:def:Mheap}). For the net the difference has a negative coefficient, and this step fails (Section~\ref{A:sec:hyp}).
 
-\paragraph{The weighted insertion.} There remains $c_{(b+d,b)}(G)$ with $b,d\ge1$, a difference of two counts (Lemma~\ref{A:lem:EK}).
+\paragraph{The weighted insertion.} There remains $c_{(b+d,b)}(G)$ with $b,d\ge1$ and $n=2b+d$. Write
+\[
+E_G=\coef{z^V}{\phi(E)},\qquad K_G=\coef{z^V}{\phi(K)},\qquad\text{so that}\qquad c_{(b+d,b)}(G)=E_G-K_G .
+\]
+Both numbers are weighted counts (Lemma~\ref{A:lem:EK}).
 \begin{itemize}
-\item The count $E$ is over \emph{targets}: pairs $(M,D)$ of a connected pair heap $M$ of degree $b$ and a connected vertex heap $D$
-of degree $d$, which together use each vertex of $G$ once.
-\item The count $K$ is over \emph{starts}: ordered lists of $m=\min(b,d)$ disjoint triples together with a base on the remaining
-vertices, the base being one connected heap of the kind that is still missing, or empty if $b=d$. Each start is counted $c$ times, with $c=3$ if $b=d$ and $c=1$ otherwise.
+\item $E_G$ is a sum over \emph{targets}: pairs $(M,D)$ of a connected pair heap $M$ of degree $b$ and a connected vertex heap $D$
+of degree $d$, which together use each vertex of $G$ once. A target is counted with the weight $w(\operatorname{sink}(M))$ of the lowest piece of $M$, which is $3$ for a big piece and $1$ for a pair.
+\item $K_G$ is $c$ times a sum over \emph{starts}: ordered lists of $m=\min(b,d)$ disjoint triples together with a base on the remaining
+vertices, the base being one connected heap of the kind that is still missing, or empty if $b=d$. A start $\sigma$ is counted with its \emph{sink weight} $\omega(\sigma)$, which is the weight of the lowest piece of its base if $b>d$, and $1$ otherwise. The factor is $c=3$ if $b=d$ and $c=1$ otherwise.
 \end{itemize}
-(A target also carries the weight of the lowest piece of $M$, which is $3$ for a big piece and $1$ for a pair; a start carries the weight of the lowest piece of its base if $b>d$, and $1$ otherwise. This weight is the same at both ends of a path, and we ignore it here.) To show
-$E\ge K$, we transform starts into targets. Process the triples one after another. A triple $T$ is split into one vertex
+So $E_G=\sum_{(M,D)}w(\operatorname{sink}(M))$ and $K_G=c\sum_\sigma\omega(\sigma)$. To show
+$E_G\ge K_G$, we transform starts into targets. Process the triples one after another. A triple $T$ is split into one vertex
 $u$ and the pair $T\setminus\{u\}$; the vertex is put on top of $D$ and the pair on top of $M$. The choice of $u$ is \emph{valid} if both heaps
-stay connected. A sequence of valid choices is a \emph{path}, and it ends at a target (Lemma~\ref{A:lem:paths}).
+stay connected. A sequence of valid choices, one for each of the $m$ triples, is a \emph{path} from the start $\sigma$. It ends at a target $(M,D)$, and the lowest piece of $M$ has the weight of the start: $w(\operatorname{sink}(M))=\omega(\sigma)$ (Lemma~\ref{A:lem:paths}).
 
 One start may have several paths, and different paths, also from different starts, may end at the same target. So one does not look for an injective map from
 starts to targets but distributes weight. Call an intermediate or final position $(M,D)$ a \emph{state}. A \emph{peelable pair} of a state is a highest pair of $M$ and a
 highest vertex of $D$ that together form a triple. The last move of a path is always one of these pairs, and there are at most three of them (Lemma~\ref{A:lem:peel}). A step
-receives the weight $1/k$, where $k$ is the number of peelable pairs of the state it produces, and a path receives the product of the weights of its
+receives the weight $1/k$, where $k$ is the number of peelable pairs of the state it produces, and a path $\pi$ from $\sigma$ receives the product $\operatorname{wt}(\sigma,\pi)$ of the weights of its
 steps. Two inequalities hold.
 \begin{itemize}
 \item \emph{Outgoing weight.} The paths leaving a given start have total weight at least $c$ (Lemma~\ref{A:lem:out}). This follows
@@ -102,19 +109,23 @@ peelable pairs all three choices are valid with $k\le3$; here the fact that four
 backwards from the target, removing at each round one of the $k$ peelable pairs, chosen uniformly at random. The weight of a path is
 the probability that the random process retraces it. Different paths correspond to disjoint events, so the sum is at most~$1$.
 \end{itemize}
-The total weight of all paths is therefore at least $K$ and at most $E$ (Theorem~\ref{A:thm:EK}). This is a fractional version of
+Now count every path with the sink weight of its start, which is also the weight of the lowest piece of $M$ at its end. The two inequalities give
+\[
+K_G=c\sum_\sigma\omega(\sigma)\ \le\ \sum_\sigma\omega(\sigma)\sum_{\pi\text{ from }\sigma}\operatorname{wt}(\sigma,\pi)\ \le\ \sum_{(M,D)}w(\operatorname{sink}(M))=E_G
+\]
+(Theorem~\ref{A:thm:EK}). This is a fractional version of
 an injection: each start sends out at least its share, and no target receives more than one unit.
 
 \begin{example}\label{O:ex:P5}
 Let $G$ be the path with vertices $1,2,3,4,5$ in this order, and let $\lambda=(3,2)$, so $b=2$ and $d=1$. The only triple is $135$, and the remaining vertices form
-the pair $24$. So there is one start, and $K=1$. The three ways to split $135$ put the pair $35$, $15$ or $13$ on top of $24$, and leave
+the pair $24$. So there is one start; its base is the pair $24$, of weight $1$, and $c=1$, so $K_G=1$. The three ways to split $135$ put the pair $35$, $15$ or $13$ on top of $24$, and leave
 the vertex $1$, $3$ or $5$. None of these pairs commutes with $24$, because no three vertices of $\{2,3,4,5\}$, of $\{1,2,4,5\}$ or of
 $\{1,2,3,4\}$ are pairwise non-adjacent. So all three choices are valid, each has weight $1$, and the outgoing weight is $3$.
 
-For $E$, choose the vertex $v$ of $D$ and divide the other four vertices into two pairs that do not commute; each such division gives two
-connected heaps, since either pair may be the lower one. For $v=1$ the only division is $24,35$; for $v=5$ it is $13,24$; for
+For $E_G$, choose the vertex $v$ of $D$ and divide the other four vertices into two pairs that do not commute; each such division gives two
+connected heaps, since either pair may be the lower one. All lowest pieces are pairs, of weight $1$, since a big piece has six vertices. For $v=1$ the only division is $24,35$; for $v=5$ it is $13,24$; for
 $v=3$ there are two, $14,25$ and $15,24$. For $v=2$ the only division is $14,35$, and these pairs commute because $135$ is a triple;
-$v=4$ is symmetric. So $E=2\,(1+1+2)=8$ and $c_{(3,2)}(G)=8-1=7$. The full expansion is $X_G=e_{(2,2,1)}+7e_{(3,2)}+3e_{(4,1)}+5e_{(5)}$.
+$v=4$ is symmetric. So $E_G=2\,(1+1+2)=8$ and $c_{(3,2)}(G)=E_G-K_G=8-1=7$. The full expansion is $X_G=e_{(2,2,1)}+7e_{(3,2)}+3e_{(4,1)}+5e_{(5)}$.
 \end{example}
 
 \subsection{Part B: independence number at least four}\label{O:sec:B}
@@ -172,7 +183,7 @@ This places the classes in a cyclic order in which adjacent vertices lie in clas
 two vertices are comparable: one of them reaches at least as far forwards, and at most as far backwards, as the other
 (Lemma~\ref{B:lem:compare}). So all vertices can be listed in one cyclic order, and in this order adjacency has an interval property: if
 a vertex is joined forwards to another, then both are joined to everything between them (Lemma~\ref{B:lem:interval}). Assign to each vertex the arc
-from its own position to its last forward neighbour. After a small extension that makes the right ends strictly increasing, no arc contains another, and two
+from its own position to its last forward neighbour, or to its own position if it has no forward neighbour (this right end is the number $R(i)$ in the proof of Proposition~\ref{B:prop:arc}). After a small extension that makes the right ends strictly increasing, no arc contains another, and two
 arcs meet exactly if the vertices are adjacent.
 
 \paragraph{The structure theorem.} Together these steps give Theorem~\ref{B:thm:structure}. For a connected claw-free, net-free graph $G$ with $\alpha(G)\ge4$, the following are

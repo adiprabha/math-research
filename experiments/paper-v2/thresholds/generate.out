@@ -1,0 +1,17 @@
+class graphs on 2 vertices (extension): 2
+class graphs on 3 vertices (extension): 4
+class graphs on 4 vertices (extension): 9
+class graphs on 5 vertices (extension): 23
+class graphs on 6 vertices (extension): 71
+class graphs on 7 vertices (extension): 238
+class graphs on 8 vertices (extension): 939
+class graphs on 9 vertices (extension): 4259
+class graphs on 10 vertices (extension): 23339
+class graphs on 11 vertices (extension): 164985
+class graphs on 12 vertices (extension): 1645267
+class graphs on 4 vertices (nauty-geng + filter): 9
+class graphs on 5 vertices (nauty-geng + filter): 23
+class graphs on 6 vertices (nauty-geng + filter): 71
+class graphs on 7 vertices (nauty-geng + filter): 238
+class graphs on 8 vertices (nauty-geng + filter): 939
+class graphs on 9 vertices (nauty-geng + filter): 4259

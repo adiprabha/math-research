@@ -1,0 +1,11 @@
+n=9
+graphs 4259  peel-3 configurations 588  with connected M 0  with connected M and D 0  good states with 3 peelable pairs 0  graphs having one 0
+n=10
+graphs 23339  peel-3 configurations 10410  with connected M 0  with connected M and D 0  good states with 3 peelable pairs 0  graphs having one 0
+n=11
+graphs 164985  peel-3 configurations 185058  with connected M 5543  with connected M and D 0  good states with 3 peelable pairs 0  graphs having one 0
+n=12
+graphs 1645267  peel-3 configurations 2599360  with connected M 235404  with connected M and D 0  good states with 3 peelable pairs 0  graphs having one 0
+positive control: the 13-vertex witness graph
+graphs 1  peel-3 configurations 56  with connected M 36  with connected M and D 4  good states with 3 peelable pairs 8  graphs having one 1
+   |supp M|=8 |supp D|=5: 8 states

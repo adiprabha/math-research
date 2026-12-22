@@ -1,0 +1,40 @@
+n=3
+graphs 4  distinct (state) nodes left 1  valid moves 3  bases with a big piece 0  min local sum 3.0000
+  moves by p after the move:  p=1:3
+  states (from which a move is made) by p:  p=0:1
+  graphs by max p on a path:  0:3  1:1
+n=4
+graphs 9  distinct (state) nodes left 3  valid moves 4  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:4
+  states (from which a move is made) by p:  p=0:3
+  graphs by max p on a path:  0:7  1:2
+n=5
+graphs 23  distinct (state) nodes left 27  valid moves 43  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:43
+  states (from which a move is made) by p:  p=0:27
+  graphs by max p on a path:  0:14  1:9
+n=6
+graphs 71  distinct (state) nodes left 182  valid moves 389  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:389
+  states (from which a move is made) by p:  p=0:122  p=1:60
+  graphs by max p on a path:  0:47  1:24
+n=7
+graphs 238  distinct (state) nodes left 1798  valid moves 3980  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:3980
+  states (from which a move is made) by p:  p=0:1526  p=1:272
+  graphs by max p on a path:  0:118  1:120
+n=8
+graphs 939  distinct (state) nodes left 14956  valid moves 36344  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:36344
+  states (from which a move is made) by p:  p=0:10655  p=1:4301
+  graphs by max p on a path:  0:441  1:498
+n=9
+graphs 4259  distinct (state) nodes left 177297  valid moves 457541  bases with a big piece 2365  min local sum 1.0000
+  moves by p after the move:  p=1:456807  p=2:734
+  states (from which a move is made) by p:  p=0:136439  p=1:40858
+  graphs by max p on a path:  0:1956  1:2273  2:30
+n=10
+graphs 23339  distinct (state) nodes left 1679786  valid moves 4490139  bases with a big piece 0  min local sum 1.0000
+  moves by p after the move:  p=1:4475831  p=2:14308
+  states (from which a move is made) by p:  p=0:980310  p=1:699476
+  graphs by max p on a path:  0:12296  1:10645  2:398

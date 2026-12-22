@@ -4,12 +4,31 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 18:33 UTC (director). The owner's task of 22 Dec (STAGE 1: process three outside review
-documents + CI workflow; STAGE 2: publication-style paper + arXiv archive) is COMPLETE, and the paper was then
-RESTYLED into a conventional journal format at the owner's request (see "Restyle" below). Deliverables:
-`manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., every use of a hypothesis tagged) ·
-`manuscript/fhm-paper.pdf` (paper, 64 pp.; source `fhm-paper.tex`; `manuscript/fhm-paper-arxiv.tar.gz`) ·
+Last rewritten: 2026-12-22 19:04 UTC (director). IN PROGRESS: **paper version 2** (outside review of the paper,
+`reviews/outside/FHM-paper-review.md`; owner's instructions Parts 1, 2, 3, 5, 6 — the message contains no Part 4).
+Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
+`manuscript/fhm-paper.pdf` (paper version 2 DRAFT, 66 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`) ·
 `manuscript/verification-report.pdf` (17 pp.).
+
+## Paper version 2 (LOG entries from 19:04 UTC)
+
+- DONE at this commit: Parts 1-3 drafted and built; change list `manuscript/CHANGES-paper-v2.md`; checks in
+  `reviews/paper-v2/` (item11-thresholds.md, records-facts.md, item15-references.md); mechanical check
+  `python3 manuscript/paper/check_proof_part.py OLD NEW` (old = `git show 4e2b121:manuscript/fhm-paper.tex`): 0 unlisted
+  differences in Section 5 + Parts A/B.
+- NOT DONE YET: Part 6 fresh-context review of every changed passage; final rebuild; final LOG/STATE.
+- OPEN, needs the owner: (1) item 18 — who produced `kit/` and the outside documents, and what human review took place
+  (the message's "facts above" list only the authors: Adithya Prabha, Yash Pattekar); (2) the missing Part 4;
+  (3) item 15 — Stanley 1995 is unreachable from this environment (math.mit.edu blocked); allow the host or supply the PDF.
+- Changes inside Parts A/B go ONLY through `manuscript/paper/paper_edits.py` (EDITS_A_V2, rename_vertex_t); fhm-proof
+  stays version 3.
+- PART 5 (deferred by the owner, work for a journal version): merge §§1, 3, 4, 5 and state each theorem once; shorten
+  §2; reduce the overview; move §18 after Theorem B and group the sharpness examples; move build details and process
+  history to a supplement; optional named proposition "reduction to PCA graphs" (convex combination); two diagrams
+  (Example 3.2, Lemma 15.5 Step 2); shorter proofs of Lemma 8.6, Proposition 15.1, Example 17.3; the review's worked
+  example with three peelable pairs (13- and 16-vertex graphs, verified in `reviews/paper-v2/item11-thresholds.md`).
+- Record corrections: leanchecker exhausts memory on the root file TheoremA (logged); root ProperCircularArc was
+  replayed locally; nothing logged for root FHM. The 77 local files = 76 modules with declarations + library root.
 
 ## Restyle of the paper (LOG entry of 18:33 UTC)
 

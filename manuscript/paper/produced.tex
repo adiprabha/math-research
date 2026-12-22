@@ -10,7 +10,7 @@ repository. One of these was a starting archive of notes, which the archive itse
 homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}), the reduction to two-part coefficients when the independence
 number is at most three, and a plan for independence number at least four: remove crossings of homogeneous pairs by averaging, rebuild the averaged graphs from fewer vertices by twins, show that the remaining graphs are proper circular arc graphs, and apply Vailaya's theorem. It sketched the step from a crossing to a homogeneous pair, suggested acyclic orientations with one sink and heaps for the two-part coefficients, and pointed to the papers of Guay-Paquet, of Crew, Haithcock, Reynes and Spirkl, and of Nobili and Sassano. So the plan of Part~B was given at the start. The project treated these notes as hypotheses; according to its records, the structural argument sketched there for the proper circular arc step was replaced by a different one (the proof of Theorem~\ref{B:thm:structure}). The project records do not say who or what wrote that archive.
 
-Three AI systems are named in the records.
+Two AI systems contributed, according to the records. (A third, ``Codex'', was assigned a role in the collaboration rules; the records contain no result from it.)
 \begin{itemize}[itemsep=1pt,topsep=2pt]
 \item Anthropic's Claude models, running as coding agents, did the work in the repository: the proofs given in this
 paper, the text, the programs, the internal reviews and our part of the Lean development. One agent acted as director and
@@ -20,7 +20,6 @@ theorem on proper circular arc graphs, and one report on our proof of Theorem~\r
 separate, unverified claims, and no proof in this paper depends on them. Their overall architecture is similar to ours.
 The project records do not contain the prompts that produced the five drafts, so we cannot say how independent the drafts
 are of the starting archive.
-\item ``Codex'' was assigned a role in the collaboration rules, but the records contain no result from it.
 \end{itemize}
 
 \textbf{Authors and reviewers were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
@@ -33,21 +32,25 @@ accepted by the Lean kernel and by a second kernel, nanoda (31{,}931 declaration
 theorem on proper circular arc graphs through Vailaya's own formalization, which is not our work. The build was repeated once from a fresh checkout on a machine hosted by GitHub, after a first attempt had failed for lack of memory in the re-checking step (Appendix~\ref{L:sec:audit}). The Lean proofs depart from
 the written proofs in several places, so they certify the theorems and not each sentence of Parts~A and~B.
 
-\emph{Exhaustively computed.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
-support the general statements but do not prove them.
+\emph{Computational checks.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
+support the general statements but do not prove them. Each list of graphs contains one graph from each isomorphism class. Within the
+stated bounds the coverage is complete unless a reduction is named. ``No output saved'' means that the figures come from the report of the agent that ran the program; the program is in the repository.
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Theorem~\ref{F:thm:A}: all graphs in its scope with at most 10 vertices; the weighted insertion, all with at most~9.
-\item Structural statements of Part~B (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}): all connected claw-free, net-free graphs with independence number at least~4 and
-at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). The lemma on blow-ups of proper circular arc graphs, part~(e) of Lemma~\ref{B:lem:reduction} and the recursion of Theorem~\ref{B:thm:B} were tested on samples only. The program for 13 to 15 vertices is the earlier program with tests added, so an error of interpretation in it would carry over. At 15 vertices the coverage is reduced: one starting point of
-the cyclic numbering was used, and one implication of Theorem~\ref{B:thm:structure} was not tested. The lists for 14 and
-15 vertices rest on a short lemma that was not reviewed separately.
-\item The averaging identity: all graphs with at most 7 vertices, and part of the case of 8 vertices.
-\item The conjecture itself: no negative coefficient for any connected claw-free, net-free graph with independence
-number at least~3 and at most 14 vertices. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, its program was not reviewed, and at 14 vertices the second of its two methods was applied to every 300th graph only.
+\item \emph{Theorem~\ref{F:thm:A}.} All coefficients were computed directly for all claw-free, net-free graphs with independence number at most~3, connected or not, on at most 10 vertices (28{,}885 graphs).
+\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}). Every pair $(b,d)$, every start, path and target for all graphs of the same class on at most 9 vertices (5{,}546 graphs). No path in this range has a step with three peelable pairs. Beyond it there are only partial checks: an enumeration of 92{,}199 labelled configurations on 12 vertices for the local-sum lemma with three peelable pairs, complete for the model used by the program, which was not reviewed; a sample of 40 graphs on 13 vertices (637 steps with three peelable pairs); and the computations of one reviewer on 2{,}809 graphs with 13 vertices and 27 graphs with 16 vertices, for which no output was saved.
+\item \emph{Structural statements of Part~B} (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}), for connected claw-free, net-free graphs with independence number at least~4.
+From 7 to 11 vertices: all 10{,}226 graphs, complete. At 12 vertices (44{,}704 graphs): one starting point of the cyclic numbering only. At 13 and 14 vertices (227{,}839 and 1{,}141{,}044 graphs): complete, with all starting points. At 15 vertices (5{,}693{,}496 graphs): one starting point only, and the implication (a)$\Rightarrow$(c) of Theorem~\ref{B:thm:structure} was not tested, so that (a)$\Rightarrow$(b) was not tested directly either; (c)$\Rightarrow$(a) and (b)$\Leftrightarrow$(c) were. At 16 vertices: a sample of 252{,}807 graphs, not uniform.
+The program for 13 vertices and more is the earlier program with tests added, so an error of interpretation in it would carry over. The lists for 14 and 15 vertices rest on a lemma (a graph of the class with at least 11 vertices has a vertex whose deletion leaves a graph of the class) that is proved in the project's records and was not reviewed separately.
+\item \emph{The lemma on blow-ups of proper circular arc graphs} (Lemma~\ref{B:lem:pca-blow}). A sample of 1{,}500 random arc models with rational end points. No output saved.
+\item \emph{Part~(e) of Lemma~\ref{B:lem:reduction}.} All graphs with at most 7 vertices and all their crossings, with multiplicity~$1$ and with three random multiplicity vectors each; graphs of the class with 8 to 11 vertices, with sampled multiplicities of total at most~13. A sample in the multiplicities. No output saved.
+\item \emph{The recursion in the proof of Theorem~\ref{B:thm:B}.} All 2{,}949 graphs of the class with 8 to 11 vertices that are not proper circular arc graphs, with random multiplicities of total at most~13 and recursion depth at most~3. A sample in the multiplicities. No output saved, except for a separate run of a reviewer for 8 to 10 vertices.
+\item \emph{The averaging identity} (Theorem~\ref{B:thm:avg}). All graphs with at most 7 vertices and all labelled pairs of cliques (75{,}581 instances). At 8 vertices only the pairs whose smaller side has at least two vertices (25{,}553 instances). No output saved.
+\item \emph{The conjecture itself.} No negative coefficient for any connected claw-free, net-free graph with independence
+number at least~3 and at most 14 vertices (18{,}387{,}659 graphs on 14 vertices), by one method. A second method was applied to all graphs with at most 12 vertices, to every 40th graph with 13 vertices and to every 300th graph with 14 vertices, and agreed. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, and its program was not reviewed.
 \end{itemize}
 
 \emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
-the manuscript. The proof text went through three versions, in which every use of a hypothesis was marked by a tag; the proofs printed here are those of version~3 without the tags, with twelve citations reworded (Appendix~\ref{H:sec:appendix}). Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
+the manuscript. The proof text went through three versions, in which every use of a hypothesis was marked by a tag; the proofs printed here are those of version~3 without the tags, with twelve citations reworded and with four later clarifications, one of them in the statement of Lemma~\ref{A:lem:paths} (Appendix~\ref{H:sec:appendix}). Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
 insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
 steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
 Computations on samples belong to this group, not to the previous one.
@@ -72,7 +75,7 @@ we know, has not yet been published in a journal.
 \item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
 publisher sites could not be reached from the project's environment. The originals of the following works were not seen
 and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{StanleyEC2}, \cite{StanleyStembridge93}, \cite{Macdonald95},
-\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An earlier resolution of the conjecture may have been missed.
+\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An attempt on 22~December 2026 to read \cite{Stanley95} itself failed, because the sites that hold it could not be reached or refused the request; its Theorem~2.5 is used as quoted in \cite[Lemma~2.3]{DFvW20}, and its example of the net as quoted in \cite{HHT17}. The journal versions of \cite{Hikita25} and \cite{Hwang24} were not seen either: their data are taken from the bibliography of \cite{Vailaya26}, and the two DOIs were only checked to lead to the journals named. An earlier resolution of the conjecture may have been missed.
 \end{itemize}
 
 A reader who wants to test the result should begin with the following items.
@@ -82,8 +85,8 @@ The definitions to read are those of the claw, the net, induced containment, the
 over proper colourings, and $e$-positivity. They are in \path{lean/TheoremA/TheoremA/Statement.lean}; a textbook form
 is derived in \path{experiments/lean-full/audit/FinalStatement.lean}.
 \item \emph{The external theorem}, on which the written proof of the main theorem depends.
-\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular steps with three peelable pairs. These
-first occur on a path at 13 vertices, beyond the range of the exhaustive computation for Part~A. The project's records
+\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular the steps that involve three peelable pairs. Two cases must be distinguished. A move of a path first produces a state with three peelable pairs
+at 13 vertices, with $(b,d)=(4,5)$. A move is first made from such a state at 16 vertices, with $(b,d)=(5,6)$; this is the case $p=3$ in Step~7 of the proof of Lemma~\ref{A:lem:localsum}. Both thresholds follow from a count of the pieces of a good state with three peelable pairs (at least four pairs, at least five single vertices, and three more vertices for a further triple), and each is attained by an explicit graph; an AI agent checked the count and the two graphs. Both are beyond the range of the complete computation for the insertion, which ends at 9 vertices. The project's records
 describe this as the part of Theorem~\ref{F:thm:A} least covered by computation.
 \item \emph{Step~2 of Lemma~\ref{B:lem:compare}}, which the outside referee report names as the step it trusts least,
 although it found no error there.

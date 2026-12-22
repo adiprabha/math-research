@@ -1,0 +1,55 @@
+# fhm-paper: changes from the 64-page version (commit 4e2b121) to paper version 2
+
+Occasion: an outside review of the paper (`reviews/outside/FHM-paper-review.md`, written against the earlier
+73-page PDF) and the owner's instructions of 22 December 2026. Every claim of the review was treated as unverified
+and checked first; the checks are in `reviews/paper-v2/`. Item numbers are those of the owner's instructions.
+No theorem was changed. The referee version `fhm-proof` (version 3) is untouched: the changes inside Parts A and B
+are applied to the paper's copy only, through the explicit list `paper/paper_edits.py`.
+
+Section and lemma numbers are those of the new PDF.
+
+## Part 1 — corrections
+
+| item | where | change | checked against |
+|---|---|---|---|
+| 1 | §3.2, display before "Heaps" | `E`, `K` displayed on their own line as the polynomials of Lemma 6.7 | Lemma 6.7 |
+| 1 | §3.2 "The weighted insertion" | rewritten with `E_G=[z^V]φ(E)`, `K_G=[z^V]φ(K)`; targets counted with `w(sink(M))`, starts with `ω(σ)` and the factor `c`; "we ignore it here" removed; a path ends at a target with `w(sink(M))=ω(σ)`; final chain `K_G = cΣω(σ) ≤ Σ_σ ω(σ) Σ_π wt(σ,π) ≤ Σ w(sink(M)) = E_G` | Definition 9.10, Lemma 9.11, Lemmas 9.13–9.15, Theorem 9.16 (the sum Φ of its proof) |
+| 1 | Example 3.1 | `K=1`, `E=8` now `K_G=1`, `E_G=8`, with the reason why all sink weights are 1 | recomputed by the outside review; values unchanged |
+| 2 | §2.4, Brandstädt–Dragan | "the two vertices found in Lemma 14.1" replaced: a stable set `{e_1,…,e_4}` as in Lemma 14.1(II); the cycle with `e_1`, `e_2` (two consecutive sides, same stable set) induces `S_3^-` of [BD03, Fig. 2] | BD03 Fig. 2 and Lemma 2.2 read; adjacency checked edge by edge (`reviews/paper-v2/item15-references.md` §6) |
+| 3 | §3.2 "Commuting pairs" | arrows may hold in both directions; for each two pairs one available arrow is chosen | Lemma 8.2(a), proofs of Lemmas 8.4 and 8.9 ("choose one arrow that holds between them") |
+| 4 | §3.3, arc model | right end is the vertex's own position if it has no forward neighbour | definition of `R(i)` in the proof of Proposition 15.1 |
+| 5 | §3.2 "Heaps"; after Definition 7.4 | "connected" = exactly one sink, a condition on the orientation, stronger than connectedness of the graph | Definition 7.4 |
+| 6 | Lemma 9.13 | statement split into (a) for sequences of `i ≤ m` successive valid choices (all states good; for `j ≥ 1` both heaps non-empty and a peelable pair) and (b) for paths (target, sink weight); proof Steps 1, 2 adjusted in wording; Lemma 9.14 Step 2 cites (a), Theorem 9.16 Step 3 cites (b) | the proof of Lemma 9.13 Step 1 already proved (a); Lemma 9.14 already used it for initial segments |
+| 7 | §11.2(1) | "contains two of the y_i" → "contains at least two of the y_i" | the first complement is `y_1y_2y_3` |
+| 8 | Lemma 15.7, Step 3 | the vertex `v_t` is called `w`; `t` is only an index (42 occurrences, nothing else) | program check: new text = old text with the letter renamed |
+| 9 | Appendix A.1, negative controls | "the statement so weakened" → "the modified statement"; the two hypotheses are incomparable; the net refutes the modified statement | `experiments/lean-full/audit/FinalStatement.lean` l.110–120 (`weak_net_false`) |
+| 10 | Appendix B, version 2 to 3 | consecutive vertices may have the same image; runs of equal images are collapsed | proof of Lemma 16.2 Step 5 |
+| 11 | §20, reader's list (3) | two thresholds: a move first *produces* three peelable pairs at 13 vertices, (b,d)=(4,5); a move is first made *from* such a state at 16, (b,d)=(5,6) | `reviews/paper-v2/item11-thresholds.md`: both lower bounds proved, both witnesses computed, no good state with three peelable pairs on any class graph with ≤ 12 vertices (exhaustive) |
+
+## Part 2 — precision of claims
+
+| item | where | change | source |
+|---|---|---|---|
+| 12 | §1 "What has been checked"; §19.3 | "contains no unproved assumption" replaced by the literal axiom report and the commit (`a49f690…`) | `experiments/ci/run-51125069747-job.log` l.1185, 1189; `git diff a49f690 HEAD -- lean` empty |
+| 13 | Appendix A.1 "Replay" and "A build on a second machine" | 77 = 76 modules with declarations (18+22+35+1) + the import-only root of the third-party library; CI: 79 listed, three import-only roots excluded, the same 76 replayed; which files are in neither count | `reviews/paper-v2/records-facts.md` §A |
+| 14 | §20 | heading "Computational checks"; one entry per claim with class, bounds, numbers of graphs and every reduced-coverage case (12 and 15 vertices: one starting point; 15: (a)⇒(c) untested; second census method every 40th at 13 and every 300th at 14; averaging at 8 vertices partial; samples; runs with no saved output; unreviewed lemma behind the 14/15 lists) | `reviews/paper-v2/records-facts.md` §C |
+| 15 | §1; §20; references | Stanley 1995 could NOT be read (math.mit.edu refused by the environment's proxy; ScienceDirect refused the request), so it is still cited secondhand; the net example is now also sourced to [HHT17, proof of Lemma 3.1], which quotes Stanley's expansion; §20 says what was tried. Journal data added to [Hikita25], [Hwang24] (DOIs resolve to the journals; journal versions not seen, said in §20). Other reference points of the review checked: no change needed for [FHM19], [Vailaya26], [GP13], [CHRS22], [BCC26] | `reviews/paper-v2/item15-references.md` |
+| 16 | §20 | "Three AI systems" → two that contributed; Codex mentioned in one clause as assigned a role, no result on record | `reviews/paper-v2/records-facts.md` §D |
+
+## Part 3 — opening and disclosure
+
+| item | change |
+|---|---|
+| 17 | abstract shortened from about 180 to about 110 words: the conjecture, Theorem A, the structural dichotomy and reduction to Vailaya's theorem, the Lean proof importing his formalization |
+| 18 | author line "Adithya Prabha and Yash Pattekar" (also PDF metadata); first-page footnote: produced by AI systems, no human check on record, pointer to §20 |
+| 18 | NOT done: attribution of the starting archive and of the outside documents. The instructions refer to facts "stated above", but the message states only the authors. The text still says what the records say |
+| 19 | Figure 1 (claw and net with c_(2,2) = −2 and c_(3,3) = −6) in §1; contents list moved to after the introduction |
+
+## Not applied
+
+- The review's proposed title, the merging and shortening of its section 5, the reformulation of Part B, the
+  shorter proofs of Lemma 8.6, Proposition 15.1 and Example 17.3, the two further diagrams and the new worked example
+  (its section 6): deferred by instruction (Part 5); recorded in STATE.md as work for a journal version.
+- Direct citation of Stanley 1995: not possible, see item 15.
+- Roles of the two authors, source of the starting archive, human reading, public release (review section 4):
+  need facts or actions from the authors.

@@ -1,14 +1,10 @@
 %%% ABSTRACT
 Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and no induced net has an $e$-positive
-chromatic symmetric function. We prove this for graphs of independence number at most $3$. For connected graphs of
-independence number at least $4$ we prove that the conjecture follows from the $e$-positivity of proper circular arc
-graphs. That statement is a theorem of Vailaya (arXiv:2609.33124v3, Lemma~6 and Theorem~21), a preprint which we use
-and do not reprove. Given that theorem, the conjecture follows. The first part uses a square-zero ring,
-heaps and a weighted insertion. The second part reduces the remaining graphs to proper circular arc graphs, by an averaging
-identity for homogeneous pairs of cliques that is known in substance. The full
-statement has been checked by the kernel of Lean~4, with the standard axioms only; the formal proof imports Vailaya's own
-formalization of his theorem at a pinned commit. The written proofs, the Lean development and the reviews of both were produced by AI systems. The records of the project show no check of
-any of them by a human.
+chromatic symmetric function. We prove this for graphs of independence number at most three, by a weighted insertion on
+heaps. We also show that a connected graph in the class with independence number at least four is a proper circular arc
+graph or has a homogeneous pair of cliques that contains an induced four-cycle. An averaging identity for such pairs then
+reduces the conjecture to Vailaya's theorem that proper circular arc graphs are $e$-positive. A proof of the full
+statement in Lean~4 imports his formalization of that theorem.
 %%% INTRODUCTION
 \section{Introduction}\label{P:sec:intro}
 
@@ -33,10 +29,27 @@ $e$-positive if and only if it is (claw, net)-free.'' The two conjectures are eq
 graph with no induced claw and no induced net again has neither, so Conjecture~22 gives one direction of Conjecture~21.
 The other direction holds because the claw and the net are not $e$-positive.
 
-The last fact is also the reason why these two graphs are excluded. The claw has $c_{(2,2)}=-2$. The net has no
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt,dot/.style={circle,fill,inner sep=1.5pt}]
+  \node[dot] (o) at (0,0) {};
+  \foreach \a in {90,210,330} \draw (o) -- (\a:1.05) node[dot] {};
+  \node at (0,-1.1) {claw,\quad $c_{(2,2)}=-2$};
+  \begin{scope}[xshift=5.4cm]
+    \foreach \a in {90,210,330} \draw (\a:.47) node[dot] {} -- (\a:1.05) node[dot] {};
+    \draw (90:.47) -- (210:.47) -- (330:.47) -- cycle;
+    \node at (0,-1.1) {net,\quad $c_{(3,3)}=-6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The claw and the net, each with one negative coefficient of its chromatic symmetric function
+(computed in Section~\ref{A:sec:hyp}).}\label{P:fig:clawnet}
+\end{figure}
+
+The last fact is also the reason why these two graphs are excluded (Figure~\ref{P:fig:clawnet}). The claw has $c_{(2,2)}=-2$. The net has no
 induced claw, and it has $c_{(3,3)}=-6$; both values are computed in Section~\ref{A:sec:hyp}. In the literature the claw is
 described as the smallest graph that is not $e$-positive \cite{Kravitz26}, and the net as the example, originally given by
-Stanley, of a claw-free graph that is not $e$-positive \cite{FHM19}. So excluding the claw alone is not enough, and a
+Stanley, of a claw-free graph that is not $e$-positive \cite{FHM19}; the expansion
+$X_{\mathrm{net}}=6e_{(3,2,1)}-6e_{(3,3)}+6e_{(4,1,1)}+12e_{(4,2)}+18e_{(5,1)}+12e_{(6)}$ is quoted from Stanley in \cite[proof of Lemma~3.1]{HHT17}, where the net is called the $3$-sun, and agrees with our own exact computation. So excluding the claw alone is not enough, and a
 class of $e$-positive graphs that is closed under taking induced subgraphs can contain neither graph. The conjecture says that
 there is no further obstruction for such classes.
 
@@ -72,8 +85,8 @@ nor claim to have refereed its written proof.
 \subsection*{What has been checked, and how}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
-is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel, contains no unproved
-assumption, and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal
+is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources at commit \texttt{a49f690} of the project repository, the Lean command
+\texttt{\#print axioms FHM.fhm} reports exactly the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (Section~\ref{L:sec:summary}). The formal
 proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's own Lean formalization, which our
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
 written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its

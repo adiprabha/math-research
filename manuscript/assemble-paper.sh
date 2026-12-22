@@ -24,6 +24,7 @@ preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.6\baselineskip}{-.5em}{\normalfont\itshape}}
 \makeatother
 \usepackage{url}
+\usepackage{tikz}
 % The proof text of Parts A and B is shared with a referee version in which every use of a hypothesis
 % carries a tag. In this paper the tags are typeset as nothing.
 \newcommand{\CLAW}{\unskip}\newcommand{\NET}{\unskip}\newcommand{\ALPHA}{\unskip}
@@ -34,12 +35,13 @@ preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
 \newtheorem*{theoremA}{Theorem A}
 \newtheorem*{theoremB}{Theorem B}
 \newtheorem*{maintheorem}{Main Theorem}
-\hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs}}
+\hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs},pdfauthor={Adithya Prabha and Yash Pattekar}}
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
-%%% Author line left blank for the author:
-%%% \author{}
-%%% \address{}
-%%% \email{}
+\author{Adithya Prabha}
+\author{Yash Pattekar}
+\thanks{The written proofs, the Lean code of this project and the reviews of both were produced by AI systems.
+As far as the project records show, no human has read or checked the written proofs or the Lean development;
+see Section~\ref{H:sec:produced}.}
 \date{22 December 2026}
 \subjclass[2020]{05E05, 05C15, 05C75, 68V20}
 \keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
@@ -55,12 +57,12 @@ defs = PE.apply(defs, PE.EDITS_DEFS)
 def part(p, edits):
     return PE.apply(untag(rd(p)), edits)
 doc = [preamble,
-       '\\begin{abstract}\n' + abstract + '\n\\end{abstract}\n\\maketitle\n\\setcounter{tocdepth}{1}\n\\tableofcontents\n',
-       intro, rd('paper/related.tex'), rd('paper/overview.tex'), rd('paper/statements.tex'), defs,
+       '\\begin{abstract}\n' + abstract + '\n\\end{abstract}\n\\maketitle\n',
+       intro, '\\setcounter{tocdepth}{1}\n\\tableofcontents\n', rd('paper/related.tex'), rd('paper/overview.tex'), rd('paper/statements.tex'), defs,
        '\\part*{Part A. Independence number at most three}\n',
-       part('part-A.tex', PE.EDITS_A),
+       part('part-A.tex', PE.EDITS_A + PE.EDITS_A_V2),
        '\\part*{Part B. Independence number at least four, and the main theorem}\n',
-       part('part-B.tex', PE.EDITS_B),
+       PE.rename_vertex_t(part('part-B.tex', PE.EDITS_B)),
        '\\part*{Formalization and provenance}\n',
        rd('paper/lean.tex'), rd('paper/produced.tex'),
        '%%% Acknowledgements left blank for the author:\n%%% \\section*{Acknowledgements}\n',
