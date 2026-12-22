@@ -1,0 +1,12 @@
+1 {'graphs': 1, 'c_n': 1, 'ident': 2}
+2 {'graphs': 3, 'c_n': 3, 'ident': 10, 'twopart': 2, 'rec3': 2, 'vanish': 1}
+3 {'graphs': 7, 'c_n': 7, 'ident': 38, 'twopart': 6, 'rec3': 2, 'vanish': 5}
+4 {'graphs': 18, 'c_n': 18, 'ident': 170, 'twopart': 28, 'rec3': 22, 'vanish': 24}
+5 {'graphs': 52, 'c_n': 52, 'ident': 816, 'twopart': 96, 'rec3': 80, 'vanish': 116}
+6 {'graphs': 208, 'c_n': 208, 'ident': 5496, 'twopart': 564, 'rec3': 440, 'vanish': 778}
+7 {'graphs': 1252, 'c_n': 1252, 'ident': 52476, 'twopart': 3696, 'rec3': 2495, 'vanish': 7316}
+claw [((2, 1, 1), 1), ((2, 2), -2), ((3, 1), 5), ((4,), 4)]
+
+real	0m1.848s
+user	0m1.821s
+sys	0m0.016s

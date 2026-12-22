@@ -1,0 +1,12 @@
+   b=1 equal 24 fail 0 
+   b=2 equal 823 fail 0 
+   b=3 equal 12620 fail 0 
+   b=4 equal 132139 fail 0 
+   b=5 equal 1470199 fail 0 
+   b=6 equal 2207364 fail 0 
+   b=7 equal 268891 fail 1275335 KCOcaOcceQLc v=7 0<432
+   b=8 equal 35414 fail 1268549 KCOcaOcceQLc v=1 0<432
+   b=9 equal 5826 fail 1187304 KCOcaOcceQLc v=0 0<432
+   b=10 equal 5722 fail 1163395 KCOcaOcceQLc v=0 0<432
+   b=11 equal 1638 fail 1246808 KCOcaOcceQLc v=0 0<432
+graphs 577481 with no good root 0 simplicial 113927 good 107023 graphs with simplicial but no good simplicial 371 hist: 1:21 2:210 3:1324 4:6058 5:17397 6:34236 7:73016 8:132035 9:158322 10:110696 11:38980 12:5186

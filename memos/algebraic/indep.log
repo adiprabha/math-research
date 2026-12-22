@@ -1,0 +1,9 @@
+n 4 filter count 9 file 9
+n 5 filter count 23 file 23
+n 6 filter count 71 file 71
+n 7 filter count 238 file 238
+n 8 filter count 939 file 939
+AO-enumeration b 2 |K| 5 graphs 23 pairs 713 negative 0
+AO-enumeration b 3 |K| 6 graphs 71 pairs 4473 negative 125
+AO-enumeration b 3 |K| 7 graphs 238 pairs 30226 negative 102
+AO-enumeration b 3 |K| 8 graphs 939 pairs 239445 negative 0

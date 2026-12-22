@@ -1,0 +1,12 @@
+   b=1 equal 24 fail 0 
+   b=2 equal 1067 fail 0 
+   b=3 equal 18442 fail 0 
+   b=4 equal 227285 fail 0 
+   b=5 equal 2492751 fail 0 
+   b=6 equal 3673164 fail 0 
+   b=7 equal 468940 fail 2125862 KCOcaQQXBQRS v=4 0<864
+   b=8 equal 58879 fail 2091861 KCOcaQQXBQRS v=4 0<864
+   b=9 equal 9853 fail 2003796 KCOcaQQXBQRS v=1 648<864
+   b=10 equal 8731 fail 2040073 KCOcaQQXBQRS v=4 0<864
+   b=11 equal 3014 fail 2257912 KCOcaQQXBQRS v=4 0<864
+graphs 948087 with no good root 0 simplicial 226290 good 219836 graphs with simplicial but no good simplicial 533 hist: 1:10 2:296 3:2221 4:10592 5:29724 6:63375 7:131145 8:234922 9:258859 10:160410 11:50576 12:5957

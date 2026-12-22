@@ -1,0 +1,40 @@
+n=5 mode=cn graphs=2
+ (3,2) min c=2 [DEk]  minratio F/u=0.2000 [DEk]  zero=0 neg=0  :
+ (4,1) min c=3 [DQo]  minratio F/u=0.6000 [DQo]  zero=0 neg=0  :
+n=5 mode=net graphs=0
+n=6 mode=cn graphs=14
+ (3,3) min c=0 [ECuw]  minratio F/u=0.0000 [ECuw]  zero=3 neg=0  : ECuw EEio EEuw
+ (4,2) min c=0 [EElw]  minratio F/u=0.0000 [EElw]  zero=1 neg=0  : EElw
+ (5,1) min c=0 [EEh_]  minratio F/u=0.0000 [EEh_]  zero=1 neg=0  : EEh_
+n=6 mode=net graphs=1
+ (3,3) min c=-6 [ECqg]  minratio F/u=-1.0000 [ECqg]  zero=0 neg=1 ECqg :
+ (4,2) min c=12 [ECqg]  minratio F/u=1.0000 [ECqg]  zero=0 neg=0  :
+ (5,1) min c=18 [ECqg]  minratio F/u=1.5000 [ECqg]  zero=0 neg=0  :
+n=7 mode=cn graphs=77
+ (4,3) min c=0 [FCf\w]  minratio F/u=0.0000 [FCf\w]  zero=4 neg=0  : FCf\w FCv\w FEv\w FEu|w
+ (5,2) min c=0 [FCurW]  minratio F/u=0.0000 [FCurW]  zero=1 neg=0  : FCurW
+ (6,1) min c=0 [FCp`_]  minratio F/u=0.0000 [FCp`_]  zero=1 neg=0  : FCp`_
+n=7 mode=net graphs=5
+ (4,3) min c=-12 [FCrLW]  minratio F/u=-0.1429 [FCQeW]  zero=0 neg=2 FCrLW :
+ (5,2) min c=32 [FCQeW]  minratio F/u=0.4286 [FCrLW]  zero=0 neg=0  :
+ (6,1) min c=40 [FCpdO]  minratio F/u=0.7143 [FCpdO]  zero=0 neg=0  :
+n=8 mode=cn graphs=371
+ (4,4) min c=0 [GCQTmk]  minratio F/u=0.0000 [GCQTmk]  zero=83 neg=0  : GCQTmk GCQTm{ GCQuuw GCQumk GCQuk{ GCQum{
+ (5,3) min c=0 [GCe]|{]  minratio F/u=0.0000 [GCe]|{]  zero=6 neg=0  : GCe]|{ GCf]|{ GCv]|{ GCv\|{ GEv]|{ GEv\|{
+ (6,2) min c=0 [GCQurW]  minratio F/u=0.0000 [GCQurW]  zero=1 neg=0  : GCQurW
+ (7,1) min c=24 [GCOe`W]  minratio F/u=0.2727 [GCp`eO]  zero=0 neg=0  :
+n=8 mode=net graphs=43
+ (4,4) min c=-32 [GCOebK]  minratio F/u=-1.0000 [GCOebK]  zero=10 neg=4 GCQuew : GCQ`eo GCQeeW GCQbTc GCQuTK GCpem[ GCrM\[
+ (5,3) min c=-48 [GCQe][]  minratio F/u=-0.3750 [GCQREk]  zero=1 neg=4 GCrL\[ : GCpemk
+ (6,2) min c=80 [GCOebK]  minratio F/u=0.1429 [GCZL]w]  zero=0 neg=0  :
+ (7,1) min c=96 [GCQ`eo]  minratio F/u=0.3611 [GCpdag]  zero=0 neg=0  :
+n=9 mode=cn graphs=1797
+ (5,4) min c=0 [HCQSlnV]  minratio F/u=0.0000 [HCQSlnV]  zero=152 neg=0  : HCQSlnV HCQSln^ HCQTmnV HCQTmm^ HCQTmn^ HCQTlnV
+ (6,3) min c=0 [HCOetln]  minratio F/u=0.0000 [HCOetln]  zero=10 neg=0  : HCOetln HCe[}}~ HCe]}}~ HCf]}}~ HCf]|}~ HCv]}}~
+ (7,2) min c=0 [HCOethk]  minratio F/u=0.0000 [HCOethk]  zero=1 neg=0  : HCOethk
+ (8,1) min c=84 [HCOcbQU]  minratio F/u=0.2667 [HEu|z|~]  zero=0 neg=0  :
+n=9 mode=net graphs=279
+ (5,4) min c=-144 [HCOceQd]  minratio F/u=-1.0000 [HCOceQd]  zero=6 neg=10 HCQucz\ : HCQTmi] HCQuen\ HCrM]]n HCrL\]^ HCrK}]n HCdeeev
+ (6,3) min c=-288 [HCrL\]^]  minratio F/u=-0.3333 [HCQRCjV]  zero=5 neg=6 HCrK}]n : HCOebMv HCQbU^N HCQeu^N HCQTevZ HCZM\]n
+ (7,2) min c=192 [HCOceQd]  minratio F/u=0.0965 [HCZL]yz]  zero=0 neg=0  :
+ (8,1) min c=240 [HCOceQd]  minratio F/u=0.4146 [HCpdQiq]  zero=0 neg=0  :

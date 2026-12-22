@@ -1,0 +1,141 @@
+== cn4_2
+   b=1 equal 9 fail 0 
+   b=2 equal 8 fail 0 
+   b=3 equal 4 fail 5 CU v=0 0<1
+graphs 4 with no good root 0 simplicial 7 good 7 graphs with simplicial but no good simplicial 0 hist: 2:2 3:1 4:1
+== cn5_2
+   b=1 equal 13 fail 0 
+   b=2 equal 37 fail 0 
+   b=3 equal 18 fail 8 DQw v=4 0<2
+   b=4 equal 9 fail 16 DQw v=1 0<2
+graphs 11 with no good root 0 simplicial 21 good 21 graphs with simplicial but no good simplicial 0 hist: 1:1 2:2 3:3 4:4 5:1
+== cn5_3
+   b=1 equal 2 fail 0 
+   b=2 equal 4 fail 0 
+graphs 2 with no good root 0 simplicial 5 good 4 graphs with simplicial but no good simplicial 0 hist: 2:2
+== cn6_2
+   b=1 equal 9 fail 0 
+   b=2 equal 104 fail 0 
+   b=3 equal 126 fail 0 
+   b=4 equal 59 fail 39 EQjO v=0 0<4
+   b=5 equal 7 fail 64 EQjO v=0 0<4
+graphs 34 with no good root 0 simplicial 58 good 58 graphs with simplicial but no good simplicial 0 hist: 1:1 2:6 3:6 4:12 5:6 6:3
+== cn6_3
+   b=1 equal 12 fail 0 
+   b=2 equal 33 fail 0 
+   b=3 equal 18 fail 0 
+   b=4 equal 15 fail 19 ECZ? v=1 0<1
+   b=5 equal 6 fail 34 ECZ? v=0 0<1
+graphs 14 with no good root 0 simplicial 32 good 27 graphs with simplicial but no good simplicial 0 hist: 2:5 3:6 4:2 6:1
+== net6
+graphs 1 with no good root 1 simplicial 3 good 0 graphs with simplicial but no good simplicial 1 hist: 0:1
+== cn7_2
+   b=1 equal 11 fail 0 
+   b=2 equal 147 fail 0 
+   b=3 equal 499 fail 0 
+   b=4 equal 279 fail 91 FQhVO v=6 0<12
+   b=5 equal 65 fail 178 FQhVO v=1 0<12
+   b=6 equal 45 fail 199 FQhVO v=1 0<12
+graphs 103 with no good root 0 simplicial 148 good 148 graphs with simplicial but no good simplicial 0 hist: 1:2 2:11 3:15 4:26 5:32 6:15 7:2
+== cn7_3
+   b=1 equal 14 fail 0 
+   b=2 equal 123 fail 0 
+   b=3 equal 162 fail 0 
+   b=4 equal 77 fail 69 FCQe_ v=3 0<2
+   b=5 equal 15 fail 163 FCQe_ v=0 0<2
+   b=6 equal 45 fail 182 FCQe_ v=0 0<2
+graphs 77 with no good root 0 simplicial 172 good 144 graphs with simplicial but no good simplicial 2 hist: 2:15 3:22 4:25 5:12 6:2 7:1
+== net7
+   b=1 equal 1 fail 0 
+   b=2 equal 2 fail 0 
+   b=3 equal 6 fail 8 FCQeW v=1 0<4
+   b=4 equal 15 fail 9 FCQeW v=0 0<4
+   b=6 equal 4 fail 14 FCQeW v=0 0<4
+graphs 5 with no good root 2 simplicial 13 good 6 graphs with simplicial but no good simplicial 2 hist: 0:2 3:3
+== cn8_2
+   b=1 equal 13 fail 0 
+   b=2 equal 203 fail 0 
+   b=3 equal 1466 fail 0 
+   b=4 equal 1912 fail 0 
+   b=5 equal 536 fail 688 GQhTUg v=0 0<36
+   b=6 equal 213 fail 739 GQhTUg v=0 0<36
+   b=7 equal 53 fail 881 GQhTUg v=0 0<36
+graphs 405 with no good root 0 simplicial 418 good 418 graphs with simplicial but no good simplicial 0 hist: 1:3 2:19 3:36 4:82 5:109 6:111 7:34 8:11
+== cn8_3
+   b=1 equal 7 fail 0 
+   b=2 equal 262 fail 0 
+   b=3 equal 774 fail 0 
+   b=4 equal 664 fail 0 
+   b=5 equal 106 fail 727 GCOe`W v=1 0<4
+   b=6 equal 205 fail 830 GCOe`W v=1 0<4
+   b=7 equal 49 fail 918 GCOe`W v=1 0<4
+graphs 371 with no good root 0 simplicial 763 good 664 graphs with simplicial but no good simplicial 4 hist: 1:1 2:32 3:85 4:125 5:77 6:45 7:6
+== net8
+   b=2 equal 11 fail 0 
+   b=3 equal 55 fail 22 GCQbUW v=6 24<28
+   b=4 equal 80 fail 32 GCOebK v=0 0<8
+   b=5 equal 17 fail 69 GCOebK v=1 0<8
+   b=6 equal 19 fail 81 GCOebK v=6 0<8
+   b=7 equal 14 fail 122 GCOebK v=1 0<8
+graphs 43 with no good root 8 simplicial 91 good 60 graphs with simplicial but no good simplicial 8 hist: 0:8 2:2 3:6 4:11 5:11 6:4 8:1
+== cn9_2
+   b=1 equal 15 fail 0 
+   b=2 equal 283 fail 0 
+   b=3 equal 2672 fail 0 
+   b=4 equal 10692 fail 0 
+   b=5 equal 4998 fail 2358 HQhTQji v=8 0<144
+   b=6 equal 1538 fail 3453 HQhTQji v=1 0<144
+   b=7 equal 183 fail 3845 HQhTQji v=1 0<144
+   b=8 equal 171 fail 4308 HQhTQji v=1 0<144
+graphs 1892 with no good root 0 simplicial 1228 good 1228 graphs with simplicial but no good simplicial 0 hist: 1:5 2:28 3:120 4:234 5:378 6:572 7:375 8:159 9:21
+== cn9_3
+   b=1 equal 9 fail 0 
+   b=2 equal 436 fail 0 
+   b=3 equal 2195 fail 0 
+   b=4 equal 4886 fail 0 
+   b=5 equal 1579 fail 2413 HCOceQu v=3 20<24
+   b=6 equal 1047 fail 3897 HCOcePk v=1 0<16
+   b=7 equal 80 fail 4477 HCOcePk v=0 0<16
+   b=8 equal 457 fail 4306 HCOcePk v=0 0<16
+graphs 1797 with no good root 0 simplicial 3263 good 2903 graphs with simplicial but no good simplicial 20 hist: 1:1 2:64 3:221 4:414 5:475 6:372 7:201 8:41 9:8
+== net9
+   b=2 equal 19 fail 0 
+   b=3 equal 217 fail 72 HCOedHf v=0 66<72
+   b=4 equal 391 fail 117 HCOceQd v=0 0<16
+   b=5 equal 105 fail 355 HCOceQd v=0 0<16
+   b=6 equal 198 fail 509 HCOcbQr v=2 0<24
+   b=7 equal 10 fail 690 HCOceQd v=0 0<16
+   b=8 equal 79 fail 698 HCOceQd v=0 0<16
+graphs 279 with no good root 21 simplicial 517 good 395 graphs with simplicial but no good simplicial 25 hist: 0:21 1:7 2:14 3:39 4:52 5:62 6:60 7:21 8:2 9:1
+== cn10_2
+   b=1 equal 17 fail 0 
+   b=2 equal 381 fail 0 
+   b=3 equal 4786 fail 0 
+   b=4 equal 41751 fail 0 
+   b=5 equal 59560 fail 0 
+   b=6 equal 13087 fail 23404 IQhTQiitO v=0 0<576
+   b=7 equal 1854 fail 24807 IQhTQiitO v=0 0<576
+   b=8 equal 666 fail 24653 IQhTQiitO v=0 0<576
+   b=9 equal 392 fail 28085 IQhTQiitO v=0 0<576
+graphs 12166 with no good root 0 simplicial 4342 good 4342 graphs with simplicial but no good simplicial 0 hist: 1:6 2:59 3:181 4:555 5:1330 6:2897 7:3612 8:2617 9:777 10:132
+== cn10_3
+   b=1 equal 11 fail 0 
+   b=2 equal 634 fail 0 
+   b=3 equal 4835 fail 0 
+   b=4 equal 18368 fail 0 
+   b=5 equal 21470 fail 0 
+   b=6 equal 5293 fail 18296 ICOcaQcs_ v=3 0<24
+   b=7 equal 476 fail 21877 ICOcaQcs_ v=0 0<24
+   b=8 equal 1101 fail 21314 ICOcaQcs_ v=0 0<24
+   b=9 equal 1202 fail 20977 ICOcaQcs_ v=0 0<24
+graphs 8709 with no good root 0 simplicial 13366 good 12224 graphs with simplicial but no good simplicial 53 hist: 1:1 2:103 3:463 4:1265 5:1849 6:1927 7:1796 8:1048 9:212 10:45
+== net10
+   b=2 equal 15 fail 0 
+   b=3 equal 558 fail 149 ICOedHfXw v=0 684<720
+   b=4 equal 1777 fail 290 ICOcaQcqW v=1 0<48
+   b=5 equal 1410 fail 370 ICOcaQcqW v=0 0<48
+   b=6 equal 703 fail 2667 ICOcaQcqW v=0 0<48
+   b=7 equal 58 fail 3883 ICOcaQcqW v=9 0<48
+   b=8 equal 110 fail 4152 ICOcaQcqW v=0 0<48
+   b=9 equal 200 fail 3848 ICOcaQcqW v=0 0<48
+graphs 1612 with no good root 58 simplicial 2657 good 2275 graphs with simplicial but no good simplicial 73 hist: 0:58 1:9 2:43 3:116 4:216 5:340 6:325 7:326 8:154 9:17 10:8

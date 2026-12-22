@@ -1,0 +1,72 @@
+--|K|=4 alpha<=3, ALL (incl disconnected)
+  NEG CE D={2 3 } I=-1 A=1
+b=2 K:9 (K,D):135 negative:1 (graphs 1, singleton D 0) zero:83
+   |D|=2:1
+  connected only
+b=2 K:5 (K,D):75 negative:0 (graphs 0, singleton D 0) zero:45
+--|K|=5 alpha<=3, ALL (incl disconnected)
+b=2 K:23 (K,D):713 negative:0 (graphs 0, singleton D 0) zero:383
+  connected only
+b=2 K:14 (K,D):434 negative:0 (graphs 0, singleton D 0) zero:204
+--|K|=6 alpha<=3, ALL (incl disconnected)
+  NEG ECO_ D={0 1 2 } I=-1 A=1
+  NEG ECO_ D={1 2 3 } I=-1 A=1
+  NEG ECO_ D={0 1 2 3 } I=-2 A=2
+  NEG ECO_ D={0 2 4 } I=-1 A=1
+b=3 K:71 (K,D):4473 negative:125 (graphs 12, singleton D 0) zero:2443
+   |D|=2:20   |D|=3:44   |D|=4:42   |D|=5:16   |D|=6:3
+  connected only
+  NEG EEio D={2 3 } I=-1 A=16
+  NEG EEio D={3 4 } I=-1 A=16
+b=3 K:49 (K,D):3087 negative:7 (graphs 1, singleton D 0) zero:1547
+   |D|=2:2   |D|=3:3   |D|=4:2
+--|K|=7 alpha<=3, ALL (incl disconnected)
+  NEG FCOe_ D={2 6 } I=-2 A=2
+  NEG FCOe_ D={0 2 6 } I=-1 A=4
+  NEG FCOe_ D={2 3 6 } I=-1 A=4
+  NEG FCOe_ D={5 6 } I=-2 A=2
+b=3 K:238 (K,D):30226 negative:102 (graphs 6, singleton D 0) zero:12137
+   |D|=2:16   |D|=3:40   |D|=4:36   |D|=5:10
+  connected only
+b=3 K:181 (K,D):22987 negative:0 (graphs 0, singleton D 0) zero:7120
+--|K|=8 alpha<=3, ALL (incl disconnected)
+b=3 K:939 (K,D):239445 negative:0 (graphs 0, singleton D 0) zero:48205
+  connected only
+b=3 K:777 (K,D):198135 negative:0 (graphs 0, singleton D 0) zero:21134
+--|K|=8 alpha<=3, ALL (incl disconnected)
+  NEG GCOcaO D={0 1 2 } I=-4 A=4
+  NEG GCOcaO D={1 2 3 } I=-4 A=4
+  NEG GCOcaO D={0 1 2 3 } I=-8 A=8
+  NEG GCOcaO D={0 2 4 } I=-4 A=4
+b=4 K:939 (K,D):239445 negative:3556 (graphs 125, singleton D 0) zero:108167
+   |D|=2:241   |D|=3:539   |D|=4:1048   |D|=5:1025   |D|=6:531   |D|=7:148   |D|=8:24
+  connected only
+  NEG GCOedc D={2 6 } I=-2 A=18
+  NEG GCOedc D={2 5 6 } I=-4 A=36
+b=4 K:777 (K,D):198135 negative:127 (graphs 27, singleton D 0) zero:82174
+   |D|=2:24   |D|=3:36   |D|=4:34   |D|=5:23   |D|=6:6   |D|=7:2   |D|=8:2
+--|K|=9 alpha<=3, ALL (incl disconnected)
+  NEG HCOcaOc D={0 1 2 } I=-8 A=8
+  NEG HCOcaOc D={1 2 3 } I=-8 A=8
+  NEG HCOcaOc D={0 1 2 3 } I=-16 A=16
+  NEG HCOcaOc D={0 2 4 } I=-8 A=8
+b=4 K:4259 (K,D):2176349 negative:7229 (graphs 91, singleton D 0) zero:647251
+   |D|=2:304   |D|=3:831   |D|=4:1810   |D|=5:2180   |D|=6:1441   |D|=7:532   |D|=8:117   |D|=9:14
+  connected only
+  NEG HCOceQu D={1 4 8 } I=-8 A=168
+  NEG HCOceQu D={7 8 } I=-8 A=72
+b=4 K:3690 (K,D):1885590 negative:16 (graphs 4, singleton D 0) zero:440179
+   |D|=2:5   |D|=3:9   |D|=4:2
+  NEG ICOcaOcs_ D={2 9 } I=-24 A=24
+  NEG ICOcaOcs_ D={0 2 9 } I=-16 A=48
+  NEG ICOcaOcs_ D={2 3 9 } I=-16 A=48
+  NEG ICOcaOcs_ D={0 2 3 9 } I=-8 A=72
+  NEG ICOcaOcs_ D={5 9 } I=-24 A=24
+  NEG ICOcaOcs_ D={0 5 9 } I=-16 A=48
+b=4 K:23339 (K,D):23875797 negative:8210 (graphs 61, singleton D 0) zero:3179812
+   |D|=2:277   |D|=3:873   |D|=4:1904   |D|=5:2494   |D|=6:1835   |D|=7:710   |D|=8:117
+  NEG ICOcaQcs_ D={0 1 } I=-8 A=72
+  NEG ICOcaQcs_ D={0 1 4 } I=-16 A=144
+  NEG ICOcaQcs_ D={0 1 7 } I=-16 A=144
+b=4 K:20876 (K,D):21356148 negative:20 (graphs 3, singleton D 0) zero:1520187
+   |D|=2:4   |D|=3:12   |D|=4:4

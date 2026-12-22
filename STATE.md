@@ -42,7 +42,11 @@ and before any claim. See literature/R1-priority-check.md.
   on auditing Vailaya.
 - Astra: owner runs five own prompts (replies not yet in). A7 referee prompt to be re-issued as ONE message after
   referee_alpha3 reports. A6 held back. Astra has no repo access: owner pastes replies here or into astra/responses/.
-- Workers still running: algebraic (scratchpad/algebraic), counterexample engineer (scratchpad/cex; heavy CPU jobs).
+- CLAIMED 02:01: L15 (c_(n−1,1) ≥ 0 all graphs; c_(n−2,2) ≥ 0 all CLAW-FREE graphs, any α), L16 (sink-deletion
+  recurrence, b=3,4 for CN-free α≤3, exact check: all CN-free α≤3 graphs n ≤ 12 e-positive). memos/algebraic/.
+  Third independent route; it does not reach b ≥ 5, so it does not replace L12/L14.
+- Workers still running: counterexample engineer (scratchpad/cex; heavy CPU jobs), referee_alpha3 (L10–L12),
+  referee_l14 (L14).
 
 ## Reduction chain (all links claimed, none verified)
 FHM ⟸ [Vailaya Thm 21] + L2 + L5 + L7 + L8 + (★), where

@@ -1,0 +1,12 @@
+n=10 mode=cn graphs=8709
+ (5,5) min c=0 [ICOccfRkw]  minratio F/u=0.0000 [ICOccfRkw]  zero=2147 neg=0  : ICOccfRkw ICOccfRlw ICOccfZlw ICOcefRlw ICOceersw ICOceerew
+ (6,4) min c=0 [ICQSkmvtw]  minratio F/u=0.0000 [ICQSkmvtw]  zero=258 neg=0  : ICQSkmvtw ICQSkmvvw ICQSlnVtw ICQSlnVfw ICQSlnVvw ICQSlmvtw
+ (7,3) min c=0 [ICOceuuZW]  minratio F/u=0.0000 [ICOceuuZW]  zero=13 neg=0  : ICOceuuZW ICe[{~^nw ICe[}~^nw ICe]}~^nw ICe]}}~nw ICf]}~^nw
+ (8,2) min c=144 [ICOcaQcYO]  minratio F/u=0.0176 [IEu|z|~vw]  zero=0 neg=0  :
+ (9,1) min c=288 [ICOcaQqRO]  minratio F/u=0.2330 [IEu|z|~vw]  zero=0 neg=0  :
+n=10 mode=net graphs=1612
+ (5,5) min c=-480 [ICOcbPhkw]  minratio F/u=-1.0000 [ICOcaQcqW]  zero=141 neg=37 ICpbTYlqw : ICOcePkug ICOcbPkko ICOceeYlo ICOedjXsw ICOeedkXo ICQdaotdW
+ (6,4) min c=-576 [ICOcbQrkw]  minratio F/u=-0.4000 [ICOccdgkw]  zero=17 neg=13 ICQTmi]vg : ICOcbRQkw ICOccfYlg ICOe`YZew ICOebXfXw ICQQTbZuw ICQQShgvW
+ (7,3) min c=-1728 [ICrK}]njw]  minratio F/u=-0.3000 [ICQRCiTtw]  zero=2 neg=9 ICrK}]nfw : ICOcbQruo ICQbU^Nrw
+ (8,2) min c=672 [ICOcaQcqW]  minratio F/u=0.0874 [ICZL]yzvW]  zero=0 neg=0  :
+ (9,1) min c=816 [ICOcaQcqW]  minratio F/u=0.4415 [ICpejYvlw]  zero=0 neg=0  :

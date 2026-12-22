@@ -1,0 +1,15 @@
+   b=1 equal 43 fail 0 
+   b=2 equal 1411 fail 0 
+   b=3 equal 17871 fail 0 
+   b=4 equal 150707 fail 0 
+   b=5 equal 737348 fail 0 
+   b=6 equal 274434 fail 230340 JCOcaOcs`X? v=7 0<72
+   b=7 equal 30160 fail 344107 JCOcaOcs`X? v=1 0<72
+   b=8 equal 8629 fail 325236 JCOcaOcs`X? v=1 0<72
+   b=9 equal 3231 fail 323436 JCOcaOcs`X? v=1 0<72
+   b=10 equal 5766 fail 350883 JCOcaOcs`X? v=1 0<72
+graphs 150354 with no good root 0 simplicial 73937 good 69854 graphs with simplicial but no good simplicial 276 hist: 1:17 2:311 3:1647 4:6101 5:13876 6:22900 7:35467 8:37759 9:23575 10:7748 11:953
+
+real	0m51.880s
+user	0m44.504s
+sys	0m0.050s

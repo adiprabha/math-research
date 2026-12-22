@@ -35,3 +35,9 @@
     commutation rule on pairs, weighted insertion instead of injections. Filed as L14 (claimed).
     Failed routes it reports: rooted cut inequality t(G,v) ≤ Σ_{A∋v} t(A)T(V−A) (false: P3, middle vertex, a=1);
     monotonicity c_(a+1,b−1) ≥ c_(a,b) (false on paths); unit-weight insertion (not injective).
+  - 02:01 UTC algebraic worker memo (memos/algebraic/MEMO.md): re-derives L1–L3 independently (checked on all 1252
+    graphs n ≤ 7); L15 (claimed): c_(n−1,1) ≥ 0 all graphs, c_(n−2,2) ≥ 0 all claw-free graphs (injection);
+    L16 (claimed): sink-deletion recurrence ⇒ one-size base criterion; exact bases give b=3,4 for CN-free α≤3;
+    exact check: all CN-free α≤3 graphs with n ≤ 12 e-positive.
+    Failed there: equal-share transport over non-edges (DEk, (3,2), slack −4); bounded-radius reorientation for b=3
+    (GCQees, n=8); base of the recurrence at |K| = 3b−2 (false for b=2,3,4); monotonicity ρ_b ≥ ρ_{b+1} for singleton D.

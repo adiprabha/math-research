@@ -1,0 +1,24 @@
+n=4 alpha=2
+graphs 4 with no good root 0 simplicial 7 good 7 graphs with simplicial but no good simplicial 0 hist: 2:2 3:1 4:1
+n=4 alpha=3
+graphs 0 with no good root 0 simplicial 0 good 0 graphs with simplicial but no good simplicial 0 hist:
+n=5 alpha=2
+graphs 11 with no good root 0 simplicial 21 good 21 graphs with simplicial but no good simplicial 0 hist: 1:1 2:2 3:3 4:4 5:1
+n=5 alpha=3
+graphs 2 with no good root 0 simplicial 5 good 4 graphs with simplicial but no good simplicial 0 hist: 2:2
+n=6 alpha=2
+graphs 34 with no good root 0 simplicial 58 good 58 graphs with simplicial but no good simplicial 0 hist: 1:1 2:6 3:6 4:12 5:6 6:3
+n=6 alpha=3
+graphs 14 with no good root 0 simplicial 32 good 27 graphs with simplicial but no good simplicial 0 hist: 2:5 3:6 4:2 6:1
+n=7 alpha=2
+graphs 103 with no good root 0 simplicial 148 good 148 graphs with simplicial but no good simplicial 0 hist: 1:2 2:11 3:15 4:26 5:32 6:15 7:2
+n=7 alpha=3
+graphs 77 with no good root 0 simplicial 172 good 144 graphs with simplicial but no good simplicial 2 hist: 2:15 3:22 4:25 5:12 6:2 7:1
+n=8 alpha=2
+graphs 405 with no good root 0 simplicial 418 good 418 graphs with simplicial but no good simplicial 0 hist: 1:3 2:19 3:36 4:82 5:109 6:111 7:34 8:11
+n=8 alpha=3
+graphs 371 with no good root 0 simplicial 763 good 664 graphs with simplicial but no good simplicial 4 hist: 1:1 2:32 3:85 4:125 5:77 6:45 7:6
+n=9 alpha=2
+graphs 1892 with no good root 0 simplicial 1228 good 1228 graphs with simplicial but no good simplicial 0 hist: 1:5 2:28 3:120 4:234 5:378 6:572 7:375 8:159 9:21
+n=9 alpha=3
+graphs 1797 with no good root 0 simplicial 3263 good 2903 graphs with simplicial but no good simplicial 20 hist: 1:1 2:64 3:221 4:414 5:475 6:372 7:201 8:41 9:8
