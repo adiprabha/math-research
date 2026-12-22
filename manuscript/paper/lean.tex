@@ -111,11 +111,11 @@ The line counts leave out the short files that only import modules or print axio
 and the same commit of Mathlib:
 \begin{center}\path{5ed2965256430c3649e86755f9576b54eca72435}.\end{center}
 
-The library \texttt{ProperCircularArc} (36 modules, 10{,}479 lines) is Vailaya's formalization accompanying
-\cite{Vailaya26}, taken from \texttt{github.com/goombamaui/ProperCircularArcGraphs} at commit
-\texttt{9c0f9ab3b479150f811577d9d851c03d122e938f}. We did not write it and have not audited it line by line; it is compiled from source
+The library \texttt{ProperCircularArc} (35 modules and a root file that imports them, directly or indirectly, 10{,}479 lines in all) is Vailaya's formalization accompanying
+\cite{Vailaya26}. We use the repository \path{github.com/goombamaui/ProperCircularArcGraphs} at the commit
+\begin{center}\texttt{9c0f9ab3b479150f811577d9d851c03d122e938f}.\end{center} We did not write it and have not audited it line by line; it is compiled from source
 and its proofs are checked by the kernel like ours. One theorem of it is used,
-\texttt{ProperCircularArc.pca\_graph\_epositive\_infinite}: if $G$ is a proper circular arc graph in the sense of the library,
+\path{ProperCircularArc.pca_graph_epositive_infinite}: if $G$ is a proper circular arc graph in the sense of the library,
 then an explicit polynomial has non-negative coefficients and specializes to $X_G(x_1,\dots,x_N)$ for every $N$. Two short
 lemmas connect it with our definitions. \texttt{chromSym\_eq\_lib} proves that the two definitions of
 $X_G(x_1,\dots,x_N)$ agree. \texttt{isPCA\_to\_lib} proves that our \texttt{IsPCA} implies the library's: both ask for real

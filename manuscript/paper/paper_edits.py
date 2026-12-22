@@ -46,7 +46,7 @@ def apply(s, edits):
 EDITS_A_V2 = [
  # item 5: flag that "connected" means exactly one sink
  (r"An edge of a heap from $g$ to $h$ is pictured as $g$ lying above $h$; sinks are at the bottom and sources on top.",
-  r"An edge of a heap from $g$ to $h$ is pictured as $g$ lying above $h$; sinks are at the bottom and sources on top. Note that ``connected'' is a condition on the orientation $o$, namely that it has exactly one sink. It implies that the graph $\mathcal N[A]$ is connected, because from every piece a directed path leads to a sink, but it is not implied by it: another orientation of the same graph may have several sinks."),
+  r"An edge of a heap from $g$ to $h$ is pictured as $g$ lying above $h$; sinks are at the bottom and sources on top. Note that ``connected'' is a condition on the orientation $o$, namely that it has exactly one sink. It implies that the graph $\mathcal N[A]$ is connected, because from every piece a directed path leads to a sink, but the converse fails: another orientation of the same graph may have several sinks."),
  # item 6: the claim about prefixes of paths is stated in the lemma
  (r"""Let $\pi$ be a path from a start $\sigma$, with states $s_0,\dots,s_m$. Every $s_i$ is good. For $i\ge1$ both heaps of $s_i$ are non-empty, and $s_i$ has at least one peelable pair. The state $s_m=(M,D)$ is a target, and $w(\operatorname{sink}(M))=\omega(\sigma)$.
 \end{lemma}""",

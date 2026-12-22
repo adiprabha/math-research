@@ -39,7 +39,7 @@ preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
 \author{Adithya Prabha}
 \author{Yash Pattekar}
-\thanks{The written proofs, the Lean code of this project and the reviews of both were produced by AI systems.
+\thanks{The written proofs, the Lean code of this project and the project's own reviews of both were produced by AI systems.
 As far as the project records show, no human has read or checked the written proofs or the Lean development;
 see Section~\ref{H:sec:produced}.}
 \date{22 December 2026}

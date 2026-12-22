@@ -1,0 +1,19 @@
+# 2026-12-22T19:12Z redirect targets of two DOIs and reachability of two hosts (curl -sI, first hop only; the target sites were not read)
+## https://doi.org/10.1090/jams/1090
+HTTP/1.1 200 Connection Established
+HTTP/2 302 
+location: https://www.ams.org/jams/earlyview/#jams1090
+## https://doi.org/10.1090/tran/9096
+HTTP/1.1 200 Connection Established
+HTTP/2 302 
+location: https://www.ams.org/tran/2024-377-04/S0002-9947-2024-09096-7/
+## https://math.mit.edu/~rstan/pubs/pubfiles/100.pdf
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+## https://www.ams.org/journals/tran/2024-377-04/S0002-9947-2024-09096-0/
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff

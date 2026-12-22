@@ -11,11 +11,11 @@ five outside drafts, dated 21~December, everything described here was done on th
 two literature searches.
 \item \emph{Hardening phase} (from 04:48). The proof text was assembled at 04:58 (version~1) and went through seven checks,
 completed by 06:30; version~2 dates from 05:33. Theorem~\ref{F:thm:A} was formalized in Lean by 05:41. Theorem~\ref{F:thm:B}
-and the full statement followed between 06:12 and 06:36 and were audited by 07:10. The exhaustive computations for Part~B
+and the full statement followed between 06:12 and 06:36 and were audited by 07:10. The computations for Part~B
 were extended until 08:05.
 \item \emph{Outside documents} (from 16:15). A referee report on version~2 with a test archive, a priority search and an
 audit of the Lean statement were filed and checked. Version~3 of the proof text, which corrects the defects reported by
-the referee, was completed at about 17:00.
+the referee, was completed at about 17:00. A review of an earlier version of this paper was filed at 18:43; the paper was revised after it.
 \end{itemize}
 The interval from the start of the work to version~3 is about sixteen hours. It contains two periods without logged work, from about 02:40 to 04:48 and from about 08:07 to 16:14, so the logged work amounts to about six hours. This is short for a proof of this
 length, and the reader should take it into account.
@@ -49,8 +49,8 @@ written: a counting formula, and a remark following a lemma on heaps. Neither wa
 \item \emph{Abandoned approaches.} These include the claim that every connected graph in the class with independence number
 at least~4 is a proper circular arc graph (false, with an 8-vertex example), a rooted cut inequality, a monotonicity
 statement for two-part coefficients, and an insertion with unit weights.
-\item \emph{Version 1 to version 2.} The text claimed that every use of a hypothesis was marked, which was false. An
-author's initial and a conjecture number were wrong. Three sentences in Part~B were imprecise.
+\item \emph{Version 1 to version 2.} The text claimed that every use of a hypothesis was marked, which was false. The initial of a cited
+author and the number of a cited conjecture were wrong. Three sentences in Part~B were imprecise.
 \item \emph{Version 2 to version 3.} The outside referee report identified two faulty sentences. In
 Lemma~\ref{B:lem:reduction}, Step~5, the image of a walk under the collapsing map was called a walk, although two consecutive vertices of the walk may have the same image; each run of consecutive equal images is now collapsed to one term. In Lemma~\ref{A:lem:in}, Step~1, an unused remark was inaccurate. An internal reviewer had already reported
 the second sentence, and it had been left in place. The internal reviews had not reported the first.
@@ -58,13 +58,14 @@ the second sentence, and it had been left in place. The internal reviews had not
 tables collected the tags. For this paper a program removed the tags, the tables and the passages explaining them. It
 turned each attribution of the form ``(via Lemma~X: tags)'' into ``(by Lemma~X)'', or removed it where the same sentence
 already cited Lemma~X. An AI proofreader compared the result with version~3 by program and found no other difference in
-Section~\ref{F:sec:defs} and Parts~A and~B. It reported two places where one part of a cited lemma was no longer named, and
+Section~\ref{F:sec:defs} and Parts~A and~B at that time. It reported two places where one part of a cited lemma was no longer named, and
 several attributions that read badly. These were then reworded by hand: twelve citations, two theorem headings and two
 section titles. The rewordings were checked only by comparing the files line by line. Section~\ref{F:sec:statements} was
 shortened, and the proofreader found its three theorems identical to those of version~3. Sections~\ref{L:sec:lean}
 and~\ref{H:sec:produced} were divided between the main text and these appendices; the summary in
 Section~\ref{L:sec:summary} is new and was not reviewed. Version~3, with all tags, is kept in the repository as
 \texttt{manuscript/fhm-proof.pdf}.
+\item \emph{Revision of this paper after an outside review.} A review of an earlier version of this paper led to changes in the opening, in Sections~\ref{O:sec:overview} and~\ref{H:sec:produced} and in these appendices, and to four clarifications in the proof text that change no argument: a remark after Definition~\ref{A:def:heap} that ``connected'' means exactly one sink; the statement of Lemma~\ref{A:lem:paths}, which now names the case of initial segments of paths that its proof already covered, with the two places that cite it; ``at least two'' for ``two'' in item~(1) for the net in Section~\ref{A:sec:hyp}; and a new name for a vertex in Step~3 of the proof of Lemma~\ref{B:lem:interval}. A program confirmed that Section~\ref{F:sec:defs} and Parts~A and~B differ from the previous version of the paper at these four places only. Three AI agents that had not seen the earlier checks then read the changed passages, one for the mathematics, one against the project's records and one for the typesetting. They reported no error in a proof or statement. They reported one sentence of Section~\ref{O:sec:overview} that had become wrong by the revision, a wrong justification of the thresholds in item~(3) of the list in Section~\ref{H:sec:produced}, and several descriptions of computations that claimed more than the programs do; these were corrected. One more agent checked the corrections; it confirmed the mathematical ones and found four further inaccuracies in descriptions of records, which were corrected and not checked again. No human has read the revised passages.
 \item \emph{Process slips.} Several log entries carried estimated times, up to about 12 minutes ahead of the clock, and were
 corrected by later entries. Up to 14 agents ran at once, more than planned. Each of the four agents that proved the
 components of Theorem~\ref{F:thm:B} in Lean finished within about five minutes. The evidence for those proofs is their

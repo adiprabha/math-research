@@ -79,7 +79,7 @@ pair has more than two outgoing arrows. Up to naming there are only two such tou
 non-negative, it can be absorbed by adding \emph{big pieces} of weight three, each on six vertices, which commute with nothing
 (Definition~\ref{A:def:Mheap}). For the net the difference has a negative coefficient, and this step fails (Section~\ref{A:sec:hyp}).
 
-\paragraph{The weighted insertion.} There remains $c_{(b+d,b)}(G)$ with $b,d\ge1$ and $n=2b+d$. Write
+\paragraph{The weighted insertion.} There remains $c_{(b+d,b)}(G)$ with $b,d\ge1$ and $2b+d=|V|$. Write $\coef{z^V}{f}$ for the coefficient of $z^V$ in $f$, and put
 \[
 E_G=\coef{z^V}{\phi(E)},\qquad K_G=\coef{z^V}{\phi(K)},\qquad\text{so that}\qquad c_{(b+d,b)}(G)=E_G-K_G .
 \]
@@ -114,7 +114,7 @@ Now count every path with the sink weight of its start, which is also the weight
 K_G=c\sum_\sigma\omega(\sigma)\ \le\ \sum_\sigma\omega(\sigma)\sum_{\pi\text{ from }\sigma}\operatorname{wt}(\sigma,\pi)\ \le\ \sum_{(M,D)}w(\operatorname{sink}(M))=E_G
 \]
 (Theorem~\ref{A:thm:EK}). This is a fractional version of
-an injection: each start sends out at least its share, and no target receives more than one unit.
+an injection: each start $\sigma$ sends out at least its share $c\,\omega(\sigma)$, and no target $(M,D)$ receives more than its own weight $w(\operatorname{sink}(M))$.
 
 \begin{example}\label{O:ex:P5}
 Let $G$ be the path with vertices $1,2,3,4,5$ in this order, and let $\lambda=(3,2)$, so $b=2$ and $d=1$. The only triple is $135$, and the remaining vertices form

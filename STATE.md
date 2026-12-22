@@ -4,31 +4,57 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 19:04 UTC (director). IN PROGRESS: **paper version 2** (outside review of the paper,
-`reviews/outside/FHM-paper-review.md`; owner's instructions Parts 1, 2, 3, 5, 6 — the message contains no Part 4).
+Last rewritten: 2026-12-22 19:20 UTC (director). **Paper version 2 is finished** (outside review of the paper,
+`reviews/outside/FHM-paper-review.md`; owner's instructions Parts 1, 2, 3, 5, 6 — the message contained no Part 4).
 Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
-`manuscript/fhm-paper.pdf` (paper version 2 DRAFT, 66 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`) ·
-`manuscript/verification-report.pdf` (17 pp.).
+`manuscript/fhm-paper.pdf` (paper version 2, 66 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change list
+`manuscript/CHANGES-paper-v2.md`) · `manuscript/verification-report.pdf` (17 pp.).
 
-## Paper version 2 (LOG entries from 19:04 UTC)
+## Paper version 2 (LOG entries of 22 Dec from 19:04 UTC)
 
-- DONE at this commit: Parts 1-3 drafted and built; change list `manuscript/CHANGES-paper-v2.md`; checks in
-  `reviews/paper-v2/` (item11-thresholds.md, records-facts.md, item15-references.md); mechanical check
-  `python3 manuscript/paper/check_proof_part.py OLD NEW` (old = `git show 4e2b121:manuscript/fhm-paper.tex`): 0 unlisted
-  differences in Section 5 + Parts A/B.
-- NOT DONE YET: Part 6 fresh-context review of every changed passage; final rebuild; final LOG/STATE.
-- OPEN, needs the owner: (1) item 18 — who produced `kit/` and the outside documents, and what human review took place
-  (the message's "facts above" list only the authors: Adithya Prabha, Yash Pattekar); (2) the missing Part 4;
-  (3) item 15 — Stanley 1995 is unreachable from this environment (math.mit.edu blocked); allow the host or supply the PDF.
-- Changes inside Parts A/B go ONLY through `manuscript/paper/paper_edits.py` (EDITS_A_V2, rename_vertex_t); fhm-proof
-  stays version 3.
-- PART 5 (deferred by the owner, work for a journal version): merge §§1, 3, 4, 5 and state each theorem once; shorten
-  §2; reduce the overview; move §18 after Theorem B and group the sharpness examples; move build details and process
-  history to a supplement; optional named proposition "reduction to PCA graphs" (convex combination); two diagrams
-  (Example 3.2, Lemma 15.5 Step 2); shorter proofs of Lemma 8.6, Proposition 15.1, Example 17.3; the review's worked
-  example with three peelable pairs (13- and 16-vertex graphs, verified in `reviews/paper-v2/item11-thresholds.md`).
-- Record corrections: leanchecker exhausts memory on the root file TheoremA (logged); root ProperCircularArc was
-  replayed locally; nothing logged for root FHM. The 77 local files = 76 modules with declarations + library root.
+- What changed: `manuscript/CHANGES-paper-v2.md` (every item, applied or not, with the source it was checked against).
+  Authors on the title page: Adithya Prabha and Yash Pattekar (owner's instruction); first-page footnote discloses AI
+  production and that no human check is on record. No theorem changed. Four clarifications in the proof text of the
+  paper only (remark after the definition of heaps; Lemma `A:lem:paths` now has parts (a), (b); "at least two" in the
+  section on the role of the hypotheses; vertex `w` in Step 3 of `B:lem:interval`), applied through
+  `manuscript/paper/paper_edits.py` (EDITS_A_V2, rename_vertex_t). fhm-proof stays version 3 and does NOT have them.
+- Checks: `reviews/paper-v2/` — item11-thresholds.md (13 and 16 vertices: proved + computed), records-facts.md,
+  item15-references.md, part6-review-mathematics.md / -records.md / -layout.md (fresh contexts). Mechanical check:
+  `git show 4e2b121:manuscript/fhm-paper.tex > OLD; python3 manuscript/paper/check_proof_part.py OLD manuscript/fhm-paper.tex`
+  must print "unlisted differences: 0". The last four corrections (after the fourth checker) were not re-checked.
+- OPEN, needs the owner:
+  1. Item 18: who or what produced `kit/` and the four outside documents; what human review took place; the role of
+     each author. The paper still says "a human owner", "the records do not say who or what produced them", "of unknown
+     authorship" (Sections 2.7 and 20). Nothing may be invented here.
+  2. The owner's message had no Part 4; the final message was to report its outcome.
+  3. Item 15: Stanley 1995 could not be read (math.mit.edu and www.ams.org are not allowed by this environment;
+     ScienceDirect refuses automated requests). It is cited secondhand via [DFvW20, Lemma 2.3] and [HHT17]. Either allow
+     the host or put the PDF in `literature/src/`; then check Theorem 2.5 and the net example and cite directly.
+  4. Still open from before: acknowledgements, availability statement, release of the repository (owner's decision).
+- Not changed on purpose: spellings "formalisation" (Section 5), "specialisations", "realised" (Part A), because that
+  range may differ from the previous version only at the listed items.
+- Record corrections: `leanchecker` exhausts memory on the root file TheoremA according to LOG only (no saved output);
+  the root file of the third-party library WAS replayed locally (it is the 77th file; 77 = 76 modules with
+  declarations + that root); nothing is logged for the root file FHM. The census had one complete implementation; the
+  second method is partial at 13 and 14 vertices.
+
+## PART 5 — work for a journal version (deferred by the owner; from section 5 of the outside review; not started)
+
+- Merge Sections 1, 3, 4, 5: state each theorem once; move definitions before the statements; cut the overview to
+  what the proofs do not say; shorten Section 2 (related work) to the comparisons that matter.
+- Move Section 18 (sharpness examples) next to Theorem B and group the examples; move build details (Appendix A) and
+  the process history (Appendix B, most of Section 20) to a supplement.
+- Optional named proposition "reduction to proper circular arc graphs": X_G of a connected graph of the class with
+  α ≥ 4 is a convex combination of X_H for PCA graphs H (it is what the recursion in Theorem B proves).
+- Two diagrams (the arc model example in the overview; Step 2 of the lemma before `B:lem:interval`).
+- Three proof simplifications suggested by the review, each to be checked blind before use: Lemma 8.6, Proposition
+  15.1, Example 17.3.
+- A worked example with three peelable pairs: the 13- and 16-vertex graphs of the review
+  (verified in `reviews/paper-v2/item11-thresholds.md`, programs in `experiments/paper-v2/thresholds/`).
+- Also from the review, not applied because the owner asked to keep title and layout: a shorter title, renamed
+  headings, running heads. Uniform -ize spelling inside Parts A/B belongs here too.
+- From the review's section 4 (needs people, not agents): a human reading of Part A's weighted insertion and of
+  Part B Sections 14-16; a public, citable archive of the Lean sources and programs.
 
 ## Restyle of the paper (LOG entry of 18:33 UTC)
 
@@ -39,9 +65,9 @@ Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp.
   NEVER edit fhm-paper.tex by hand; never change proof wording in the paper only, except through that list.
 - Structure now: abstract, contents, 1 Introduction, 2 Background, 3 Overview, 4 Statements (`paper/statements.tex`),
   5 Definitions, Part A (6-11), Part B (12-18), 19 The Lean formalization, 20 How this work was produced,
-  Appendix A (details of the formal verification), Appendix B (record of the process), References. Author line and
+  Appendix A (details of the formal verification), Appendix B (record of the process), References. (At that time:) author line and
   acknowledgements are blank placeholders (comment lines `%%%` in the .tex). Title is neutral; the owner may change it.
-- Checked: one fresh Opus proofreader compared Definitions + Parts A/B with fhm-proof by program — no unintended
+- (Restyle, 18:33) Checked: one fresh Opus proofreader compared Definitions + Parts A/B with fhm-proof by program — no unintended
   difference; Theorems 4.1-4.3 identical (`reviews/paper/restyle-proofread.md`). Its fixes were applied.
   NOT re-reviewed: the 16 rewordings (director's line diff only); the new summary paragraph Section 19.3.
 - The mathematics, the lemma statuses and fhm-proof are unchanged.
@@ -98,7 +124,7 @@ No sorry, no added axiom, no native_decide; axioms [propext, Classical.choice, Q
 (lean/TheoremA), `FHM.conditionalMain` (lean/FHM) and Vailaya's formal theorem
 `ProperCircularArc.pca_graph_epositive_infinite` (third-party library, commit 9c0f9ab; NOT ours). Evidence: three
 builds and an independent audit on one machine on 22 Dec (reviews/lean-fhm-audit.md; nanoda 31,931 declarations;
-leanchecker 77 modules; textbook form derived in Lean, 55,089 declarations), all by automated agents; plus the CI
+leanchecker 77 files = 76 modules with declarations + the library's root file; textbook form derived in Lean, 55,089 declarations), all by automated agents; plus the CI
 build above on a GitHub-hosted machine (run 2). Written proof: `manuscript/fhm-proof.pdf` v3, conditional on Vailaya's preprint
 (arXiv:2609.33124v3, Lemma 6 + Theorem 21). NOT read by any human as far as the records show; not announced.
 Weakest links: verification report §10 and §11 ("Still unchecked").
@@ -125,7 +151,7 @@ Weakest links: verification report §10 and §11 ("Still unchecked").
    Added: 55-minute blind review of the weighted-insertion section of Part A (v2) with computation up to 20 vertices:
    no break (`reviews/check7-partA-insertion.md`).
 
-## Running now (18:00 UTC)
+## Running now (19:20 UTC)
 
 Nothing. PR #1 and #2 remain subscribed (events arrive as PR activity); never merge either.
 
@@ -136,7 +162,8 @@ Nothing. PR #1 and #2 remain subscribed (events arrive as PR activity); never me
    `pdflatex verification-report.tex` twice. Remove aux/log/out files; check 0 overfull lines.
 3. Lean locally: `. experiments/lean-full/audit/env.sh` (scratchpad paths; temporary). On a new machine:
    `cd lean/FHM/final && lake exe cache get && lake build`; the workflow file shows every step. Do NOT call
-   `leanchecker` on the import-only root files (TheoremA, FHM, ProperCircularArc): it exhausts memory.
+   `leanchecker` on the import-only root file TheoremA: according to LOG it exhausts memory (FHM: not tried on record;
+   the library's root was replayed locally).
 4. Rules that still bind: CLAUDE.md; branch `claude/round-1`; PR #2 (draft) and PR #1 exist — never merge; announce and
    post nothing; subagents on Opus; reviewers in fresh contexts; LOG.md append-only with times from `date -u`; commit
    and push after each stage; rewrite this file each time. A push that does not touch lean/ or the workflow may carry

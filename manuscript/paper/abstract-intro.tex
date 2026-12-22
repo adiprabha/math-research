@@ -3,7 +3,7 @@ Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and 
 chromatic symmetric function. We prove this for graphs of independence number at most three, by a weighted insertion on
 heaps. We also show that a connected graph in the class with independence number at least four is a proper circular arc
 graph or has a homogeneous pair of cliques that contains an induced four-cycle. An averaging identity for such pairs then
-reduces the conjecture to Vailaya's theorem that proper circular arc graphs are $e$-positive. A proof of the full
+reduces the conjecture to a theorem in a recent preprint of Vailaya, that proper circular arc graphs are $e$-positive. A proof of the full
 statement in Lean~4 imports his formalization of that theorem.
 %%% INTRODUCTION
 \section{Introduction}\label{P:sec:intro}
@@ -48,7 +48,7 @@ The other direction holds because the claw and the net are not $e$-positive.
 The last fact is also the reason why these two graphs are excluded (Figure~\ref{P:fig:clawnet}). The claw has $c_{(2,2)}=-2$. The net has no
 induced claw, and it has $c_{(3,3)}=-6$; both values are computed in Section~\ref{A:sec:hyp}. In the literature the claw is
 described as the smallest graph that is not $e$-positive \cite{Kravitz26}, and the net as the example, originally given by
-Stanley, of a claw-free graph that is not $e$-positive \cite{FHM19}; the expansion
+Stanley, of a claw-free graph that is not $e$-positive \cite{FHM19}. The expansion
 $X_{\mathrm{net}}=6e_{(3,2,1)}-6e_{(3,3)}+6e_{(4,1,1)}+12e_{(4,2)}+18e_{(5,1)}+12e_{(6)}$ is quoted from Stanley in \cite[proof of Lemma~3.1]{HHT17}, where the net is called the $3$-sun, and agrees with our own exact computation. So excluding the claw alone is not enough, and a
 class of $e$-positive graphs that is closed under taking induced subgraphs can contain neither graph. The conjecture says that
 there is no further obstruction for such classes.
@@ -92,7 +92,7 @@ development imports at a pinned commit. The formal statement therefore carries n
 written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its
 definitions and its limits.
 
-The written proofs in this paper, the Lean development and the reviews of both were produced by AI systems. As far as the records of the project
+The written proofs in this paper, the Lean development and the project's own reviews of both were produced by AI systems. As far as the records of the project
 show, no human has read or checked the written proofs or the Lean development. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
 should take the written proofs as not yet refereed.
 

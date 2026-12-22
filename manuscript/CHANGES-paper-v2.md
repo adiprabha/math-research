@@ -53,3 +53,39 @@ Section and lemma numbers are those of the new PDF.
 - Direct citation of Stanley 1995: not possible, see item 15.
 - Roles of the two authors, source of the starting archive, human reading, public release (review section 4):
   need facts or actions from the authors.
+
+## Part 6 — fresh-context review of the changed passages, and what it changed
+
+Three AI reviewers in fresh contexts (reports: `reviews/paper-v2/part6-review-mathematics.md`, `-records.md`,
+`-layout.md`; scripts of the first in `experiments/paper-v2/part6/`). None reported an error in a proof or statement of
+Parts A and B. The mechanical check `python3 manuscript/paper/check_proof_part.py OLD NEW` finds that Section 5 and
+Parts A and B differ from the previous version (commit 4e2b121) only at items 5, 6, 7 and 8 (18 changed lines, all
+listed; 0 unlisted).
+
+Errors the reviewers found in the revision, all corrected:
+
+| where | error | correction |
+|---|---|---|
+| §3.2, sentence after the final chain (old text, new context) | "no target receives more than one unit" is false once paths carry the sink weight (a target with a big lowest piece receives 3) | "each start σ sends out at least its share cω(σ), and no target (M,D) receives more than its own weight w(sink(M))" |
+| §20 reader's list (3), my first wording of item 11 | "at least four pairs" is false: the fourth piece may be a big piece (the reviewer reports a 17-vertex example, not rechecked); the bounds 13 and 16 themselves are right | justification rewritten: M has at least four pieces, hence 8 vertices; D at least five vertices by claw-freeness; three more for a further triple |
+| §20 averaging | "all labelled pairs of cliques" — the program counts homogeneous pairs of cliques with \|A\| ≤ \|B\| | reworded |
+| §20 part (e), recursion | crossings are sampled too (all crossings only for multiplicity 1 and at most 9 vertices); depth 3 is observed, not a cap | reworded |
+| §20 structural statements, 16 vertices | the two reductions of the 15-vertex run also apply | added |
+| §20 weighted insertion | list of partial checks incomplete; "step with three peelable pairs" ambiguous; the 92,199 configurations are local configurations, not states | completed and reworded (new: 10-vertex forward run, search up to 12 vertices, both with saved output) |
+| §20 | sentence "Computations on samples belong to this group" now false | deleted |
+| §20 | "Three outside documents" — the review of the paper is a fourth | "Four …"; Appendix B timeline extended |
+| §20 | "Two AI systems contributed, according to the records" too strong given the unknown origin of archive and outside documents | reworded |
+| §20, footnote, §1 | "the reviews of both were produced by AI systems" conflicts with outside reviews of unknown origin | "the project's own reviews" |
+| §20 | "Authors and reviewers were instances of the same family of AI systems" misleading with a human author line | "The agents that wrote the proofs and the agents that reviewed them …" |
+| §19.1 | "36 modules" versus 35 + root in Appendix A | "35 modules and a root file that imports them, 10,479 lines in all" (recounted) |
+| Appendix A.1 | root file TheoremA "only imports the other modules" (it has two import lines); memory exhaustion known from the log only | reworded; says what is inferred and what was not saved |
+| Appendix B | "exhaustive computations for Part B"; "An author's initial" ambiguous; the four clarifications not mentioned although §20 pointed there | reworded; new item "Revision of this paper after an outside review" |
+| abstract | no longer said that Vailaya's theorem is in a preprint | "a theorem in a recent preprint of Vailaya" |
+| §3.2, §2.4 | `[z^V]` and `n` used before definition; standing hypotheses of the S_3^- sentence missing | added |
+
+Saved as primary records because a reviewer found only LOG sentences for them: `literature/src/paper-v2/network-checks.txt`
+(redirect targets of the two DOIs; refusal of math.mit.edu and www.ams.org by the proxy).
+
+Not changed although reported: the spelling "formalisation" in Section 5 and "specialisations", "realised" in Part A
+(inside the range that may differ only at the listed items); the sentences about "the owner" and about documents "of
+unknown authorship" (facts needed from the authors).
