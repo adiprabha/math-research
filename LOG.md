@@ -26,3 +26,4 @@
     Hall-matching injections give c_(b+c,b) ≥ 0. Director independently re-checked the three local lemmas on all
     9/71/939 CN-free α≤3 graphs with 4/6/8 vertices (experiments/check_gamma.py): pass. With L8 this would give FHM
     conditional on Vailaya (L13). NOTHING VERIFIED YET: referees being launched; priority re-check required first.
+  - 01:50 UTC owner had already sent five own prompts to Astra; added astra/requests/A7 (statement-only referee packet for L10–L12) and A7b (proof text) to claude/collab-setup at owner's request.
