@@ -86,11 +86,11 @@ theorem ClInv.addB [DecidableEq V] (I : ClInv G x z A B) {u : V} (uA : u ∉ A)
     exact ⟨fun e => uA (e ▸ hv), I.disj v hv⟩
   cliqueA := I.cliqueA
   cliqueB p hp q hq hne := by
-    rcases mem_insert.1 hp with rfl | hp <;> rcases mem_insert.1 hq with rfl | hq
+    rcases mem_insert.1 hp with rfl | hp' <;> rcases mem_insert.1 hq with rfl | hq'
     · exact absurd rfl hne
-    · exact hB _ hq
-    · exact (hB _ hp).symm
-    · exact I.cliqueB _ hp _ hq hne
+    · exact hB _ hq'
+    · exact (hB _ hp').symm
+    · exact I.cliqueB _ hp' _ hq' hne
   xA := I.xA
   xB b hb := (mem_insert.1 hb).elim (fun e => e ▸ hx) (I.xB b)
   zA := I.zA
@@ -128,11 +128,11 @@ theorem ClInv.addA [DecidableEq V] (I : ClInv G x z A B) {u : V} (uB : u ∉ B)
   disj v hv := (mem_insert.1 hv).elim (fun e => e ▸ uB) (I.disj v)
   cliqueB := I.cliqueB
   cliqueA p hp q hq hne := by
-    rcases mem_insert.1 hp with rfl | hp <;> rcases mem_insert.1 hq with rfl | hq
+    rcases mem_insert.1 hp with rfl | hp' <;> rcases mem_insert.1 hq with rfl | hq'
     · exact absurd rfl hne
-    · exact hA _ hq
-    · exact (hA _ hp).symm
-    · exact I.cliqueA _ hp _ hq hne
+    · exact hA _ hq'
+    · exact (hA _ hp').symm
+    · exact I.cliqueA _ hp' _ hq' hne
   xB := I.xB
   xA b hb := (mem_insert.1 hb).elim (fun e => e ▸ hx) (I.xA b)
   zB := I.zB
