@@ -1,0 +1,39 @@
+Tue Dec 22 06:30:48 UTC 2026
+info: FHM/B/ReductionClass.lean:136:0: 'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8957/8965] Built FHM.B.Between (9.1s)
+✔ [8958/8965] Built FHM.B.CompareOut (9.1s)
+ℹ [8959/8965] Built FHM.B.C4Sides (16s)
+info: FHM/B/C4Sides.lean:199:0: 'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8960/8965] Built FHM.B.CompareMixed (8.2s)
+✔ [8961/8965] Built FHM.B.LinkingGraph (8.3s)
+ℹ [8962/8965] Built FHM.B.ForcedClosure (9.4s)
+info: FHM/B/ForcedClosure.lean:293:0: 'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8963/8965] Built FHM.Main (5.4s)
+✔ [8964/8965] Built FHM (4.6s)
+Build completed successfully (8965 jobs).
+build rc=0
+Tue Dec 22 06:35:50 UTC 2026
+FHM.conditionalMain : FHM.ConditionalMain
+def FHM.ConditionalMain : Prop :=
+FHM.PCAPositive →
+  ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+    FHM.ClawFree G → FHM.NetFree G → FHM.EPositive G
+def FHM.PCAPositive : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V), FHM.IsPCA G → FHM.EPositive G
+'FHM.conditionalMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c5Dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.linkingGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.compareMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.compareOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit rc=0
+Tue Dec 22 06:35:55 UTC 2026

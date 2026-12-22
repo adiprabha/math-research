@@ -188,3 +188,19 @@
   - 06:29 UTC Lean Theorem B, bundle IV done: Averaging (permutation-sum route, not the manuscript's matching count), PCABlow (thicken, then shift all copies at once), ReductionClass proved (reports/bundle-IV.md); axioms as reported: the standard three. 6 of 14 components proved; single-file compilation only so far.
   - 06:30 UTC check 7 addition (reviews/check7-partA-insertion.md; code reviews/code_check7A): fresh blind reviewer, 55 min, weighted-insertion section + proof of Theorem A on manuscript v2: NO BREAK; all statements re-derived; exhaustive n ≤ 9; all 2,809 thirteen-vertex graphs of the k = 3 family (40.3M paths, 250,872 steps with three peelable pairs); 16-vertex graphs with reachable p = 3 (48,924 local sums); adversarial search ~1.8M graphs, lowest out-weight/constant = 1.0000; control (weights 1 instead of 1/k) produced 367 violations. Corrections to earlier notes: k = 3 on a path first needs n ≥ 13, reachable p = 3 needs n ≥ 16 (not 12). One inaccurate but unused sentence in the incoming-weight lemma (left as is).
   - 06:30 UTC Lean Theorem B, bundle I done: C4Stable, C4Sides (from C4Stable), ForcedClosure (from C4Sides) proved (reports/bundle-I.md). 9 of 14 components proved; remaining bundle II (C5Dom, LinkingGraph, CompareMixed, CompareOut, Between) running.
+  - 06:36 UTC Lean Theorem B, bundle II done (C5Dom, LinkingGraph, CompareMixed, CompareOut, Between; helper
+    TraceTools.lean; reports/bundle-II.md): all 14 components reported proved. Each prover ran only 4–5 minutes; the
+    compiler, not the reports, is the evidence:
+  - 06:30–06:36 UTC DIRECTOR BUILD. Wrote lean/FHM/FHM/Main.lean (FHM.conditionalMain := conditionalMain_of_components
+    applied to the 14 proved components) and FHM/Audit.lean. Clean copy of lean/TheoremA + lean/FHM, 'lake build':
+    success (8965 jobs, Mathlib prebuilt); 'lake env lean FHM/Audit.lean': FHM.conditionalMain : FHM.ConditionalMain,
+    axioms [propext, Classical.choice, Quot.sound], same for each of the 14 components
+    (experiments/lean-full/director-clean-build-FHM.log). grep for sorry/axiom/native_decide/unsafe/implemented_by/
+    extern/opaque in lean/FHM: none. Then lean/FHM/final/FHMFinal.lean: FHM.pcaPositive from the third-party library
+    (ProperCircularArc.pca_graph_epositive_infinite) and
+        theorem FHM.fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ClawFree G → NetFree G → EPositive G
+    compiled as a single file against the prebuilt library; '#print axioms FHM.fhm': [propext, Classical.choice,
+    Quot.sound] (experiments/lean-full/director-final-audit.log).
+    STATUS OF THIS CLAIM: accepted by the Lean kernel in one build by the director. NOT yet done: independent audit of
+    the statement and of the sources, 'lake build' of final/ as a project (no manifest yet), second kernel (nanoda) on
+    FHM.fhm, negative controls. Nothing announced.

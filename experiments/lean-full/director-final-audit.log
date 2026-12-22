@@ -1,0 +1,19 @@
+Tue Dec 22 06:36:07 UTC 2026
+final rc=0
+FHM.fhm : ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.EPositive G
+def FHM.EPositive.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G =>
+  ∃ P,
+    (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧
+      ∀ (N : ℕ), (MvPolynomial.aeval fun j => MvPolynomial.esymm (Fin N) ℚ (j + 1)) P = FHM.chromSym N G
+def FHM.ClawFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ¬FHM.HasInduced FHM.claw G
+def FHM.NetFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ¬FHM.HasInduced FHM.net G
+'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pcaPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.conditionalMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit rc=0
+Tue Dec 22 06:36:19 UTC 2026

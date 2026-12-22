@@ -1,4 +1,4 @@
-import FHM.B.Assembly
+import FHM.Main
 import ProperCircularArc
 
 /-!
@@ -45,10 +45,15 @@ theorem pcaPositive : PCAPositive := by
   obtain ⟨h1, h2⟩ := ProperCircularArc.pca_graph_epositive_infinite G (isPCA_to_lib hG)
   exact ⟨_, h1, fun N => by rw [chromSym_eq_lib]; exact h2 N⟩
 
-/-- The conjecture, from the conditional main theorem.  Once every component is proved, replace the
-hypothesis by the proved `ConditionalMain` and call the result `FHM.fhm`. -/
+/-- The conjecture, from the conditional main theorem. -/
 theorem fhm_of_conditionalMain (h : ConditionalMain) (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (hc : ClawFree G) (hn : NetFree G) : EPositive G :=
   h pcaPositive V G hc hn
+
+/-- **The Foley–Hoàng–Merkel conjecture**: every finite graph with no induced claw and no induced
+net is `e`-positive. -/
+theorem fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : ClawFree G)
+    (hn : NetFree G) : EPositive G :=
+  fhm_of_conditionalMain conditionalMain V G hc hn
 
 end FHM
