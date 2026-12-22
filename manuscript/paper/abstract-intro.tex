@@ -3,12 +3,12 @@ Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and 
 chromatic symmetric function. We prove this for graphs of independence number at most $3$. For connected graphs of
 independence number at least $4$ we prove that the conjecture follows from the $e$-positivity of proper circular arc
 graphs. That statement is a theorem of Vailaya (arXiv:2609.33124v3, Lemma~6 and Theorem~21), a preprint which we use
-and do not reprove. Together these results give the conjecture. The first part uses a square-zero ring,
+and do not reprove. Given that theorem, the conjecture follows. The first part uses a square-zero ring,
 heaps and a weighted insertion. The second part reduces the remaining graphs to proper circular arc graphs, by an averaging
 identity for homogeneous pairs of cliques that is known in substance. The full
 statement has been checked by the kernel of Lean~4, with the standard axioms only; the formal proof imports Vailaya's own
-formalization of his theorem at a pinned commit. The written proofs were produced with AI systems and have not been checked
-line by line by a human.
+formalization of his theorem at a pinned commit. The written proofs, the Lean development and the reviews of both were produced by AI systems. The records of the project show no check of
+any of them by a human.
 %%% INTRODUCTION
 \section{Introduction}\label{P:sec:intro}
 
@@ -75,8 +75,8 @@ development imports at a pinned commit. The formal statement therefore carries n
 written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its
 definitions and its limits.
 
-The written proofs in this paper, and the Lean development, were produced with AI systems. As far as the records of the project
-show, no human has checked them line by line. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
+The written proofs in this paper, the Lean development and the reviews of both were produced by AI systems. As far as the records of the project
+show, no human has read or checked the written proofs or the Lean development. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
 should take the written proofs as not yet refereed.
 
 \subsection*{Method}
@@ -94,13 +94,13 @@ insertion (Section~\ref{A:sec:insertion}): each object of the second kind is dis
 kind, by inserting stable triples one at a time, and the weights are chosen so that every object of the first kind receives total
 weight at most one.
 
-In Part~B a \emph{homogeneous pair of cliques} is a pair of disjoint cliques $(A,B)$ such that every other vertex is adjacent to all or none of $A$, and to
+In Part~B a \emph{homogeneous pair of cliques} is a pair of disjoint cliques $(A,B)$, possibly empty, such that every other vertex is adjacent to all or none of $A$, and to
 all or none of $B$. For a connected graph with no induced claw, no induced net and independence number at least
 $4$ we show that it is a proper circular arc graph unless it has a homogeneous pair of cliques that contains an induced $4$-cycle
 (Theorem~\ref{B:thm:structure}). In the second case an averaging identity (Theorem~\ref{B:thm:avg}) writes $X_G$ as a convex combination
 of functions $X_{G_k}$ in which the edges between $A$ and $B$ have been rearranged in a simple way. Each $G_k$ is obtained from a proper induced subgraph
-of $G$ by replacing vertices by cliques (Lemma~\ref{B:lem:reduction}), and an induction on the number of vertices of
-that subgraph ends at proper circular arc graphs. The averaging identity is not new in substance. It goes back to
+of $G$ by replacing vertices by cliques (Lemma~\ref{B:lem:reduction}), so the statement is proved for all graphs obtained in this way at once, and an induction on the number of vertices of
+the subgraph ends at proper circular arc graphs. The averaging identity is not new in substance. It goes back to
 Guay-Paquet \cite{GP13}, and Crew, Haithcock, Reynes and Spirkl \cite{CHRS22} used it with homogeneous pairs of cliques arising from
 induced $4$-cycles and suggested extending this to further classes of graphs. The structural part is
 close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states these debts in detail.

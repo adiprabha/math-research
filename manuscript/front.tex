@@ -35,7 +35,7 @@ Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and T
 Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B.
 The conjecture is due to A.~M.~Foley, C.~T.~Ho\`ang and O.~D.~Merkel, \emph{Classes of graphs with $e$-positive
 chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51. In the preprint version
-arXiv:1808.03391v1 it is Conjecture~4.3: ``if $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
+arXiv:1808.03391v1 it is Conjecture~4.3: ``If $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
 net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}. Conjecture~4.2 of the same preprint
 states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
 induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
@@ -59,7 +59,7 @@ $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$, $\lambda$ a partition of $n$, form
 homogeneous symmetric functions of degree $n$ in infinitely many variables with rational coefficients, and the
 elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
 the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials},
-2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
+2nd ed., Oxford 1995, Chapter~I, Section~2; we have not seen the book and do not give an item number). It is used to define the coefficients $c_\lambda(G)$
 (Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
 $e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
 Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b), in the last sentence of the proof of Theorem~\ref{B:thm:avg} and in the
@@ -71,7 +71,7 @@ enters only through Definition~\ref{F:def:epos} and is not tagged again.
 
 No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
 proof, also use the expansion of $X_G$ in power sums (R.~P.~Stanley, \emph{A symmetric function generalization of the
-chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5) and Newton's identities; this is said where
+chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5, as quoted in S.~Dahlberg, A.~Foley and S.~van Willigenburg, arXiv:1703.05770v3, Lemma~2.3) and Newton's identities; this is said where
 it happens. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
 
@@ -166,7 +166,7 @@ The graph with no vertices is a proper circular arc graph.
 \begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
 The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4
 (\texttt{github.com/goombamaui/ProperCircularArcGraphs}, commit \texttt{9c0f9ab}; the statement referred to here is
-the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}). Its statement of Theorem~21 uses the
+the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}; in the file \texttt{comparator/Solution.lean} it is derived from the library theorem \texttt{ProperCircularArc.pca\_graph\_epositive\_infinite}). Its statement that every proper circular arc graph is $e$-positive uses the
 definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
 and expresses $e$-positivity as follows: there is a polynomial $P$ with non-negative rational coefficients in
 variables $y_0,y_1,\dots$ such that for every $N\ge 0$ the polynomial

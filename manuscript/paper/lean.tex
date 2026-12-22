@@ -45,8 +45,8 @@ def NetFree {V : Type*} (G : SimpleGraph V) : Prop := ¬HasInduced net G
 \noindent The final theorem, in \texttt{lean/FHM/final/FHMFinal.lean}, is
 {\small
 \begin{verbatim}
-theorem fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : ClawFree G)
-    (hn : NetFree G) : EPositive G
+theorem fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (hc : ClawFree G) (hn : NetFree G) : EPositive G
 \end{verbatim}
 }
 \noindent Its full name is \texttt{FHM.fhm}. In ordinary language:
@@ -107,8 +107,9 @@ counterpart of Theorem~\ref{F:thm:main}, and it uses nothing from the library in
 \item \texttt{lean/FHM/final}: one file of 59 lines, which combines \texttt{FHM.conditionalMain} with the third-party library
 \texttt{ProperCircularArc} and proves \texttt{FHM.fhm}.
 \end{enumerate}
-The line counts leave out the short files that only import modules or print axioms. All three projects use Lean~4.34.0 and
-Mathlib at commit \texttt{5ed2965256430c3649e86755f9576b54eca72435}.
+The line counts leave out the short files that only import modules or print axioms. All three projects use Lean~4.34.0
+and the same commit of Mathlib:
+\begin{center}\path{5ed2965256430c3649e86755f9576b54eca72435}.\end{center}
 
 The library \texttt{ProperCircularArc} (36 modules, 10{,}479 lines) is Vailaya's formalization accompanying
 \cite{Vailaya26}, taken from \texttt{github.com/goombamaui/ProperCircularArcGraphs} at commit
@@ -140,11 +141,11 @@ export, with the forms of Section~\ref{L:sec:statement} and their dependencies, 
 \item \emph{Replay.} The tool \texttt{leanchecker}, which passes compiled declarations to Lean's own kernel again, succeeded
 on all 77 modules of the four code bases ($18+22+36+1$). It was not run on Mathlib.
 \item \emph{Negative controls.} With one component proof replaced by \texttt{sorry}, the axiom list shows \texttt{sorryAx}
-and nanoda refuses the export. With the edge $25$ deleted from \texttt{net}, the proof no longer compiles, and the statement
+and nanoda refuses the export. With the edge $25$ deleted from \texttt{net}, the proof no longer compiles (two auxiliary lemmas about the net fail first and had to be adapted before the failure of the proof itself was seen), and the statement
 so weakened is proved false (\texttt{weak\_net\_false}). If either hypothesis of \texttt{fhm} is dropped, the resulting statement is refuted in Lean
-(\texttt{hyps\_used}), because the claw and the net are proved not to be \texttt{EPositive}.
+(\texttt{hyps\_used}), because the claw and the net are proved not to be \texttt{EPositive}. A further control, in which the injectivity condition was removed from \texttt{HasInduced}, was void: its log shows only syntax errors, so it tested nothing.
 \item \emph{A limit of the axiom list.} A false proof of \texttt{False} was stored with the kernel check switched off. The
-command \texttt{\#print axioms} then reports no axioms at all, while nanoda rejects the export. So the output of
+command \texttt{\#print axioms} then reports no axioms at all, according to the audit report (this output was not logged), while nanoda rejects the export (logged). So the output of
 \texttt{\#print axioms} alone is not sufficient evidence, and the result of the second kernel is the one to rely on.
 \item \emph{An outside audit of the statement.} A separate document supplied by the project owner examines the definitions
 and the statement, not the proof. It finds the unfolded statement to be the full conjecture and gives the verdict
@@ -155,7 +156,7 @@ that the document states for the claw, the net, $P_7$ and $C_8$ were recomputed 
 \end{itemize}
 
 \paragraph{Limits.}
-All checks listed here were made on one day (22~December 2026), on one machine, by automated agents. Mathlib and the packages
+All checks listed here, except the outside audit, whose origin is not on record, were made on one day (22~December 2026), on one machine, by automated agents. The run of nanoda on \texttt{FHM.fhm} was made once, by the auditing agent. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
 it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
 occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
 \emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
@@ -165,7 +166,7 @@ binaries was not checked, nor was the source code of these programs audited.
 
 \subsection{Where the formal proof departs from the text}\label{L:sec:departures}
 
-The formal proof is not a line-by-line formalization of Parts~A and~B. It proves the same theorems with the same strategy,
+The formal proof is not a line-by-line formalization of Parts~A and~B. It proves Theorems~A and~B and the main theorem with the same strategy,
 but a number of steps are different, and some statements of the text have no formal counterpart. The formal proof of
 Theorem~A follows an earlier internal write-up on which Part~A is based. The known differences are these.
 
@@ -208,14 +209,13 @@ uniform replacement\\
 \end{longtable}
 }
 
-Two sentences of the text were repaired in the present version. Neither faulty sentence has a counterpart in the formal
-proof.
+In two places an earlier draft of the text contained a faulty sentence, which an outside report pointed out (Section~\ref{H:sec:produced}). The formal proof was written before the correction, and neither sentence has a counterpart in it.
 \begin{itemize}[itemsep=1pt,topsep=3pt]
-\item \emph{Lemma~\ref{B:lem:reduction}, Step~5.} An earlier version said that the collapsing map $\theta$ sends walks to walks.
+\item \emph{Lemma~\ref{B:lem:reduction}, Step~5.} The earlier draft said that the collapsing map $\theta$ sends walks to walks.
 The formal proof uses the same map (\texttt{coll}) but not that sentence: \texttt{coll\_adj} states that adjacent vertices
 have equal or adjacent images, and \texttt{redSet\_connected} deduces by induction along a walk of $G$ that the images of
 connected vertices are connected in $G'$, with a separate case for equal images. This agrees with the repaired text.
-\item \emph{Lemma~\ref{A:lem:in}, Step~1.} An earlier version contained an inaccurate and unused remark on the states
+\item \emph{Lemma~\ref{A:lem:in}, Step~1.} The earlier draft contained an inaccurate and unused remark on the states
 reached by the removal process. The formal proof has no removal process and no such remark; its inequality
 \texttt{step\_ineq} concerns a single insertion.
 \end{itemize}

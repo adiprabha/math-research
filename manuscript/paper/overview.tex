@@ -55,7 +55,7 @@ m_{(b+d,b)}=E-K,\quad E=\sum_kq_k^b\,\sum_kr_k^d,\quad K=\sum_kq_k^br_k^d .
 coefficients of such logarithms can be counted. Suppose some \emph{pieces} are given, and it is specified which of them commute. A
 \emph{heap} is a set of pieces with disjoint supports, together with an acyclic orientation of the graph that joins
 non-commuting pieces. An arrow from $g$ to $h$ is pictured as $g$ lying above $h$. The heap is \emph{connected} if the orientation has exactly one sink, that is,
-one lowest piece. Proposition~\ref{A:prop:heaps} expresses the coefficients of the logarithm as sums over connected heaps, each weighted by the
+one lowest piece. Each piece has a \emph{support}, a set of vertices, and a \emph{weight}, a positive integer; the \emph{degree} of a heap is the sum of the weights of its pieces. Proposition~\ref{A:prop:heaps} expresses $b$ times the coefficient of $t^b$ in minus the logarithm of the alternating sum over sets of pairwise commuting pieces as a sum over the connected heaps of degree $b$, each counted with the
 weight of its lowest piece. This belongs to the theory of heaps of pieces \cite{Viennot86} and of acyclic orientations with one
 sink (\cite{GZ83}, as quoted in \cite{GS00}); a complete proof is included. Two kinds of heaps are used.
 \begin{itemize}
@@ -83,19 +83,19 @@ of degree $d$, which together use each vertex of $G$ once.
 \item The count $K$ is over \emph{starts}: ordered lists of $m=\min(b,d)$ disjoint triples together with a base on the remaining
 vertices, the base being one connected heap of the kind that is still missing, or empty if $b=d$. Each start is counted $c$ times, with $c=3$ if $b=d$ and $c=1$ otherwise.
 \end{itemize}
-(Targets and starts also carry the weight of the lowest pair piece. It never changes during the process below, and we ignore it here.) To show
+(A target also carries the weight of the lowest piece of $M$, which is $3$ for a big piece and $1$ for a pair; a start carries the weight of the lowest piece of its base if $b>d$, and $1$ otherwise. This weight is the same at both ends of a path, and we ignore it here.) To show
 $E\ge K$, we transform starts into targets. Process the triples one after another. A triple $T$ is split into one vertex
 $u$ and the pair $T\setminus\{u\}$; the vertex is put on top of $D$ and the pair on top of $M$. The choice of $u$ is \emph{valid} if both heaps
 stay connected. A sequence of valid choices is a \emph{path}, and it ends at a target (Lemma~\ref{A:lem:paths}).
 
 One start may have several paths, and different paths, also from different starts, may end at the same target. So one does not look for an injective map from
 starts to targets but distributes weight. Call an intermediate or final position $(M,D)$ a \emph{state}. A \emph{peelable pair} of a state is a highest pair of $M$ and a
-highest vertex of $D$ that together form a triple. These are the possible last moves, and there are at most three of them (Lemma~\ref{A:lem:peel}). A step
+highest vertex of $D$ that together form a triple. The last move of a path is always one of these pairs, and there are at most three of them (Lemma~\ref{A:lem:peel}). A step
 receives the weight $1/k$, where $k$ is the number of peelable pairs of the state it produces, and a path receives the product of the weights of its
 steps. Two inequalities hold.
 \begin{itemize}
 \item \emph{Outgoing weight.} The paths leaving a given start have total weight at least $c$ (Lemma~\ref{A:lem:out}). This follows
-from a statement about one step (Lemma~\ref{A:lem:localsum}): the weights of the valid choices sum to at least $1$, and to $3$ if both heaps are empty. If the
+from a statement about one step (Lemma~\ref{A:lem:localsum}): the weights of the valid choices sum to $3$ if both heaps are empty, and to at least $1$ if exactly one heap is empty or if the state has a peelable pair. One of these cases always holds on a path, because the pair and the vertex put on top in one step form a peelable pair of the next state. If the
 current state has peelable pairs, then for each of them some valid choice destroys it, which keeps $k$ small. In the case of three
 peelable pairs all three choices are valid with $k\le3$; here the fact that four pairwise commuting pairs do not exist is used again.
 \item \emph{Incoming weight.} The paths arriving at a given target have total weight at most $1$ (Lemma~\ref{A:lem:in}). Run the process
@@ -167,7 +167,7 @@ persists. The process stops after finitely many steps, at a crossing homogeneous
 (Proposition~\ref{B:prop:arc}). The proof constructs the arcs. Fix a stable set $S$ of maximum size $m\ge4$. The \emph{trace} of
 a vertex $v$ is the set of elements of $S$ that are equal or adjacent to $v$; it has one or two elements, and vertices with the same trace
 form a clique, called a class (Lemma~\ref{B:lem:classes}). Join two elements of $S$ if some vertex has both in its trace, or if
-there is an edge between their one-element classes. The resulting graph on $S$ is a path or a cycle (Lemma~\ref{B:lem:linking}).
+there is an edge between the classes with traces $\{s\}$ and $\{t\}$. The resulting graph on $S$ is a path or a cycle (Lemma~\ref{B:lem:linking}).
 This places the classes in a cyclic order in which adjacent vertices lie in classes at distance at most two \eqref{B:eq:dist}. Within a class any
 two vertices are comparable: one of them reaches at least as far forwards, and at most as far backwards, as the other
 (Lemma~\ref{B:lem:compare}). So all vertices can be listed in one cyclic order, and in this order adjacency has an interval property: if
@@ -185,8 +185,8 @@ class are quasi-line \cite{NS15}. Theorem~\ref{B:thm:structure} is a sharpening 
 \paragraph{Reduction and induction.} Suppose $(A,B)$ is a crossing homogeneous pair with crossing vertices $a_1,a_2,b_1,b_2$. Keep all vertices outside
 $A\cup B$, and keep of $A\cup B$ only $a_1,a_2,b_1$, or only $b_1,b_2,a_1$. By Lemma~\ref{B:lem:reduction} each of these two induced subgraphs has fewer vertices
 than $G$; it is again claw-free and net-free if $G$ is, connected if $G$ is, and has the same independence number. Moreover, for every blow-up of $G$ the averaging identity, applied to the
-blown-up pair, gives a convex combination of blow-ups of one of the two subgraphs: copies of $a_1$ represent the vertices adjacent to the whole other clique, and copies of
-$a_2$ those adjacent to none of it. Which subgraph is used depends on which of the two blown-up cliques is smaller.
+blown-up pair, gives a convex combination of blow-ups of one of the two subgraphs: in the first subgraph, copies of $a_1$ represent the vertices of $A$ adjacent to the whole of $B$, copies of
+$a_2$ those adjacent to none of it, and copies of $b_1$ all of $B$; in the second the roles of $A$ and $B$ are exchanged. Which subgraph is used depends on which of the two blown-up cliques is smaller.
 
 Theorem~\ref{B:thm:B} now follows by induction on the number of vertices of $G$. If $G$ is PCA, then so are its blow-ups
 (Lemma~\ref{B:lem:pca-blow}), and \EXT{V} applies. If not, then $G$ has a crossing homogeneous pair by Theorem~\ref{B:thm:structure}. By the
@@ -206,7 +206,7 @@ A1 & coefficients through formal roots & Lemmas~\ref{A:lem:roots}, \ref{A:lem:co
 A2 & logarithms count connected heaps & Proposition~\ref{A:prop:heaps} & ---\\
 A3 & one part: vertex heaps & Lemma~\ref{A:lem:Dheaps} & A1, A2\\
 A4 & commuting pairs & Lemmas~\ref{A:lem:i2}, \ref{A:lem:i3}, \ref{A:lem:i4} & ---\\
-A5 & two equal parts: pair heaps & Proposition~\ref{A:prop:Mheaps} & A1, A2, A4\\
+A5 & two equal parts: pair heaps & Proposition~\ref{A:prop:Mheaps} & A1--A4\\
 A6 & outgoing weight at least $c$ & Lemmas~\ref{A:lem:localsum}, \ref{A:lem:out} & A4\\
 A7 & incoming weight at most $1$ & Lemma~\ref{A:lem:in} & A4\\
 A8 & two different parts & Theorem~\ref{A:thm:EK} & A1, A3, A5--A7\\
@@ -235,7 +235,7 @@ Sections~\ref{A:sec:hyp} and~\ref{B:sec:hyp} list every use. In Part~A, the boun
 formal roots. Claw-freeness gives that every vertex outside a triple is $B$-adjacent to some vertex of it, and it is used for
 $i_2=s_1s_3$, $i_3\le s_3^2$ and $i_4=0$. Net-freeness excludes suns and is used for $i_3\le s_3^2$ and $i_4=0$. Connectedness is not used. For the claw one has
 $c_{(2,2)}=-2$, and for the net $c_{(3,3)}=-6$; Section~\ref{A:sec:hyp} names the first step that fails for each.
-In Part~B, all four hypotheses (claw-free, net-free, $\alpha\ge4$, connected) enter through the description of induced $4$-cycles and the arc model, hence through the structure
+In Part~B, all four hypotheses (claw-free, net-free, $\alpha\ge4$, connected) enter through the description of induced $4$-cycles, the forced closure (where claw-freeness is also used directly) and the arc model, hence through the structure
 theorem, and the reduction passes them on to the smaller graphs. The averaging identity and the lemma on blow-ups of PCA graphs need none of them. If claw-freeness or net-freeness is omitted, the conclusion of
 Theorem~B fails: $c_{(2,2,1)}(K_{1,4})=-3$ (Example~\ref{B:ex:claw}), and a net with one leaf extended by a further vertex has $c_{(4,3)}=-2$
 (Example~\ref{B:ex:net}). If $\alpha\ge4$ or connectedness is omitted, the implication (b)$\Rightarrow$(a) of the structure theorem fails

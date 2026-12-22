@@ -65,7 +65,7 @@ Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and T
 Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B.
 The conjecture is due to A.~M.~Foley, C.~T.~Ho\`ang and O.~D.~Merkel, \emph{Classes of graphs with $e$-positive
 chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51. In the preprint version
-arXiv:1808.03391v1 it is Conjecture~4.3: ``if $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
+arXiv:1808.03391v1 it is Conjecture~4.3: ``If $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
 net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}. Conjecture~4.2 of the same preprint
 states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
 induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
@@ -89,7 +89,7 @@ $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$, $\lambda$ a partition of $n$, form
 homogeneous symmetric functions of degree $n$ in infinitely many variables with rational coefficients, and the
 elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
 the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials},
-2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
+2nd ed., Oxford 1995, Chapter~I, Section~2; we have not seen the book and do not give an item number). It is used to define the coefficients $c_\lambda(G)$
 (Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
 $e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
 Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b), in the last sentence of the proof of Theorem~\ref{B:thm:avg} and in the
@@ -101,7 +101,7 @@ enters only through Definition~\ref{F:def:epos} and is not tagged again.
 
 No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
 proof, also use the expansion of $X_G$ in power sums (R.~P.~Stanley, \emph{A symmetric function generalization of the
-chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5) and Newton's identities; this is said where
+chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5, as quoted in S.~Dahlberg, A.~Foley and S.~van Willigenburg, arXiv:1703.05770v3, Lemma~2.3) and Newton's identities; this is said where
 it happens. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
 
@@ -196,7 +196,7 @@ The graph with no vertices is a proper circular arc graph.
 \begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
 The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4
 (\texttt{github.com/goombamaui/ProperCircularArcGraphs}, commit \texttt{9c0f9ab}; the statement referred to here is
-the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}). Its statement of Theorem~21 uses the
+the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}; in the file \texttt{comparator/Solution.lean} it is derived from the library theorem \texttt{ProperCircularArc.pca\_graph\_epositive\_infinite}). Its statement that every proper circular arc graph is $e$-positive uses the
 definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
 and expresses $e$-positivity as follows: there is a polynomial $P$ with non-negative rational coefficients in
 variables $y_0,y_1,\dots$ such that for every $N\ge 0$ the polynomial
@@ -1435,8 +1435,8 @@ $\blow G\mu$ is $e$-positive. In particular $G$ itself is $e$-positive.
 \end{theorem}
 
 The connectedness and the bound on $\alpha$ are required of the base graph $G$ only; $\blow G\mu$ may be
-disconnected, may be empty, and may have a smaller independence number. The statement covers all blow-ups of $G$; it contains the Theorem~B of the front matter,
-Theorem~\ref{F:thm:B}, as the case $\mu\equiv1$. The proof is given in
+disconnected, may be empty, and may have a smaller independence number. The statement covers all blow-ups of $G$; it contains
+Theorem~\ref{F:thm:B} as the case $\mu\equiv1$. The proof is given in
 Section~\ref{B:sec:reduction}. It uses the averaging identity of Section~\ref{B:sec:averaging} and the structure
 theorem, Theorem~\ref{B:thm:structure}, whose proof occupies Sections~\ref{B:sec:C4} and~\ref{B:sec:arcs}.
 
@@ -2266,7 +2266,7 @@ It is not PCA, because its induced subgraph, the net $\netof{p,q,r}{x,y,z}$, is 
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. Newton's identities, in the form $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log\sum_{k\ge0}e_kt^k$ (the logarithm of $\sum_{k\ge0}e_kt^k=\prod_i(1+x_it)$), become
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5, as quoted in arXiv:1703.05770v3, Lemma~2.3; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. Newton's identities, in the form $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log\sum_{k\ge0}e_kt^k$ (the logarithm of $\sum_{k\ge0}e_kt^k=\prod_i(1+x_it)$), become
 $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ after the homomorphism is applied, and we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}

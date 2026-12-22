@@ -58,3 +58,13 @@ Numbering of statements is unchanged; version 3 has 49 pages (version 2: 47).
     statement: Lemma 6.14 Step 3 says why the base state is good; Example 14.2 cites Lemma 9.5 (induced subgraphs of
     PCA graphs are PCA) and names Newton's identities; the two hypothesis tables of Section 14 list Lemma 12.3(a)
     in the rows of Lemma 12.5.
+16. Front matter, conjecture paragraph: the quotation of Conjecture 4.3 begins with a capital "If", as in the source.
+17. [EXT Sym]: the item number "(2.4)" of Macdonald's book, which could not be confirmed, is replaced by "Chapter I,
+    Section 2; we have not seen the book and do not give an item number".
+18. Stanley's Theorem 2.5 (power-sum expansion, used in two examples only) is now cited "as quoted in" Dahlberg–Foley–
+    van Willigenburg, arXiv:1703.05770v3, Lemma 2.3 (front matter and Example 14.2); the original was not seen.
+19. Remark on the formal statement of [EXT V]: "Its statement of Theorem 21" → "Its statement that every proper circular
+    arc graph is e-positive"; the library theorem from which the repository derives it is named.
+20. Section 9, after Theorem 9.4: "it contains the Theorem B of the front matter, Theorem 4.3," → "it contains
+    Theorem 4.3".
+Items 16–20 come from three fresh reviews of the paper draft (reviews/paper/); none changes a statement or a proof.

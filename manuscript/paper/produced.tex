@@ -19,14 +19,14 @@ were extended until 08:05.
 audit of the Lean statement were filed and checked. Version~3 of the proof text, which corrects the defects reported by
 the referee, was completed at about 17:00.
 \end{itemize}
-The interval from the start of the work to version~3 is about sixteen hours. This is short for a proof of this
+The interval from the start of the work to version~3 is about sixteen hours. It contains two periods without logged work, from about 02:40 to 04:48 and from about 08:07 to 16:14, so the logged work amounts to about six hours. This is short for a proof of this
 length, and the reader should take it into account.
 
 \subsection*{Division of labour}
 A human owner chose the problem, set the rules and the phases of the work, and supplied documents from outside the
-repository. One of these was a starting archive of unverified notes. It already contained the averaging identity for
-homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}) and the reduction to two-part coefficients when the independence
-number is at most three. The project records do not say who or what wrote that archive.
+repository. One of these was a starting archive of notes, which the archive itself described as unverified. It already contained the averaging identity for
+homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}), the reduction to two-part coefficients when the independence
+number is at most three, and a plan for independence number at least four: remove crossings of homogeneous pairs by averaging, rebuild the averaged graphs from fewer vertices by twins, show that the remaining graphs are proper circular arc graphs, and apply Vailaya's theorem. It sketched the step from a crossing to a homogeneous pair, suggested acyclic orientations with one sink and heaps for the two-part coefficients, and pointed to the papers of Guay-Paquet, of Crew, Haithcock, Reynes and Spirkl, and of Nobili and Sassano. So the plan of Part~B was given at the start. The project treated these notes as hypotheses; according to its records, the structural argument sketched there for the proper circular arc step was replaced by a different one (the proof of Theorem~\ref{B:thm:structure}). The project records do not say who or what wrote that archive.
 
 Three AI systems are named in the records.
 \begin{itemize}[itemsep=1pt,topsep=2pt]
@@ -52,8 +52,8 @@ have to establish before opening it.
 \end{itemize}
 
 The reviewing procedure was calibrated once. Eight copies of the manuscript, each with one planted error, and two unmodified
-copies were given to ten fresh reviewers in two rounds. All eight errors were found, and nothing was reported against the
-unmodified copies. This is weak evidence. The planted errors were local slips, each review took between 1.5 and 4 minutes,
+copies were given to ten fresh reviewers in two rounds. All eight errors were found. In the
+unmodified copies no error in a proof was reported; one reviewer noted an incomplete table entry. This is weak evidence. The unmodified copies contained the two faulty sentences that the outside report later identified (see below), and neither of their reviewers reported them; a separate review of Part~B had also passed the step containing the first of them. Six of the ten reviews ran no computation. The planted errors were local slips, each review took between 1.5 and 4 minutes,
 and in the first round the instructions contained a checklist naming the kinds of slip that had been planted.
 
 \textbf{Authors and reviewers were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
@@ -70,23 +70,23 @@ the written proofs in several places, so they certify the theorems and not each 
 support the general statements but do not prove them.
 \begin{itemize}[itemsep=1pt,topsep=2pt]
 \item Theorem~\ref{F:thm:A}: all graphs in its scope with at most 10 vertices; the weighted insertion, all with at most~9.
-\item The structural statements of Part~B: all connected claw-free, net-free graphs with independence number at least~4 and
-at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). At 15 vertices the coverage is reduced: one starting point of
+\item Structural statements of Part~B (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}): all connected claw-free, net-free graphs with independence number at least~4 and
+at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). The lemma on blow-ups of proper circular arc graphs, part~(e) of Lemma~\ref{B:lem:reduction} and the recursion of Theorem~\ref{B:thm:B} were tested on samples only. The program for 13 to 15 vertices is the earlier program with tests added, so an error of interpretation in it would carry over. At 15 vertices the coverage is reduced: one starting point of
 the cyclic numbering was used, and one implication of Theorem~\ref{B:thm:structure} was not tested. The lists for 14 and
 15 vertices rest on a short lemma that was not reviewed separately.
 \item The averaging identity: all graphs with at most 7 vertices, and part of the case of 8 vertices.
 \item The conjecture itself: no negative coefficient for any connected claw-free, net-free graph with independence
-number at least~3 and at most 14 vertices.
+number at least~3 and at most 14 vertices. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, its program was not reviewed, and at 14 vertices the second of its two methods was applied to every 300th graph only.
 \end{itemize}
 
 \emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
-the manuscript. Almost all of these reviews were made on version~1. A longer review (about 55 minutes) covered the weighted
+the manuscript. Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
 insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
 steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
 Computations on samples belong to this group, not to the previous one.
 
-A further review in a fresh context (about 15 minutes) covered the passages of version~3 that had been repaired or
-changed, without being told which they were, and reported no error.
+A further review in a fresh context (about 19 minutes) covered nine passages of version~3, without being told that they had been changed. It found no
+mathematical error and noted four places where a justification was incomplete. The sentences then added, and the new remarks on earlier work, were not reviewed again.
 
 \emph{Unchecked.} The records contain no blind review of the complete text of version~2 or version~3. The changes from
 version~1 to version~2 were compared mechanically and concern hypothesis tags, tables, citations and wording. The
@@ -118,10 +118,10 @@ acceptance by the kernels, not the agents' reports.
 \end{itemize}
 
 \subsection*{What has not been checked by a human}
-As far as the project records show, no human has read the written proofs line by line, and none has read the Lean
+As far as the project records show, no human has read or checked the written proofs or the Lean
 development. The three outside documents were supplied by the owner, and the records do not say who or what produced them.
 They are therefore not counted here as human checks. The referee report found no fatal gap and requested corrections. Its
-12 test programs were re-run and gave identical output.
+12 test programs were re-run and gave identical output; what these programs cover was not reviewed.
 
 The following points are also open.
 \begin{itemize}[itemsep=1pt,topsep=2pt]
@@ -129,7 +129,7 @@ The following points are also open.
 we know, has not yet been published in a journal.
 \item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
 publisher sites could not be reached from the project's environment. The originals of the following works were not seen
-and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{Macdonald95},
+and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{StanleyEC2}, \cite{StanleyStembridge93}, \cite{Macdonald95},
 \cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An earlier resolution of the conjecture may have been missed.
 \end{itemize}
 
@@ -152,9 +152,7 @@ although it found no error there.
 The repository contains the log (\texttt{LOG.md}), the statements and their reviews (\texttt{lemmas/}, \texttt{reviews/}),
 the programs and their outputs (\texttt{experiments/}), the Lean sources (\texttt{lean/TheoremA/}, \texttt{lean/FHM/},
 \texttt{lean/FHM/final/}) and a verification report with the commands to repeat each check
-(\path{manuscript/verification-report.pdf}). The repository is private at the time of writing.
-% OWNER: confirm availability statement
-The materials are available from the author.
+(\path{manuscript/verification-report.pdf}). The repository is private at the time of writing, so a reader cannot at present consult these files.
 \end{sloppypar}
 
 % SOURCES: (paths relative to the repository root; VR = manuscript/verification-report.tex and the vr-*.tex it inputs)

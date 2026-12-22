@@ -19,8 +19,9 @@ OUT="${1:-.}"
 \newcommand{\hCONN}{{\footnotesize\textsf{[CONN]}}}
 \newcommand{\hDOM}{{\footnotesize\textsf{[DOM]}}}
 \newcommand{\hMAX}{{\footnotesize\textsf{[MAX]}}}
-\title{Claw-free, net-free graphs are $e$-positive\\[4pt]
-\large A proof given the theorem on proper circular arc graphs, with a formalization in Lean~4}
+\hypersetup{pdftitle={Claw-free, net-free graphs are e-positive, given that proper circular arc graphs are}}
+\title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are\\[4pt]
+\large With a formalization in Lean~4}
 \author{}
 \date{22 December 2026}
 \begin{document}
@@ -33,15 +34,15 @@ PRE
   printf '\n'; cat paper/related.tex
   printf '\n'; cat paper/overview.tex
   printf '\n'; sed -n '/^\\section{Statements}/,$p' front.tex | sed '/^%%BEGIN-PROOF-ONLY/,/^%%END-PROOF-ONLY/d'
-  printf '\n%s\n' '\part*{Part A. Independence number at most three}'; cat part-A.tex
-  printf '\n%s\n' '\part*{Part B. Independence number at least four, and the main theorem}'; cat part-B.tex
-  printf '\n%s\n' '\part*{Part C. Formalization and provenance}'
+  printf '\n%s\n' '\part*{Part A. Independence number at most three}' '\addcontentsline{toc}{part}{Part A. Independence number at most three}'; cat part-A.tex
+  printf '\n%s\n' '\part*{Part B. Independence number at least four, and the main theorem}' '\addcontentsline{toc}{part}{Part B. Independence number at least four, and the main theorem}'; cat part-B.tex
+  printf '\n%s\n' '\part*{Formalization and provenance}' '\addcontentsline{toc}{part}{Formalization and provenance}'
   cat paper/lean.tex
   printf '\n'; cat paper/produced.tex
-  printf '\n%s\n' '\section*{Acknowledgements}' '% (left blank for the author)' ''
+  printf '\n%s\n' '\section*{Acknowledgements}' '' ''
   cat paper/refs.tex
   printf '\n%s\n' '\end{document}'
-} > "$OUT/fhm-paper.tex"
+} | grep -v '^[[:space:]]*%' > "$OUT/fhm-paper.tex"
 cd "$OUT" || exit 1
 pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex | grep -E "Output written|undefined|multiply|Overfull" 
 grep -c "Overfull" fhm-paper.log
