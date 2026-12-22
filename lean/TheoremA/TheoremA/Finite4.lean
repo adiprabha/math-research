@@ -55,8 +55,10 @@ def perms3 : List (Fin 4 → Fin 4) :=
   [![0, 1, 2, 3], ![0, 2, 1, 3], ![0, 3, 1, 2]]
 def perms4 : List (Fin 4 → Fin 4) :=
   [![0, 1, 2, 3], ![0, 1, 3, 2], ![0, 2, 3, 1], ![1, 2, 3, 0]]
-theorem perms3_inj : ∀ s ∈ perms3, Function.Injective s := by decide +kernel
-theorem perms4_inj : ∀ s ∈ perms4, Function.Injective s := by decide +kernel
+theorem perms3_inj : ∀ s ∈ perms3, Function.Injective s := fun s hs i j h =>
+  (by decide +kernel : ∀ s ∈ perms3, ∀ i j, s i = s j → i = j) s hs i j h
+theorem perms4_inj : ∀ s ∈ perms4, Function.Injective s := fun s hs i j h =>
+  (by decide +kernel : ∀ s ∈ perms4, ∀ i j, s i = s j → i = j) s hs i j h
 def Phi4 {V : Type*} (β : V → V → Bool) (f : Fin 4 → V) : Bool :=
   phi2 (β (f 0) (f 1)) (β (f 2) (f 3))
     (β (f 0) (f 2)) (β (f 0) (f 3)) (β (f 1) (f 2)) (β (f 1) (f 3))

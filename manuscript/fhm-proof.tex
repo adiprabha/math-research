@@ -196,6 +196,7 @@ for all $\lambda$.
 \providecommand{\CLAW}{\textbf{[CLAW]}}
 \providecommand{\NET}{\textbf{[NET]}}
 \providecommand{\ALPHA}{\textbf{[ALPHA]}}
+\providecommand{\Avia}[2]{(via #1: #2)}
 \providecommand{\supp}{\operatorname{supp}}
 \providecommand{\RQ}{R_{\Q}}
 \providecommand{\ao}{\operatorname{ao}}
@@ -215,9 +216,26 @@ Then every coefficient $c_\lambda(G)$ in $X_G=\sum_\lambda c_\lambda(G)e_\lambda
 No connectivity assumption is made. The graph with no vertices is allowed; its chromatic symmetric function is
 $1=e_\varnothing$.
 
-Each use of a hypothesis is marked in the text: \CLAW\ marks a use of claw-freeness, \NET\ a use of
-net-freeness, and \ALPHA\ a use of $\alpha(G)\le 3$. Section~\ref{A:sec:hyp} collects these uses. Every numbered
-statement lists the hypotheses it needs.
+The three hypotheses are denoted by the tags \CLAW\ (no induced claw), \NET\ (no induced net) and \ALPHA\
+($\alpha(G)\le3$). In the statements and proofs of Sections~\ref{A:sec:setup}--\ref{A:sec:proof} a tag standing alone marks a direct use of the
+hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the quotation of an earlier statement, or of an earlier part of
+the same statement, and name the hypotheses that the proof of the quoted part uses, directly or through its own quotations; if a step quotes the
+same part several times, they are given once. If a proof or a definition quotes a lemma, proposition or theorem, or a part of one, and the same step contains no such
+attribution for it, then no hypothesis is used in the proof of the quoted part. Where a step uses an earlier step of the same proof, the tags of the earlier step are not
+repeated. Section~\ref{A:sec:hyp} collects the tags.
+
+The lemmas, propositions and theorems of Sections~\ref{A:sec:setup}, \ref{A:sec:heaps} and~\ref{A:sec:pairs}, as well as Lemma~\ref{A:lem:choose} and
+Theorem~\ref{A:thm:EK}, name in their statements those of the three hypotheses under which they are proved. The other definitions and statements that depend on
+the hypotheses rely on standing assumptions:
+\begin{itemize}
+\item in the subsection ``Pair heaps'' of Section~\ref{A:sec:pairs}, and in Section~\ref{A:sec:insertion} from the subsection ``States, choices and peelable
+pairs'' to the end of the section, $G$ is claw-free and net-free with $\alpha(G)\le3$;
+\item in the subsection ``Starts, paths and targets'' of Section~\ref{A:sec:insertion}, in addition, $b,d\ge1$, $n=2b+d$ and $m=\min(b,d)$.
+\end{itemize}
+In Section~\ref{A:sec:insertion} the fact that $M$-heaps are defined is part of the first standing assumption and is not tagged again.
+
+The coefficients $c_\lambda(G)$ are those of Definition~\ref{F:def:epos}, which rests on \EXT{Sym}. Apart from this definition, \EXT{Sym} is
+used in Part~A only in Step~4 of the proof of Lemma~\ref{A:lem:coeff}.
 
 \subsection{The complement graph}
 
@@ -369,7 +387,7 @@ Since $m_\lambda$ is homogeneous of degree $|\lambda|$, Lemma~\ref{A:lem:roots} 
 
 \Step{4} The identity of Step 3 holds for every $N$, and a symmetric function is determined by its specialisations to $x_1,\dots,x_N$ for all $N$.
 Hence $X_G=\sum_\lambda\coef{z^V}{\phi(m_\lambda)}\,e_\lambda$, summed over the partitions of $n$ with at most three parts. Because the
-$e_\lambda$ with $\lambda$ a partition of $n$ are linearly independent, comparing coefficients gives both claims. For $n=0$ the formula reads
+$e_\lambda$ with $\lambda$ a partition of $n$ are linearly independent \EXT{Sym}, comparing coefficients gives both claims. For $n=0$ the formula reads
 $c_\varnothing(G)=\coef{z^\varnothing}{1}=1$.
 \end{proof}
 
@@ -396,7 +414,7 @@ $\phi_{G[S]}$ agree on $\epsilon_1,\epsilon_2,\epsilon_3$, and so they are equal
 \end{equation}
 
 \Step{4} Take $S=V\setminus T$ in \eqref{A:eq:restrict}. Since $\alpha(G-T)\le\alpha(G)\le3$ \ALPHA, Lemma~\ref{A:lem:coeff} applies to $G-T$ and gives
-$\coef{z^{V\setminus T}}{\phi_G(m_\mu)}=c_\mu(G-T)$. Together with Steps 1 and 2 this proves the formula. If $\mu=\varnothing$, then $n=3$, and
+$\coef{z^{V\setminus T}}{\phi_G(m_\mu)}=c_\mu(G-T)$ \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}. Together with Steps 1 and 2 this proves the formula. If $\mu=\varnothing$, then $n=3$, and
 $G-T$ has no vertices.
 \end{proof}
 
@@ -416,11 +434,11 @@ K=\begin{cases}\epsilon_3^{\,d}\;p_{b-d}(q)&\text{if }b>d,\\ \epsilon_3^{\,b}\;p
 \end{lemma}
 \begin{proof}
 \Step{1} The distinct rearrangements of $(b,b,0)$ are three in number, and
-$m_{(b,b)}=r_2^br_3^b+r_1^br_3^b+r_1^br_2^b=q_1^b+q_2^b+q_3^b$. Lemma~\ref{A:lem:coeff} gives (a).
+$m_{(b,b)}=r_2^br_3^b+r_1^br_3^b+r_1^br_2^b=q_1^b+q_2^b+q_3^b$. Lemma~\ref{A:lem:coeff} gives (a) \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
 
 \Step{2} The numbers $b+d,b,0$ are distinct, so $m_{(b+d,b)}$ is the sum of the six monomials $r_i^{b+d}r_j^b$ with $i\neq j$. For each $k$, let
 $\{i,j,k\}=\{1,2,3\}$; the two monomials not involving $r_k$ have sum $(r_ir_j)^b(r_i^d+r_j^d)=q_k^b\,(p_d(r)-r_k^d)$. Summing over $k$ gives
-$m_{(b+d,b)}=p_b(q)p_d(r)-\sum_kq_k^br_k^d=E-K$. Lemma~\ref{A:lem:coeff} gives (b).
+$m_{(b+d,b)}=p_b(q)p_d(r)-\sum_kq_k^br_k^d=E-K$. Lemma~\ref{A:lem:coeff} gives (b) \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
 
 \Step{3} By \eqref{A:eq:qrelations}, $q_kr_k=\epsilon_3$. If $b>d$, then $q_k^br_k^d=\epsilon_3^dq_k^{b-d}$. If $b<d$, then
 $q_k^br_k^d=\epsilon_3^br_k^{d-b}$. If $b=d$, then $q_k^br_k^d=\epsilon_3^b$. Summing over $k=1,2,3$ gives (c).
@@ -573,7 +591,7 @@ Let $\alpha(G)\le3$, $d\ge1$ and $S\subseteq V$. Then $\coef{z^S}{\phi(p_d(r))}$
 
 \Step{2} The logarithm of power series in $t$ with constant term $1$ over a commutative $\Q$-algebra is additive: $\log(FG)=\log F+\log G$. Indeed, differentiating $\log F=-\sum_{k\ge1}(1-F)^k/k$ term by term with respect to $t$ gives $\sum_{k\ge1}(1-F)^{k-1}F'=F'/F$, because $\sum_{k\ge0}(1-F)^k=1/F$; so $\log(FG)$ and $\log F+\log G$ have the same derivative $F'/F+G'/G$ and the same constant term $0$, and a power series over a $\Q$-algebra is determined by its derivative and its constant term. Also $-\log(1-rt)=\sum_{d\ge1}r^dt^d/d$ by the definition of the logarithm. Hence in $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
 
-\Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second.
+\Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
 \end{proof}
 
 \section{Commuting pairs}\label{A:sec:pairs}
@@ -602,7 +620,7 @@ For disjoint pairs $e,f$ write $e\to f$ if some endpoint $x$ of $e$ is $B$-adjac
 
 \Step{2} (b) By definition $f\cup g$ contains a triple $T$. If $x$ were $B$-adjacent to all vertices of $f\cup g$, then $T\cup\{x\}$ would be a $K_4$ \ALPHA.
 
-\Step{3} (c) Let $e_1\in e$ be over $f$ and let $y\in e$ be over $g$. By (b), $e_1$ is not over $g$, so $y\ne e_1$. Put $e_2=y$.
+\Step{3} (c) Let $e_1\in e$ be over $f$ and let $y\in e$ be over $g$. By (b), $e_1$ is not over $g$ \Avia{(b)}{\ALPHA}, so $y\ne e_1$. Put $e_2=y$.
 \end{proof}
 
 \subsection{Two commuting pairs}
@@ -617,7 +635,7 @@ Let $G$ be claw-free with $\alpha(G)\le3$. Then $i_2=s_1s_3$.
 
 \Step{3} If $A$ contains no triple, both coefficients are $0$.
 
-\Step{4} Suppose $A$ contains exactly one triple $T$, and let $A=T\cup\{v\}$. By Lemma~\ref{A:lem:translate}(b), $N_T(v)\ne\varnothing$ \CLAW. If $u,u'\in N_T(v)$ were distinct, then $\{u,u',v\}$ would be a second triple in $A$. So $N_T(v)=\{u\}$ for one vertex $u$.
+\Step{4} Suppose $A$ contains exactly one triple $T$, and let $A=T\cup\{v\}$. By Lemma~\ref{A:lem:translate}(b), $N_T(v)\ne\varnothing$ \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW}. If $u,u'\in N_T(v)$ were distinct, then $\{u,u',v\}$ would be a second triple in $A$. So $N_T(v)=\{u\}$ for one vertex $u$.
 A perfect matching of $B[A]$ must contain the edge $uv$, and the other two vertices of $T$ are $B$-adjacent. So there is exactly one perfect matching. Both coefficients are $1$.
 
 \Step{5} Suppose $A$ contains two distinct triples. They have two common vertices, so $A=\{x,x',y,y'\}$ with triples $xx'y$ and $xx'y'$. The five $2$-subsets of $A$ other than $yy'$ are $B$-edges. The set $yy'$ is not a $B$-edge, since $A$ is not a $K_4$ \ALPHA. The $3$-subsets of $A$ other than these two triples are
@@ -632,7 +650,7 @@ Let $G$ be net-free with $\alpha(G)\le3$. Let $e,f,g$ be pairwise disjoint and p
 \begin{proof}
 \Step{1} By Lemma~\ref{A:lem:arrows}(a), choose for each two of the three pairs one arrow that holds between them. This gives a tournament on $\{e,f,g\}$ with three arrows, so the out-degrees have sum $3$. Either some pair has out-degree $2$, or all out-degrees are $1$.
 
-\Step{2} Suppose some pair has out-degree $2$. Rename the pairs so that $e\to f$ and $e\to g$; the hypotheses and the conclusion do not depend on the names. By Lemma~\ref{A:lem:arrows}(c) \ALPHA\ the endpoints of $e$ can be named so that $e_1$ is over $f$ and $e_2$ is over $g$. Then $\{e_1\}\cup f$ and $\{e_2\}\cup g$
+\Step{2} Suppose some pair has out-degree $2$. Rename the pairs so that $e\to f$ and $e\to g$; the hypotheses and the conclusion do not depend on the names. By Lemma~\ref{A:lem:arrows}(c) \Avia{Lemma~\ref{A:lem:arrows}(c)}{\ALPHA} the endpoints of $e$ can be named so that $e_1$ is over $f$ and $e_2$ is over $g$. Then $\{e_1\}\cup f$ and $\{e_2\}\cup g$
 are disjoint triples with union $e\cup f\cup g$.
 
 \Step{3} Suppose all out-degrees are $1$. Rename the pairs so that $e\to f$; then the arrow out of $f$ goes to $g$, since $e$ and $f$ are joined by the arrow $e\to f$ only, and the arrow out of $g$ goes to $e$. So $e\to f\to g\to e$. Name the endpoints so that $e_1$ is over $f$, $f_1$ is over $g$, $g_1$ is over $e$, and $e=e_1e_2$, $f=f_1f_2$, $g=g_1g_2$. The following are $B$-edges:
@@ -649,7 +667,7 @@ In particular $e_1f_1g_1$ is a triple.
 \end{itemize}
 
 \Step{5} At least one of $e_2f_2$, $f_2g_2$, $g_2e_2$ is a $B$-edge. Suppose none is. By \eqref{A:eq:cyc} and Step 4, $e_2$ is $B$-adjacent to $e_1,g_1$ and not to $f_1$; $f_2$ is $B$-adjacent to $e_1,f_1$ and not to $g_1$; $g_2$ is $B$-adjacent to $f_1,g_1$ and not to $e_1$. So
-$(f_1,g_1,e_1;\,e_2,f_2,g_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \NET.
+$(f_1,g_1,e_1;\,e_2,f_2,g_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
 
 \Step{6} In each of the three cases the six vertices split into two triples, with edges from \eqref{A:eq:cyc} and the additional edge:
 \begin{itemize}
@@ -676,7 +694,7 @@ $C_6$ & $a_1a_1',\ a_2a_1',\ a_2a_2',\ a_3a_2',\ a_3a_3',\ a_1a_3'$\\
 \end{center}
 \end{lemma}
 \begin{proof}
-\Step{1} Apply Lemma~\ref{A:lem:translate}(a),(b) to the triple $S$ and each vertex of $S'$, and to the triple $S'$ and each vertex of $S$. Every vertex of $H$ has degree at least $1$ \CLAW\ and at most $2$ \ALPHA.
+\Step{1} Apply Lemma~\ref{A:lem:translate}(a),(b) to the triple $S$ and each vertex of $S'$, and to the triple $S'$ and each vertex of $S$. Every vertex of $H$ has degree at least $1$ \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW} and at most $2$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}.
 
 \Step{2} The graph $H$ contains no $4$-cycle. A $4$-cycle would consist of distinct $u,v\in S$ and distinct $u',v'\in S'$ with $uu',uv',vu',vv'$ all $B$-edges; with $uv$ and $u'v'$ this would be a $K_4$ \ALPHA.
 
@@ -709,7 +727,7 @@ $\coef{z^A}{i_3}$ & $0$ & $1$ & $4$ & $4$ & $8$\\
 Here $\coef{z^A}{s_3^2}$ counts ordered pairs of disjoint triples with union $A$, and $\coef{z^A}{i_3}$ counts unordered partitions of $A$ into three pairwise commuting pairs.
 \end{lemma}
 \begin{proof}
-Use the names of Lemma~\ref{A:lem:types}. The $B$-edges inside $A$ are the three edges inside $S$, the three edges inside $S'$, and the edges of $H$.
+Use the names of Lemma~\ref{A:lem:types} \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}. The $B$-edges inside $A$ are the three edges inside $S$, the three edges inside $S'$, and the edges of $H$.
 
 \Step{1} \emph{What the coefficients count.} By \eqref{A:eq:product}, $\coef{z^A}{s_3^2}$ is the number of ordered pairs $(T,T')$ of triples with $T\sqcup T'=A$. It is twice the number of \emph{splittings}, a splitting being an unordered set $\{T,T'\}$ of two disjoint triples with union $A$. The statement about $i_3$ is Definition~\ref{A:def:commute}.
 
@@ -717,9 +735,9 @@ Use the names of Lemma~\ref{A:lem:types}. The $B$-edges inside $A$ are the three
 \begin{equation}\label{A:eq:splitcrit}
 a_k'\text{ is }H\text{-adjacent to }a_i,a_j,\quad\text{and}\quad a_l\text{ is }H\text{-adjacent to }a_p',a_q' .
 \end{equation}
-So the other splittings correspond to the pairs $(a_l,a_k')$ such that $a_k'$ is $H$-adjacent to both elements of $S\setminus\{a_l\}$ and $a_l$ is $H$-adjacent to both elements of $S'\setminus\{a_k'\}$. Both vertices then have degree $2$ in $H$.
+So the other splittings correspond to the pairs $(a_l,a_k')$ such that $a_k'$ is $H$-adjacent to both elements of $S\setminus\{a_l\}$ and $a_l$ is $H$-adjacent to both elements of $S'\setminus\{a_k'\}$. Both vertices then have degree $2$ in $H$ \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.
 
-\Step{3} \emph{Splittings, type by type.}
+\Step{3} \emph{Splittings, type by type \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.}
 \begin{itemize}
 \item $3K_2$: no vertex has degree $2$. The only splitting is $\{a_1a_2a_3,\ a_1'a_2'a_3'\}$. Total $1$.
 \item $P_4+K_2$: the only vertex of $S'$ of degree $2$ is $a_1'$, with neighbours $a_1,a_2$. So $a_l=a_3$, but $a_3$ has degree $1$. The only splitting is $\{a_1a_2a_3,\ a_1'a_2'a_3'\}$. Total $1$.
@@ -740,7 +758,7 @@ $a_ia_p'a_q'$ is a triple, and if $a_ja_p'\in H$ then $a_ia_ja_p'$ is a triple. 
 
 (ii) In a partition of kind II, $a_ia_j$ and $a_la_k'$ commute because their union contains the triple $S$, and $a_p'a_q'$ and $a_la_k'$ commute because their union contains the triple $S'$. The pairs $a_ia_j$ and $a_p'a_q'$ commute if and only if one of the four vertices $a_i,a_j,a_p',a_q'$ is $H$-adjacent to both vertices of the other pair; such a vertex and that pair form a triple, called the \emph{witness}.
 
-\Step{6} \emph{Partitions of kind I into pairwise commuting pairs.}
+\Step{6} \emph{Partitions of kind I into pairwise commuting pairs \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.}
 \begin{itemize}
 \item $3K_2$: the only candidate is $\{a_1a_1',a_2a_2',a_3a_3'\}$. The pairs $a_1a_1'$ and $a_2a_2'$ do not commute, since $a_1a_2'$ and $a_2a_1'$ are not in $H$. Total $0$.
 \item $P_4+K_2$: $a_1$ has the single neighbour $a_1'$ and $a_3$ the single neighbour $a_3'$, so the only candidate is $\{a_1a_1',a_2a_2',a_3a_3'\}$. The pairs $a_1a_1'$ and $a_3a_3'$ do not commute, since $a_1a_3'$ and $a_3a_1'$ are not in $H$. Total $0$.
@@ -753,7 +771,7 @@ $a_ia_p'a_q'$ is a triple, and if $a_ja_p'\in H$ then $a_ia_ja_p'$ is a triple. 
 In both, the pair containing $a_1$ and the pair containing $a_2$ have the triple $a_1a_2a_1'$ in their union; the pair containing $a_2$ and the pair containing $a_3$ have the triple $a_2a_3a_2'$ in their union; the pair containing $a_1$ and the pair containing $a_3$ have the triple $a_1a_3a_3'$ in their union. So both are partitions into pairwise commuting pairs. Total $2$.
 \end{itemize}
 
-\Step{7} \emph{Partitions of kind II into pairwise commuting pairs.} For each edge $a_la_k'$ of $H$ we give the partition and either a witness for the commutation of the two pairs in the third column or the $H$-edges among $a_i,a_j,a_p',a_q'$, which then show that no vertex is adjacent to both vertices of the opposite pair.
+\Step{7} \emph{Partitions of kind II into pairwise commuting pairs \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.} For each edge $a_la_k'$ of $H$ we give the partition and either a witness for the commutation of the two pairs in the third column or the $H$-edges among $a_i,a_j,a_p',a_q'$, which then show that no vertex is adjacent to both vertices of the opposite pair.
 \begin{center}
 \begin{tabular}{llll}
 \toprule
@@ -799,7 +817,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then $i_3\le s_3^2$.
 \begin{proof}
 \Step{1} Both sides are combinations of monomials $z^A$ with $|A|=6$. If $\coef{z^A}{i_3}=0$, the inequality holds at $A$, because $\coef{z^A}{s_3^2}\ge0$.
 
-\Step{2} If $\coef{z^A}{i_3}>0$, then $A$ is the union of three pairwise disjoint, pairwise commuting pairs. By Lemma~\ref{A:lem:split} \NET\ \ALPHA, $A$ is the disjoint union of two triples. So, by Lemma~\ref{A:lem:types} \CLAW\ \ALPHA\ and Lemma~\ref{A:lem:table}, $\coef{z^A}{i_3}\le\coef{z^A}{s_3^2}$, since $0\le2$, $1\le2$, $4\le4$, $4\le4$, $8\le8$.
+\Step{2} If $\coef{z^A}{i_3}>0$, then $A$ is the union of three pairwise disjoint, pairwise commuting pairs. By Lemma~\ref{A:lem:split} \Avia{Lemma~\ref{A:lem:split}}{\NET\ \ALPHA}, $A$ is the disjoint union of two triples. So, by Lemma~\ref{A:lem:types} \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA} and Lemma~\ref{A:lem:table} \Avia{Lemma~\ref{A:lem:table}}{\CLAW\ \ALPHA}, $\coef{z^A}{i_3}\le\coef{z^A}{s_3^2}$, since $0\le2$, $1\le2$, $4\le4$, $4\le4$, $8\le8$.
 \end{proof}
 
 \subsection{Four commuting pairs}
@@ -827,7 +845,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then there are no four p
 \begin{proof}
 Suppose that four pairwise disjoint, pairwise commuting pairs exist.
 
-\Step{1} For each two of the four pairs choose one arrow that holds between them, by Lemma~\ref{A:lem:arrows}(a), and for each chosen arrow choose an endpoint of its tail that is over its head. By Lemma~\ref{A:lem:arrows}(b) \ALPHA, one endpoint of a pair is not over two different pairs among the four, since those two commute. A pair has two endpoints, so its out-degree in the tournament of chosen arrows is at most $2$, and if
+\Step{1} For each two of the four pairs choose one arrow that holds between them, by Lemma~\ref{A:lem:arrows}(a), and for each chosen arrow choose an endpoint of its tail that is over its head. By Lemma~\ref{A:lem:arrows}(b) \Avia{Lemma~\ref{A:lem:arrows}(b)}{\ALPHA}, one endpoint of a pair is not over two different pairs among the four, since those two commute. A pair has two endpoints, so its out-degree in the tournament of chosen arrows is at most $2$, and if
 it is $2$ then the two arrows use its two different endpoints. By Lemma~\ref{A:lem:tournaments} the pairs can be named $e,f,g,h$ so that the chosen arrows are (A) or (B). For each pair $p\in\{e,f,g,h\}$ its endpoints are named $p_1,p_2$ as specified below.
 
 \Step{2} \emph{Case (A): edges.} Name the endpoints so that
@@ -853,7 +871,7 @@ e_2g_1,\ e_2g_2,\ f_1g_1,\ f_1g_2,\ h_2g_1,\ h_2g_2 .
 \end{itemize}
 
 \Step{4} \emph{Case (A): contradiction.} The set $e_1f_2h_1$ is a triple, with edges $e_1f_2,f_2h_1,h_1e_1$. By Step 3, no two of $e_2,f_1,h_2$ are $B$-adjacent. By Steps 2 and 3, $e_2$ is $B$-adjacent to $e_1,h_1$ and not to $f_2$; $f_1$ is $B$-adjacent to $e_1,f_2$ and not to $h_1$; $h_2$ is $B$-adjacent to $f_2,h_1$ and not to $e_1$. So
-$(f_2,h_1,e_1;\,e_2,f_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \NET.
+$(f_2,h_1,e_1;\,e_2,f_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
 
 \Step{5} \emph{Case (B): edges.} Name the endpoints so that
 \begin{center}
@@ -879,15 +897,15 @@ h_1e_1,\ h_1e_2,\ h_2f_1,\ h_2f_2,\ g_1h_1,\ g_1h_2 .
 \end{itemize}
 
 \Step{7} \emph{Case (B): $f_2g_2$ or $f_2h_1$ is a $B$-edge.} The set $f_1g_1h_2$ is a triple, with edges $f_1g_1$, $g_1h_2$, $f_1h_2$. By Steps 5 and 6, $f_2$ is $B$-adjacent to $f_1,h_2$ and not to $g_1$; $g_2$ is $B$-adjacent to $f_1,g_1$ and not to $h_2$; $h_1$ is $B$-adjacent to $g_1,h_2$ and not to $f_1$. If no two of $f_2,g_2,h_1$ were $B$-adjacent, then
-$(g_1,h_2,f_1;\,f_2,g_2,h_1)$ would be a sun, contradicting Lemma~\ref{A:lem:translate}(c) \NET. So one of $f_2g_2$, $f_2h_1$, $g_2h_1$ is a $B$-edge, and $g_2h_1$ is not, by Step 6.
+$(g_1,h_2,f_1;\,f_2,g_2,h_1)$ would be a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}. So one of $f_2g_2$, $f_2h_1$, $g_2h_1$ is a $B$-edge, and $g_2h_1$ is not, by Step 6.
 
 \Step{8} \emph{Case (B): $f_2g_2$ is a $B$-edge.} If it is not, then $f_2h_1$ is a $B$-edge by Step 7. Then $e_2f_2$ is not a $B$-edge: otherwise $e_1e_2f_2h_1$ would be a $K_4$, with edges $e_1e_2,e_1f_2,e_1h_1,e_2h_1,f_2h_1$ and $e_2f_2$ \ALPHA. The set $e_2g_1g_2$ is a triple, with edges $e_2g_1,e_2g_2,g_1g_2$, and $f_2$ is not in it. By
-Lemma~\ref{A:lem:translate}(b) \CLAW, $f_2$ is $B$-adjacent to one of $e_2,g_1,g_2$. It is not $B$-adjacent to $e_2$, as just shown, nor to $g_1$, by Step 6. So $f_2g_2$ is a $B$-edge after all.
+Lemma~\ref{A:lem:translate}(b) \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW}, $f_2$ is $B$-adjacent to one of $e_2,g_1,g_2$. It is not $B$-adjacent to $e_2$, as just shown, nor to $g_1$, by Step 6. So $f_2g_2$ is a $B$-edge after all.
 
 \Step{9} \emph{Case (B): $e_1g_2$ is not a $B$-edge.} Otherwise $e_1f_1f_2g_2$ would be a $K_4$, with edges $e_1f_1,e_1f_2,f_1f_2,f_1g_2$ from Step 5, $f_2g_2$ from Step 8, and $e_1g_2$ \ALPHA.
 
 \Step{10} \emph{Case (B): contradiction.} The set $e_2g_1h_1$ is a triple, with edges $e_2g_1,g_1h_1,h_1e_2$. By Steps 5 and 6, $g_2$ is $B$-adjacent to $e_2,g_1$ and not to $h_1$; $e_1$ is $B$-adjacent to $e_2,h_1$ and not to $g_1$; $h_2$ is $B$-adjacent to $g_1,h_1$ and not to $e_2$. No two of $g_2,e_1,h_2$ are $B$-adjacent: $e_1g_2$ by Step 9, and $g_2h_2$, $e_1h_2$ by Step 6. So
-$(h_1,g_1,e_2;\,g_2,e_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \NET.
+$(h_1,g_1,e_2;\,g_2,e_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
 
 \Step{11} Both cases are impossible, so there are no four pairwise disjoint, pairwise commuting pairs. For $k\ge4$, any $k$ pairwise disjoint, pairwise commuting pairs would contain four such pairs, so $i_k=0$.
 \end{proof}
@@ -898,7 +916,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Put
 \[
 \Delta=s_3^2-i_3 .
 \]
-By Lemma~\ref{A:lem:i3}, all coefficients of $\Delta$ are non-negative integers, and only monomials $z^A$ with $|A|=6$ occur.
+By Lemma~\ref{A:lem:i3}, all coefficients of $\Delta$ are non-negative integers \Avia{Lemma~\ref{A:lem:i3}}{\CLAW\ \NET\ \ALPHA}, and only monomials $z^A$ with $|A|=6$ occur.
 
 \begin{definition}\label{A:def:Mheap}
 An \emph{$M$-heap} is a heap of the following piece system.
@@ -919,12 +937,12 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. For $b\ge1$ and $S\subse
 summed over the connected $M$-heaps $M$ with degree $b$ and support $S$. In particular, if $n=2b$, then $c_{(b,b)}(G)\ge0$.
 \end{proposition}
 \begin{proof}
-\Step{1} The $\mathcal N$-stable sets of pieces are the empty set, the sets consisting of one big piece, and the sets of $k\ge1$ pairwise disjoint, pairwise commuting pairs. Hence, for this system,
+\Step{1} The $\mathcal N$-stable sets of pieces are the empty set, the sets consisting of one big piece, and the sets of $k\ge1$ pairwise disjoint, pairwise commuting pairs \Avia{Definition~\ref{A:def:Mheap}}{\CLAW\ \NET\ \ALPHA}. Hence, for this system,
 \[
 \mathcal J(t)=\sum_{k\ge0}(-1)^k\,i_k\,t^k-\Delta\,t^3 .
 \]
 
-\Step{2} We have $i_0=1$ and $i_1=s_2$; $i_2=s_1s_3$ by Lemma~\ref{A:lem:i2} \CLAW\ \ALPHA; $i_k=0$ for $k\ge4$ by Lemma~\ref{A:lem:i4} \CLAW\ \NET\ \ALPHA; and $i_3+\Delta=s_3^2$. Therefore
+\Step{2} We have $i_0=1$ and $i_1=s_2$; $i_2=s_1s_3$ by Lemma~\ref{A:lem:i2} \Avia{Lemma~\ref{A:lem:i2}}{\CLAW\ \ALPHA}; $i_k=0$ for $k\ge4$ by Lemma~\ref{A:lem:i4} \Avia{Lemma~\ref{A:lem:i4}}{\CLAW\ \NET\ \ALPHA}; and $i_3+\Delta=s_3^2$. Therefore
 \[
 \mathcal J(t)=1-s_2t+s_1s_3t^2-s_3^2t^3=\phi\bigl((1-q_1t)(1-q_2t)(1-q_3t)\bigr),
 \]
@@ -932,7 +950,7 @@ where the last equality is \eqref{A:eq:qrelations}.
 
 \Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$, by the additivity of the logarithm (proof of Lemma~\ref{A:lem:Dheaps}, Step~2). Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
 
-\Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a), and this is a sum of positive integers, possibly empty.
+\Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a) \Avia{Lemma~\ref{A:lem:twoparts}(a)}{\ALPHA}, and this is a sum of positive integers, possibly empty.
 \end{proof}
 
 \section{The weighted insertion}\label{A:sec:insertion}
@@ -947,7 +965,7 @@ Let $\alpha(G)\le3$. Let $T$ be a triple and $f=\{y,z\}$ a pair disjoint from $T
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} By Lemma~\ref{A:lem:translate}(a), $|N_T(v)|\le2$ for all $v\notin T$ \ALPHA. Let $P\subseteq T$ with $|P|=2$. A triple contained in $P\cup f$ consists either of $P$ and one of $y,z$, or of $f$ and one element of $P$. The first occurs if and only if $P\subseteq N_T(y)$ or $P\subseteq N_T(z)$, which, as these sets have at most two elements, means $P=N_T(y)$ or $P=N_T(z)$. The
+\Step{1} By Lemma~\ref{A:lem:translate}(a), $|N_T(v)|\le2$ for all $v\notin T$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}. Let $P\subseteq T$ with $|P|=2$. A triple contained in $P\cup f$ consists either of $P$ and one of $y,z$, or of $f$ and one element of $P$. The first occurs if and only if $P\subseteq N_T(y)$ or $P\subseteq N_T(z)$, which, as these sets have at most two elements, means $P=N_T(y)$ or $P=N_T(z)$. The
 second occurs if and only if $P$ meets $N_T(y)\cap N_T(z)$. So $P$ commutes with $f$ if and only if
 \begin{equation}\label{A:eq:Pcommutes}
 P=N_T(y),\quad\text{or}\quad P=N_T(z),\quad\text{or}\quad P\cap N_T(y)\cap N_T(z)\ne\varnothing .
@@ -958,7 +976,7 @@ P=N_T(y),\quad\text{or}\quad P=N_T(z),\quad\text{or}\quad P\cap N_T(y)\cap N_T(z
 \Step{3} \emph{Case $N_T(y)\cap N_T(z)=\{u\}$.} Let $P=T\setminus\{u\}$. Then $P\ne N_T(y)$ and $P\neq N_T(z)$, because $u$ belongs to both of these sets and not to $P$; and $P\cap N_T(y)\cap N_T(z)=\varnothing$. By \eqref{A:eq:Pcommutes}, $P$ does not commute with $f$. This proves (i). For (ii), $u$ is not $B$-adjacent to $x$, because otherwise
 $\{x,y,z,u\}$ would be a $K_4$ \ALPHA. Since $u\ne x$, the vertices $u$ and $x$ are adjacent in $G$.
 
-\Step{4} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and neither set has two elements.} By \eqref{A:eq:Pcommutes}, no $2$-subset of $T$ commutes with $f$, so every $u\in T$ satisfies (i). For (ii), $|N_T(x)|\le2$ \ALPHA, so there is $u\in T\setminus N_T(x)$, and this $u$ is adjacent to $x$ in $G$.
+\Step{4} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and neither set has two elements.} By \eqref{A:eq:Pcommutes}, no $2$-subset of $T$ commutes with $f$, so every $u\in T$ satisfies (i). For (ii), $|N_T(x)|\le2$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}, so there is $u\in T\setminus N_T(x)$, and this $u$ is adjacent to $x$ in $G$.
 
 \Step{5} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and at least one set has two elements.} Two $2$-subsets of the $3$-set $T$ intersect, so exactly one of the two sets has two elements. Let $v\in\{y,z\}$ be the vertex with $|N_T(v)|=2$. By \eqref{A:eq:Pcommutes}, $N_T(v)$ is the only $2$-subset of $T$ that commutes with $f$. For each $u\in N_T(v)$ we have $T\setminus\{u\}\neq N_T(v)$, so $T\setminus\{u\}$ does not
 commute with $f$. This proves (i). For (ii), if both elements of $N_T(v)$ were $B$-adjacent to $x$, then $\{x,v\}\cup N_T(v)$ would be a $K_4$, because $x\Bd v$, the two elements of $N_T(v)$ are $B$-adjacent to each other, and both are $B$-adjacent to $v$ \ALPHA. So some $u\in N_T(v)$ is not $B$-adjacent to $x$, and it is adjacent to $x$ in $G$.
@@ -966,7 +984,7 @@ commute with $f$. This proves (i). For (ii), if both elements of $N_T(v)$ were $
 
 \subsection{States, choices and peelable pairs}
 
-From here to the end of this section, $G$ is claw-free and net-free with $\alpha(G)\le3$, so that $M$-heaps are defined.
+From here to the end of this section, $G$ is claw-free and net-free with $\alpha(G)\le3$, so that $M$-heaps are defined \Avia{Lemma~\ref{A:lem:i3}}{\CLAW\ \NET\ \ALPHA}.
 
 \begin{definition}\label{A:def:state}
 A \emph{state} is an ordered pair $(M,D)$ consisting of an $M$-heap $M$ and a $D$-heap $D$, each possibly empty, with $\supp(M)\cap\supp(D)=\varnothing$. Its support is $\supp(M)\cup\supp(D)$. A state is \emph{good} if each of $M$ and $D$ is empty or connected.
@@ -1016,13 +1034,13 @@ Let $(M,D)$ be a state.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} (P1) Let $(e,v)$ and $(e',v)$ be peelable with $e\ne e'$. Both $e$ and $e'$ are sources of $M$, so they commute by \eqref{A:eq:sinksstable}, and they are disjoint. The vertex $v$ is not in $e\cup e'$, because the supports of $M$ and $D$ are disjoint. Since $e\cup\{v\}$ and $e'\cup\{v\}$ are triples, $v$ is over both $e$ and $e'$. This contradicts Lemma~\ref{A:lem:arrows}(b) \ALPHA.
+\Step{1} (P1) Let $(e,v)$ and $(e',v)$ be peelable with $e\ne e'$. Both $e$ and $e'$ are sources of $M$, so they commute by \eqref{A:eq:sinksstable}, and they are disjoint. The vertex $v$ is not in $e\cup e'$, because the supports of $M$ and $D$ are disjoint. Since $e\cup\{v\}$ and $e'\cup\{v\}$ are triples, $v$ is over both $e$ and $e'$. This contradicts Lemma~\ref{A:lem:arrows}(b) \Avia{Lemma~\ref{A:lem:arrows}(b)}{\ALPHA}.
 
 \Step{2} (P2) Let $(e,v)$ and $(e,v')$ be peelable with $v\ne v'$. Both $v$ and $v'$ are sources of $D$, so they are not adjacent in $G$ by \eqref{A:eq:sinksstable}; hence $v\Bd v'$. Since $e\cup\{v\}$ and $e\cup\{v'\}$ are triples, $e\cup\{v,v'\}$ is a $K_4$ \ALPHA.
 
-\Step{3} (P3) By (P1) and (P2), distinct peelable pairs have distinct first components and distinct second components. The $e_i$ are distinct sources of $M$, so they are disjoint and pairwise commute by \eqref{A:eq:sinksstable}. The $v_i$ are distinct sources of $D$, so they are pairwise non-adjacent in $G$ by \eqref{A:eq:sinksstable}, that is, pairwise $B$-adjacent. So they form a stable set of $G$ and $p\le3$ \ALPHA.
+\Step{3} (P3) By (P1) and (P2), distinct peelable pairs have distinct first components and distinct second components \Avia{(P1), (P2)}{\ALPHA}. The $e_i$ are distinct sources of $M$, so they are disjoint and pairwise commute by \eqref{A:eq:sinksstable}. The $v_i$ are distinct sources of $D$, so they are pairwise non-adjacent in $G$ by \eqref{A:eq:sinksstable}, that is, pairwise $B$-adjacent. So they form a stable set of $G$ and $p\le3$ \ALPHA.
 
-\Step{4} (P4) Let $e=T\setminus\{u\}$. By (H1), $e$ is a source of $M'$ and $u$ is a source of $D'$, and $e\cup\{u\}=T$ is a triple. So $(e,u)$ is peelable in $(M',D')$. By (P1) and (P2), applied to the state $(M',D')$, no other peelable pair of $(M',D')$ has first component $e$ or second component $u$.
+\Step{4} (P4) Let $e=T\setminus\{u\}$. By (H1), $e$ is a source of $M'$ and $u$ is a source of $D'$, and $e\cup\{u\}=T$ is a triple. So $(e,u)$ is peelable in $(M',D')$. By (P1) and (P2), applied to the state $(M',D')$, no other peelable pair of $(M',D')$ has first component $e$ or second component $u$ \Avia{(P1), (P2)}{\ALPHA}.
 
 \Step{5} Every other peelable pair $(e',v')$ of $(M',D')$ therefore has $e'\in M$ and $v'\in D$. By (H1), $e'$ is a source of $M$ and $v'$ is a source of $D$, so $(e',v')$ is a peelable pair of $(M,D)$, that is, one of the $P_i$. Conversely, by (H1), $P_i$ is peelable in $(M',D')$ if and only if $e_i$ commutes with $e$ and $v_i$ commutes with $u$ in the piece system of $D$-heaps, that is, $v_i$ is not
 adjacent to $u$ in $G$. As $v_i\neq u$, this means $v_i\Bd u$.
@@ -1033,7 +1051,7 @@ In the situation of (P4), $P_i$ \emph{survives} the choice $u$ if it is a peelab
 \[
 k(u)=1+\#\{i:P_i\text{ survives }u\}.
 \]
-By (P4), $k(u)$ is the number of peelable pairs of the state $(M',D')$ produced by $u$. The \emph{weight} of the choice $u$ is $1/k(u)$.
+By (P4) \Avia{Lemma~\ref{A:lem:peel}(P4)}{\ALPHA}, $k(u)$ is the number of peelable pairs of the state $(M',D')$ produced by $u$. The \emph{weight} of the choice $u$ is $1/k(u)$.
 \end{definition}
 
 \begin{lemma}\label{A:lem:localsum}
@@ -1047,19 +1065,19 @@ Let $(M,D)$ be a good state and $T$ a triple disjoint from its support.
 \Step{1} (a) Both validity conditions hold because both heaps are empty. There are no peelable pairs, so $k(u)=1$.
 
 \Step{2} (b) \emph{Case $D=\varnothing\ne M$.} There are no peelable pairs, so $k(u)=1$ for every $u$, and it suffices to find one valid $u$. The condition on $D$ is satisfied. Let $g$ be a piece of $M$. If $g$ is a big piece, then $g$ is $\mathcal N$-adjacent to $T\setminus\{u\}$ for each $u\in T$, so every $u$ is valid. If $g$ is a pair, it is disjoint from $T$, and Lemma~\ref{A:lem:choose}(i) with $f=g$ gives $u\in T$ such that
-$T\setminus\{u\}$ does not commute with $g$. This $u$ is valid.
+$T\setminus\{u\}$ does not commute with $g$ \Avia{Lemma~\ref{A:lem:choose}(i)}{\ALPHA}. This $u$ is valid.
 
-\Step{3} (b) \emph{Case $M=\varnothing\ne D$.} There are no peelable pairs, so $k(u)=1$ for every $u$. The condition on $M$ is satisfied. Let $x$ be a vertex of $D$. Since $x\notin T$, $|N_T(x)|\le2$ by Lemma~\ref{A:lem:translate}(a) \ALPHA. So some $u\in T$ is not $B$-adjacent to $x$; it is adjacent to $x$ in $G$, hence valid.
+\Step{3} (b) \emph{Case $M=\varnothing\ne D$.} There are no peelable pairs, so $k(u)=1$ for every $u$. The condition on $M$ is satisfied. Let $x$ be a vertex of $D$. Since $x\notin T$, $|N_T(x)|\le2$ by Lemma~\ref{A:lem:translate}(a) \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}. So some $u\in T$ is not $B$-adjacent to $x$; it is adjacent to $x$ in $G$, hence valid.
 
-\Step{4} (b) \emph{Case $M\neq\varnothing\neq D$: preparation.} Let $P_i=(e_i,v_i)$, $1\le i\le p$, be the peelable pairs. By assumption $p\ge1$ and by (P3) $p\le3$ \ALPHA. For each $i$, apply Lemma~\ref{A:lem:choose}(ii) with $f=e_i$ and $x=v_i$; this is allowed because $e_i\cup\{v_i\}$ is a triple disjoint from $T$. It gives $u_i\in T$ such that $T\setminus\{u_i\}$ does not commute with $e_i$, a piece of $M$, and $u_i$ is adjacent in
+\Step{4} (b) \emph{Case $M\neq\varnothing\neq D$: preparation.} Let $P_i=(e_i,v_i)$, $1\le i\le p$, be the peelable pairs. By assumption $p\ge1$ and by (P3) $p\le3$ \Avia{Lemma~\ref{A:lem:peel}(P3)}{\ALPHA}. For each $i$, apply Lemma~\ref{A:lem:choose}(ii) with $f=e_i$ and $x=v_i$ \Avia{Lemma~\ref{A:lem:choose}(ii)}{\ALPHA}; this is allowed because $e_i\cup\{v_i\}$ is a triple disjoint from $T$. It gives $u_i\in T$ such that $T\setminus\{u_i\}$ does not commute with $e_i$, a piece of $M$, and $u_i$ is adjacent in
 $G$ to $v_i$, a vertex of $D$. So $u_i$ is valid and covers $P_i$.
 
 \Step{5} \emph{$p=1$.} The choice $u_1$ covers the only peelable pair, so $k(u_1)=1$ and the sum is at least $1$.
 
 \Step{6} \emph{$p=2$.} If $u_1=u_2$, this choice covers both $P_1$ and $P_2$, so its weight is $1$. If $u_1\ne u_2$, then each $u_i$ covers $P_i$, so at most one peelable pair survives it and $k(u_i)\le2$. The sum is at least $\frac12+\frac12=1$.
 
-\Step{7} \emph{$p=3$.} Let $u\in T$ be arbitrary. By (P3), $v_1,v_2,v_3$ form a triple, and $u\notin\{v_1,v_2,v_3\}$. If $u$ were $B$-adjacent to all three, there would be a $K_4$ \ALPHA. So $u$ is adjacent in $G$ to some $v_i$; this $v_i$ is a vertex of $D$, and $u$ covers $P_i$. By (P3), $e_1,e_2,e_3$ are pairwise disjoint and pairwise commuting, and $T\setminus\{u\}$ is a pair disjoint from them. If
-$T\setminus\{u\}$ commuted with all of them, there would be four pairwise disjoint, pairwise commuting pairs, contradicting Lemma~\ref{A:lem:i4} \CLAW\ \NET\ \ALPHA. So $T\setminus\{u\}$ fails to commute with some $e_j$, a piece of $M$. Hence $u$ is valid. Since $u$ covers at least one of $P_1,P_2,P_3$, at most two survive and $k(u)\le3$. This holds for all three $u\in T$, so the sum is at least $3\cdot\frac13=1$.
+\Step{7} \emph{$p=3$.} Let $u\in T$ be arbitrary. By (P3), $v_1,v_2,v_3$ form a triple \Avia{Lemma~\ref{A:lem:peel}(P3)}{\ALPHA}, and $u\notin\{v_1,v_2,v_3\}$. If $u$ were $B$-adjacent to all three, there would be a $K_4$ \ALPHA. So $u$ is adjacent in $G$ to some $v_i$; this $v_i$ is a vertex of $D$, and $u$ covers $P_i$. By (P3), $e_1,e_2,e_3$ are pairwise disjoint and pairwise commuting, and $T\setminus\{u\}$ is a pair disjoint from them. If
+$T\setminus\{u\}$ commuted with all of them, there would be four pairwise disjoint, pairwise commuting pairs, contradicting Lemma~\ref{A:lem:i4} \Avia{Lemma~\ref{A:lem:i4}}{\CLAW\ \NET\ \ALPHA}. So $T\setminus\{u\}$ fails to commute with some $e_j$, a piece of $M$. Hence $u$ is valid. Since $u$ covers at least one of $P_1,P_2,P_3$, at most two survive and $k(u)\le3$. This holds for all three $u\in T$, so the sum is at least $3\cdot\frac13=1$.
 \end{proof}
 
 \subsection{Starts, paths and targets}
@@ -1088,18 +1106,18 @@ With $E$ and $K$ as in Lemma~\ref{A:lem:twoparts},
 \]
 \end{lemma}
 \begin{proof}
-\Step{1} By \eqref{A:eq:product}, $\coef{z^V}{\phi(E)}=\sum_{S\sqcup S'=V}\coef{z^S}{\phi(p_b(q))}\cdot\coef{z^{S'}}{\phi(p_d(r))}$. By Proposition~\ref{A:prop:Mheaps} the first factor is the sum of $w(\operatorname{sink}(M))$ over the connected $M$-heaps of degree $b$ and support $S$. By Lemma~\ref{A:lem:Dheaps} the second is the number of connected $D$-heaps of degree $d$ and support $S'$. This gives the first formula.
+\Step{1} By \eqref{A:eq:product}, $\coef{z^V}{\phi(E)}=\sum_{S\sqcup S'=V}\coef{z^S}{\phi(p_b(q))}\cdot\coef{z^{S'}}{\phi(p_d(r))}$. By Proposition~\ref{A:prop:Mheaps} the first factor is the sum of $w(\operatorname{sink}(M))$ over the connected $M$-heaps of degree $b$ and support $S$ \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}. By Lemma~\ref{A:lem:Dheaps} the second is the number of connected $D$-heaps of degree $d$ and support $S'$ \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}. This gives the first formula.
 
-\Step{2} \emph{Case $b>d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^d\,\phi(p_{b-d}(q))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_d)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{b-d}(q))}$. By Proposition~\ref{A:prop:Mheaps} this is the sum of $\omega(\sigma)$ over the starts, and $c=1$.
+\Step{2} \emph{Case $b>d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^d\,\phi(p_{b-d}(q))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_d)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{b-d}(q))}$. By Proposition~\ref{A:prop:Mheaps} this is the sum of $\omega(\sigma)$ over the starts \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}, and $c=1$.
 
-\Step{3} \emph{Case $b<d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^b\,\phi(p_{d-b}(r))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{d-b}(r))}$. By Lemma~\ref{A:lem:Dheaps} this is the number of starts, and $\omega=1$, $c=1$.
+\Step{3} \emph{Case $b<d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^b\,\phi(p_{d-b}(r))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{d-b}(r))}$. By Lemma~\ref{A:lem:Dheaps} this is the number of starts \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}, and $\omega=1$, $c=1$.
 
 \Step{4} \emph{Case $b=d$.} By \eqref{A:eq:K}, $\phi(K)=3s_3^b$, and $n=3b$. By \eqref{A:eq:product}, its coefficient at $z^V$ is three times the number of ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples with union $V$. This is three times the number of starts, and $\omega=1$, $c=3$.
 \end{proof}
 
 \begin{definition}\label{A:def:path}
 A \emph{path} from a start $\sigma=(T_1,\dots,T_m;s_0)$ is a sequence $\pi=(u_1,\dots,u_m)$ such that, for $i=1,\dots,m$ in this order, $u_i\in T_i$ is a valid choice for $T_i$ in the state $s_{i-1}$, where $s_i$ denotes the state produced by this choice. The path \emph{ends} at $s_m$. Its weight is
-$\operatorname{wt}(\sigma,\pi)=\prod_{i=1}^m1/k_i$, where $k_i=k(u_i)$ is computed for the triple $T_i$ in the state $s_{i-1}$; by Definition~\ref{A:def:cover}, $k_i$ is the number of peelable pairs of $s_i$.
+$\operatorname{wt}(\sigma,\pi)=\prod_{i=1}^m1/k_i$, where $k_i=k(u_i)$ is computed for the triple $T_i$ in the state $s_{i-1}$; by Definition~\ref{A:def:cover}, $k_i$ is the number of peelable pairs of $s_i$ \Avia{Definition~\ref{A:def:cover}}{\ALPHA}.
 \end{definition}
 
 The definition makes sense because the support of $s_{i-1}$ is $\supp(s_0)\cup T_1\cup\dots\cup T_{i-1}$, which is disjoint from $T_i$.
@@ -1108,7 +1126,7 @@ The definition makes sense because the support of $s_{i-1}$ is $\supp(s_0)\cup T
 Let $\pi$ be a path from a start $\sigma$, with states $s_0,\dots,s_m$. Every $s_i$ is good. For $i\ge1$ both heaps of $s_i$ are non-empty, and $s_i$ has at least one peelable pair. The state $s_m=(M,D)$ is a target, and $w(\operatorname{sink}(M))=\omega(\sigma)$.
 \end{lemma}
 \begin{proof}
-\Step{1} The base $s_0$ is good by definition. By Lemma~\ref{A:lem:good} and induction on $i$, every $s_i$ is good, and for $i\ge1$ both heaps are non-empty. For $i\ge1$, $(T_i\setminus\{u_i\},u_i)$ is a peelable pair of $s_i$ by (P4).
+\Step{1} The base $s_0$ is good by definition. By Lemma~\ref{A:lem:good} and induction on $i$, every $s_i$ is good, and for $i\ge1$ both heaps are non-empty. For $i\ge1$, $(T_i\setminus\{u_i\},u_i)$ is a peelable pair of $s_i$ by (P4); this part of (P4) follows from (H1) and uses no hypothesis.
 
 \Step{2} The support of $s_m$ is $V$. Each step adds $1$ to the degree of the $M$-heap and $1$ to the degree of the $D$-heap. If $b>d$, the final degrees are $(b-d)+d=b$ and $0+d=d$. If $b<d$, they are $0+b=b$ and $(d-b)+b=d$. If $b=d$, they are $b$ and $b=d$. Both heaps are connected by Step 1 since $m\ge1$. So $s_m$ is a target.
 
@@ -1125,10 +1143,10 @@ W(u_1,\dots,u_i)=\sum_{u}\frac1{k(u)}\,W(u_1,\dots,u_i,u),
 \]
 summed over the valid choices $u$ for $T_{i+1}$ in $s_i$.
 
-\Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$, so the recursion gives
+\Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$ \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}, so the recursion gives
 $W(u_1,\dots,u_i)\ge1$.
 
-\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and the sum is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b).
+\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and the sum is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
 \end{proof}
 
 \begin{lemma}\label{A:lem:in}
@@ -1144,7 +1162,7 @@ and the result is the new current state. It is again a state in the sense of Def
 \[
 \rho(\sigma,\pi)=\bigl((e_m,u_m),(e_{m-1},u_{m-1}),\dots,(e_1,u_1)\bigr).
 \]
-By (P4), $(e_i,u_i)$ is a peelable pair of $s_i$, and by (H3), removing it from $s_i$ yields $s_{i-1}$. So if the process has removed $(e_m,u_m),\dots,(e_{i+1},u_{i+1})$, its current state is $s_i$; the conditional probability that it removes $(e_i,u_i)$ next is $1/k_i$, because $k_i$ is the number of peelable pairs of $s_i$. Therefore
+By (P4), $(e_i,u_i)$ is a peelable pair of $s_i$ (this part of (P4) follows from (H1) and uses no hypothesis), and by (H3), removing it from $s_i$ yields $s_{i-1}$. So if the process has removed $(e_m,u_m),\dots,(e_{i+1},u_{i+1})$, its current state is $s_i$; the conditional probability that it removes $(e_i,u_i)$ next is $1/k_i$, because $k_i$ is the number of peelable pairs of $s_i$ \Avia{Definition~\ref{A:def:path}}{\ALPHA}. Therefore
 \[
 \Pr(\mathcal E_{\rho(\sigma,\pi)})=\prod_{i=1}^m\frac1{k_i}=\operatorname{wt}(\sigma,\pi).
 \]
@@ -1164,14 +1182,14 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$, and let $b,d\ge1$ with $
 \]
 over all starts $\sigma$ and all paths $\pi$ from $\sigma$. All its terms are positive.
 
-\Step{2} By Lemma~\ref{A:lem:out} and Lemma~\ref{A:lem:EK}, $\Phi\ge\sum_\sigma\omega(\sigma)\,c=\coef{z^V}{\phi(K)}$.
+\Step{2} By Lemma~\ref{A:lem:out} \Avia{Lemma~\ref{A:lem:out}}{\CLAW\ \NET\ \ALPHA} and Lemma~\ref{A:lem:EK} \Avia{Lemma~\ref{A:lem:EK}}{\CLAW\ \NET\ \ALPHA}, $\Phi\ge\sum_\sigma\omega(\sigma)\,c=\coef{z^V}{\phi(K)}$.
 
-\Step{3} By Lemma~\ref{A:lem:paths}, every path ends at a target $(M,D)$ with $w(\operatorname{sink}(M))=\omega(\sigma)$. Grouping the terms of $\Phi$ by target, and then using Lemma~\ref{A:lem:in} and Lemma~\ref{A:lem:EK},
+\Step{3} By Lemma~\ref{A:lem:paths}, every path ends at a target $(M,D)$ with $w(\operatorname{sink}(M))=\omega(\sigma)$. Grouping the terms of $\Phi$ by target, and then using Lemma~\ref{A:lem:in} \Avia{Lemma~\ref{A:lem:in}}{\ALPHA} and Lemma~\ref{A:lem:EK} \Avia{Lemma~\ref{A:lem:EK}}{\CLAW\ \NET\ \ALPHA},
 \[
 \Phi=\sum_{\tau=(M,D)}w(\operatorname{sink}(M))\sum_{(\sigma,\pi)\text{ ending at }\tau}\operatorname{wt}(\sigma,\pi)\ \le\ \sum_{\tau=(M,D)}w(\operatorname{sink}(M))=\coef{z^V}{\phi(E)} .
 \]
 
-\Step{4} Steps 2 and 3 give the inequality. The equivalence with $c_{(b+d,b)}(G)\ge0$ is Lemma~\ref{A:lem:twoparts}(b).
+\Step{4} Steps 2 and 3 give the inequality. The equivalence with $c_{(b+d,b)}(G)\ge0$ is Lemma~\ref{A:lem:twoparts}(b) \Avia{Lemma~\ref{A:lem:twoparts}(b)}{\ALPHA}.
 \end{proof}
 
 \section{Proof of Theorem A}\label{A:sec:proof}
@@ -1181,62 +1199,69 @@ The proof is by induction on $n=|V|$.
 
 \Step{1} If $n=0$, then $X_G=1=e_\varnothing$, and the only coefficient is $1$. Let $n\ge1$, and assume the theorem for all graphs with fewer vertices. Let $\lambda$ be a partition of $n$.
 
-\Step{2} If $\lambda$ has more than three parts, then $c_\lambda(G)=0$ by Lemma~\ref{A:lem:coeff} \ALPHA.
+\Step{2} If $\lambda$ has more than three parts, then $c_\lambda(G)=0$ by Lemma~\ref{A:lem:coeff} \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
 
-\Step{3} If $\lambda=(n)$, then $c_\lambda(G)\ge0$ by Lemma~\ref{A:lem:Dheaps} \ALPHA.
+\Step{3} If $\lambda=(n)$, then $c_\lambda(G)\ge0$ by Lemma~\ref{A:lem:Dheaps} \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}.
 
-\Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps} \CLAW\ \NET\ \ALPHA.
+\Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps} \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}.
 
-\Step{5} If $\lambda$ has two different parts, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \CLAW\ \NET\ \ALPHA.
+\Step{5} If $\lambda$ has two different parts, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
 
-\Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} \ALPHA\ gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
+\Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} \Avia{Lemma~\ref{A:lem:threeparts}}{\ALPHA} gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
 \end{proof}
 
 \section{Where the hypotheses are used}\label{A:sec:hyp}
 
 \subsection{Table of uses}
 
-For each statement the table gives the proof steps in which a hypothesis is used, or, after the word ``via'', the earlier statements through which it is used. A dash means that the hypothesis is not used.
+The table lists the tags of Sections~\ref{A:sec:setup}--\ref{A:sec:proof}. ``Step'' without further words gives the steps with a direct use of the hypothesis. After the word ``via'' stand the numbers of the earlier statements, or the parts of the same statement, through which it is used, each with the steps in which they are quoted. A dash means that there is no tag for the hypothesis. Uses through an earlier step of the same proof are not listed.
 
 \begin{center}
 \small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
 \toprule
 statement & \CLAW & \NET & \ALPHA\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-Lemma~\ref{A:lem:translate} (neighbours in a triple; suns) & (b), Step 2 & (c), Step 3 & (a), Step 1\\
+Lemma~\ref{A:lem:translate} (neighbours in a triple; suns) & Step 2 & Step 3 & Step 1\\
+The sentence on $s_i=0$ for $i\ge4$ before Lemma~\ref{A:lem:roots} & --- & --- & direct\\
 Lemma~\ref{A:lem:roots} (homomorphism $\phi$) & --- & --- & ---\\
 Lemma~\ref{A:lem:coeff} (coefficient formula) & --- & --- & Step 1\\
-Lemma~\ref{A:lem:threeparts} (three parts) & --- & --- & Step 4\\
-Lemma~\ref{A:lem:twoparts} (two parts) & --- & --- & via \ref{A:lem:coeff}\\
-Lemmas~\ref{A:lem:ext}--\ref{A:lem:log}, Proposition~\ref{A:prop:heaps} (heaps) & --- & --- & ---\\
-Lemma~\ref{A:lem:Dheaps} (vertex heaps) & --- & --- & Step 1\\
-Lemma~\ref{A:lem:arrows} (arrows) & --- & --- & (b), Step 2; (c)\\
-Lemma~\ref{A:lem:i2} ($i_2=s_1s_3$) & Step 4 & --- & Step 5\\
-Lemma~\ref{A:lem:split} (splitting into triples) & --- & Step 5 & Steps 2, 4\\
-Lemma~\ref{A:lem:types} (five types) & Step 1 & --- & Steps 1, 2\\
-Lemma~\ref{A:lem:table} (table) & via \ref{A:lem:types} & --- & via \ref{A:lem:types}\\
-Lemma~\ref{A:lem:i3} ($i_3\le s_3^2$) & via \ref{A:lem:types} & via \ref{A:lem:split} & via \ref{A:lem:split}, \ref{A:lem:types}\\
+Lemma~\ref{A:lem:threeparts} (three parts) & --- & --- & Step 4; via \ref{A:lem:coeff} (Step 4)\\
+Lemma~\ref{A:lem:twoparts} (two parts) & --- & --- & via \ref{A:lem:coeff} (Steps 1, 2)\\
+Lemma~\ref{A:lem:ext} (prescribed sinks) & --- & --- & ---\\
+Lemma~\ref{A:lem:inverse} (coefficients of $1/J$) & --- & --- & ---\\
+Lemma~\ref{A:lem:log} (coefficients of $-\log J$) & --- & --- & ---\\
+Proposition~\ref{A:prop:heaps} (heap sums) & --- & --- & ---\\
+Lemma~\ref{A:lem:Dheaps} (vertex heaps) & --- & --- & Step 1; via \ref{A:lem:coeff} (Step 3)\\
+Lemma~\ref{A:lem:arrows} (arrows) & --- & --- & Step 2; via (b) (Step 3)\\
+Lemma~\ref{A:lem:i2} ($i_2=s_1s_3$) & via \ref{A:lem:translate} (Step 4) & --- & Step 5\\
+Lemma~\ref{A:lem:split} (splitting into triples) & --- & via \ref{A:lem:translate} (Step 5) & Step 4; via \ref{A:lem:arrows} (Step 2)\\
+Lemma~\ref{A:lem:types} (five types) & via \ref{A:lem:translate} (Step 1) & --- & Step 2; via \ref{A:lem:translate} (Step 1)\\
+Lemma~\ref{A:lem:table} (table) & via \ref{A:lem:types} (opening sentence, Steps 2, 3, 6, 7) & --- & via \ref{A:lem:types} (opening sentence, Steps 2, 3, 6, 7)\\
+Lemma~\ref{A:lem:i3} ($i_3\le s_3^2$) & via \ref{A:lem:types} (Step 2), \ref{A:lem:table} (Step 2) & via \ref{A:lem:split} (Step 2) & via \ref{A:lem:split} (Step 2), \ref{A:lem:types} (Step 2), \ref{A:lem:table} (Step 2)\\
 Lemma~\ref{A:lem:tournaments} (tournaments) & --- & --- & ---\\
-Lemma~\ref{A:lem:i4} ($i_k=0$, $k\ge4$) & Step 8 & Steps 4, 7, 10 & Steps 1, 3, 6, 8, 9\\
-Proposition~\ref{A:prop:Mheaps} (pair heaps) & via \ref{A:lem:i2}, \ref{A:lem:i3}, \ref{A:lem:i4} & via \ref{A:lem:i3}, \ref{A:lem:i4} & via \ref{A:lem:i2}, \ref{A:lem:i3}, \ref{A:lem:i4}\\
-Lemma~\ref{A:lem:choose} (splitting a triple) & --- & --- & Steps 1--5\\
+Lemma~\ref{A:lem:i4} ($i_k=0$, $k\ge4$) & via \ref{A:lem:translate} (Step 8) & via \ref{A:lem:translate} (Steps 4, 7, 10) & Steps 3, 6, 8, 9; via \ref{A:lem:arrows} (Step 1)\\
+Definition~\ref{A:def:Mheap} ($M$-heaps; with the sentence on $\Delta$ before it and the first sentence after Lemma~\ref{A:lem:choose}) & via \ref{A:lem:i3} & via \ref{A:lem:i3} & via \ref{A:lem:i3}\\
+Proposition~\ref{A:prop:Mheaps} (pair heaps) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i2} (Step 2), \ref{A:lem:i4} (Step 2) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i4} (Step 2) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i2} (Step 2), \ref{A:lem:i4} (Step 2), \ref{A:lem:twoparts} (Step 4)\\
+Lemma~\ref{A:lem:choose} (splitting a triple) & --- & --- & Steps 2, 3, 5; via \ref{A:lem:translate} (Steps 1, 4)\\
 Lemma~\ref{A:lem:good} (good states) & --- & --- & ---\\
-Lemma~\ref{A:lem:peel} (peelable pairs) & --- & --- & Steps 1, 2, 3\\
-Lemma~\ref{A:lem:localsum} (local sum) & Step 7, via \ref{A:lem:i4} & Step 7, via \ref{A:lem:i4} & Steps 3, 4, 7\\
-Lemma~\ref{A:lem:EK} ($E$ and $K$ as heap sums) & via \ref{A:prop:Mheaps} & via \ref{A:prop:Mheaps} & via \ref{A:lem:Dheaps}, \ref{A:prop:Mheaps}\\
-Lemma~\ref{A:lem:paths} (paths) & --- & --- & via \ref{A:lem:peel}\\
-Lemma~\ref{A:lem:out} (outgoing weight) & via \ref{A:lem:localsum} & via \ref{A:lem:localsum} & via \ref{A:lem:localsum}\\
-Lemma~\ref{A:lem:in} (incoming weight) & --- & --- & via \ref{A:lem:peel}\\
-Theorem~\ref{A:thm:EK} & via \ref{A:lem:EK}, \ref{A:lem:out} & via \ref{A:lem:EK}, \ref{A:lem:out} & via all of the above\\
-Theorem~\ref{A:thm:main}, Step 6 (induced subgraphs) & Step 6 & Step 6 & Step 6\\
+Lemma~\ref{A:lem:peel} (peelable pairs) & --- & --- & Steps 2, 3; via \ref{A:lem:arrows} (Step 1), (P1), (P2) (Steps 3, 4)\\
+Definition~\ref{A:def:cover} ($k(u)$) & --- & --- & via \ref{A:lem:peel}\\
+Lemma~\ref{A:lem:localsum} (local sum) & via \ref{A:lem:i4} (Step 7) & via \ref{A:lem:i4} (Step 7) & Step 7; via \ref{A:lem:choose} (Steps 2, 4), \ref{A:lem:translate} (Step 3), \ref{A:lem:peel} (Steps 4, 7), \ref{A:lem:i4} (Step 7)\\
+Lemma~\ref{A:lem:EK} ($E$ and $K$ as heap sums) & via \ref{A:prop:Mheaps} (Steps 1, 2) & via \ref{A:prop:Mheaps} (Steps 1, 2) & via \ref{A:prop:Mheaps} (Steps 1, 2), \ref{A:lem:Dheaps} (Steps 1, 3)\\
+Definition~\ref{A:def:path} (paths and weights) & --- & --- & via \ref{A:def:cover}\\
+Lemma~\ref{A:lem:paths} (paths) & --- & --- & ---\\
+Lemma~\ref{A:lem:out} (outgoing weight) & via \ref{A:lem:localsum} (Steps 2, 3) & via \ref{A:lem:localsum} (Steps 2, 3) & via \ref{A:lem:localsum} (Steps 2, 3)\\
+Lemma~\ref{A:lem:in} (incoming weight) & --- & --- & via \ref{A:def:path} (Step 3)\\
+Theorem~\ref{A:thm:EK} (two different parts) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3), \ref{A:lem:in} (Step 3), \ref{A:lem:twoparts} (Step 4)\\
+Theorem~\ref{A:thm:main} (Theorem A) & Step 6; via \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5) & Step 6; via \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5) & Step 6; via \ref{A:lem:coeff} (Step 2), \ref{A:lem:Dheaps} (Step 3), \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5), \ref{A:lem:threeparts} (Step 6)\\
 \end{longtable}
 \end{center}
 
-The definition of an $M$-heap itself requires $\Delta\ge0$, which is Lemma~\ref{A:lem:i3}. So in all statements about states the standing assumption is that $G$ is claw-free and net-free with $\alpha(G)\le3$; the table records where the arguments use the hypotheses beyond that definition. Connectivity of $G$ is used nowhere.
+The definitions that do not appear in the table carry no tag. The definition of an $M$-heap requires $\Delta\ge0$, which is Lemma~\ref{A:lem:i3}. So, from the subsection ``States, choices and peelable pairs'' to the end of Section~\ref{A:sec:insertion}, the standing assumption is that $G$ is claw-free and net-free with $\alpha(G)\le3$. For the statements proved under it, the table records where the proofs use the hypotheses beyond the fact that $M$-heaps are defined; a row with three dashes there means that the proof uses nothing beyond this fact. Connectivity of $G$ is used nowhere.
 
 \subsection{The claw}
 
@@ -1274,6 +1299,16 @@ c_{(3,3)}(G)=\coef{z^V}{\bigl(s_2^3-3s_1s_2s_3+3s_3^2\bigr)} .
 Here $\coef{z^V}{s_2^3}=3!\cdot2=12$, since it counts ordered partitions of $V$ into three pairs. The coefficient $\coef{z^V}{(s_1s_2s_3)}$ counts the ordered partitions of $V$ into a vertex, a pair and a triple. For the triple $x_1x_2x_3$ the remaining vertices $y_1,y_2,y_3$ contain no pair. For the triple $y_ix_jx_k$ the remaining vertices are $x_i,y_j,y_k$, and they contain exactly the two pairs $x_iy_j$ and $x_iy_k$. So the count is
 $3\cdot2=6$. Therefore $c_{(3,3)}(G)=12-3\cdot6+3\cdot0=-6$.
 \end{enumerate}
+
+\subsection{Independence number four}
+
+Let $G$ be the graph with vertex set $V=\{1,2,3,4\}$ and no edges. It has no induced claw and no induced net, and $\alpha(G)=4$. Every map from $V$ to the set of colours is a proper colouring, so $X_G=e_1^4$. Hence
+$c_{(1,1,1,1)}(G)=1$, and all other coefficients are $0$.
+
+In the proof of Theorem~A the first step that fails is Step 2, where Lemma~\ref{A:lem:coeff} is quoted. For this $G$ the first claim of that lemma, $c_\lambda(G)=0$ for every $\lambda$ with more than three parts, is false for $\lambda=(1,1,1,1)$. In the proof of the lemma, Step 1 fails
+at the sentence that each $S_i$ has at most three elements, since $V$ itself is a stable set with four elements. For $N=1$ the left-hand side of the formula in that step is $x_1^4$, and the right-hand side is $\coef{z^V}{(1+s_1x_1+s_2x_1^2+s_3x_1^3)}=0$, because the monomial $z^V$ does not occur in $s_1$, $s_2$ or $s_3$.
+
+Theorem~A is not contradicted: its hypothesis $\alpha(G)\le3$ does not hold for this $G$, and its conclusion does, because no coefficient of $X_G=e_1^4$ is negative. So the example shows that the hypothesis is needed for Lemma~\ref{A:lem:coeff}; it does not show that it is needed for the conclusion of Theorem~A.
 
 \part*{Part B. Independence number at least four, and the main theorem}
 % Part B: connected claw-free, net-free graphs with independence number at least 4, and the assembly.

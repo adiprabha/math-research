@@ -348,8 +348,10 @@ def perms15 : List (Fin 6 → Fin 6) :=
   [![0, 1, 2, 3, 4, 5], ![0, 1, 2, 4, 3, 5], ![0, 1, 2, 5, 3, 4], ![0, 2, 1, 3, 4, 5], ![0, 2, 1, 4, 3, 5], ![0, 2, 1, 5, 3, 4], ![0, 3, 1, 2, 4, 5], ![0, 3, 1, 4, 2, 5], ![0, 3, 1, 5, 2, 4], ![0, 4, 1, 2, 3, 5], ![0, 4, 1, 3, 2, 5], ![0, 4, 1, 5, 2, 3], ![0, 5, 1, 2, 3, 4], ![0, 5, 1, 3, 2, 4], ![0, 5, 1, 4, 2, 3]]
 def perms10 : List (Fin 6 → Fin 6) :=
   [![0, 1, 2, 3, 4, 5], ![0, 1, 3, 2, 4, 5], ![0, 1, 4, 2, 3, 5], ![0, 1, 5, 2, 3, 4], ![0, 2, 3, 1, 4, 5], ![0, 2, 4, 1, 3, 5], ![0, 2, 5, 1, 3, 4], ![0, 3, 4, 1, 2, 5], ![0, 3, 5, 1, 2, 4], ![0, 4, 5, 1, 2, 3]]
-theorem perms15_inj : ∀ s ∈ perms15, Function.Injective s := by decide +kernel
-theorem perms10_inj : ∀ s ∈ perms10, Function.Injective s := by decide +kernel
+theorem perms15_inj : ∀ s ∈ perms15, Function.Injective s := fun s hs i j h =>
+  (by decide +kernel : ∀ s ∈ perms15, ∀ i j, s i = s j → i = j) s hs i j h
+theorem perms10_inj : ∀ s ∈ perms10, Function.Injective s := fun s hs i j h =>
+  (by decide +kernel : ∀ s ∈ perms10, ∀ i j, s i = s j → i = j) s hs i j h
 def Phi6 {V : Type*} (β : V → V → Bool) (f : Fin 6 → V) : Bool :=
   phi3 (β (f 0) (f 1)) (β (f 2) (f 3)) (β (f 4) (f 5))
     (β (f 0) (f 2)) (β (f 0) (f 3)) (β (f 1) (f 2)) (β (f 1) (f 3))
@@ -360,7 +362,9 @@ def Psi6 {V : Type*} (β : V → V → Bool) (f : Fin 6 → V) : Bool :=
 theorem count6' {V : Type*} {β : V → V → Bool} (hs : ∀ a b, β a b = β b a) (hK : HK β)
     (hC : HC β) (hS : HS β) (f : Fin 6 → V) :
     (perms15.map fun s => (Phi6 β (f ∘ s)).toNat).sum ≤
-      2 * (perms10.map fun s => (Psi6 β (f ∘ s)).toNat).sum :=
-  count6 hs hK hC hS (f 0) (f 1) (f 2) (f 3) (f 4) (f 5)
+      2 * (perms10.map fun s => (Psi6 β (f ∘ s)).toNat).sum := by
+  have h := count6 hs hK hC hS (f 0) (f 1) (f 2) (f 3) (f 4) (f 5)
+  simp only [perms15, perms10, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  exact h
 
 end FHM
