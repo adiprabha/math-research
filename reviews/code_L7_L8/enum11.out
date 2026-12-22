@@ -1,0 +1,2 @@
+n=10 CNfree conn=22386 PCAconn=8445 models=584248 | alpha>=4: 1510 pca=1158 nocross=1158 alldom=1158 MISMATCH=0 PCAnotCN=0 nondomC4=3952 moreoverfail=0 crossingpairs=8288 cross=26417 badG'=0 | alpha=3: 8709 mism=2114
+n=11 CNfree conn=158791 PCAconn=33232 models=2488156 | alpha>=4: 8437 pca=5882 nocross=5882 alldom=5882 MISMATCH=0 PCAnotCN=0 nondomC4=34800 moreoverfail=0 crossingpairs=54145 cross=198980 badG'=0 | alpha=3: 45288 mism=15927

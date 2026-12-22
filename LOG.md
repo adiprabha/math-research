@@ -27,3 +27,11 @@
     9/71/939 CN-free α≤3 graphs with 4/6/8 vertices (experiments/check_gamma.py): pass. With L8 this would give FHM
     conditional on Vailaya (L13). NOTHING VERIFIED YET: referees being launched; priority re-check required first.
   - 01:50 UTC owner had already sent five own prompts to Astra; added astra/requests/A7 (statement-only referee packet for L10–L12) and A7b (proof text) to claude/collab-setup at owner's request.
+  - 01:52 UTC referee report on L5/L7/L8 (reviews/L7.md, code in reviews/code_L7_L8/): L7 no break (own enumeration
+    of all connected CN-free graphs n ≤ 11, 10,226 with α≥4; line-by-line check); L5 no break; L8(a) GAP as written
+    (single G' for all m; exact witness: house, m=(3,0,1,1,1)) — corrected to G'/G'' by smaller side (L8 rev.2);
+    L8(b) no break (conditional on Vailaya). Status: L5, L7, L8(a'),(b) verified. L8(c) not reviewed (lives in L13).
+  - 01:55 UTC independent α=3 worker memo (memos/indep/MEMO.md): second blind proof of the α≤3 theorem, same
+    commutation rule on pairs, weighted insertion instead of injections. Filed as L14 (claimed).
+    Failed routes it reports: rooted cut inequality t(G,v) ≤ Σ_{A∋v} t(A)T(V−A) (false: P3, middle vertex, a=1);
+    monotonicity c_(a+1,b−1) ≥ c_(a,b) (false on paths); unit-weight insertion (not injective).

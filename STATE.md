@@ -26,16 +26,23 @@ and before any claim. See literature/R1-priority-check.md.
   CONDITIONAL on Vailaya arXiv:2609.33124v3 Thm 21 (PCA ⇒ e-positive; preprint + author's Lean, not audited by us).
 - L9 signed recursion for two-part coefficients when α ≤ 3 (boundary table not machine-checked).
 
-## NEW 01:43 UTC — claimed proof for α ≤ 3 (UNREVIEWED; do not announce)
-- L10 local lemmas on "linked pairs" (finite statements on 4/6/8 vertices; checked by author and, independently, by
-  the director: experiments/check_gamma.py, 9/71/939 graphs).
-- L11 c_(b,b) = weighted count of pyramids of pairs and blocks (Cartier–Foata/Viennot).
-- L12 every CN-free graph with α ≤ 3 is e-positive (Hall-matching injections). Proof: memos/cert/MEMO.md.
-- L13 assembly: FHM holds if every PCA graph is e-positive (Vailaya Thm 21). (★) below would then be settled by L12.
-Referees running: referee_alpha3 (L10–L12), referee_struct (L7/L8). Still to do before any claim: reviews of L1–L5;
-priority re-check (rule 5); decide on auditing Vailaya's proof / building its Lean development.
-Astra: the owner already sent five prompts of their own (full, structural, symmetric functions, bijective,
-counterexample) before seeing astra/requests/A1–A6; replies will arrive in astra/responses/.
+## Position at 01:58 UTC 22 Dec 2026 (nothing announced; α ≤ 3 half still under review)
+- VERIFIED (blind adversarial referee, reviews/L7.md): L5 averaging identity; L7 (connected CN-free α≥4: PCA ⟺ no
+  crossing homogeneous pair ⟺ all induced C4 dominating); L8 rev.2 parts (a') and (b): every CN-free graph with
+  α ≥ 4 (and every blow-up) is e-positive IF every proper circular arc graph is (Vailaya arXiv:2609.33124v3 Thm 21,
+  NOT audited by us). The referee found a real gap in the first wording of L8(a) (fixed G' for all m); fixed by
+  using G' or G'' according to which blown-up side is smaller. L6(a),(b) reviewed; L6(c) unreviewed, unused.
+- CLAIMED, under review: L10–L12 (certificate worker: α ≤ 3 e-positive via linked pairs, heaps, Hall injections;
+  memos/cert/MEMO.md) — referee "referee_alpha3" running since 01:49. L14 (independent worker: same theorem,
+  same commutation rule found blind, but a weighted insertion map instead of injections; memos/indep/MEMO.md) —
+  referee to be launched. L14's author notes a naive unit-weight insertion is not injective: flag for L12 step S6.
+- CLAIMED, not reviewed: L1–L4, L9 (requested from Codex R1–R5). L12/L14 need only L4-type statement (S0), which
+  the α≤3 referee re-derives.
+- L13 = FHM conditional on Vailaya: needs L12 or L14 verified + L8 (done) + rule-5 priority re-check + a decision
+  on auditing Vailaya.
+- Astra: owner runs five own prompts (replies not yet in). A7 referee prompt to be re-issued as ONE message after
+  referee_alpha3 reports. A6 held back. Astra has no repo access: owner pastes replies here or into astra/responses/.
+- Workers still running: algebraic (scratchpad/algebraic), counterexample engineer (scratchpad/cex; heavy CPU jobs).
 
 ## Reduction chain (all links claimed, none verified)
 FHM ⟸ [Vailaya Thm 21] + L2 + L5 + L7 + L8 + (★), where
