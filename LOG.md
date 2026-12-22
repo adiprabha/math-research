@@ -204,3 +204,4 @@
     STATUS OF THIS CLAIM: accepted by the Lean kernel in one build by the director. NOT yet done: independent audit of
     the statement and of the sources, 'lake build' of final/ as a project (no manifest yet), second kernel (nanoda) on
     FHM.fhm, negative controls. Nothing announced.
+  - 06:38 UTC STATE.md rewritten; verification report rebuilt (12 pp.) with §7a (full Lean formalization; audit pending). Independent audit of FHM.fhm launched 06:37 UTC (fresh Opus agent).

@@ -1,13 +1,14 @@
 In decreasing order of concern.
 \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{Theorem~B (Part~B of the manuscript) is not machine-checked.} Its structural core --- the $C_4$ lemma, the
-forced closure, and above all the construction of an arc model when every induced $C_4$ is dominating (about twenty pages of
-case analysis) --- rests on (a) blind AI review: one dedicated reviewer, one hypothesis auditor, and the ten calibration
-reviewers, all of whom read it in a few minutes to half an hour; (b) exhaustive computation of every intermediate statement
-on all graphs of the class with at most 12 vertices, which cannot see an error that first appears on larger graphs; (c) the
-survival of five independently written outside routes for $\alpha\ge4$. None of these is a proof. This is the weakest link.
-A Lean formalization of Theorem~B and of the assembly has been started after this report was drafted; its status is in
-\p{STATE.md}.
+\item \textbf{The full formal proof is hours old and has been built once.} Theorem~B, the assembly and the full
+statement were formalized in Lean in one night (\S7a). \input{vr-weakest-audit}
+What a kernel cannot check is that the formal statement is the conjecture: that rests on six short definitions
+(\p{claw}, \p{net}, \p{HasInduced}, \p{chromSym}, \p{EPositive}, and Mathlib's \p{esymm}), which were read, compared
+and tested on small graphs, by automated agents only.
+\item \textbf{The manuscript's text of Part~B is certified only indirectly.} The Lean proof of Theorem~B follows the
+manuscript's architecture but departs from its text in the places listed in \S7a. The text itself rests on blind AI
+review (short), on exhaustive computation of every intermediate statement on all graphs of the class with at most
+12 vertices, and on the survival of five independently written outside routes.
 \item \textbf{All review is by instances of one model family, and no human has read anything.} The calibration shows that
 these reviewers find planted local slips; it says nothing about errors that such reviewers and the writers would both
 overlook. The reviews were short.

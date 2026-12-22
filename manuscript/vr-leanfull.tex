@@ -1,0 +1,55 @@
+\section*{7a. After the seven checks --- Lean formalization of Theorem~B and of the full statement}
+
+This was not one of the seven checks; it was requested afterwards and done in the night of 22~December 2026
+(06:00--06:36 UTC), in three stages, each by fresh agents.
+
+\emph{What is claimed to be machine-checked.} In \p{lean/FHM/} (22~modules, about 3{,}800 lines, same toolchain as
+\S7; it imports \p{lean/TheoremA}):
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \p{FHM.conditionalMain : ConditionalMain} --- \emph{if} every graph satisfying the Lean predicate \p{IsPCA} is
+$e$-positive, \emph{then} every finite graph with no induced claw and no induced net is $e$-positive. This is the
+manuscript's main theorem (Theorem~B and the assembly, with Theorem~A imported), with no external input.
+\item \p{FHM.fhm} in \p{lean/FHM/final/FHMFinal.lean} --- for every finite type $V$ and every simple graph $G$ on $V$,
+\p{ClawFree G} $\to$ \p{NetFree G} $\to$ \p{EPositive G}. It is obtained from \p{FHM.conditionalMain} and the theorem
+\p{ProperCircularArc.pca_graph_epositive_infinite} of the third-party library of \S6 (commit \p{9c0f9ab}); two short
+lemmas identify our \p{chromSym} and \p{IsPCA} with the library's.
+\end{itemize}
+Director's build from a clean copy of the committed sources: \p{lake build} of \p{lean/FHM} succeeded (8{,}965 jobs,
+Mathlib prebuilt); \p{\#print axioms} gives \p{propext}, \p{Classical.choice}, \p{Quot.sound} for
+\p{FHM.conditionalMain}, for each of the fourteen components, and for \p{FHM.fhm} (the last one compiled as a single file
+against the prebuilt third-party library, not yet as a Lake project). A search of the sources for \p{sorry},
+\p{axiom}, \p{native\_decide}, \p{unsafe}, \p{implemented\_by}, \p{extern}, \p{opaque} finds nothing. Logs:
+\p{experiments/lean-full/}.
+
+\emph{How it was done.} Stage~1 (one agent): definitions, fourteen component statements as propositions, and a proof
+of \p{ConditionalMain} from the components. Stage~2 (four agents in parallel): proofs of the components, one file each.
+Stage~3 (director): \p{FHM/Main.lean}, \p{final/FHMFinal.lean}, clean build, axiom lists.
+
+\emph{Departures from the manuscript's text.} The Lean proof establishes the same theorems but not every step as
+written. Recorded by the agents (\p{lean/FHM/PLAN.md}, \p{lean/FHM/reports/}):
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Averaging identity: proved by a sum over permutations of $B$, not by the manuscript's count of matchings
+(Steps~1--3 of that proof are not formalized as written); homogeneity on the $A$ side is not needed.
+\item Blow-ups of proper circular arc graphs: all copies are placed at once (thicken, then shift), with an explicit
+distance bound instead of compactness; deletion of vertices needs no separate lemma.
+\item Reduction lemma: only ``independence number $\ge4$ is inherited'' is proved, not equality; one uniform
+replacement instead of four cases.
+\item $C_4$ lemma: one incidence count replaces a case distinction (Steps~4, 6); Step~7c is an induction along a walk;
+the full alternative (I)/(II) of the lemma, including $\alpha(G)=4$ in type~II, is not formalized because the
+structure theorem does not need it. Forced closure: a cut property replaces connectedness of the incomparability graphs.
+\item Arc model: a blow-up is a pull-back along a map $W\to V$ (no graph isomorphisms); right ends of arcs are
+$\varepsilon_i=(i-R(i)+n)/(n+1)$, without the auxiliary function $f$; vertices inside a class are ordered by a count,
+which avoids transitivity of the comparison relation; ``connected with degrees at most two is a path or a cycle'' is
+proved from a longest path (the manuscript states it without proof).
+\item Hypotheses found weaker than cited: the linking lemma uses $|S|\ge4$ only for $S\ne\emptyset$; Step~2 of the
+comparison lemma needs only that every induced $C_4$ is dominating.
+\end{itemize}
+No agent reported a step of the manuscript that is wrong.
+
+\emph{Caveats.} (1)~The four provers each returned within five minutes. The evidence is the compiler's acceptance, not
+their reports; the speed is recorded because it is surprising. (2)~What is machine-checked is the Lean statement;
+whether it says what the conjecture says depends on the definitions \p{ClawFree}, \p{NetFree}, \p{EPositive},
+\p{chromSym} (the same as in \S7, audited there for Theorem~A). (3)~The third-party library is used at the theorem
+\p{pca\_graph\_epositive\_infinite} directly, not through the comparator interface of \S6.
+
+\input{vr-leanfull-audit}

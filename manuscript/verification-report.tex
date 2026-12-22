@@ -30,6 +30,10 @@ A.~Vailaya, arXiv:2609.33124v3, Theorem~21), \emph{then} every graph with no ind
 $e$-positive. Theorem~A (independence number $\le 3$) is unconditional; Theorem~B (connected, independence number
 $\ge 4$) uses \textsf{[EXT~V]}.
 
+\textbf{Added 22 December 2026, 06:40 UTC.} After the seven checks, Theorem~B and the assembly were formalized in Lean
+as well, and the full statement was derived in Lean from the formal proof of \textsf{[EXT~V]} (\S7a). The seven rows
+of the summary table describe the checks as they were run before that; \S7a and \S10 describe the present position.
+
 Seven checks were requested. Each was carried out by automated agents (language-model instances) started with a fresh
 context and working in an isolated folder that contained only the document to be checked; all of them are instances
 of the same model family, so their blind spots may be correlated. \textbf{No human has checked any part of the
@@ -87,10 +91,12 @@ $\mathbb R/\mathbb Z$) with the Lean predicate \p{IsPCA}; small cases of the def
 \item The step from the Lean conclusion (one polynomial $P$ with non-negative coefficients, valid for all numbers of
 variables) to ``all $c_\lambda\ge0$'', except the two facts named in \S6 (\p{experiments/check4/Bridge.lean}).
 \input{vr-check5-machine}
+\input{vr-leanfull-machine}
 \end{itemize}
 What machine-checking does \emph{not} cover: that the Lean definitions of the chromatic symmetric function and of the
 elementary symmetric polynomials (Mathlib) mean what the manuscript means (they were read and compared, \S6); the
-source code of the kernels; anything in Parts A and B of the manuscript beyond the item above.
+source code of the kernels; the text of Parts A and B of the manuscript where the Lean proofs take a different
+route (\S7, \S7a).
 
 \subsection*{Exhaustively computed (new code written for this phase)}
 \begin{itemize}[itemsep=1pt,topsep=2pt]
@@ -263,6 +269,8 @@ as a single script), then \p{sh experiments/check4/run_comparator.sh} and \p{sh 
 
 \section*{7. Check 5 --- Lean formalization of Theorem~A}
 \input{vr-check5-section}
+
+\input{vr-leanfull}
 
 \section*{8. Checks 6 and 7}
 

@@ -3,23 +3,42 @@
 **No error in the mathematics has been found in phase 2.** Nothing announced, nothing merged, nothing posted.
 (If a check finds an error it is written HERE, above everything else, and the formalization stops.)
 
-Last rewritten: 2026-12-22 06:12 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and, since
-06:00 UTC, the owner's overnight instruction: (1) Lean formalization of Theorem B and of the assembly, (2) extend the
-exhaustive checks of Theorem B past 12 vertices, (3) commit/push at every milestone, both PDFs in the repo, STATE.md
-rewritten each time.
+Last rewritten: 2026-12-22 06:38 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and the owner's
+overnight instruction: (1) Lean formalization of Theorem B and of the assembly, (2) extend the exhaustive checks of
+Theorem B past 12 vertices, (3) commit/push at every milestone, both PDFs in the repo, STATE.md rewritten each time.
 
 ## Where things stand (read this first)
 
+**Overnight task 1 (Lean): the formalization did not stall. In the director's build the FULL statement compiles:**
+
+    theorem FHM.fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+        ClawFree G → NetFree G → EPositive G        -- lean/FHM/final/FHMFinal.lean
+
+with `#print axioms FHM.fhm` = [propext, Classical.choice, Quot.sound]; no sorry, no added axiom, no native_decide.
+It is built from `FHM.theoremA` (lean/TheoremA), `FHM.conditionalMain` (lean/FHM: Theorem B + assembly, 14 components,
+all proved) and Vailaya's formal theorem `ProperCircularArc.pca_graph_epositive_infinite` (third-party library, commit
+9c0f9ab). **Treat this as "accepted by the Lean kernel once, hours old" until the independent audit is filed**
+(running: clean rebuild, second kernel nanoda on FHM.fhm, statement check, escape-hatch search, negative controls →
+`reviews/lean-fhm-audit.md`). It is NOT an announcement and nothing has been announced. Even with a clean audit, what a
+kernel cannot check is that the formal statement is the conjecture (six short definitions; read and tested by agents
+only), and no human has looked at anything.
+
 | item | status |
 |---|---|
-| Manuscript `manuscript/fhm-proof.pdf` (47 pp., version 2) | written; built from `manuscript/{preamble,front,part-A,part-B}.tex` by `manuscript/assemble.sh` |
-| Verification report `manuscript/verification-report.pdf` (10 pp.) | built; rebuilt as the items below finish |
-| Theorem A (α ≤ 3) | **machine-checked in Lean** (`lean/TheoremA/`, `FHM.theoremA`, axioms propext / Classical.choice / Quot.sound; director's clean rebuild 05:54 UTC). Independent audit (reviews/check5-lean-theoremA-audit.md): statement matches the manuscript, no escape hatch, nanoda accepts (20,501 declarations), negative controls behave; the bridge to "all c_λ ≥ 0" is also proved in Lean (experiments/check5/Bridge5.lean) |
-| External theorem V (Vailaya: PCA graphs are e-positive) | machine-checked (two kernels, comparator run exit 0); statement matched to our use (check 4) |
-| Theorem B (connected, α ≥ 4; conditional on V) | NOT machine-checked. Blind review: no break. Exhaustive on all graphs of the class n ≤ 12. Lean formalization: STARTED 06:00 UTC (architecture stage). Extension of exhaustive checks to n = 13/14: RUNNING |
-| Assembly (main theorem from A, B, V) | proved in the manuscript; in Lean `conditionalMain_of_alpha_ge_four` reduces it to the α ≥ 4 case; the rest is part of the Theorem B formalization |
+| Manuscript `manuscript/fhm-proof.pdf` (47 pp., version 2) | written; built by `manuscript/assemble.sh`; unchanged tonight |
+| Verification report `manuscript/verification-report.pdf` (12 pp.) | built; §7a = the full Lean formalization; rebuilt as items finish |
+| Theorem A (α ≤ 3) | machine-checked in Lean (`lean/TheoremA/`), audited (statement, nanoda 20,501 declarations, negative controls) |
+| External theorem V (Vailaya) | machine-checked (two kernels, comparator exit 0); statement matched (check 4) |
+| Theorem B + assembly | **compiles in Lean** (`lean/FHM/`, `FHM.conditionalMain`; director's clean `lake build` 06:30–06:36 UTC, 8965 jobs, standard axioms). Independent audit RUNNING. Also: blind review no break; exhaustive n ≤ 12; extension to n = 13/14 RUNNING |
+| Full statement | **compiles in Lean** (`FHM.fhm`, single-file build against the prebuilt third-party library; not yet built as a Lake project — `lean/FHM/final/` has no manifest). Independent audit RUNNING |
 
-Weakest remaining link: Theorem B is not machine-checked (verification report §10).
+Weakest remaining links (verification report §10): (1) the full formal proof has been built once and is not yet
+independently audited; (2) fidelity of the formal statement to the conjecture rests on definitions read by agents only;
+(3) the manuscript's TEXT of Parts A and B is certified only indirectly — the Lean proofs take different routes in
+places (listed in report §7 and §7a); (4) no human has read anything; (5) priority search limited to reachable sources.
+
+Surprising and recorded: the four Lean provers for Theorem B each returned within 5 minutes (stage 1 took 15). The
+evidence is the compiler, not their reports.
 
 ## The seven checks of phase 2
 
@@ -28,7 +47,7 @@ Weakest remaining link: Theorem B is not machine-checked (verification report §
    `reviews/check1/`, `experiments/check1A`, `check1B`.
 2. Lemma-level brute force, new code — PASS, no violation. Part A exhaustive n ≤ 9 (insertion) / n ≤ 10 (Theorem A);
    Part B exhaustive n ≤ 12. Hole: Part A path steps with three peelable pairs (need ≥ 12 vertices) only by a local
-   enumeration and a 13-vertex sample. `reviews/check2/`, `experiments/check2A`, `check2B`.
+   enumeration and a 13-vertex sample (extended in check 7's deep review). `reviews/check2/`, `experiments/check2A`, `check2B`.
 3. Planted-error calibration — 8 of 8 planted errors caught (two rounds), 0 false alarms, both reviewers of the real
    manuscript "no gap". WEAK: reviews ran 1.5–4 minutes; plants are local slips; round 1 had a hinting checklist.
    `reviews/check3/`, `experiments/check3/`.
@@ -40,25 +59,31 @@ Weakest remaining link: Theorem B is not machine-checked (verification report §
    tagging); unverifiable here: Macdonald's item number, journal numbering of the conjecture. `reviews/check6-citations.md`.
 7. Blind review of Theorem B and of the five outside α ≥ 4 routes — PASS (no break in any). `reviews/check7-theoremB.md`,
    `reviews/L300.md, L303.md, L305.md, L306.md, L307.md`. Four outside routes depend on their own α ≤ 3 parts.
+   Added: 55-minute blind review of the weighted-insertion section of Part A (v2) with computation up to 20 vertices:
+   no break (`reviews/check7-partA-insertion.md`).
 
 ## Running now (background agents; results arrive as hand-backs; all Opus, fresh contexts)
 
-- Deep blind review of the weighted-insertion section of Part A (manuscript v2), 60–75 min brief, with computation in
-  the three-peelable-pairs regime → scratchpad `h/deepA/REPORT.md`, to be filed as `reviews/check7-partA-insertion.md`.
-- Lean Theorem B, stage 1 (architect): project `lean/FHM/` with Defs, the components as Props, the assembly proved from
-  the components, PLAN.md. Stage 2 (after it returns): parallel provers, one component each. Stage 3: `FHM.fhm` on top
-  of `Comparator.pca_epositive`; clean rebuild; axiom audit; nanoda.
+- Independent audit of `FHM.fhm` (launched 06:37 UTC): → `reviews/lean-fhm-audit.md`, `experiments/lean-full/audit/`.
+  When it returns: file it, update report §7a/§10 (files `manuscript/vr-leanfull-audit.tex`,
+  `vr-leanfull-machine-audit.tex`, `vr-weakest-audit.tex`), this file, LOG. If it finds a loophole: put it at the top
+  of this file and say plainly that the formal claim does not stand.
 - Extension of the Part B exhaustive checks to n = 13 (and 14 if practical) → `reviews/check2/partB-extension.md`,
   `experiments/check2B-ext/`.
+
+Done tonight: deep blind review of the weighted-insertion section (55 min; no break; `reviews/check7-partA-insertion.md`).
 
 ## If you are resuming with no other context
 
 1. Read PROBLEM.md, this file, the last 40 lines of LOG.md.
-2. `git log --oneline | head -20` shows the milestones. Uncommitted agent output may exist under `lean/FHM/`,
-   `reviews/check2/partB-extension.md`, `experiments/check2B-ext/`, `reviews/check5-lean-theoremA-audit.md`.
+2. `git log --oneline | head -20` shows the milestones. Uncommitted agent output may exist under
+   `reviews/lean-fhm-audit.md`, `experiments/lean-full/audit/`, `reviews/check2/partB-extension.md`,
+   `experiments/check2B-ext/`.
 3. Lean toolchain: `B=/tmp/claude-0/s/469761105518/scratchpad/vailaya; export HOME=$B/home MATHLIB_CACHE_DIR=$B/cache
    XDG_CACHE_HOME=$B/cache PATH=$B/lean/bin:$PATH`; a project builds with `.lake/packages` symlinked to
    `$B/build/.lake/packages` (the scratchpad is temporary: on a new machine use `lake exe cache get`).
+   Rebuild: `cd lean/FHM && lake build && lake env lean FHM/Audit.lean`; then `lean/FHM/final/` (needs the third-party
+   library github.com/goombamaui/ProperCircularArcGraphs at 9c0f9ab; see experiments/lean-full/ for what was run).
 4. Rules that still bind: CLAUDE.md; branch `claude/round-1`; PR #2 (draft) and PR #1 exist — never merge; announce and
    post nothing; subagents on Opus; reviewers in fresh contexts; LOG.md append-only with times from `date -u`.
 5. Owner's rule for the night: if any check finds an error, stop the formalization, downgrade the affected lemmas
@@ -90,7 +115,10 @@ refuted / downgraded in phase 2: none.
   power-sum expansion in an example; no source for the Lean statement; additivity of the logarithm used silently (check 6).
 - Part B: three imprecise sentences (check 7).
 - Source memo: blow-up of PCA graphs (see L8 note); old "Lemma 6" listed claw-freeness unnecessarily.
-- Not corrected by choice: notation clashes in Part A (s_i, e_i, c, H overloaded).
+- Not corrected by choice: notation clashes in Part A (s_i, e_i, c, H overloaded); one inaccurate, unused sentence
+  ("it need not be good") in the incoming-weight lemma of Part A (deep review).
+- Earlier notes said three peelable pairs "first possible at 12 vertices": on a path the first case needs 13 vertices,
+  and a three-pair local sum in a good state 16 (deep review). The manuscript does not state a threshold.
 - Process defects, recorded in LOG.md: one LOG timestamp written without reading the clock (corrected by an appended
   line); up to 14 agents at once; calibration round 1 instruction contained a hinting checklist (hence round 2).
 
@@ -114,7 +142,8 @@ c_(n−2,2) ≥ 0 for claw-free graphs (three proofs, no reference found); the t
 
 ## Where things are
 
-manuscript/ (sources, both PDFs, CHANGES-part{A,B}-v2.md) · lean/TheoremA/ · lean/FHM/ (in progress) ·
+manuscript/ (sources, both PDFs, CHANGES-part{A,B}-v2.md) · lean/TheoremA/ · lean/FHM/ (FHM/B/*.lean, FHM/Main.lean,
+final/FHMFinal.lean, PLAN.md, reports/) · experiments/lean-full/ (build logs) ·
 reviews/ (check1/, check2/, check3/, check4-…, check5-…, check6-…, check7-…, L5–L14, L300–L307) ·
 experiments/ (check1A, check1B, check2A, check2B, check2B-ext, check3, check4, check5) · lemmas/ · memos/ · literature/.
 PRs: #2 (claude/round-1 → main, draft), #1 (claude/collab-setup). PR watch check-in scheduled 08:06 UTC.
