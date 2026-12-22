@@ -4,21 +4,23 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 20:05 UTC (director). **Paper version 4 is finished** (owner's final edits on top of version 3).
+Last rewritten: 2026-12-22 21:51 UTC (director). **Paper version 5 is finished** (public archive, DOI, archive layout).
 Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
-`manuscript/fhm-paper.pdf` (paper version 4, 61 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change lists
-`manuscript/CHANGES-paper-v4.md`, `-v3.md`, `-v2.md`) · `PROVENANCE.md` · `manuscript/verification-report.pdf` (17 pp.).
+`manuscript/fhm-paper.pdf` (paper version 5, 62 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change lists
+`manuscript/CHANGES-paper-v5.md`, `-v4.md`, `-v3.md`, `-v2.md`) · `PROVENANCE.md` · `manuscript/verification-report.pdf` (17 pp.).
 
-## Paper version 4 (LOG entry of 22 Dec, 20:05 UTC)
+## Paper version 5 (LOG entry of 22 Dec, 21:51 UTC)
 
-- Changes: `manuscript/CHANGES-paper-v4.md` (five items; seven changed places). Author addresses are set in
-  `manuscript/assemble-paper.sh`. The only placeholder left in the PDF is **[ZENODO DOI]** (Section 1 "Formalization" and
-  Section 19.3); the owner fills it in.
-- The paper refers to "the accompanying archive" for the Lean sources. Its checks were made on `lean/` at commit
-  `a49f69021dd3cbd0b444d3400643da72cf5abe94` (identical to head). ANOTHER SESSION is building the code bundle: do not
-  touch `lean/`, do not create `release/`. The archive must contain these sources unchanged, with Lean 4.34.0, Mathlib
-  `5ed2965256430c3649e86755f9576b54eca72435`, ProperCircularArc `9c0f9ab3b479150f811577d9d851c03d122e938f`.
-- Not reviewed by a fresh context (editorial edits only); checks: line diff and program comparisons, see the change list.
+- The Lean code is public: DOI 10.5281/zenodo.25544627, Apache 2.0. Its content is `release/fhm-lean/` on branch
+  `claude/release-bundle` (ANOTHER SESSION's work; this branch has no `release/`; do not touch `lean/`). The paper uses the
+  archive's paths: `TheoremA`, `FHM`, `FHM/final`, `audit/{Bridge5,DefTests,FinalStatement}.lean`. No placeholder is left
+  in the PDF.
+- The paper's own checks (22 Dec) were made on `lean/` at commit `a49f690` and `experiments/lean-full/audit/`; the
+  archive's `.lean` files equal these except one comment in `FHM/FHM/B/Components.lean` (said in Section 19.3).
+- Counts: archive procedure = leanchecker on 79 modules (76 + 3 audit), taken from the archive's README and NOT rerun
+  by us; 77 (replay of 22 Dec), 79 and 76 (two CI runs of 22 Dec) are kept and labelled as earlier runs.
+- Open for the authors (reviewer points not applied): see the end of the review section in `manuscript/CHANGES-paper-v5.md`.
+- Version 4 (addresses, final section without placeholder, Limits wording): `manuscript/CHANGES-paper-v4.md`.
 
 ## Paper version 3 (LOG entry of 22 Dec, 19:49 UTC)
 

@@ -85,7 +85,7 @@ nor claim to have verified its written proof.
 \subsection*{Formalization}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
-is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources in the accompanying archive \textbf{[ZENODO DOI]} (Lean~4.34.0, Mathlib at commit \texttt{5ed2965} and the library \texttt{ProperCircularArc} at commit \texttt{9c0f9ab}; the full identifiers are in Section~\ref{L:sec:summary}), the Lean command
+is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. The sources are in the accompanying archive, which is publicly available at \href{https://doi.org/10.5281/zenodo.25544627}{\nolinkurl{10.5281/zenodo.25544627}} under the Apache~2.0 license. For these sources (Lean~4.34.0, Mathlib at commit \texttt{5ed2965} and the library \texttt{ProperCircularArc} at commit \texttt{9c0f9ab}; the full identifiers are in Section~\ref{L:sec:summary}), the Lean command
 \texttt{\#print axioms FHM.fhm} reports exactly the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (Section~\ref{L:sec:summary}). The formal
 proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's own Lean formalization, which our
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the

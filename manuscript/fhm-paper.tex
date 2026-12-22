@@ -146,7 +146,7 @@ nor claim to have verified its written proof.
 \subsection*{Formalization}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
-is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources in the accompanying archive \textbf{[ZENODO DOI]} (Lean~4.34.0, Mathlib at commit \texttt{5ed2965} and the library \texttt{ProperCircularArc} at commit \texttt{9c0f9ab}; the full identifiers are in Section~\ref{L:sec:summary}), the Lean command
+is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. The sources are in the accompanying archive, which is publicly available at \href{https://doi.org/10.5281/zenodo.25544627}{\nolinkurl{10.5281/zenodo.25544627}} under the Apache~2.0 license. For these sources (Lean~4.34.0, Mathlib at commit \texttt{5ed2965} and the library \texttt{ProperCircularArc} at commit \texttt{9c0f9ab}; the full identifiers are in Section~\ref{L:sec:summary}), the Lean command
 \texttt{\#print axioms FHM.fhm} reports exactly the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (Section~\ref{L:sec:summary}). The formal
 proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's own Lean formalization, which our
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
@@ -2760,8 +2760,8 @@ the development is built; Appendix~\ref{L:sec:appendix} gives the details of how
 
 \subsection{The formal statement}\label{L:sec:statement}
 
-The definitions are in \texttt{lean/TheoremA/TheoremA/Statement.lean}. The following is copied from that file, without
-comments and without the line that makes classical logic available for the \texttt{if}.
+The definitions are in \texttt{TheoremA/TheoremA/Statement.lean}; file names are those of the accompanying archive (Section~\ref{L:sec:summary}). The following is copied from that file, without
+comments, without the line that makes classical logic available for the \texttt{if}, and without the definitions \texttt{arcLift} and \texttt{IsPCA} and two instance declarations, which do not occur in the statement of \texttt{fhm}.
 {\small
 \begin{verbatim}
 def chromSym {V : Type*} [Fintype V] [DecidableEq V] (N : ℕ) (G : SimpleGraph V) :
@@ -2786,7 +2786,7 @@ def ClawFree {V : Type*} (G : SimpleGraph V) : Prop := ¬HasInduced claw G
 def NetFree {V : Type*} (G : SimpleGraph V) : Prop := ¬HasInduced net G
 \end{verbatim}
 }
-\noindent The final theorem, in \texttt{lean/FHM/final/FHMFinal.lean}, is
+\noindent The final theorem, in \texttt{FHM/final/FHMFinal.lean}, is
 {\small
 \begin{verbatim}
 theorem fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)
@@ -2813,17 +2813,17 @@ Lemma~\ref{F:lem:bridge} proves that \texttt{EPositive} implies $e$-positivity. 
 $N$: if $N\ge|V|$ is larger than every index $j+1$ with $y_j$ in $P$, then $e_1,\dots,e_N$ are algebraically independent,
 so $P$ must be the polynomial obtained from $\sum_\lambda c_\lambda(G)e_\lambda$ by writing $y_{j}$ for $e_{j+1}$.
 Conversely, if all $c_\lambda(G)\ge0$, that polynomial is a valid $P$. Both directions have been proved in Lean as well, in
-two files of the audit described in Appendix~\ref{L:sec:audit}. There $X_G$ and $e_\lambda$ are formal power series in
+two files of the directory \texttt{audit/} of the archive (see Appendix~\ref{L:sec:audit}). There $X_G$ and $e_\lambda$ are formal power series in
 infinitely many variables (\texttt{Check5.XG}, \texttt{Check5.eInf}, \texttt{Check5.eLam}), and
 \texttt{Check5.IsExpansion G c} says $X_G=\sum_\lambda c_\lambda e_\lambda$, the sum being over the partitions of $|V|$.
-The theorem \texttt{Check5.bridge} (\texttt{Bridge5.lean}) states that \texttt{EPositive G} implies that such a family $c$
-exists, is unique, and has all $c_\lambda\ge0$; \texttt{AuditFHM.epositive\_iff} (\texttt{FinalStatement.lean}) states that
+The theorem \texttt{Check5.bridge} (\texttt{audit/Bridge5.lean}) states that \texttt{EPositive G} implies that such a family $c$
+exists, is unique, and has all $c_\lambda\ge0$; \texttt{AuditFHM.epositive\_iff} (\texttt{audit/FinalStatement.lean}) states that
 \texttt{EPositive G} holds if and only if a non-negative expansion exists.
 
 \paragraph{Other forms of the statement.}
 The vertex type in \texttt{fhm} ranges over \texttt{Type}, the lowest universe of Lean. This excludes no finite graph up to
 isomorphism, since a graph with $n$ vertices is isomorphic to one on \texttt{Fin n}, and \texttt{chromSym} is invariant
-under isomorphism (\texttt{AuditFHM.chromSym\_iso}). Three further forms were derived from \texttt{fhm} in the audit:
+under isomorphism (\texttt{AuditFHM.chromSym\_iso}). Three further forms are derived from \texttt{fhm} in \texttt{audit/FinalStatement.lean}:
 \texttt{fhm\_unfolded}, with every definition of the project written out; \texttt{fhm\_textbook},
 {\small
 \begin{verbatim}
@@ -2839,19 +2839,20 @@ Definition~\ref{F:def:clawnet}.
 
 \subsection{Structure, and what is not ours}\label{L:sec:structure}
 
-There are three Lake projects.
+There are three Lake projects, named here by their directories in the archive.
 \begin{enumerate}[itemsep=1pt,topsep=3pt]
-\item \texttt{lean/TheoremA}: the definitions above and Theorem~A, \texttt{FHM.theoremA}; 18 modules, 5{,}010 lines, of which
-five modules (1{,}208 lines) with finite case checks are generated by a script. The script need not be trusted, because its
+\item \texttt{TheoremA}: the definitions above and Theorem~A, \texttt{FHM.theoremA}; 18 modules, 5{,}010 lines, of which
+five modules (1{,}208 lines) with finite case checks are generated by a script (\path{TheoremA/gen/gen_finite.py}). The script need not be trusted, because its
 output is checked like any other Lean source.
-\item \texttt{lean/FHM}: Theorem~B and the assembly; 22 modules, 3{,}803 lines. Fourteen component statements are proved in
+\item \texttt{FHM}: Theorem~B and the assembly; 22 modules, 3{,}803 lines. Fourteen component statements are proved in
 separate files and combined to \texttt{FHM.conditionalMain}, which says: if every graph satisfying \texttt{IsPCA} is
 \texttt{EPositive}, then every finite graph with no induced claw and no induced net is \texttt{EPositive}. This is the formal
-counterpart of Theorem~\ref{F:thm:main}, and it uses nothing from the library in item~3.
-\item \texttt{lean/FHM/final}: one file of 59 lines, which combines \texttt{FHM.conditionalMain} with the third-party library
+counterpart of Theorem~\ref{F:thm:main}, and it uses no theorem of the library in item~3 and imports none of its files.
+\item \texttt{FHM/final}: one file of 59 lines, which combines \texttt{FHM.conditionalMain} with the third-party library
 \texttt{ProperCircularArc} and proves \texttt{FHM.fhm}.
 \end{enumerate}
-The line counts leave out the short files that only import modules or print axioms. All three projects use Lean~4.34.0
+The line counts leave out the short files that only import modules or print axioms. The archive contains in addition the directory
+\texttt{audit/} with three files, \texttt{Bridge5.lean}, \texttt{DefTests.lean} and \texttt{FinalStatement.lean} (614 lines), which prove the forms of the statement given in Section~\ref{L:sec:statement}; \texttt{FHM.fhm} does not depend on them, and they are compiled separately. All three projects use Lean~4.34.0
 and the same commit of Mathlib:
 \begin{center}\path{5ed2965256430c3649e86755f9576b54eca72435}.\end{center}
 
@@ -2865,13 +2866,12 @@ lemmas connect it with our definitions. \texttt{chromSym\_eq\_lib} proves that t
 $X_G(x_1,\dots,x_N)$ agree. \texttt{isPCA\_to\_lib} proves that our \texttt{IsPCA} implies the library's: both ask for real
 numbers $s_v$ and $0\le\ell_v<1$ such that no closed arc $[s_v,s_v+\ell_v]$ of $\R/\Z$ contains another and distinct
 vertices are adjacent exactly when their arcs meet; the library stores the data in a structure, ours is an existential
-statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was proved in Lean separately
-(\texttt{manuscriptPCA\_iff}).
+statement. The definitions \texttt{chromSym} and \texttt{IsPCA} are copied from the file \path{comparator/Challenge.lean} of Vailaya's repository, \texttt{EPositive} is the conclusion of the theorem \texttt{pca\_epositive} stated in that file (Remark~\ref{F:rem:formal}), and the proofs of the two lemmas follow its file \path{comparator/Solution.lean}. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was proved in Lean separately; that proof is not part of the archive.
 
 \subsection{Checks, and differences from the text}\label{L:sec:summary}
 
-The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The checks described here refer to the Lean sources in
-the accompanying archive \textbf{[ZENODO DOI]}, which are built with the following versions:
+The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The Lean sources are in the accompanying archive, which is publicly available at
+\href{https://doi.org/10.5281/zenodo.25544627}{\nolinkurl{10.5281/zenodo.25544627}} under the Apache~2.0 license. They are built with the following versions:
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 Lean toolchain & 4.34.0\\
@@ -2879,6 +2879,7 @@ Mathlib, commit & \texttt{5ed2965256430c3649e86755f9576b54eca72435}\\
 \texttt{ProperCircularArc}, commit & \texttt{9c0f9ab3b479150f811577d9d851c03d122e938f}
 \end{tabular}
 \end{center}
+The checks described in this section and in Appendix~\ref{L:sec:audit} were made on 22~December 2026, on these sources before they were arranged as the archive. The directory layout was different then, and the \texttt{.lean} files were the same as in the archive except for one comment in \path{FHM/FHM/B/Components.lean}. The procedure in the archive, and what its documentation states about it, is described in Appendix~\ref{L:sec:audit}.
 For these sources the command
 \texttt{\#print axioms FHM.fhm} printed
 \begin{center}\texttt{'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]}\end{center}
@@ -2915,9 +2916,9 @@ This appendix supplements Section~\ref{L:sec:lean}.
 \subsection{How it was checked}\label{L:sec:audit}
 
 \begin{itemize}[itemsep=2pt,topsep=3pt]
-\item \emph{Builds.} \texttt{lean/FHM} was built from a clean copy of the sources twice, the second time in a separate audit of the development, called the build audit below (8{,}965 build jobs each). The build audit also built \texttt{lean/FHM/final}
+\item \emph{Builds.} \texttt{FHM} was built from a clean copy of the sources twice, the second time in a separate audit of the development, called the build audit below (8{,}965 build jobs each). The build audit also built \texttt{FHM/final}
 (9{,}003 jobs), with the third-party library compiled from a fresh clone at the pinned commit. The SHA-256 sums of the 55
-source and configuration files that were audited equal those of the committed files. A search of the sources found no
+source and configuration files that were audited equal those of the sources from which the archive was later prepared. A search of the sources found no
 \texttt{sorry}, no added axiom, no \texttt{native\_decide} and no other device that bypasses the kernel.
 \item \emph{Axioms.} \texttt{\#print axioms FHM.fhm} lists \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}, the standard axioms of Lean and Mathlib.
@@ -2926,7 +2927,7 @@ source and configuration files that were audited equal those of the committed fi
 used: ``Checked 31931 declarations with no errors''. It was set to reject any axiom other than the three above. A second
 export, with the forms of Section~\ref{L:sec:statement} and their dependencies, also passed (55{,}089 declarations).
 \item \emph{Replay.} The tool \texttt{leanchecker}, which passes compiled declarations to Lean's own kernel again, succeeded
-on 77 files: the 76 modules that contain declarations (18 of \texttt{lean/TheoremA}, 22 of \texttt{lean/FHM}, 35 of the third-party library, and \texttt{FHMFinal}), and the root file of the third-party library, which contains only imports. The root files \texttt{TheoremA} and \texttt{FHM} of our two projects, which also contain only imports, are not among the 77. The three files named \texttt{Audit.lean}, which print axioms, and the file \path{lean/TheoremA/bridge/Bridge.lean} are in neither count. It was not run on Mathlib.
+on 77 files: the 76 modules that contain declarations (18 of \texttt{TheoremA}, 22 of \texttt{FHM}, 35 of the third-party library, and \texttt{FHMFinal}), and the root file of the third-party library, which contains only imports. The root files \texttt{TheoremA} and \texttt{FHM} of our two projects, which also contain only imports, are not among the 77. The three files named \texttt{Audit.lean}, which print axioms, are not among them either, and neither are the three files of \texttt{audit/}. It was not run on Mathlib. The figure 77 describes this run of 22~December 2026, made before the archive was prepared. In the procedure of the archive, \texttt{leanchecker} is run on 79 modules: the same 76 modules and the three modules of \texttt{audit/}; none of the three import-only root files is passed to it. The documentation of the archive gives ``79 modules ok, 0 failed'' as the expected result of this step, and a measured running time for it.
 \item \emph{Negative controls.} With one component proof replaced by \texttt{sorry}, the axiom list shows \texttt{sorryAx}
 and nanoda refuses the export. With the edge $25$ deleted from \texttt{net}, the proof no longer compiles (two auxiliary lemmas about the net fail first and had to be adapted before the failure of the proof itself was seen), and the modified statement is proved false (\texttt{weak\_net\_false}): the net itself is claw-free, does not contain the modified graph as an induced subgraph, and is not $e$-positive. The modified hypothesis is not a weakening of the original one. The net and the modified graph are non-isomorphic graphs on six vertices, so neither contains the other as an induced subgraph, and the two hypotheses are incomparable. If either hypothesis of \texttt{fhm} is dropped, the resulting statement is refuted in Lean
 (\texttt{hyps\_used}), because the claw and the net are proved not to be \texttt{EPositive}. A further control, in which the injectivity condition was removed from \texttt{HasInduced}, was void: its log shows only syntax errors, so it tested nothing.
@@ -2937,25 +2938,25 @@ command \texttt{\#print axioms} then reports no axioms at all, according to the 
 and the statement, not the proof. It finds the unfolded statement to be the full conjecture and gives the verdict
 ``faithful with caveats''. The main caveat was that it had not been given the files defining \texttt{IsExpansion} and the
 two test graphs \texttt{C8} and \texttt{P7}. These were then located and inspected: \texttt{IsExpansion} is as described
-in Section~\ref{L:sec:statement}, and \texttt{C8} and \texttt{P7} are proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$. The $e$-expansions
+in Section~\ref{L:sec:statement}; \texttt{C8} and \texttt{P7} are defined in \texttt{audit/DefTests.lean} by their lists of edges, and they were proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$ in a separate file, which is not in the archive. The $e$-expansions
 that this document states for the claw, the net, $P_7$ and $C_8$ were recomputed exactly by a different method and agree.
 \end{itemize}
 
 \paragraph{Limits.}
-All checks listed here, except the audit of the statement, which was carried out separately, were made on one day (22~December 2026), on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, in the build audit. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
+All checks listed here, except the audit of the statement, which was carried out separately, were made on one day (22~December 2026), on one machine apart from the build described in the next paragraph. The figures in the documentation of the archive do not come from these checks. The procedure of the archive does not include nanoda or the negative controls; of the latter, only the theorems \texttt{weak\_net\_false} and \texttt{hyps\_used} are in the archive. The run of nanoda on \texttt{FHM.fhm} was made once, in the build audit. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
 it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
 occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
 \emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
 binaries was not checked, nor was the source code of these programs audited.
 
 \paragraph{A build on a second machine.}
-A workflow in the repository (\path{.github/workflows/lean.yml}) repeats the build from a fresh checkout on a machine
-hosted by GitHub. It installs the pinned toolchain, fetches Mathlib and the third-party library at the pinned commits
+A workflow repeats the build from a fresh checkout on a machine
+hosted by GitHub. The archive contains it as \path{.github/workflows/lean.yml}, adapted to the directory layout of the archive and with additional steps for \texttt{audit/}; the two runs described in this paragraph were made with the earlier version, on the sources before they were arranged as the archive, and their figures describe those runs. It installs the pinned toolchain, fetches Mathlib and the third-party library at the pinned commits
 (Mathlib in compiled form), builds the three projects, prints the axioms of \texttt{FHM.fhm} and fails unless they are exactly
-the three standard ones, and runs \texttt{leanchecker} on every module of the four code bases that contains declarations.
+the three standard ones, and runs \texttt{leanchecker} on compiled modules of the four code bases; which modules these were in each run is said below.
 It was run twice on 22~December 2026. In the first run the three builds and the axiom check succeeded, and the run then
 ended with a failure: the machine was shut down while \texttt{leanchecker} was processing the root file \texttt{TheoremA}, which contains only two import lines; this is inferred: the workflow builds a sorted list in which that file comes first, and the log reports no module before the shutdown.
-The same call also exhausted the memory of our own machine; that output was not saved. The list of that run had 79 files: the 76 modules with declarations and the three import-only root files \texttt{TheoremA}, \texttt{FHM} and \texttt{ProperCircularArc}. The workflow was changed to check that these three files contain only imports and to
+The same call also exhausted the memory of our own machine; that output was not saved. The list of that run had 79 files: the 76 modules with declarations and the three import-only root files \texttt{TheoremA}, \texttt{FHM} and \texttt{ProperCircularArc}. (These are not the 79 modules of the archive's procedure, in which the three further modules are those of \texttt{audit/}.) The workflow was changed to check that these three files contain only imports and to
 pass the remaining 76 modules to \texttt{leanchecker}. These are the same 76 modules as in the replay on the first machine, which in addition covered the root file of the third-party library. The second run succeeded in all steps: three builds
 (8{,}943, 8{,}965 and 9{,}003 jobs), the expected axiom list, and 76 modules accepted by \texttt{leanchecker}. This run did not use nanoda.
 It was not started or evaluated by a second party, so it is a build on a second machine and not an independent check.

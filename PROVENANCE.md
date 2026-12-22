@@ -200,6 +200,11 @@ the example of the net).
 Also: the word "refereed" was replaced by "verified" in two sentences about Vailaya's preprint (Sections 1 and 19.4), and
 the sentence "The repository is private at the time of writing, so a reader cannot at present consult these files"
 (Appendix B, in Part 2 above) was represented in paper version 3 by the placeholder "[CODE AVAILABILITY LINK]" in Section 19.3; in version 4 the paper refers
-instead to "the accompanying archive [ZENODO DOI]". The checks described in the paper were made on the Lean sources of
+instead to "the accompanying archive [ZENODO DOI]", and from version 5 to the public archive with DOI 10.5281/zenodo.25544627
+(Apache 2.0 license), using the file names of that archive. The archive is the directory `release/fhm-lean/` of branch
+`claude/release-bundle`; its `.lean` files equal those of `lean/` and `experiments/lean-full/audit/` of this branch except
+for one comment in `FHM/FHM/B/Components.lean`. Two Lean proofs that the paper mentions are not in the archive:
+`manuscriptPCA_iff` (`experiments/check4/Fidelity.lean`) and the proofs that `C8` and `P7` are the cycle and the path
+(`experiments/outside-statement-audit/StatementAuditExtra.lean`). The checks described in the paper were made on the Lean sources of
 commit `a49f69021dd3cbd0b444d3400643da72cf5abe94` of this repository, which version 4 no longer names. The bold placeholder
 "[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]" of version 3 was deleted in version 4 on the owner's instruction.
