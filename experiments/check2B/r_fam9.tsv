@@ -1,0 +1,201 @@
+ARC.L connected	11	560	0	
+ARC.L connected	15	39	0	
+ARC.L connected	27	3130	0	
+ARC.L connected	31	203	0	
+ARC.L deg<=2	11	560	0	
+ARC.L deg<=2	15	39	0	
+ARC.L deg<=2	27	3130	0	
+ARC.L deg<=2	31	203	0	
+ARC.L path or cycle	11	254	0	
+ARC.L path or cycle	15	10	0	
+ARC.L path or cycle	27	1237	0	
+ARC.L path or cycle	31	203	0	
+ARC.Nout/Nin disjoint,dual	11	254	0	
+ARC.Nout/Nin disjoint,dual	15	10	0	
+ARC.Nout/Nin disjoint,dual	27	1237	0	
+ARC.Nout/Nin disjoint,dual	31	203	0	
+ARC.R1	27	1059	0	
+ARC.R1	31	203	0	
+ARC.R2	27	1059	0	
+ARC.R2	31	203	0	
+ARC.R3	27	1059	0	
+ARC.R3	31	203	0	
+ARC.T1	11	560	560	Hq?hWwZ
+ARC.T1	15	39	39	Hh?G_SF
+ARC.T1	27	2263	2224	HCTHLdn
+ARC.T1	31	3	0	
+ARC.T2 C5 dominating	11	193	0	
+ARC.T2 C5 dominating	15	1	0	
+ARC.T2 C5 dominating	27	1301	0	
+ARC.T2 C5 dominating	31	11	0	
+ARC.V=disjoint union K_c	11	254	0	
+ARC.V=disjoint union K_c	15	10	0	
+ARC.V=disjoint union K_c	27	1237	0	
+ARC.V=disjoint union K_c	31	203	0	
+ARC.classes(a)	11	560	0	
+ARC.classes(a)	15	39	0	
+ARC.classes(a)	27	3130	0	
+ARC.classes(a)	31	203	0	
+ARC.classes(b)V	11	560	0	
+ARC.classes(b)V	15	39	0	
+ARC.classes(b)V	27	3130	0	
+ARC.classes(b)V	31	203	0	
+ARC.classes(b)W	11	560	560	Hq?hWwZ
+ARC.classes(b)W	15	39	37	Hh?G_SF
+ARC.classes(b)W	27	3130	1741	HxoWxnN
+ARC.classes(b)W	31	203	0	
+ARC.classes(c)	11	560	0	
+ARC.classes(c)	15	39	0	
+ARC.classes(c)	27	3130	0	
+ARC.classes(c)	31	203	0	
+ARC.compare	11	254	254	Hq?hWwZ
+ARC.compare	15	10	10	Hh?G_SF
+ARC.compare	27	1237	178	H`MauK~
+ARC.compare	31	203	0	
+ARC.compare S1	11	254	1	HoS~Asv
+ARC.compare S1	15	10	0	
+ARC.compare S1	27	1237	123	H`MauK~
+ARC.compare S1	31	203	0	
+ARC.compare S2 Nout	11	254	254	Hq?hWwZ
+ARC.compare S2 Nout	15	10	10	Hh?G_SF
+ARC.compare S2 Nout	27	1237	95	HhbHo|v
+ARC.compare S2 Nout	31	203	0	
+ARC.compare S3 Nin	11	254	254	Hq?hWwZ
+ARC.compare S3 Nin	15	10	10	Hh?G_SF
+ARC.compare S3 Nin	27	1237	95	HhbHo|v
+ARC.compare S3 Nin	31	203	0	
+ARC.construction gives model	11	560	560	Hq?hWwZ
+ARC.construction gives model	15	39	39	Hh?G_SF
+ARC.construction gives model	27	3130	2071	H`MauK~
+ARC.construction gives model	31	203	0	
+ARC.defined (m>=3)	27	1475	1475	H{dbG{^
+ARC.dist<=2	11	254	0	
+ARC.dist<=2	15	10	0	
+ARC.dist<=2	27	1237	0	
+ARC.dist<=2	31	203	0	
+ARC.edges lemma	27	1059	0	
+ARC.edges lemma	31	203	0	
+ARC.g increasing,<i+n	27	1059	0	
+ARC.g increasing,<i+n	31	203	0	
+ARC.gamma nondecreasing	27	1059	0	
+ARC.gamma nondecreasing	31	203	0	
+ARC.i->j implies j<i+n	27	1059	0	
+ARC.i->j implies j<i+n	31	203	0	
+ARC.interval lemma	27	1059	0	
+ARC.interval lemma	31	203	0	
+ARC.link S2	11	560	0	
+ARC.link S2	15	39	0	
+ARC.link S2	27	3130	0	
+ARC.link S2	31	203	0	
+ARC.model cond (i)+l in[0,1)	27	1059	0	
+ARC.model cond (i)+l in[0,1)	31	203	0	
+ARC.model cond (ii)	27	1059	0	
+ARC.model cond (ii)	31	203	0	
+C4.S1 V=C+D+E+Z	11	560	0	
+C4.S1 V=C+D+E+Z	15	39	0	
+C4.S1 V=C+D+E+Z	27	2263	0	
+C4.S1 V=C+D+E+Z	31	3	0	
+C4.S2 E_i clique	11	560	0	
+C4.S2 E_i clique	15	39	0	
+C4.S2 E_i clique	27	2263	0	
+C4.S2 E_i clique	31	3	0	
+C4.S3 no Z-D edge	11	560	0	
+C4.S3 no Z-D edge	15	39	0	
+C4.S3 no Z-D edge	27	2263	0	
+C4.S3 no Z-D edge	31	3	0	
+C4.S4 stable in C+D <=2	11	560	0	
+C4.S4 stable in C+D <=2	15	39	0	
+C4.S4 stable in C+D <=2	27	2263	0	
+C4.S4 stable in C+D <=2	31	3	0	
+C4.S5 E*!=0	11	560	0	
+C4.S5 E*!=0	15	39	0	
+C4.S5 E*!=0	27	2263	592	H`o~fz}
+C4.S5 E*!=0	31	3	0	
+C4.S6 stable P avoiding Z	11	560	0	
+C4.S6 stable P avoiding Z	15	39	0	
+C4.S6 stable P avoiding Z	27	2263	0	
+C4.S6 stable P avoiding Z	31	3	0	
+C4.S7a	11	560	0	
+C4.S7a	15	39	0	
+C4.S7a	27	2263	0	
+C4.S7a	31	3	0	
+C4.S7b	11	190	0	
+C4.S7b	27	1214	0	
+C4.S7b	31	3	0	
+C4.S7c Z complete E*	11	190	0	
+C4.S7c Z complete E*	27	1214	0	
+C4.S7c Z complete E*	31	3	0	
+C4.S7d Z clique	11	190	0	
+C4.S7d Z clique	27	1214	0	
+C4.S7d Z clique	31	3	0	
+C4.S7e => II	11	190	190	HKDH^a^
+C4.S7e => II	27	1214	1214	HCTHLdn
+C4.S7e => II	31	3	0	
+C4.S8 => I	11	449	5	HrBMXwz
+C4.S8 => I	15	39	0	
+C4.S8 => I	27	1697	1697	H_F`p~]
+C4.S9 I iff nondominating	11	560	115	HT`qQS~
+C4.S9 I iff nondominating	15	39	0	
+C4.S9 I iff nondominating	27	2263	0	
+C4.S9 I iff nondominating	31	3	0	
+C4.S9 II iff dominating	11	560	117	HKDH^a^
+C4.S9 II iff dominating	15	39	0	
+C4.S9 II iff dominating	27	2263	2263	HCTHLdn
+C4.S9 II iff dominating	31	3	0	
+C4.S9/Lemma: exactly one of I,II	11	560	191	HKDH^a^
+C4.S9/Lemma: exactly one of I,II	15	39	0	
+C4.S9/Lemma: exactly one of I,II	27	2263	2263	HCTHLdn
+C4.S9/Lemma: exactly one of I,II	31	3	0	
+CL.J1 invariant	11	560	115	HT`qQS~
+CL.J1 invariant	15	39	0	
+CL.J2 invariant	11	560	0	
+CL.J2 invariant	15	39	0	
+CL.Lemma: nondominating => crossing hom pair	11	560	112	HT`qQS~
+CL.Lemma: nondominating => crossing hom pair	15	39	0	
+CL.S1 x,z exist	11	560	0	
+CL.S1 x,z exist	15	39	0	
+CL.S3 (*)	11	560	115	HT`qQS~
+CL.S3 (*)	15	39	0	
+CL.S4 u!=x,z	11	308	0	
+CL.S4 u!=x,z	15	5	0	
+CL.S4a	11	256	115	HT`qQS~
+CL.S4a	15	3	0	
+CL.S4b u complete to B, u!~x	11	256	115	HT`qQS~
+CL.S4b u complete to B, u!~x	15	3	0	
+CL.S4c u complete to A, u~x	11	186	0	
+CL.S4c u complete to A, u~x	15	3	0	
+CL.S5 terminal crossing homogeneous	11	448	0	
+CL.S5 terminal crossing homogeneous	15	39	0	
+GRAPHS	11	560	0	
+GRAPHS	15	39	0	
+GRAPHS	27	3130	0	
+GRAPHS	31	203	0	
+RED.a smaller	11	448	0	
+RED.a smaller	15	39	0	
+RED.a smaller	27	1130	0	
+RED.b claw,net inherited	11	448	0	
+RED.b claw,net inherited	15	39	0	
+RED.b claw,net inherited	27	1130	0	
+RED.c alpha equal	11	448	0	
+RED.c alpha equal	15	39	0	
+RED.c alpha equal	27	1130	0	
+RED.d G' connected	11	448	0	
+RED.d G' connected	15	39	0	
+RED.d G' connected	27	1130	0	
+RED.d' G conn => G' conn	11	448	0	
+RED.d' G conn => G' conn	15	39	0	
+RED.d' G conn => G' conn	27	1130	0	
+ST.a=>b	27	1963	557	H`NEHwz
+ST.a=>b	31	203	0	
+ST.a=>c	27	1963	0	
+ST.a=>c	31	203	0	
+ST.b=>a	11	112	112	HT`qQS~
+ST.b=>a	27	2000	594	H`MauK~
+ST.b=>a	31	203	0	
+ST.b=>c	11	112	112	HT`qQS~
+ST.b=>c	27	2000	0	
+ST.b=>c	31	203	0	
+ST.c=>a (Prop arc)	27	3130	1167	H`MauK~
+ST.c=>a (Prop arc)	31	203	0	
+ST.c=>b	27	3130	1130	H`BMXwz
+ST.c=>b	31	203	0	

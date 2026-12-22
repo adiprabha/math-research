@@ -1,0 +1,83 @@
+ARC.L connected	13	1285	0	
+ARC.L connected	29	1106	0	
+ARC.L deg<=2	13	1285	1285	ICO`?cK@w
+ARC.L deg<=2	29	1106	1106	IgCOP?D?w
+ARC.L path or cycle	13	93	0	
+ARC.L path or cycle	29	215	0	
+ARC.Nout/Nin disjoint,dual	13	93	0	
+ARC.Nout/Nin disjoint,dual	29	215	0	
+ARC.T1	13	1285	1280	ICO`?cK@w
+ARC.T1	29	5	0	
+ARC.T2 C5 dominating	13	587	550	IoD@G_H@w
+ARC.T2 C5 dominating	29	488	488	Ih?GO_D?w
+ARC.V=disjoint union K_c	13	93	0	
+ARC.V=disjoint union K_c	29	215	0	
+ARC.classes(a)	13	1285	0	
+ARC.classes(a)	29	1106	0	
+ARC.classes(b)V	13	1285	0	
+ARC.classes(b)V	29	1106	0	
+ARC.classes(b)W	13	1285	578	I?S_`EC@w
+ARC.classes(b)W	29	1106	0	
+ARC.classes(c)	13	1285	0	
+ARC.classes(c)	29	1106	0	
+ARC.compare	13	93	93	Iq?GPCS@w
+ARC.compare	29	215	215	IoD@?WQ@w
+ARC.compare S1	13	93	93	Iq?GPCS@w
+ARC.compare S1	29	215	215	IoD@?WQ@w
+ARC.compare S2 Nout	13	93	83	Iq?GPCS@w
+ARC.compare S2 Nout	29	215	85	IoD@?WQ@w
+ARC.compare S3 Nin	13	93	83	Iq?GPCS@w
+ARC.compare S3 Nin	29	215	85	IoD@?WQ@w
+ARC.construction gives model	13	1285	1285	ICO`?cK@w
+ARC.construction gives model	29	1106	1106	IgCOP?D?w
+ARC.dist<=2	13	93	0	
+ARC.dist<=2	29	215	0	
+ARC.link S2	13	1285	207	Iq?GPCS@w
+ARC.link S2	29	1106	254	IoD@?WQ@w
+C4.S1 V=C+D+E+Z	13	1285	0	
+C4.S1 V=C+D+E+Z	29	5	0	
+C4.S2 E_i clique	13	1285	0	
+C4.S2 E_i clique	29	5	0	
+C4.S3 no Z-D edge	13	1285	0	
+C4.S3 no Z-D edge	29	5	0	
+C4.S4 stable in C+D <=2	13	1285	0	
+C4.S4 stable in C+D <=2	29	5	0	
+C4.S5 E*!=0	13	1285	0	
+C4.S5 E*!=0	29	5	0	
+C4.S6 stable P avoiding Z	13	1285	0	
+C4.S6 stable P avoiding Z	29	5	0	
+C4.S7a	13	1285	1120	ICO`?cK@w
+C4.S7a	29	5	0	
+C4.S7b	13	1144	1120	ICO`?cK@w
+C4.S7b	29	5	0	
+C4.S7c Z complete E*	13	1144	1144	ICO`?cK@w
+C4.S7c Z complete E*	29	5	0	
+C4.S7d Z clique	13	1144	388	ICO`?cK@w
+C4.S7d Z clique	29	5	0	
+C4.S7e => II	13	1144	1144	ICO`?cK@w
+C4.S7e => II	29	5	0	
+C4.S8 => I	13	251	0	
+C4.S9 I iff nondominating	13	1285	1144	ICO`?cK@w
+C4.S9 I iff nondominating	29	5	0	
+C4.S9 II iff dominating	13	1285	0	
+C4.S9 II iff dominating	29	5	0	
+C4.S9/Lemma: exactly one of I,II	13	1285	1144	ICO`?cK@w
+C4.S9/Lemma: exactly one of I,II	29	5	0	
+CL.J1 invariant	13	1285	1144	ICO`?cK@w
+CL.J2 invariant	13	1285	0	
+CL.Lemma: nondominating => crossing hom pair	13	1285	1062	ICO`?cK@w
+CL.S1 x,z exist	13	1285	0	
+CL.S3 (*)	13	1285	1144	ICO`?cK@w
+CL.S4 u!=x,z	13	1176	0	
+CL.S4a	13	1164	1144	ICO`?cK@w
+CL.S4b u complete to B, u!~x	13	1164	1144	ICO`?cK@w
+CL.S4c u complete to A, u~x	13	274	0	
+CL.S5 terminal crossing homogeneous	13	223	0	
+GRAPHS	13	1285	0	
+GRAPHS	29	1106	0	
+ST.b=>a	13	1062	1062	ICO`?cK@w
+ST.b=>a	29	1106	1106	IgCOP?D?w
+ST.b=>c	13	1062	1062	ICO`?cK@w
+ST.b=>c	29	1106	0	
+ST.c=>a (Prop arc)	29	1106	1106	IgCOP?D?w
+ST.c=>b	29	1106	0	

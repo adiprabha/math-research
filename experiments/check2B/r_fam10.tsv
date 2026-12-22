@@ -1,0 +1,205 @@
+ARC.L connected	11	3112	0	
+ARC.L connected	15	352	0	
+ARC.L connected	27	17764	0	
+ARC.L connected	31	1158	0	
+ARC.L deg<=2	11	3112	0	
+ARC.L deg<=2	15	352	0	
+ARC.L deg<=2	27	17764	0	
+ARC.L deg<=2	31	1158	0	
+ARC.L path or cycle	11	1588	0	
+ARC.L path or cycle	15	150	0	
+ARC.L path or cycle	27	5597	0	
+ARC.L path or cycle	31	1158	0	
+ARC.Nout/Nin disjoint,dual	11	1588	0	
+ARC.Nout/Nin disjoint,dual	15	150	0	
+ARC.Nout/Nin disjoint,dual	27	5597	0	
+ARC.Nout/Nin disjoint,dual	31	1158	0	
+ARC.R1	27	4136	0	
+ARC.R1	31	1158	0	
+ARC.R2	27	4136	0	
+ARC.R2	31	1158	0	
+ARC.R3	27	4136	0	
+ARC.R3	31	1158	0	
+ARC.T1	11	3112	3112	IN?G[UFZ?
+ARC.T1	15	352	352	IhC?GOD?w
+ARC.T1	27	15091	14918	I@hUDTUNW
+ARC.T1	31	26	0	
+ARC.T2 C5 dominating	11	1327	0	
+ARC.T2 C5 dominating	15	14	0	
+ARC.T2 C5 dominating	27	9907	0	
+ARC.T2 C5 dominating	31	103	0	
+ARC.V=disjoint union K_c	11	1588	0	
+ARC.V=disjoint union K_c	15	150	0	
+ARC.V=disjoint union K_c	27	5597	0	
+ARC.V=disjoint union K_c	31	1158	0	
+ARC.classes(a)	11	3112	0	
+ARC.classes(a)	15	352	0	
+ARC.classes(a)	27	17764	0	
+ARC.classes(a)	31	1158	0	
+ARC.classes(b)V	11	3112	0	
+ARC.classes(b)V	15	352	0	
+ARC.classes(b)V	27	17764	0	
+ARC.classes(b)V	31	1158	0	
+ARC.classes(b)W	11	3112	3112	IN?G[UFZ?
+ARC.classes(b)W	15	352	321	IhC?GOD?w
+ARC.classes(b)W	27	17764	11864	I~d_W]ZXw
+ARC.classes(b)W	31	1158	0	
+ARC.classes(c)	11	3112	0	
+ARC.classes(c)	15	352	0	
+ARC.classes(c)	27	17764	0	
+ARC.classes(c)	31	1158	0	
+ARC.compare	11	1588	1588	IN?G[UFZ?
+ARC.compare	15	150	150	I_D`GCPAW
+ARC.compare	27	5597	1461	IPSY\jbVw
+ARC.compare	31	1158	0	
+ARC.compare S1	11	1588	17	IgC~Ct{No
+ARC.compare S1	15	150	0	
+ARC.compare S1	27	5597	1131	IPSY\jbVw
+ARC.compare S1	31	1158	0	
+ARC.compare S2 Nout	11	1588	1588	IN?G[UFZ?
+ARC.compare S2 Nout	15	150	150	I_D`GCPAW
+ARC.compare S2 Nout	27	5597	871	IQG\\\]VW
+ARC.compare S2 Nout	31	1158	0	
+ARC.compare S3 Nin	11	1588	1588	IN?G[UFZ?
+ARC.compare S3 Nin	15	150	150	I_D`GCPAW
+ARC.compare S3 Nin	27	5597	871	IQG\\\]VW
+ARC.compare S3 Nin	31	1158	0	
+ARC.construction gives model	11	3112	3112	IN?G[UFZ?
+ARC.construction gives model	15	352	352	IhC?GOD?w
+ARC.construction gives model	27	17764	13628	IPSY\jbVw
+ARC.construction gives model	31	1158	0	
+ARC.defined (m>=3)	27	9129	9129	I~rH`cNBw
+ARC.dist<=2	11	1588	0	
+ARC.dist<=2	15	150	0	
+ARC.dist<=2	27	5597	0	
+ARC.dist<=2	31	1158	0	
+ARC.edges lemma	27	4136	0	
+ARC.edges lemma	31	1158	0	
+ARC.g increasing,<i+n	27	4136	0	
+ARC.g increasing,<i+n	31	1158	0	
+ARC.gamma nondecreasing	27	4136	0	
+ARC.gamma nondecreasing	31	1158	0	
+ARC.i->j implies j<i+n	27	4136	0	
+ARC.i->j implies j<i+n	31	1158	0	
+ARC.interval lemma	27	4136	0	
+ARC.interval lemma	31	1158	0	
+ARC.link S2	11	3112	0	
+ARC.link S2	15	352	0	
+ARC.link S2	27	17764	0	
+ARC.link S2	31	1158	0	
+ARC.model cond (i)+l in[0,1)	27	4136	0	
+ARC.model cond (i)+l in[0,1)	31	1158	0	
+ARC.model cond (ii)	27	4136	0	
+ARC.model cond (ii)	31	1158	0	
+C4.S1 V=C+D+E+Z	11	3112	0	
+C4.S1 V=C+D+E+Z	15	352	0	
+C4.S1 V=C+D+E+Z	27	15091	0	
+C4.S1 V=C+D+E+Z	31	26	0	
+C4.S2 E_i clique	11	3112	0	
+C4.S2 E_i clique	15	352	0	
+C4.S2 E_i clique	27	15091	0	
+C4.S2 E_i clique	31	26	0	
+C4.S3 no Z-D edge	11	3112	0	
+C4.S3 no Z-D edge	15	352	0	
+C4.S3 no Z-D edge	27	15091	0	
+C4.S3 no Z-D edge	31	26	0	
+C4.S4 stable in C+D <=2	11	3112	0	
+C4.S4 stable in C+D <=2	15	352	0	
+C4.S4 stable in C+D <=2	27	15091	0	
+C4.S4 stable in C+D <=2	31	26	0	
+C4.S5 E*!=0	11	3112	0	
+C4.S5 E*!=0	15	352	0	
+C4.S5 E*!=0	27	15091	4422	IwCx}r^~o
+C4.S5 E*!=0	31	26	0	
+C4.S6 stable P avoiding Z	11	3112	0	
+C4.S6 stable P avoiding Z	15	352	0	
+C4.S6 stable P avoiding Z	27	15091	0	
+C4.S6 stable P avoiding Z	31	26	0	
+C4.S7a	11	3112	0	
+C4.S7a	15	352	0	
+C4.S7a	27	15091	0	
+C4.S7a	31	26	0	
+C4.S7b	11	1217	0	
+C4.S7b	15	2	0	
+C4.S7b	27	9568	0	
+C4.S7b	31	26	0	
+C4.S7c Z complete E*	11	1217	0	
+C4.S7c Z complete E*	15	2	0	
+C4.S7c Z complete E*	27	9568	0	
+C4.S7c Z complete E*	31	26	0	
+C4.S7d Z clique	11	1217	0	
+C4.S7d Z clique	15	2	0	
+C4.S7d Z clique	27	9568	0	
+C4.S7d Z clique	31	26	0	
+C4.S7e => II	11	1217	1217	I@MaaU{pw
+C4.S7e => II	15	2	0	
+C4.S7e => II	27	9568	9568	I@hUDTUNW
+C4.S7e => II	31	26	0	
+C4.S8 => I	11	2479	74	I@iZbfMrW
+C4.S8 => I	15	352	0	
+C4.S8 => I	27	12194	12194	I`O^e[|Ng
+C4.S9 I iff nondominating	11	3112	686	I^OGW]F\w
+C4.S9 I iff nondominating	15	352	0	
+C4.S9 I iff nondominating	27	15091	0	
+C4.S9 I iff nondominating	31	26	0	
+C4.S9 II iff dominating	11	3112	921	I@MaaU{pw
+C4.S9 II iff dominating	15	352	0	
+C4.S9 II iff dominating	27	15091	15091	I@hUDTUNW
+C4.S9 II iff dominating	31	26	0	
+C4.S9/Lemma: exactly one of I,II	11	3112	1228	I@MaaU{pw
+C4.S9/Lemma: exactly one of I,II	15	352	0	
+C4.S9/Lemma: exactly one of I,II	27	15091	15091	I@hUDTUNW
+C4.S9/Lemma: exactly one of I,II	31	26	0	
+CL.J1 invariant	11	3112	686	I^OGW]F\w
+CL.J1 invariant	15	352	0	
+CL.J2 invariant	11	3112	0	
+CL.J2 invariant	15	352	0	
+CL.Lemma: nondominating => crossing hom pair	11	3112	653	I^OGW]F\w
+CL.Lemma: nondominating => crossing hom pair	15	352	0	
+CL.S1 x,z exist	11	3112	0	
+CL.S1 x,z exist	15	352	0	
+CL.S3 (*)	11	3112	686	I^OGW]F\w
+CL.S3 (*)	15	352	0	
+CL.S4 u!=x,z	11	1945	0	
+CL.S4 u!=x,z	15	86	0	
+CL.S4a	11	1703	686	I^OGW]F\w
+CL.S4a	15	58	0	
+CL.S4b u complete to B, u!~x	11	1703	686	I^OGW]F\w
+CL.S4b u complete to B, u!~x	15	58	0	
+CL.S4c u complete to A, u~x	11	1361	0	
+CL.S4c u complete to A, u~x	15	58	0	
+CL.S5 terminal crossing homogeneous	11	2456	0	
+CL.S5 terminal crossing homogeneous	15	352	0	
+GRAPHS	11	3112	0	
+GRAPHS	15	352	0	
+GRAPHS	27	17764	0	
+GRAPHS	31	1158	0	
+RED.a smaller	11	2459	0	
+RED.a smaller	15	352	0	
+RED.a smaller	27	6373	0	
+RED.b claw,net inherited	11	2459	0	
+RED.b claw,net inherited	15	352	0	
+RED.b claw,net inherited	27	6373	0	
+RED.c alpha equal	11	2459	0	
+RED.c alpha equal	15	352	0	
+RED.c alpha equal	27	6373	0	
+RED.d G' connected	11	2459	0	
+RED.d G' connected	15	352	0	
+RED.d G' connected	27	6373	0	
+RED.d' G conn => G' conn	11	2459	0	
+RED.d' G conn => G' conn	15	352	0	
+RED.d' G conn => G' conn	27	6373	0	
+ST.a=>b	27	7287	1965	IwC^FC]FW
+ST.a=>b	31	1158	0	
+ST.a=>c	27	7287	0	
+ST.a=>c	31	1158	0	
+ST.b=>a	11	653	653	I^OGW]F\w
+ST.b=>a	27	11391	6069	IPSY\jbVw
+ST.b=>a	31	1158	0	
+ST.b=>c	11	653	653	I^OGW]F\w
+ST.b=>c	27	11391	0	
+ST.b=>c	31	1158	0	
+ST.c=>a (Prop arc)	27	17764	10477	IPSY\jbVw
+ST.c=>a (Prop arc)	31	1158	0	
+ST.c=>b	27	17764	6373	IQG\\\]VW
+ST.c=>b	31	1158	0	

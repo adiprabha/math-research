@@ -1,0 +1,325 @@
+ARC.L connected                              minimal sufficient sets in range: CLAW+CONN
+      only CLAW  violated: tested   43585 fail   38970 D?{
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail     861 C?
+ARC.L deg<=2                                 minimal sufficient sets in range: CLAW+NET
+      only CLAW  violated: tested   43585 fail    1963 F?qcw
+      only NET   violated: tested     198 fail     198 F?qkw
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail       0 
+ARC.L path or cycle                          minimal sufficient sets in range: none
+      only CLAW  violated: tested     156 fail       0 
+      only NET   violated: tested      30 fail       0 
+      only ALPHA violated: tested    7193 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.Nout/Nin disjoint,dual                   minimal sufficient sets in range: none
+      only CLAW  violated: tested     156 fail       0 
+      only NET   violated: tested      30 fail       0 
+      only ALPHA violated: tested    7193 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.R1                                       minimal sufficient sets in range: none
+      only CLAW  violated: tested      77 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.R2                                       minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested      77 fail      77 G?bBCw
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.R3                                       minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested      77 fail      77 G?bBCw
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.T1                                       minimal sufficient sets in range: CLAW+ALPHA
+      only CLAW  violated: tested   32679 fail   32531 E?ro
+      only NET   violated: tested       1 fail       0 
+      only ALPHA violated: tested   17858 fail   17639 C]
+      only CONN  violated: tested       0 fail       0 
+ARC.T2 C5 dominating                         minimal sufficient sets in range: CLAW+NET+CONN
+      only CLAW  violated: tested   15953 fail    2088 G?`DBo
+      only NET   violated: tested      64 fail      64 G?qabK
+      only ALPHA violated: tested   11429 fail       0 
+      only CONN  violated: tested     104 fail     104 F?bAO
+ARC.V=disjoint union K_c                     minimal sufficient sets in range: none
+      only CLAW  violated: tested     156 fail       0 
+      only NET   violated: tested      30 fail       0 
+      only ALPHA violated: tested    7193 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.classes(a)                               minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested   43585 fail   42822 D?{
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail       0 
+ARC.classes(b)V                              minimal sufficient sets in range: none
+      only CLAW  violated: tested   43585 fail       0 
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail       0 
+ARC.classes(b)W                              minimal sufficient sets in range: ALPHA
+      only CLAW  violated: tested   43585 fail       0 
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail   14019 C]
+      only CONN  violated: tested     861 fail       0 
+ARC.classes(c)                               minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested   43585 fail   24360 E?bo
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail       0 
+ARC.compare                                  minimal sufficient sets in range: CLAW+NET+ALPHA
+      only CLAW  violated: tested     156 fail      88 G?`DE_
+      only NET   violated: tested      30 fail      30 G?b@dG
+      only ALPHA violated: tested    7193 fail    1660 FEhtw
+      only CONN  violated: tested       0 fail       0 
+ARC.compare S1                               minimal sufficient sets in range: CLAW+NET+ALPHA
+      only CLAW  violated: tested     156 fail      85 G?`DE_
+      only NET   violated: tested      30 fail      30 G?b@dG
+      only ALPHA violated: tested    7193 fail    1267 FEhtw
+      only CONN  violated: tested       0 fail       0 
+ARC.compare S2 Nout                          minimal sufficient sets in range: CLAW+NET+ALPHA
+      only CLAW  violated: tested     156 fail       9 H?`@E_w
+      only NET   violated: tested      30 fail       8 H?bB@`Q
+      only ALPHA violated: tested    7193 fail     976 FQzUW
+      only CONN  violated: tested       0 fail       0 
+ARC.compare S3 Nin                           minimal sufficient sets in range: CLAW+NET+ALPHA
+      only CLAW  violated: tested     156 fail       9 H?`@E_w
+      only NET   violated: tested      30 fail       8 H?bB@`Q
+      only ALPHA violated: tested    7193 fail     976 FQzUW
+      only CONN  violated: tested       0 fail       0 
+ARC.construction gives model                 minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   43585 fail   43585 D?{
+      only NET   violated: tested     198 fail     198 F?qkw
+      only ALPHA violated: tested   21819 fail   16286 @
+      only CONN  violated: tested     861 fail     861 C?
+ARC.defined (m>=3)                           minimal sufficient sets in range: ALPHA
+      only CLAW  violated: tested       0 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested   11048 fail   11048 @
+      only CONN  violated: tested       0 fail       0 
+ARC.dist<=2                                  minimal sufficient sets in range: none
+      only CLAW  violated: tested     156 fail       0 
+      only NET   violated: tested      30 fail       0 
+      only ALPHA violated: tested    7193 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.edges lemma                              minimal sufficient sets in range: none
+      only CLAW  violated: tested      77 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.g increasing,<i+n                        minimal sufficient sets in range: none
+      only CLAW  violated: tested      75 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.gamma nondecreasing                      minimal sufficient sets in range: none
+      only CLAW  violated: tested      77 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.i->j implies j<i+n                       minimal sufficient sets in range: none
+      only CLAW  violated: tested      77 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.interval lemma                           minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested      77 fail      77 G?bBCw
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.link S2                                  minimal sufficient sets in range: CLAW+NET
+      only CLAW  violated: tested   43585 fail    1097 G?`@F_
+      only NET   violated: tested     198 fail      35 G?b@dG
+      only ALPHA violated: tested   21819 fail       0 
+      only CONN  violated: tested     861 fail       0 
+ARC.model cond (i)+l in[0,1)                 minimal sufficient sets in range: none
+      only CLAW  violated: tested      75 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ARC.model cond (ii)                          minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested      75 fail      75 G?bBCw
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested    5533 fail       0 
+      only CONN  violated: tested       0 fail       0 
+C4.S1 V=C+D+E+Z                              minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested  119584 fail  118053 E?ro
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S2 E_i clique                             minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested  119584 fail   35503 F?bbw
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S3 no Z-D edge                            minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested  119584 fail   58204 F?rFo
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S4 stable in C+D <=2                      minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested  119584 fail   31975 F?zew
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S5 E*!=0                                  minimal sufficient sets in range: CLAW+ALPHA+CONN
+      only CLAW  violated: tested  119584 fail   83265 E?ro
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail    5162 C]
+      only CONN  violated: tested     461 fail     118 E?r?
+C4.S6 stable P avoiding Z                    minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested  119584 fail  111909 E?ro
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S7a                                       minimal sufficient sets in range: CLAW+NET
+      only CLAW  violated: tested  119584 fail    5135 G?bETw
+      only NET   violated: tested     115 fail      97 G?qabW
+      only ALPHA violated: tested   21635 fail       0 
+      only CONN  violated: tested     461 fail       0 
+C4.S7b                                       minimal sufficient sets in range: CLAW+NET
+      only CLAW  violated: tested   52129 fail    5135 G?bETw
+      only NET   violated: tested     100 fail      97 G?qabW
+      only ALPHA violated: tested   12405 fail       0 
+      only CONN  violated: tested     159 fail       0 
+C4.S7c Z complete E*                         minimal sufficient sets in range: CLAW+NET+CONN
+      only CLAW  violated: tested   52129 fail    8562 G?bETw
+      only NET   violated: tested     100 fail      99 G?qabW
+      only ALPHA violated: tested   12405 fail       0 
+      only CONN  violated: tested     159 fail     159 F?qbW
+C4.S7d Z clique                              minimal sufficient sets in range: CLAW+NET+CONN
+      only CLAW  violated: tested   52129 fail     744 G?bETw
+      only NET   violated: tested     100 fail      25 G?qaeK
+      only ALPHA violated: tested   12405 fail       0 
+      only CONN  violated: tested     159 fail      52 G?BDBK
+C4.S7e => II                                 minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   52129 fail   52118 F?qbw
+      only NET   violated: tested     100 fail      99 G?qabW
+      only ALPHA violated: tested   12405 fail   12405 EEhw
+      only CONN  violated: tested     159 fail     159 F?qbW
+C4.S8 => I                                   minimal sufficient sets in range: CLAW+ALPHA+CONN
+      only CLAW  violated: tested  113954 fail  109413 E?ro
+      only NET   violated: tested      21 fail       0 
+      only ALPHA violated: tested   17287 fail   14351 C]
+      only CONN  violated: tested     333 fail     215 E?r?
+C4.S9 I iff nondominating                    minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested  119584 fail   74616 F?`f_
+      only NET   violated: tested     115 fail      99 G?qabW
+      only ALPHA violated: tested   21635 fail     819 FEhbo
+      only CONN  violated: tested     461 fail     355 E?r?
+C4.S9 II iff dominating                      minimal sufficient sets in range: CLAW+ALPHA
+      only CLAW  violated: tested  119584 fail  102863 E?ro
+      only NET   violated: tested     115 fail       0 
+      only ALPHA violated: tested   21635 fail   18909 C]
+      only CONN  violated: tested     461 fail       0 
+C4.S9/Lemma: exactly one of I,II             minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested  119584 fail  116916 E?ro
+      only NET   violated: tested     115 fail      99 G?qabW
+      only ALPHA violated: tested   21635 fail   19305 C]
+      only CONN  violated: tested     461 fail     355 E?r?
+CL.J1 invariant                              minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   38847 fail   37612 F?rdo
+      only NET   violated: tested     114 fail      99 G?qabW
+      only ALPHA violated: tested    3777 fail     819 FEhbo
+      only CONN  violated: tested     140 fail      22 G?qbBW
+CL.J2 invariant                              minimal sufficient sets in range: none
+      only CLAW  violated: tested   38847 fail       0 
+      only NET   violated: tested     114 fail       0 
+      only ALPHA violated: tested    3777 fail       0 
+      only CONN  violated: tested     140 fail       0 
+CL.Lemma: nondominating => crossing hom pair minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   86905 fail   85165 F?`f_
+      only NET   violated: tested     114 fail      95 G?qabW
+      only ALPHA violated: tested    3777 fail     783 FEhbo
+      only CONN  violated: tested     461 fail     146 F?qbW
+CL.S1 x,z exist                              minimal sufficient sets in range: CLAW+CONN
+      only CLAW  violated: tested   86905 fail   70851 F?`f_
+      only NET   violated: tested     114 fail       0 
+      only ALPHA violated: tested    3777 fail       0 
+      only CONN  violated: tested     461 fail     336 E?r?
+CL.S3 (*)                                    minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   38847 fail   37029 F?rdo
+      only NET   violated: tested     114 fail      99 G?qabW
+      only ALPHA violated: tested    3777 fail     819 FEhbo
+      only CONN  violated: tested     140 fail      22 G?qbBW
+CL.S4 u!=x,z                                 minimal sufficient sets in range: none
+      only CLAW  violated: tested   37699 fail       0 
+      only NET   violated: tested     101 fail       0 
+      only ALPHA violated: tested    2297 fail       0 
+      only CONN  violated: tested      52 fail       0 
+CL.S4a                                       minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   35095 fail   34791 F?rdo
+      only NET   violated: tested     100 fail      99 G?qabW
+      only ALPHA violated: tested    1993 fail     819 FEhbo
+      only CONN  violated: tested      40 fail      22 G?qbBW
+CL.S4b u complete to B, u!~x                 minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   32964 fail   32344 F?qto
+      only NET   violated: tested     100 fail      99 G?qabW
+      only ALPHA violated: tested    1993 fail     819 FEhbo
+      only CONN  violated: tested      40 fail      22 G?qbBW
+CL.S4c u complete to A, u~x                  minimal sufficient sets in range: CLAW
+      only CLAW  violated: tested   28323 fail   27515 F?rdo
+      only NET   violated: tested      10 fail       0 
+      only ALPHA violated: tested    1567 fail       0 
+      only CONN  violated: tested      22 fail       0 
+CL.S5 terminal crossing homogeneous          minimal sufficient sets in range: none
+      only CLAW  violated: tested    1314 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested    2991 fail       0 
+      only CONN  violated: tested     118 fail       0 
+RED.a smaller                                minimal sufficient sets in range: none
+      only CLAW  violated: tested    2062 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested   10817 fail       0 
+      only CONN  violated: tested     315 fail       0 
+RED.b claw,net inherited                     minimal sufficient sets in range: none
+      only CLAW  violated: tested    2062 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested   10817 fail       0 
+      only CONN  violated: tested     315 fail       0 
+RED.c alpha equal                            minimal sufficient sets in range: none
+      only CLAW  violated: tested    2062 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested   10817 fail       0 
+      only CONN  violated: tested     315 fail       0 
+RED.d G' connected                           minimal sufficient sets in range: CONN
+      only CLAW  violated: tested    2062 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested   10817 fail       0 
+      only CONN  violated: tested     315 fail     315 E?r?
+RED.d' G conn => G' conn                     minimal sufficient sets in range: none
+      only CLAW  violated: tested    2062 fail       0 
+      only NET   violated: tested      19 fail       0 
+      only ALPHA violated: tested   10817 fail       0 
+      only CONN  violated: tested       0 fail       0 
+ST.a=>b                                      minimal sufficient sets in range: ALPHA
+      only CLAW  violated: tested       0 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested   10014 fail    2752 C]
+      only CONN  violated: tested     706 fail       0 
+ST.a=>c                                      minimal sufficient sets in range: none
+      only CLAW  violated: tested       0 fail       0 
+      only NET   violated: tested       0 fail       0 
+      only ALPHA violated: tested   10014 fail       0 
+      only CONN  violated: tested     706 fail       0 
+ST.b=>a                                      minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested  128428 fail  128428 D?{
+      only NET   violated: tested     293 fail     293 F?qkw
+      only ALPHA violated: tested   14779 fail    7517 EUZw
+      only CONN  violated: tested    1007 fail     301 F?qbW
+ST.b=>c                                      minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested  128428 fail   85165 F?`f_
+      only NET   violated: tested     293 fail      95 G?qabW
+      only ALPHA violated: tested   14779 fail     783 FEhbo
+      only CONN  violated: tested    1007 fail     146 F?qbW
+ST.c=>a (Prop arc)                           minimal sufficient sets in range: CLAW+NET+ALPHA+CONN
+      only CLAW  violated: tested   43585 fail   43585 D?{
+      only NET   violated: tested     198 fail     198 F?qkw
+      only ALPHA violated: tested   21819 fail   11805 EUZw
+      only CONN  violated: tested     861 fail     155 F?bAO
+ST.c=>b                                      minimal sufficient sets in range: CLAW+ALPHA
+      only CLAW  violated: tested   43585 fail     322 F?brw
+      only NET   violated: tested     198 fail       0 
+      only ALPHA violated: tested   21819 fail    7823 C]
+      only CONN  violated: tested     861 fail       0 

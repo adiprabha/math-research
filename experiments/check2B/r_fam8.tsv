@@ -1,0 +1,188 @@
+ARC.L connected	11	91	0	
+ARC.L connected	15	3	0	
+ARC.L connected	27	686	0	
+ARC.L connected	31	31	0	
+ARC.L deg<=2	11	91	0	
+ARC.L deg<=2	15	3	0	
+ARC.L deg<=2	27	686	0	
+ARC.L deg<=2	31	31	0	
+ARC.L path or cycle	11	34	0	
+ARC.L path or cycle	27	280	0	
+ARC.L path or cycle	31	31	0	
+ARC.Nout/Nin disjoint,dual	11	34	0	
+ARC.Nout/Nin disjoint,dual	27	280	0	
+ARC.Nout/Nin disjoint,dual	31	31	0	
+ARC.R1	27	261	0	
+ARC.R1	31	31	0	
+ARC.R2	27	261	0	
+ARC.R2	31	31	0	
+ARC.R3	27	261	0	
+ARC.R3	31	31	0	
+ARC.T1	11	91	91	G`L?g[
+ARC.T1	15	3	3	GgC_g[
+ARC.T1	27	407	401	GCTdj[
+ARC.T1	31	1	0	
+ARC.T2 C5 dominating	11	22	0	
+ARC.T2 C5 dominating	27	187	0	
+ARC.T2 C5 dominating	31	1	0	
+ARC.V=disjoint union K_c	11	34	0	
+ARC.V=disjoint union K_c	27	280	0	
+ARC.V=disjoint union K_c	31	31	0	
+ARC.classes(a)	11	91	0	
+ARC.classes(a)	15	3	0	
+ARC.classes(a)	27	686	0	
+ARC.classes(a)	31	31	0	
+ARC.classes(b)V	11	91	0	
+ARC.classes(b)V	15	3	0	
+ARC.classes(b)V	27	686	0	
+ARC.classes(b)V	31	31	0	
+ARC.classes(b)W	11	91	91	G`L?g[
+ARC.classes(b)W	15	3	3	GgC_g[
+ARC.classes(b)W	27	686	328	G`o~bw
+ARC.classes(b)W	31	31	0	
+ARC.classes(c)	11	91	0	
+ARC.classes(c)	15	3	0	
+ARC.classes(c)	27	686	0	
+ARC.classes(c)	31	31	0	
+ARC.compare	11	34	34	G`L?g[
+ARC.compare	27	280	19	G`deX{
+ARC.compare	31	31	0	
+ARC.compare S1	11	34	0	
+ARC.compare S1	27	280	12	G`deX{
+ARC.compare S1	31	31	0	
+ARC.compare S2 Nout	11	34	34	G`L?g[
+ARC.compare S2 Nout	27	280	9	GKcZj[
+ARC.compare S2 Nout	31	31	0	
+ARC.compare S3 Nin	11	34	34	G`L?g[
+ARC.compare S3 Nin	27	280	9	GKcZj[
+ARC.compare S3 Nin	31	31	0	
+ARC.construction gives model	11	91	91	G`L?g[
+ARC.construction gives model	15	3	3	GgC_g[
+ARC.construction gives model	27	686	425	G`deX{
+ARC.construction gives model	31	31	0	
+ARC.defined (m>=3)	27	317	317	G`K~Mo
+ARC.dist<=2	11	34	0	
+ARC.dist<=2	27	280	0	
+ARC.dist<=2	31	31	0	
+ARC.edges lemma	27	261	0	
+ARC.edges lemma	31	31	0	
+ARC.g increasing,<i+n	27	261	0	
+ARC.g increasing,<i+n	31	31	0	
+ARC.gamma nondecreasing	27	261	0	
+ARC.gamma nondecreasing	31	31	0	
+ARC.i->j implies j<i+n	27	261	0	
+ARC.i->j implies j<i+n	31	31	0	
+ARC.interval lemma	27	261	0	
+ARC.interval lemma	31	31	0	
+ARC.link S2	11	91	0	
+ARC.link S2	15	3	0	
+ARC.link S2	27	686	0	
+ARC.link S2	31	31	0	
+ARC.model cond (i)+l in[0,1)	27	261	0	
+ARC.model cond (i)+l in[0,1)	31	31	0	
+ARC.model cond (ii)	27	261	0	
+ARC.model cond (ii)	31	31	0	
+C4.S1 V=C+D+E+Z	11	91	0	
+C4.S1 V=C+D+E+Z	15	3	0	
+C4.S1 V=C+D+E+Z	27	407	0	
+C4.S1 V=C+D+E+Z	31	1	0	
+C4.S2 E_i clique	11	91	0	
+C4.S2 E_i clique	15	3	0	
+C4.S2 E_i clique	27	407	0	
+C4.S2 E_i clique	31	1	0	
+C4.S3 no Z-D edge	11	91	0	
+C4.S3 no Z-D edge	15	3	0	
+C4.S3 no Z-D edge	27	407	0	
+C4.S3 no Z-D edge	31	1	0	
+C4.S4 stable in C+D <=2	11	91	0	
+C4.S4 stable in C+D <=2	15	3	0	
+C4.S4 stable in C+D <=2	27	407	0	
+C4.S4 stable in C+D <=2	31	1	0	
+C4.S5 E*!=0	11	91	0	
+C4.S5 E*!=0	15	3	0	
+C4.S5 E*!=0	27	407	113	GpL]~w
+C4.S5 E*!=0	31	1	0	
+C4.S6 stable P avoiding Z	11	91	0	
+C4.S6 stable P avoiding Z	15	3	0	
+C4.S6 stable P avoiding Z	27	407	0	
+C4.S6 stable P avoiding Z	31	1	0	
+C4.S7a	11	91	0	
+C4.S7a	15	3	0	
+C4.S7a	27	407	0	
+C4.S7a	31	1	0	
+C4.S7b	11	25	0	
+C4.S7b	27	165	0	
+C4.S7b	31	1	0	
+C4.S7c Z complete E*	11	25	0	
+C4.S7c Z complete E*	27	165	0	
+C4.S7c Z complete E*	31	1	0	
+C4.S7d Z clique	11	25	0	
+C4.S7d Z clique	27	165	0	
+C4.S7d Z clique	31	1	0	
+C4.S7e => II	11	25	25	GYC[Z[
+C4.S7e => II	27	165	165	GCTdj[
+C4.S7e => II	31	1	0	
+C4.S8 => I	11	75	0	
+C4.S8 => I	15	3	0	
+C4.S8 => I	27	302	302	G_K~Uk
+C4.S9 I iff nondominating	11	91	16	GYC[Z[
+C4.S9 I iff nondominating	15	3	0	
+C4.S9 I iff nondominating	27	407	0	
+C4.S9 I iff nondominating	31	1	0	
+C4.S9 II iff dominating	11	91	12	G`iZQk
+C4.S9 II iff dominating	15	3	0	
+C4.S9 II iff dominating	27	407	407	GCTdj[
+C4.S9 II iff dominating	31	1	0	
+C4.S9/Lemma: exactly one of I,II	11	91	25	GYC[Z[
+C4.S9/Lemma: exactly one of I,II	15	3	0	
+C4.S9/Lemma: exactly one of I,II	27	407	407	GCTdj[
+C4.S9/Lemma: exactly one of I,II	31	1	0	
+CL.J1 invariant	11	91	16	GYC[Z[
+CL.J1 invariant	15	3	0	
+CL.J2 invariant	11	91	0	
+CL.J2 invariant	15	3	0	
+CL.Lemma: nondominating => crossing hom pair	11	91	16	GYC[Z[
+CL.Lemma: nondominating => crossing hom pair	15	3	0	
+CL.S1 x,z exist	11	91	0	
+CL.S1 x,z exist	15	3	0	
+CL.S3 (*)	11	91	16	GYC[Z[
+CL.S3 (*)	15	3	0	
+CL.S4 u!=x,z	11	40	0	
+CL.S4a	11	31	16	GYC[Z[
+CL.S4b u complete to B, u!~x	11	31	16	GYC[Z[
+CL.S4c u complete to A, u~x	11	19	0	
+CL.S5 terminal crossing homogeneous	11	75	0	
+CL.S5 terminal crossing homogeneous	15	3	0	
+GRAPHS	11	91	0	
+GRAPHS	15	3	0	
+GRAPHS	27	686	0	
+GRAPHS	31	31	0	
+RED.a smaller	11	75	0	
+RED.a smaller	15	3	0	
+RED.a smaller	27	247	0	
+RED.b claw,net inherited	11	75	0	
+RED.b claw,net inherited	15	3	0	
+RED.b claw,net inherited	27	247	0	
+RED.c alpha equal	11	75	0	
+RED.c alpha equal	15	3	0	
+RED.c alpha equal	27	247	0	
+RED.d G' connected	11	75	0	
+RED.d G' connected	15	3	0	
+RED.d G' connected	27	247	0	
+RED.d' G conn => G' conn	11	75	0	
+RED.d' G conn => G' conn	15	3	0	
+RED.d' G conn => G' conn	27	247	0	
+ST.a=>b	27	543	167	G`rHpk
+ST.a=>b	31	31	0	
+ST.a=>c	27	543	0	
+ST.a=>c	31	31	0	
+ST.b=>a	11	16	16	GYC[Z[
+ST.b=>a	27	439	63	G`deX{
+ST.b=>a	31	31	0	
+ST.b=>c	11	16	16	GYC[Z[
+ST.b=>c	27	439	0	
+ST.b=>c	31	31	0	
+ST.c=>a (Prop arc)	27	686	143	G`deX{
+ST.c=>a (Prop arc)	31	31	0	
+ST.c=>b	27	686	247	GKcZj[
+ST.c=>b	31	31	0	

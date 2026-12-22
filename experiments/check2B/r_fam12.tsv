@@ -1,0 +1,102 @@
+ARC.L connected	15	16584	0	
+ARC.L connected	31	28120	0	
+ARC.L deg<=2	15	16584	0	
+ARC.L deg<=2	31	28120	0	
+ARC.L path or cycle	15	10197	0	
+ARC.L path or cycle	31	28120	0	
+ARC.Nout/Nin disjoint,dual	15	10197	0	
+ARC.Nout/Nin disjoint,dual	31	28120	0	
+ARC.R1	31	28120	0	
+ARC.R2	31	28120	0	
+ARC.R3	31	28120	0	
+ARC.T1	15	16584	16584	KhCGG?@?_A_F
+ARC.T1	31	939	0	
+ARC.T2 C5 dominating	15	1401	0	
+ARC.T2 C5 dominating	31	4402	0	
+ARC.V=disjoint union K_c	15	10197	0	
+ARC.V=disjoint union K_c	31	28120	0	
+ARC.classes(a)	15	16584	0	
+ARC.classes(a)	31	28120	0	
+ARC.classes(b)V	15	16584	0	
+ARC.classes(b)V	31	28120	0	
+ARC.classes(b)W	15	16584	14477	KhCGG?@?_A_F
+ARC.classes(b)W	31	28120	0	
+ARC.classes(c)	15	16584	0	
+ARC.classes(c)	31	28120	0	
+ARC.compare	15	10197	10197	Kh??GoH?GG_R
+ARC.compare	31	28120	0	
+ARC.compare S1	15	10197	0	
+ARC.compare S1	31	28120	0	
+ARC.compare S2 Nout	15	10197	10197	Kh??GoH?GG_R
+ARC.compare S2 Nout	31	28120	0	
+ARC.compare S3 Nin	15	10197	10197	Kh??GoH?GG_R
+ARC.compare S3 Nin	31	28120	0	
+ARC.construction gives model	15	16584	16584	KhCGG?@?_A_F
+ARC.construction gives model	31	28120	0	
+ARC.dist<=2	15	10197	0	
+ARC.dist<=2	31	28120	0	
+ARC.edges lemma	31	28120	0	
+ARC.g increasing,<i+n	31	28120	0	
+ARC.gamma nondecreasing	31	28120	0	
+ARC.i->j implies j<i+n	31	28120	0	
+ARC.interval S3a (ungated)	15	8133	8003	Kh??GoH?GG_R
+ARC.interval S3a (ungated)	31	9517	0	
+ARC.interval S3b (ungated)	15	9286	0	
+ARC.interval S3b (ungated)	31	27543	0	
+ARC.interval lemma	31	28120	0	
+ARC.link S2	15	16584	0	
+ARC.link S2	31	28120	0	
+ARC.model cond (i)+l in[0,1)	31	28120	0	
+ARC.model cond (ii)	31	28120	0	
+C4.S1 V=C+D+E+Z	15	16584	0	
+C4.S1 V=C+D+E+Z	31	939	0	
+C4.S2 E_i clique	15	16584	0	
+C4.S2 E_i clique	31	939	0	
+C4.S3 no Z-D edge	15	16584	0	
+C4.S3 no Z-D edge	31	939	0	
+C4.S4 stable in C+D <=2	15	16584	0	
+C4.S4 stable in C+D <=2	31	939	0	
+C4.S5 E*!=0	15	16584	0	
+C4.S5 E*!=0	31	939	0	
+C4.S6 stable P avoiding Z	15	16584	0	
+C4.S6 stable P avoiding Z	31	939	0	
+C4.S7a	15	16584	0	
+C4.S7a	31	939	0	
+C4.S7b	15	217	0	
+C4.S7b	31	939	0	
+C4.S7c Z complete E*	15	217	0	
+C4.S7c Z complete E*	31	939	0	
+C4.S7d Z clique	15	217	0	
+C4.S7d Z clique	31	939	0	
+C4.S7e => II	15	217	0	
+C4.S7e => II	31	939	0	
+C4.S8 => I	15	16584	0	
+C4.S9 I iff nondominating	15	16584	0	
+C4.S9 I iff nondominating	31	939	0	
+C4.S9 II iff dominating	15	16584	0	
+C4.S9 II iff dominating	31	939	0	
+C4.S9/Lemma: exactly one of I,II	15	16584	0	
+C4.S9/Lemma: exactly one of I,II	31	939	0	
+CL.J1 invariant	15	16584	0	
+CL.J2 invariant	15	16584	0	
+CL.Lemma: nondominating => crossing hom pair	15	16584	0	
+CL.S1 x,z exist	15	16584	0	
+CL.S3 (*)	15	16584	0	
+CL.S4 u!=x,z	15	6944	0	
+CL.S4a	15	5460	0	
+CL.S4b u complete to B, u!~x	15	5460	0	
+CL.S4c u complete to A, u~x	15	5460	0	
+CL.S5 terminal crossing homogeneous	15	16584	0	
+GRAPHS	15	16584	0	
+GRAPHS	31	28120	0	
+RED.a smaller	15	16584	0	
+RED.b claw,net inherited	15	16584	0	
+RED.c alpha equal	15	16584	0	
+RED.d G' connected	15	16584	0	
+RED.d' G conn => G' conn	15	16584	0	
+ST.a=>b	31	28120	0	
+ST.a=>c	31	28120	0	
+ST.b=>a	31	28120	0	
+ST.b=>c	31	28120	0	
+ST.c=>a (Prop arc)	31	28120	0	
+ST.c=>b	31	28120	0	

@@ -1,0 +1,140 @@
+ARC.L connected	11	13	0	
+ARC.L connected	27	168	0	
+ARC.L connected	31	3	0	
+ARC.L deg<=2	11	13	0	
+ARC.L deg<=2	27	168	0	
+ARC.L deg<=2	31	3	0	
+ARC.L path or cycle	11	3	0	
+ARC.L path or cycle	27	64	0	
+ARC.L path or cycle	31	3	0	
+ARC.Nout/Nin disjoint,dual	11	3	0	
+ARC.Nout/Nin disjoint,dual	27	64	0	
+ARC.Nout/Nin disjoint,dual	31	3	0	
+ARC.R1	27	62	0	
+ARC.R1	31	3	0	
+ARC.R2	27	62	0	
+ARC.R2	31	3	0	
+ARC.R3	27	62	0	
+ARC.R3	31	3	0	
+ARC.T1	11	13	13	F`Ogw
+ARC.T1	27	76	75	FWD\w
+ARC.T2 C5 dominating	11	2	0	
+ARC.T2 C5 dominating	27	29	0	
+ARC.V=disjoint union K_c	11	3	0	
+ARC.V=disjoint union K_c	27	64	0	
+ARC.V=disjoint union K_c	31	3	0	
+ARC.classes(a)	11	13	0	
+ARC.classes(a)	27	168	0	
+ARC.classes(a)	31	3	0	
+ARC.classes(b)V	11	13	0	
+ARC.classes(b)V	27	168	0	
+ARC.classes(b)V	31	3	0	
+ARC.classes(b)W	11	13	13	F`Ogw
+ARC.classes(b)W	27	168	66	FqhXw
+ARC.classes(b)W	31	3	0	
+ARC.classes(c)	11	13	0	
+ARC.classes(c)	27	168	0	
+ARC.classes(c)	31	3	0	
+ARC.compare	11	3	3	F`Ogw
+ARC.compare	27	64	2	FIiZw
+ARC.compare	31	3	0	
+ARC.compare S1	11	3	0	
+ARC.compare S1	27	64	1	FIiZw
+ARC.compare S1	31	3	0	
+ARC.compare S2 Nout	11	3	3	F`Ogw
+ARC.compare S2 Nout	27	64	1	FDlrW
+ARC.compare S2 Nout	31	3	0	
+ARC.compare S3 Nin	11	3	3	F`Ogw
+ARC.compare S3 Nin	27	64	1	FDlrW
+ARC.compare S3 Nin	31	3	0	
+ARC.construction gives model	11	13	13	F`Ogw
+ARC.construction gives model	27	168	106	FIiZw
+ARC.construction gives model	31	3	0	
+ARC.defined (m>=3)	27	82	82	F`o~_
+ARC.dist<=2	11	3	0	
+ARC.dist<=2	27	64	0	
+ARC.dist<=2	31	3	0	
+ARC.edges lemma	27	62	0	
+ARC.edges lemma	31	3	0	
+ARC.g increasing,<i+n	27	62	0	
+ARC.g increasing,<i+n	31	3	0	
+ARC.gamma nondecreasing	27	62	0	
+ARC.gamma nondecreasing	31	3	0	
+ARC.i->j implies j<i+n	27	62	0	
+ARC.i->j implies j<i+n	31	3	0	
+ARC.interval lemma	27	62	0	
+ARC.interval lemma	31	3	0	
+ARC.link S2	11	13	0	
+ARC.link S2	27	168	0	
+ARC.link S2	31	3	0	
+ARC.model cond (i)+l in[0,1)	27	62	0	
+ARC.model cond (i)+l in[0,1)	31	3	0	
+ARC.model cond (ii)	27	62	0	
+ARC.model cond (ii)	31	3	0	
+C4.S1 V=C+D+E+Z	11	13	0	
+C4.S1 V=C+D+E+Z	27	76	0	
+C4.S2 E_i clique	11	13	0	
+C4.S2 E_i clique	27	76	0	
+C4.S3 no Z-D edge	11	13	0	
+C4.S3 no Z-D edge	27	76	0	
+C4.S4 stable in C+D <=2	11	13	0	
+C4.S4 stable in C+D <=2	27	76	0	
+C4.S5 E*!=0	11	13	0	
+C4.S5 E*!=0	27	76	24	FqL~o
+C4.S6 stable P avoiding Z	11	13	0	
+C4.S6 stable P avoiding Z	27	76	0	
+C4.S7a	11	13	0	
+C4.S7a	27	76	0	
+C4.S7b	11	3	0	
+C4.S7b	27	21	0	
+C4.S7c Z complete E*	11	3	0	
+C4.S7c Z complete E*	27	21	0	
+C4.S7d Z clique	11	3	0	
+C4.S7d Z clique	27	21	0	
+C4.S7e => II	11	3	3	FSXPw
+C4.S7e => II	27	21	21	FWD\w
+C4.S8 => I	11	11	0	
+C4.S8 => I	27	60	60	FElrW
+C4.S9 I iff nondominating	11	13	2	FSXPw
+C4.S9 I iff nondominating	27	76	0	
+C4.S9 II iff dominating	11	13	1	FINTW
+C4.S9 II iff dominating	27	76	76	FWD\w
+C4.S9/Lemma: exactly one of I,II	11	13	3	FSXPw
+C4.S9/Lemma: exactly one of I,II	27	76	76	FWD\w
+CL.J1 invariant	11	13	2	FSXPw
+CL.J2 invariant	11	13	0	
+CL.Lemma: nondominating => crossing hom pair	11	13	2	FSXPw
+CL.S1 x,z exist	11	13	0	
+CL.S3 (*)	11	13	2	FSXPw
+CL.S4 u!=x,z	11	4	0	
+CL.S4a	11	3	2	FSXPw
+CL.S4b u complete to B, u!~x	11	3	2	FSXPw
+CL.S4c u complete to A, u~x	11	1	0	
+CL.S5 terminal crossing homogeneous	11	11	0	
+GRAPHS	11	13	0	
+GRAPHS	27	168	0	
+GRAPHS	31	3	0	
+RED.a smaller	11	11	0	
+RED.a smaller	27	54	0	
+RED.b claw,net inherited	11	11	0	
+RED.b claw,net inherited	27	54	0	
+RED.c alpha equal	11	11	0	
+RED.c alpha equal	27	54	0	
+RED.d G' connected	11	11	0	
+RED.d G' connected	27	54	0	
+RED.d' G conn => G' conn	11	11	0	
+RED.d' G conn => G' conn	27	54	0	
+ST.a=>b	27	152	45	FwDXw
+ST.a=>b	31	3	0	
+ST.a=>c	27	152	0	
+ST.a=>c	31	3	0	
+ST.b=>a	11	2	2	FSXPw
+ST.b=>a	27	114	7	FIiZw
+ST.b=>a	31	3	0	
+ST.b=>c	11	2	2	FSXPw
+ST.b=>c	27	114	0	
+ST.b=>c	31	3	0	
+ST.c=>a (Prop arc)	27	168	16	FIiZw
+ST.c=>a (Prop arc)	31	3	0	
+ST.c=>b	27	168	54	FDlrW
+ST.c=>b	31	3	0	

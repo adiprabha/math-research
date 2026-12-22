@@ -1,0 +1,12 @@
+'Comparator.pca_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check4.pca_epositive_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check4.manuscriptPCA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check4.claw_not_pca'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check4.pca_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean Fidelity rc=0
+lean4export Fidelity rc=0 bytes=151103884
+Checked 25475 declarations with no errors
+nanoda Fidelity rc=0
+/home/user/math-research/experiments/check4/Bridge.lean:23:15: warning: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+'Check4.coeffs_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean Bridge rc=0

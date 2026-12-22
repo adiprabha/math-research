@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+args=()
+while [[ $# -gt 0 ]]; do
+  if [[ "$1" == "--ro" && "$2" == "/" ]]; then args+=("--rox" "/"); shift 2; else args+=("$1"); shift; fi
+done
+exec "/tmp/claude-0/s/469761105518/scratchpad/h/check4/dl/landrun" "${args[@]}"

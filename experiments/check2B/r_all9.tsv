@@ -1,0 +1,1068 @@
+ARC.L connected	3	414	414	HCOceRQ
+ARC.L connected	4	550	550	H??EDAq
+ARC.L connected	5	30	30	H?AEBBD
+ARC.L connected	6	9078	9078	H???EB_
+ARC.L connected	7	391	391	H???EB?
+ARC.L connected	8	9739	2890	HCOeeRe
+ARC.L connected	9	197	0	
+ARC.L connected	10	45789	20649	HCOceRq
+ARC.L connected	11	560	0	
+ARC.L connected	12	26882	21372	H??EDA}
+ARC.L connected	13	109	0	
+ARC.L connected	14	84925	77759	H??CBB{
+ARC.L connected	15	39	0	
+ARC.L connected	19	155	155	HCOcaOc
+ARC.L connected	20	158	158	H??CEAp
+ARC.L connected	21	58	58	H??CEA`
+ARC.L connected	22	2126	2126	H????B_
+ARC.L connected	23	628	628	H??????
+ARC.L connected	24	3456	768	HCOceRd
+ARC.L connected	25	82	0	
+ARC.L connected	26	39642	13904	HCOcaRc
+ARC.L connected	27	3130	0	
+ARC.L connected	28	5233	3716	H??CEA|
+ARC.L connected	29	174	0	
+ARC.L connected	30	40920	36478	H????B~
+ARC.L connected	31	203	0	
+ARC.L deg<=2	3	414	0	
+ARC.L deg<=2	4	550	58	H?AEB@q
+ARC.L deg<=2	5	30	5	H?BDA`e
+ARC.L deg<=2	6	9078	58	H?AA@bo
+ARC.L deg<=2	7	391	0	
+ARC.L deg<=2	8	9739	0	
+ARC.L deg<=2	9	197	0	
+ARC.L deg<=2	10	45789	0	
+ARC.L deg<=2	11	560	0	
+ARC.L deg<=2	12	26882	8243	H?ABEbI
+ARC.L deg<=2	13	109	109	H?bB@bI
+ARC.L deg<=2	14	84925	3861	H?AFE`J
+ARC.L deg<=2	15	39	0	
+ARC.L deg<=2	19	155	0	
+ARC.L deg<=2	20	158	33	H?AADBP
+ARC.L deg<=2	21	58	26	H??EDER
+ARC.L deg<=2	22	2126	42	H??EDAR
+ARC.L deg<=2	23	628	0	
+ARC.L deg<=2	24	3456	0	
+ARC.L deg<=2	25	82	0	
+ARC.L deg<=2	26	39642	0	
+ARC.L deg<=2	27	3130	0	
+ARC.L deg<=2	28	5233	2324	H?ABAbI
+ARC.L deg<=2	29	174	174	H?BD?qT
+ARC.L deg<=2	30	40920	1898	H?ABAbJ
+ARC.L deg<=2	31	203	0	
+ARC.L path or cycle	8	1343	0	
+ARC.L path or cycle	9	188	0	
+ARC.L path or cycle	10	2096	0	
+ARC.L path or cycle	11	254	0	
+ARC.L path or cycle	12	3	0	
+ARC.L path or cycle	13	5	0	
+ARC.L path or cycle	14	34	0	
+ARC.L path or cycle	15	10	0	
+ARC.L path or cycle	24	684	0	
+ARC.L path or cycle	25	82	0	
+ARC.L path or cycle	26	2711	0	
+ARC.L path or cycle	27	1237	0	
+ARC.L path or cycle	28	21	0	
+ARC.L path or cycle	29	28	0	
+ARC.L path or cycle	30	147	0	
+ARC.L path or cycle	31	203	0	
+ARC.Nout/Nin disjoint,dual	8	1343	0	
+ARC.Nout/Nin disjoint,dual	9	188	0	
+ARC.Nout/Nin disjoint,dual	10	2096	0	
+ARC.Nout/Nin disjoint,dual	11	254	0	
+ARC.Nout/Nin disjoint,dual	12	3	0	
+ARC.Nout/Nin disjoint,dual	13	5	0	
+ARC.Nout/Nin disjoint,dual	14	34	0	
+ARC.Nout/Nin disjoint,dual	15	10	0	
+ARC.Nout/Nin disjoint,dual	24	684	0	
+ARC.Nout/Nin disjoint,dual	25	82	0	
+ARC.Nout/Nin disjoint,dual	26	2711	0	
+ARC.Nout/Nin disjoint,dual	27	1237	0	
+ARC.Nout/Nin disjoint,dual	28	21	0	
+ARC.Nout/Nin disjoint,dual	29	28	0	
+ARC.Nout/Nin disjoint,dual	30	147	0	
+ARC.Nout/Nin disjoint,dual	31	203	0	
+ARC.R1	10	12	0	
+ARC.R1	14	2	0	
+ARC.R1	24	1	0	
+ARC.R1	26	1173	0	
+ARC.R1	27	1059	0	
+ARC.R1	30	73	0	
+ARC.R1	31	203	0	
+ARC.R2	10	12	12	HCQbQrR
+ARC.R2	14	2	2	H?b@fBD
+ARC.R2	24	1	1	HCOedLj
+ARC.R2	26	1173	1173	HCOceRh
+ARC.R2	27	1059	0	
+ARC.R2	30	73	73	H?`DAaq
+ARC.R2	31	203	0	
+ARC.R3	10	12	12	HCQbQrR
+ARC.R3	14	2	2	H?b@fBD
+ARC.R3	24	1	1	HCOedLj
+ARC.R3	26	1173	1173	HCOceRh
+ARC.R3	27	1059	0	
+ARC.R3	30	73	73	H?`DAaq
+ARC.R3	31	203	0	
+ARC.T1	3	414	414	HCOceRQ
+ARC.T1	4	550	550	H??EDAq
+ARC.T1	5	30	30	H?AEBBD
+ARC.T1	6	9078	9078	H???EB_
+ARC.T1	7	391	391	H???EB?
+ARC.T1	8	9739	9739	HCOeeRe
+ARC.T1	9	197	197	HCOedJH
+ARC.T1	10	45789	45789	HCOceRq
+ARC.T1	11	560	560	HCOeeQq
+ARC.T1	12	26882	26880	H??EDA}
+ARC.T1	13	109	108	H?bB@bI
+ARC.T1	14	84925	84920	H??CBB{
+ARC.T1	15	39	39	H?b@ePe
+ARC.T1	24	2934	2934	HCOecrk
+ARC.T1	25	9	9	HCQer^N
+ARC.T1	26	37024	37016	HCOceRc
+ARC.T1	27	2263	2224	HCOebYv
+ARC.T1	28	2785	2766	H?AEAJ{
+ARC.T1	29	1	0	
+ARC.T1	30	31097	30955	H???EB}
+ARC.T1	31	3	0	
+ARC.T2 C5 dominating	3	108	108	HCOecrI
+ARC.T2 C5 dominating	4	241	241	H??FEaY
+ARC.T2 C5 dominating	5	7	7	H?bB@RI
+ARC.T2 C5 dominating	6	2687	2687	H??CF@a
+ARC.T2 C5 dominating	7	86	86	H?AEAJE
+ARC.T2 C5 dominating	8	6952	2980	HCOefRM
+ARC.T2 C5 dominating	9	104	67	HCQ`eqt
+ARC.T2 C5 dominating	10	27734	1972	HCOceri
+ARC.T2 C5 dominating	11	193	0	
+ARC.T2 C5 dominating	12	15293	8769	H?AEFAy
+ARC.T2 C5 dominating	13	30	27	H?r@dTj
+ARC.T2 C5 dominating	14	39859	6369	H?AAD`{
+ARC.T2 C5 dominating	15	1	0	
+ARC.T2 C5 dominating	19	18	18	HCOcePY
+ARC.T2 C5 dominating	20	37	37	H?AEBAq
+ARC.T2 C5 dominating	21	15	15	H?AEBAa
+ARC.T2 C5 dominating	22	298	298	H??CE@a
+ARC.T2 C5 dominating	23	86	86	H??CE@A
+ARC.T2 C5 dominating	24	2514	1372	HCOecrk
+ARC.T2 C5 dominating	25	44	35	HCOecpk
+ARC.T2 C5 dominating	26	21321	1276	HCOcePy
+ARC.T2 C5 dominating	27	1301	0	
+ARC.T2 C5 dominating	28	2618	1481	H?AEBAy
+ARC.T2 C5 dominating	29	60	60	H?bB@`Q
+ARC.T2 C5 dominating	30	15434	2038	H?AAD@{
+ARC.T2 C5 dominating	31	11	0	
+ARC.V=disjoint union K_c	8	1343	0	
+ARC.V=disjoint union K_c	9	188	0	
+ARC.V=disjoint union K_c	10	2096	0	
+ARC.V=disjoint union K_c	11	254	0	
+ARC.V=disjoint union K_c	12	3	0	
+ARC.V=disjoint union K_c	13	5	0	
+ARC.V=disjoint union K_c	14	34	0	
+ARC.V=disjoint union K_c	15	10	0	
+ARC.V=disjoint union K_c	24	684	0	
+ARC.V=disjoint union K_c	25	82	0	
+ARC.V=disjoint union K_c	26	2711	0	
+ARC.V=disjoint union K_c	27	1237	0	
+ARC.V=disjoint union K_c	28	21	0	
+ARC.V=disjoint union K_c	29	28	0	
+ARC.V=disjoint union K_c	30	147	0	
+ARC.V=disjoint union K_c	31	203	0	
+ARC.classes(a)	3	414	0	
+ARC.classes(a)	4	550	544	H??EDAq
+ARC.classes(a)	5	30	0	
+ARC.classes(a)	6	9078	9032	H???EB_
+ARC.classes(a)	7	391	0	
+ARC.classes(a)	8	9739	9739	HCOeeRe
+ARC.classes(a)	9	197	0	
+ARC.classes(a)	10	45789	45789	HCOceRq
+ARC.classes(a)	11	560	0	
+ARC.classes(a)	12	26882	26567	H??EDA}
+ARC.classes(a)	13	109	0	
+ARC.classes(a)	14	84925	84635	H??CBB{
+ARC.classes(a)	15	39	0	
+ARC.classes(a)	19	155	0	
+ARC.classes(a)	20	158	149	H??CEAp
+ARC.classes(a)	21	58	0	
+ARC.classes(a)	22	2126	2058	H????B_
+ARC.classes(a)	23	628	0	
+ARC.classes(a)	24	3456	3456	HCOceRd
+ARC.classes(a)	25	82	0	
+ARC.classes(a)	26	39642	39642	HCOcaRc
+ARC.classes(a)	27	3130	0	
+ARC.classes(a)	28	5233	4913	H??CEA|
+ARC.classes(a)	29	174	0	
+ARC.classes(a)	30	40920	40247	H????B~
+ARC.classes(a)	31	203	0	
+ARC.classes(b)V	3	414	0	
+ARC.classes(b)V	4	550	0	
+ARC.classes(b)V	5	30	0	
+ARC.classes(b)V	6	9078	0	
+ARC.classes(b)V	7	391	0	
+ARC.classes(b)V	8	9739	0	
+ARC.classes(b)V	9	197	0	
+ARC.classes(b)V	10	45789	0	
+ARC.classes(b)V	11	560	0	
+ARC.classes(b)V	12	26882	0	
+ARC.classes(b)V	13	109	0	
+ARC.classes(b)V	14	84925	0	
+ARC.classes(b)V	15	39	0	
+ARC.classes(b)V	19	155	0	
+ARC.classes(b)V	20	158	0	
+ARC.classes(b)V	21	58	0	
+ARC.classes(b)V	22	2126	0	
+ARC.classes(b)V	23	628	0	
+ARC.classes(b)V	24	3456	0	
+ARC.classes(b)V	25	82	0	
+ARC.classes(b)V	26	39642	0	
+ARC.classes(b)V	27	3130	0	
+ARC.classes(b)V	28	5233	0	
+ARC.classes(b)V	29	174	0	
+ARC.classes(b)V	30	40920	0	
+ARC.classes(b)V	31	203	0	
+ARC.classes(b)W	3	414	414	HCOceRQ
+ARC.classes(b)W	4	550	170	H?AE@aq
+ARC.classes(b)W	5	30	26	H?AEBBD
+ARC.classes(b)W	6	9078	2305	H??CBB_
+ARC.classes(b)W	7	391	287	H???EB?
+ARC.classes(b)W	8	9739	9739	HCOeeRe
+ARC.classes(b)W	9	197	197	HCOedJH
+ARC.classes(b)W	10	45789	45789	HCOceRq
+ARC.classes(b)W	11	560	560	HCOeeQq
+ARC.classes(b)W	12	26882	3715	H?AEEIy
+ARC.classes(b)W	13	109	42	H?bB@bI
+ARC.classes(b)W	14	84925	12467	H??EEA{
+ARC.classes(b)W	15	39	37	H?b@ePe
+ARC.classes(b)W	19	155	0	
+ARC.classes(b)W	20	158	0	
+ARC.classes(b)W	21	58	0	
+ARC.classes(b)W	22	2126	0	
+ARC.classes(b)W	23	628	0	
+ARC.classes(b)W	24	3456	0	
+ARC.classes(b)W	25	82	0	
+ARC.classes(b)W	26	39642	0	
+ARC.classes(b)W	27	3130	1741	HQhTUji
+ARC.classes(b)W	28	5233	0	
+ARC.classes(b)W	29	174	0	
+ARC.classes(b)W	30	40920	0	
+ARC.classes(b)W	31	203	0	
+ARC.classes(c)	3	414	0	
+ARC.classes(c)	4	550	389	H?AAF@T
+ARC.classes(c)	5	30	0	
+ARC.classes(c)	6	9078	5272	H??CEB_
+ARC.classes(c)	7	391	0	
+ARC.classes(c)	8	9739	9712	HCOeeRe
+ARC.classes(c)	9	197	0	
+ARC.classes(c)	10	45789	42324	HCOceRq
+ARC.classes(c)	11	560	0	
+ARC.classes(c)	12	26882	16670	H?AAF@\
+ARC.classes(c)	13	109	0	
+ARC.classes(c)	14	84925	48025	H??CBB{
+ARC.classes(c)	15	39	0	
+ARC.classes(c)	19	155	0	
+ARC.classes(c)	20	158	125	H??CEAp
+ARC.classes(c)	21	58	0	
+ARC.classes(c)	22	2126	1143	H???CB_
+ARC.classes(c)	23	628	0	
+ARC.classes(c)	24	3456	3408	HCOceRd
+ARC.classes(c)	25	82	0	
+ARC.classes(c)	26	39642	31832	HCOcaRc
+ARC.classes(c)	27	3130	0	
+ARC.classes(c)	28	5233	3877	H??CEA|
+ARC.classes(c)	29	174	0	
+ARC.classes(c)	30	40920	23226	H???CB}
+ARC.classes(c)	31	203	0	
+ARC.compare	8	1343	1343	HCOeeRe
+ARC.compare	9	188	188	HCOedJH
+ARC.compare	10	2096	2087	HCOceRq
+ARC.compare	11	254	254	HCOeeQq
+ARC.compare	12	3	3	H?`DCfg
+ARC.compare	13	5	5	H?bB@bI
+ARC.compare	14	34	32	H?`@Eaw
+ARC.compare	15	10	10	H?b@ePe
+ARC.compare	24	684	684	HCOceRd
+ARC.compare	25	82	82	HCOceQd
+ARC.compare	26	2711	1915	HCOcaRc
+ARC.compare	27	1237	178	HCQrUxn
+ARC.compare	28	21	21	H?`DAbb
+ARC.compare	29	28	28	H?`DAbE
+ARC.compare	30	147	83	H?`@Cbc
+ARC.compare	31	203	0	
+ARC.compare S1	8	1343	1327	HCOeeRe
+ARC.compare S1	9	188	187	HCOedJH
+ARC.compare S1	10	2096	1495	HCOceRq
+ARC.compare S1	11	254	1	HEherhm
+ARC.compare S1	12	3	3	H?`DCfg
+ARC.compare S1	13	5	5	H?bB@bI
+ARC.compare S1	14	34	19	H?`@Eaw
+ARC.compare S1	15	10	0	
+ARC.compare S1	24	684	662	HCOceRd
+ARC.compare S1	25	82	82	HCOceQd
+ARC.compare S1	26	2711	1682	HCOcaRc
+ARC.compare S1	27	1237	123	HCQrUxn
+ARC.compare S1	28	21	20	H?`DAbb
+ARC.compare S1	29	28	28	H?`DAbE
+ARC.compare S1	30	147	80	H?`@Cbc
+ARC.compare S1	31	203	0	
+ARC.compare S2 Nout	8	1343	1266	HCOeeRe
+ARC.compare S2 Nout	9	188	188	HCOedJH
+ARC.compare S2 Nout	10	2096	2084	HCOceRq
+ARC.compare S2 Nout	11	254	254	HCOeeQq
+ARC.compare S2 Nout	12	3	3	H?`DCfg
+ARC.compare S2 Nout	13	5	4	H?bB@bI
+ARC.compare S2 Nout	14	34	32	H?`@Eaw
+ARC.compare S2 Nout	15	10	10	H?b@ePe
+ARC.compare S2 Nout	24	684	452	HCOecre
+ARC.compare S2 Nout	25	82	68	HCOecpk
+ARC.compare S2 Nout	26	2711	691	HCOcePy
+ARC.compare S2 Nout	27	1237	95	HCQrTlm
+ARC.compare S2 Nout	28	21	6	H?`DBaQ
+ARC.compare S2 Nout	29	28	8	H?bB@`Q
+ARC.compare S2 Nout	30	147	9	H?`@E_w
+ARC.compare S2 Nout	31	203	0	
+ARC.compare S3 Nin	8	1343	1266	HCOeeRe
+ARC.compare S3 Nin	9	188	188	HCOedJH
+ARC.compare S3 Nin	10	2096	2084	HCOceRq
+ARC.compare S3 Nin	11	254	254	HCOeeQq
+ARC.compare S3 Nin	12	3	3	H?`DCfg
+ARC.compare S3 Nin	13	5	4	H?bB@bI
+ARC.compare S3 Nin	14	34	32	H?`@Eaw
+ARC.compare S3 Nin	15	10	10	H?b@ePe
+ARC.compare S3 Nin	24	684	452	HCOecre
+ARC.compare S3 Nin	25	82	68	HCOecpk
+ARC.compare S3 Nin	26	2711	691	HCOcePy
+ARC.compare S3 Nin	27	1237	95	HCQrTlm
+ARC.compare S3 Nin	28	21	6	H?`DBaQ
+ARC.compare S3 Nin	29	28	8	H?bB@`Q
+ARC.compare S3 Nin	30	147	9	H?`@E_w
+ARC.compare S3 Nin	31	203	0	
+ARC.construction gives model	3	414	414	HCOceRQ
+ARC.construction gives model	4	550	550	H??EDAq
+ARC.construction gives model	5	30	30	H?AEBBD
+ARC.construction gives model	6	9078	9078	H???EB_
+ARC.construction gives model	7	391	391	H???EB?
+ARC.construction gives model	8	9739	9739	HCOeeRe
+ARC.construction gives model	9	197	197	HCOedJH
+ARC.construction gives model	10	45789	45789	HCOceRq
+ARC.construction gives model	11	560	560	HCOeeQq
+ARC.construction gives model	12	26882	26882	H??EDA}
+ARC.construction gives model	13	109	109	H?bB@bI
+ARC.construction gives model	14	84925	84925	H??CBB{
+ARC.construction gives model	15	39	39	H?b@ePe
+ARC.construction gives model	19	155	155	HCOcaOc
+ARC.construction gives model	20	158	158	H??CEAp
+ARC.construction gives model	21	58	58	H??CEA`
+ARC.construction gives model	22	2126	2126	H????B_
+ARC.construction gives model	23	628	628	H??????
+ARC.construction gives model	24	3456	3456	HCOceRd
+ARC.construction gives model	25	82	82	HCOceQd
+ARC.construction gives model	26	39642	39642	HCOcaRc
+ARC.construction gives model	27	3130	2071	HCQrUxn
+ARC.construction gives model	28	5233	5233	H??CEA|
+ARC.construction gives model	29	174	174	H?BD?qT
+ARC.construction gives model	30	40920	40920	H????B~
+ARC.construction gives model	31	203	0	
+ARC.defined (m>=3)	27	1475	1475	HQhTQji
+ARC.dist<=2	8	1343	0	
+ARC.dist<=2	9	188	0	
+ARC.dist<=2	10	2096	0	
+ARC.dist<=2	11	254	0	
+ARC.dist<=2	12	3	0	
+ARC.dist<=2	13	5	0	
+ARC.dist<=2	14	34	0	
+ARC.dist<=2	15	10	0	
+ARC.dist<=2	24	684	0	
+ARC.dist<=2	25	82	0	
+ARC.dist<=2	26	2711	0	
+ARC.dist<=2	27	1237	0	
+ARC.dist<=2	28	21	0	
+ARC.dist<=2	29	28	0	
+ARC.dist<=2	30	147	0	
+ARC.dist<=2	31	203	0	
+ARC.edges lemma	10	12	0	
+ARC.edges lemma	14	2	0	
+ARC.edges lemma	24	1	0	
+ARC.edges lemma	26	1173	0	
+ARC.edges lemma	27	1059	0	
+ARC.edges lemma	30	73	0	
+ARC.edges lemma	31	203	0	
+ARC.g increasing,<i+n	24	1	0	
+ARC.g increasing,<i+n	26	1048	0	
+ARC.g increasing,<i+n	27	1059	0	
+ARC.g increasing,<i+n	30	71	0	
+ARC.g increasing,<i+n	31	203	0	
+ARC.gamma nondecreasing	10	12	0	
+ARC.gamma nondecreasing	14	2	0	
+ARC.gamma nondecreasing	24	1	0	
+ARC.gamma nondecreasing	26	1173	0	
+ARC.gamma nondecreasing	27	1059	0	
+ARC.gamma nondecreasing	30	73	0	
+ARC.gamma nondecreasing	31	203	0	
+ARC.i->j implies j<i+n	10	12	0	
+ARC.i->j implies j<i+n	14	2	0	
+ARC.i->j implies j<i+n	24	1	0	
+ARC.i->j implies j<i+n	26	1173	0	
+ARC.i->j implies j<i+n	27	1059	0	
+ARC.i->j implies j<i+n	30	73	0	
+ARC.i->j implies j<i+n	31	203	0	
+ARC.interval lemma	10	12	12	HCQbQrR
+ARC.interval lemma	14	2	2	H?b@fBD
+ARC.interval lemma	24	1	1	HCOedLj
+ARC.interval lemma	26	1173	1173	HCOceRh
+ARC.interval lemma	27	1059	0	
+ARC.interval lemma	30	73	73	H?`DAaq
+ARC.interval lemma	31	203	0	
+ARC.link S2	3	414	0	
+ARC.link S2	4	550	275	H?AAF@T
+ARC.link S2	5	30	25	H?AEBBD
+ARC.link S2	6	9078	521	H?AADBo
+ARC.link S2	7	391	0	
+ARC.link S2	8	9739	9739	HCOeeRe
+ARC.link S2	9	197	197	HCOedJH
+ARC.link S2	10	45789	11022	HCOceRq
+ARC.link S2	11	560	0	
+ARC.link S2	12	26882	1900	H?AAF@\
+ARC.link S2	13	109	9	H?bB@bI
+ARC.link S2	14	84925	1601	H?AAFAw
+ARC.link S2	15	39	0	
+ARC.link S2	19	155	0	
+ARC.link S2	20	158	72	H?AADBP
+ARC.link S2	21	58	35	H??CEA`
+ARC.link S2	22	2126	151	H??CAB_
+ARC.link S2	23	628	0	
+ARC.link S2	24	3456	3456	HCOceRd
+ARC.link S2	25	82	82	HCOceQd
+ARC.link S2	26	39642	6047	HCOcaRc
+ARC.link S2	27	3130	0	
+ARC.link S2	28	5233	791	H?AAFBX
+ARC.link S2	29	174	32	H?`DAbE
+ARC.link S2	30	40920	1070	H?AA@bH
+ARC.link S2	31	203	0	
+ARC.model cond (i)+l in[0,1)	24	1	0	
+ARC.model cond (i)+l in[0,1)	26	1048	0	
+ARC.model cond (i)+l in[0,1)	27	1059	0	
+ARC.model cond (i)+l in[0,1)	30	71	0	
+ARC.model cond (i)+l in[0,1)	31	203	0	
+ARC.model cond (ii)	24	1	1	HCOedLj
+ARC.model cond (ii)	26	1048	1048	HCOceRh
+ARC.model cond (ii)	27	1059	0	
+ARC.model cond (ii)	30	71	71	H?`DAaq
+ARC.model cond (ii)	31	203	0	
+C4.S1 V=C+D+E+Z	3	414	0	
+C4.S1 V=C+D+E+Z	4	550	533	H??EDAq
+C4.S1 V=C+D+E+Z	5	30	0	
+C4.S1 V=C+D+E+Z	6	9078	8716	H???EB_
+C4.S1 V=C+D+E+Z	7	391	0	
+C4.S1 V=C+D+E+Z	8	9739	9418	HCOeeRe
+C4.S1 V=C+D+E+Z	9	197	0	
+C4.S1 V=C+D+E+Z	10	45789	44952	HCOceRq
+C4.S1 V=C+D+E+Z	11	560	0	
+C4.S1 V=C+D+E+Z	12	26882	26554	H??EDA}
+C4.S1 V=C+D+E+Z	13	109	0	
+C4.S1 V=C+D+E+Z	14	84925	84009	H??CBB{
+C4.S1 V=C+D+E+Z	15	39	0	
+C4.S1 V=C+D+E+Z	24	2934	2901	HCOecrk
+C4.S1 V=C+D+E+Z	25	9	0	
+C4.S1 V=C+D+E+Z	26	37024	36266	HCOceRc
+C4.S1 V=C+D+E+Z	27	2263	0	
+C4.S1 V=C+D+E+Z	28	2785	2769	H?AEAJ{
+C4.S1 V=C+D+E+Z	29	1	0	
+C4.S1 V=C+D+E+Z	30	31097	30579	H???EB}
+C4.S1 V=C+D+E+Z	31	3	0	
+C4.S2 E_i clique	3	414	0	
+C4.S2 E_i clique	4	550	57	H?AAF@t
+C4.S2 E_i clique	5	30	0	
+C4.S2 E_i clique	6	9078	1248	H??CF@b
+C4.S2 E_i clique	7	391	0	
+C4.S2 E_i clique	8	9739	3175	HCOefPv
+C4.S2 E_i clique	9	197	0	
+C4.S2 E_i clique	10	45789	14943	HCOcfPx
+C4.S2 E_i clique	11	560	0	
+C4.S2 E_i clique	12	26882	7510	H?AAF@|
+C4.S2 E_i clique	13	109	0	
+C4.S2 E_i clique	14	84925	24510	H??EF_~
+C4.S2 E_i clique	15	39	0	
+C4.S2 E_i clique	24	2934	988	HCOedrd
+C4.S2 E_i clique	25	9	0	
+C4.S2 E_i clique	26	37024	9991	HCOcfPt
+C4.S2 E_i clique	27	2263	0	
+C4.S2 E_i clique	28	2785	937	H?AEBJx
+C4.S2 E_i clique	29	1	0	
+C4.S2 E_i clique	30	31097	10504	H??CF@~
+C4.S2 E_i clique	31	3	0	
+C4.S3 no Z-D edge	3	414	0	
+C4.S3 no Z-D edge	4	550	228	H??EFBP
+C4.S3 no Z-D edge	5	30	0	
+C4.S3 no Z-D edge	6	9078	2334	H??EEBa
+C4.S3 no Z-D edge	7	391	0	
+C4.S3 no Z-D edge	8	9739	7779	HCOeeRe
+C4.S3 no Z-D edge	9	197	0	
+C4.S3 no Z-D edge	10	45789	36955	HCOeeRq
+C4.S3 no Z-D edge	11	560	0	
+C4.S3 no Z-D edge	12	26882	17890	H??EFB\
+C4.S3 no Z-D edge	13	109	0	
+C4.S3 no Z-D edge	14	84925	57231	H??EEB}
+C4.S3 no Z-D edge	15	39	0	
+C4.S3 no Z-D edge	24	2934	0	
+C4.S3 no Z-D edge	25	9	0	
+C4.S3 no Z-D edge	26	37024	0	
+C4.S3 no Z-D edge	27	2263	0	
+C4.S3 no Z-D edge	28	2785	0	
+C4.S3 no Z-D edge	29	1	0	
+C4.S3 no Z-D edge	30	31097	0	
+C4.S3 no Z-D edge	31	3	0	
+C4.S4 stable in C+D <=2	3	414	0	
+C4.S4 stable in C+D <=2	4	550	32	H?AFFBR
+C4.S4 stable in C+D <=2	5	30	0	
+C4.S4 stable in C+D <=2	6	9078	1419	H??EFFq
+C4.S4 stable in C+D <=2	7	391	0	
+C4.S4 stable in C+D <=2	8	9739	2706	HCOefNu
+C4.S4 stable in C+D <=2	9	197	0	
+C4.S4 stable in C+D <=2	10	45789	17360	HCOeeqn
+C4.S4 stable in C+D <=2	11	560	0	
+C4.S4 stable in C+D <=2	12	26882	4214	H?AFFBZ
+C4.S4 stable in C+D <=2	13	109	0	
+C4.S4 stable in C+D <=2	14	84925	23279	H??FFB^
+C4.S4 stable in C+D <=2	15	39	0	
+C4.S4 stable in C+D <=2	24	2934	587	HCOefNy
+C4.S4 stable in C+D <=2	25	9	0	
+C4.S4 stable in C+D <=2	26	37024	13589	HCOedN|
+C4.S4 stable in C+D <=2	27	2263	0	
+C4.S4 stable in C+D <=2	28	2785	343	H?AFEf}
+C4.S4 stable in C+D <=2	29	1	0	
+C4.S4 stable in C+D <=2	30	31097	8259	H??EFF}
+C4.S4 stable in C+D <=2	31	3	0	
+C4.S5 E*!=0	3	414	148	HCOcbXk
+C4.S5 E*!=0	4	550	210	H??EFBP
+C4.S5 E*!=0	5	30	0	
+C4.S5 E*!=0	6	9078	5779	H???EB_
+C4.S5 E*!=0	7	391	89	H???EB?
+C4.S5 E*!=0	8	9739	4239	HCOeeRm
+C4.S5 E*!=0	9	197	0	
+C4.S5 E*!=0	10	45789	27739	HCOcfRk
+C4.S5 E*!=0	11	560	0	
+C4.S5 E*!=0	12	26882	13828	H??EFB\
+C4.S5 E*!=0	13	109	0	
+C4.S5 E*!=0	14	84925	63877	H??CBB{
+C4.S5 E*!=0	15	39	0	
+C4.S5 E*!=0	24	2934	436	HCOfdrk
+C4.S5 E*!=0	25	9	0	
+C4.S5 E*!=0	26	37024	17864	HCOceRk
+C4.S5 E*!=0	27	2263	592	HQhTV~}
+C4.S5 E*!=0	28	2785	690	H?AEBiy
+C4.S5 E*!=0	29	1	0	
+C4.S5 E*!=0	30	31097	16806	H???EB}
+C4.S5 E*!=0	31	3	0	
+C4.S6 stable P avoiding Z	3	414	0	
+C4.S6 stable P avoiding Z	4	550	190	H??EDAy
+C4.S6 stable P avoiding Z	5	30	0	
+C4.S6 stable P avoiding Z	6	9078	3274	H???EBo
+C4.S6 stable P avoiding Z	7	391	0	
+C4.S6 stable P avoiding Z	8	9739	0	
+C4.S6 stable P avoiding Z	9	197	0	
+C4.S6 stable P avoiding Z	10	45789	0	
+C4.S6 stable P avoiding Z	11	560	0	
+C4.S6 stable P avoiding Z	12	26882	23236	H??EDA}
+C4.S6 stable P avoiding Z	13	109	0	
+C4.S6 stable P avoiding Z	14	84925	77660	H??CBB{
+C4.S6 stable P avoiding Z	15	39	0	
+C4.S6 stable P avoiding Z	24	2934	0	
+C4.S6 stable P avoiding Z	25	9	0	
+C4.S6 stable P avoiding Z	26	37024	0	
+C4.S6 stable P avoiding Z	27	2263	0	
+C4.S6 stable P avoiding Z	28	2785	2785	H?AEAJ{
+C4.S6 stable P avoiding Z	29	1	0	
+C4.S6 stable P avoiding Z	30	31097	31091	H???EB}
+C4.S6 stable P avoiding Z	31	3	0	
+C4.S7a	3	414	0	
+C4.S7a	4	550	108	H?AEBBT
+C4.S7a	5	30	27	H?AEBBD
+C4.S7a	6	9078	113	H?AEEIu
+C4.S7a	7	391	0	
+C4.S7a	8	9739	5401	HCOeePu
+C4.S7a	9	197	189	HCOedJH
+C4.S7a	10	45789	4416	HCOeePy
+C4.S7a	11	560	0	
+C4.S7a	12	26882	9789	H?AEBB\
+C4.S7a	13	109	93	H?bB@bI
+C4.S7a	14	84925	5103	H?AEEI}
+C4.S7a	15	39	0	
+C4.S7a	24	2934	0	
+C4.S7a	25	9	0	
+C4.S7a	26	37024	0	
+C4.S7a	27	2263	0	
+C4.S7a	28	2785	0	
+C4.S7a	29	1	0	
+C4.S7a	30	31097	0	
+C4.S7a	31	3	0	
+C4.S7b	3	104	0	
+C4.S7b	4	237	108	H?AEBBT
+C4.S7b	5	29	27	H?AEBBD
+C4.S7b	6	2427	113	H?AEEIu
+C4.S7b	7	143	0	
+C4.S7b	8	8199	5401	HCOeePu
+C4.S7b	9	197	189	HCOedJH
+C4.S7b	10	29015	4416	HCOeePy
+C4.S7b	11	190	0	
+C4.S7b	12	16334	9789	H?AEBB\
+C4.S7b	13	95	93	H?bB@bI
+C4.S7b	14	35513	5103	H?AEEI}
+C4.S7b	24	2212	0	
+C4.S7b	25	9	0	
+C4.S7b	26	23245	0	
+C4.S7b	27	1214	0	
+C4.S7b	28	1706	0	
+C4.S7b	29	1	0	
+C4.S7b	30	15950	0	
+C4.S7b	31	3	0	
+C4.S7c Z complete E*	3	104	104	HCOecrI
+C4.S7c Z complete E*	4	237	237	H?AEBBT
+C4.S7c Z complete E*	5	29	29	H?AEBBD
+C4.S7c Z complete E*	6	2427	2427	H??ED@r
+C4.S7c Z complete E*	7	143	143	H??ED@b
+C4.S7c Z complete E*	8	8199	6077	HCOeePu
+C4.S7c Z complete E*	9	197	197	HCOedJH
+C4.S7c Z complete E*	10	29015	5229	HCOceri
+C4.S7c Z complete E*	11	190	0	
+C4.S7c Z complete E*	12	16334	11492	H?AEBB\
+C4.S7c Z complete E*	13	95	95	H?bB@bI
+C4.S7c Z complete E*	14	35513	8505	H?AEEI}
+C4.S7c Z complete E*	24	2212	0	
+C4.S7c Z complete E*	25	9	0	
+C4.S7c Z complete E*	26	23245	0	
+C4.S7c Z complete E*	27	1214	0	
+C4.S7c Z complete E*	28	1706	0	
+C4.S7c Z complete E*	29	1	0	
+C4.S7c Z complete E*	30	15950	0	
+C4.S7c Z complete E*	31	3	0	
+C4.S7d Z clique	3	104	0	
+C4.S7d Z clique	4	237	132	H?AEBBT
+C4.S7d Z clique	5	29	28	H?AEBBD
+C4.S7d Z clique	6	2427	281	H??ED@r
+C4.S7d Z clique	7	143	48	H??ED@b
+C4.S7d Z clique	8	8199	0	
+C4.S7d Z clique	9	197	0	
+C4.S7d Z clique	10	29015	0	
+C4.S7d Z clique	11	190	0	
+C4.S7d Z clique	12	16334	891	H?AEBbL
+C4.S7d Z clique	13	95	24	H?bB@bI
+C4.S7d Z clique	14	35513	739	H?AEEI}
+C4.S7d Z clique	24	2212	0	
+C4.S7d Z clique	25	9	0	
+C4.S7d Z clique	26	23245	0	
+C4.S7d Z clique	27	1214	0	
+C4.S7d Z clique	28	1706	0	
+C4.S7d Z clique	29	1	0	
+C4.S7d Z clique	30	15950	0	
+C4.S7d Z clique	31	3	0	
+C4.S7e => II	3	104	104	HCOecrI
+C4.S7e => II	4	237	237	H?AEBBT
+C4.S7e => II	5	29	29	H?AEBBD
+C4.S7e => II	6	2427	2427	H??ED@r
+C4.S7e => II	7	143	143	H??ED@b
+C4.S7e => II	8	8199	8199	HCOeePu
+C4.S7e => II	9	197	197	HCOedJH
+C4.S7e => II	10	29015	29015	HCOcfRs
+C4.S7e => II	11	190	190	HCQdbZZ
+C4.S7e => II	12	16334	16334	H?AEBB\
+C4.S7e => II	13	95	95	H?bB@bI
+C4.S7e => II	14	35513	35510	H??FE_~
+C4.S7e => II	24	2212	2212	HCOecqm
+C4.S7e => II	25	9	9	HCQer^N
+C4.S7e => II	26	23245	23245	HCOcfQu
+C4.S7e => II	27	1214	1214	HCOebYv
+C4.S7e => II	28	1706	1706	H?AEBIz
+C4.S7e => II	29	1	0	
+C4.S7e => II	30	15950	15942	H??ED@~
+C4.S7e => II	31	3	0	
+C4.S8 => I	3	362	362	HCOceRQ
+C4.S8 => I	4	453	387	H??EFBP
+C4.S8 => I	5	3	0	
+C4.S8 => I	6	8561	8264	H???EB_
+C4.S8 => I	7	277	173	H???EB?
+C4.S8 => I	8	8546	8131	HCOeeRe
+C4.S8 => I	9	22	0	
+C4.S8 => I	10	44421	41868	HCOceRq
+C4.S8 => I	11	449	5	HEirtyn
+C4.S8 => I	12	24347	21029	H??EFB\
+C4.S8 => I	13	20	0	
+C4.S8 => I	14	83235	78833	H??CBB{
+C4.S8 => I	15	39	0	
+C4.S8 => I	24	2243	2243	HCOecrk
+C4.S8 => I	26	34041	34041	HCOceRc
+C4.S8 => I	27	1697	1697	HCQrTlm
+C4.S8 => I	28	2075	2075	H?AEAJ{
+C4.S8 => I	30	27336	27336	H???EB}
+C4.S9 I iff nondominating	3	414	414	HCOceRQ
+C4.S9 I iff nondominating	4	550	499	H??EFBP
+C4.S9 I iff nondominating	5	30	29	H?AEBBD
+C4.S9 I iff nondominating	6	9078	8864	H???EB_
+C4.S9 I iff nondominating	7	391	298	H???EB?
+C4.S9 I iff nondominating	8	9739	8990	HCOeeRe
+C4.S9 I iff nondominating	9	197	197	HCOedJH
+C4.S9 I iff nondominating	10	45789	32851	HCOceRq
+C4.S9 I iff nondominating	11	560	115	HCQtezZ
+C4.S9 I iff nondominating	12	26882	22562	H??EFB\
+C4.S9 I iff nondominating	13	109	95	H?bB@bI
+C4.S9 I iff nondominating	14	84925	72906	H??CBB{
+C4.S9 I iff nondominating	15	39	0	
+C4.S9 I iff nondominating	24	2934	0	
+C4.S9 I iff nondominating	25	9	0	
+C4.S9 I iff nondominating	26	37024	0	
+C4.S9 I iff nondominating	27	2263	0	
+C4.S9 I iff nondominating	28	2785	0	
+C4.S9 I iff nondominating	29	1	0	
+C4.S9 I iff nondominating	30	31097	0	
+C4.S9 I iff nondominating	31	3	0	
+C4.S9 II iff dominating	3	414	0	
+C4.S9 II iff dominating	4	550	0	
+C4.S9 II iff dominating	5	30	0	
+C4.S9 II iff dominating	6	9078	0	
+C4.S9 II iff dominating	7	391	0	
+C4.S9 II iff dominating	8	9739	8593	HCOeeRe
+C4.S9 II iff dominating	9	197	12	HCQbTfM
+C4.S9 II iff dominating	10	45789	42209	HCOcfRs
+C4.S9 II iff dominating	11	560	117	HCQdbZZ
+C4.S9 II iff dominating	12	26882	17958	H?AEFAy
+C4.S9 II iff dominating	13	109	0	
+C4.S9 II iff dominating	14	84925	68857	H??CFB{
+C4.S9 II iff dominating	15	39	0	
+C4.S9 II iff dominating	24	2934	2934	HCOecrk
+C4.S9 II iff dominating	25	9	9	HCQer^N
+C4.S9 II iff dominating	26	37024	37024	HCOceRc
+C4.S9 II iff dominating	27	2263	2263	HCOebYv
+C4.S9 II iff dominating	28	2785	2785	H?AEAJ{
+C4.S9 II iff dominating	29	1	0	
+C4.S9 II iff dominating	30	31097	31091	H???EB}
+C4.S9 II iff dominating	31	3	0	
+C4.S9/Lemma: exactly one of I,II	3	414	414	HCOceRQ
+C4.S9/Lemma: exactly one of I,II	4	550	499	H??EFBP
+C4.S9/Lemma: exactly one of I,II	5	30	29	H?AEBBD
+C4.S9/Lemma: exactly one of I,II	6	9078	8864	H???EB_
+C4.S9/Lemma: exactly one of I,II	7	391	298	H???EB?
+C4.S9/Lemma: exactly one of I,II	8	9739	9699	HCOeeRe
+C4.S9/Lemma: exactly one of I,II	9	197	197	HCOedJH
+C4.S9/Lemma: exactly one of I,II	10	45789	44791	HCOceRq
+C4.S9/Lemma: exactly one of I,II	11	560	191	HCQdbZZ
+C4.S9/Lemma: exactly one of I,II	12	26882	25238	H??EFB\
+C4.S9/Lemma: exactly one of I,II	13	109	95	H?bB@bI
+C4.S9/Lemma: exactly one of I,II	14	84925	82376	H??CBB{
+C4.S9/Lemma: exactly one of I,II	15	39	0	
+C4.S9/Lemma: exactly one of I,II	24	2934	2934	HCOecrk
+C4.S9/Lemma: exactly one of I,II	25	9	9	HCQer^N
+C4.S9/Lemma: exactly one of I,II	26	37024	37024	HCOceRc
+C4.S9/Lemma: exactly one of I,II	27	2263	2263	HCOebYv
+C4.S9/Lemma: exactly one of I,II	28	2785	2785	H?AEAJ{
+C4.S9/Lemma: exactly one of I,II	29	1	0	
+C4.S9/Lemma: exactly one of I,II	30	31097	31091	H???EB}
+C4.S9/Lemma: exactly one of I,II	31	3	0	
+CL.J1 invariant	4	240	239	H??EDAq
+CL.J1 invariant	5	29	28	H?AEBBD
+CL.J1 invariant	6	1362	1197	H??EFAq
+CL.J1 invariant	7	124	20	H?BDB@e
+CL.J1 invariant	8	7001	6948	HCOeePu
+CL.J1 invariant	9	197	197	HCOedJH
+CL.J1 invariant	10	27331	25583	HCOcfR\
+CL.J1 invariant	11	560	115	HCQtezZ
+CL.J1 invariant	12	20551	20511	H??EDA}
+CL.J1 invariant	13	109	95	H?bB@bI
+CL.J1 invariant	14	38294	37102	H??EFA]
+CL.J1 invariant	15	39	0	
+CL.J2 invariant	4	240	0	
+CL.J2 invariant	5	29	0	
+CL.J2 invariant	6	1362	0	
+CL.J2 invariant	7	124	0	
+CL.J2 invariant	8	7001	0	
+CL.J2 invariant	9	197	0	
+CL.J2 invariant	10	27331	0	
+CL.J2 invariant	11	560	0	
+CL.J2 invariant	12	20551	0	
+CL.J2 invariant	13	109	0	
+CL.J2 invariant	14	38294	0	
+CL.J2 invariant	15	39	0	
+CL.Lemma: nondominating => crossing hom pair	3	414	102	HCOecrI
+CL.Lemma: nondominating => crossing hom pair	4	550	548	H??EDAq
+CL.Lemma: nondominating => crossing hom pair	5	30	28	H?AEBBD
+CL.Lemma: nondominating => crossing hom pair	6	9078	8611	H???EB_
+CL.Lemma: nondominating => crossing hom pair	7	391	131	H??ED@b
+CL.Lemma: nondominating => crossing hom pair	8	9739	9640	HCOeeRe
+CL.Lemma: nondominating => crossing hom pair	9	197	185	HCOedJH
+CL.Lemma: nondominating => crossing hom pair	10	45789	43146	HCOceRq
+CL.Lemma: nondominating => crossing hom pair	11	560	112	HCQtezZ
+CL.Lemma: nondominating => crossing hom pair	12	26882	26804	H??EDA}
+CL.Lemma: nondominating => crossing hom pair	13	109	91	H?bB@bI
+CL.Lemma: nondominating => crossing hom pair	14	84925	83251	H??CBB{
+CL.Lemma: nondominating => crossing hom pair	15	39	0	
+CL.S1 x,z exist	3	414	414	HCOceRQ
+CL.S1 x,z exist	4	550	449	H??EFBP
+CL.S1 x,z exist	5	30	2	H?bBEUe
+CL.S1 x,z exist	6	9078	8800	H???EB_
+CL.S1 x,z exist	7	391	281	H???EB?
+CL.S1 x,z exist	8	9739	5111	HCOeeRe
+CL.S1 x,z exist	9	197	0	
+CL.S1 x,z exist	10	45789	27455	HCOceRq
+CL.S1 x,z exist	11	560	0	
+CL.S1 x,z exist	12	26882	16988	H??EFB\
+CL.S1 x,z exist	13	109	0	
+CL.S1 x,z exist	14	84925	69178	H??CBB{
+CL.S1 x,z exist	15	39	0	
+CL.S3 (*)	4	240	234	H??EDAq
+CL.S3 (*)	5	29	28	H?AEBBD
+CL.S3 (*)	6	1362	1126	H??EFAq
+CL.S3 (*)	7	124	20	H?BDB@e
+CL.S3 (*)	8	7001	6805	HCOeePu
+CL.S3 (*)	9	197	197	HCOedJH
+CL.S3 (*)	10	27331	24560	HCOcfR\
+CL.S3 (*)	11	560	115	HCQtezZ
+CL.S3 (*)	12	20551	20401	H??EDA}
+CL.S3 (*)	13	109	95	H?bB@bI
+CL.S3 (*)	14	38294	36530	H??EFA]
+CL.S3 (*)	15	39	0	
+CL.S4 u!=x,z	4	239	0	
+CL.S4 u!=x,z	5	28	0	
+CL.S4 u!=x,z	6	1209	0	
+CL.S4 u!=x,z	7	48	0	
+CL.S4 u!=x,z	8	6950	0	
+CL.S4 u!=x,z	9	197	0	
+CL.S4 u!=x,z	10	25819	0	
+CL.S4 u!=x,z	11	308	0	
+CL.S4 u!=x,z	12	20511	0	
+CL.S4 u!=x,z	13	97	0	
+CL.S4 u!=x,z	14	37187	0	
+CL.S4 u!=x,z	15	5	0	
+CL.S4a	4	180	176	H??EDai
+CL.S4a	5	28	28	H?AEBBD
+CL.S4a	6	994	968	H??EFAq
+CL.S4a	7	37	20	H?BDB@e
+CL.S4a	8	6721	6700	HCOeePu
+CL.S4a	9	197	197	HCOedJH
+CL.S4a	10	22916	22142	HCOeePy
+CL.S4a	11	256	115	HCQtezZ
+CL.S4a	12	18278	17974	H??EDam
+CL.S4a	13	96	95	H?bB@bI
+CL.S4a	14	34647	34347	H??EFA]
+CL.S4a	15	3	0	
+CL.S4b u complete to B, u!~x	4	233	233	H??EDAq
+CL.S4b u complete to B, u!~x	5	28	28	H?AEBBD
+CL.S4b u complete to B, u!~x	6	943	914	H??EFAx
+CL.S4b u complete to B, u!~x	7	37	20	H?BDB@e
+CL.S4b u complete to B, u!~x	8	6766	6747	HCOeePu
+CL.S4b u complete to B, u!~x	9	197	197	HCOedJH
+CL.S4b u complete to B, u!~x	10	23360	22673	HCOcfR\
+CL.S4b u complete to B, u!~x	11	256	115	HCQtezZ
+CL.S4b u complete to B, u!~x	12	20231	20215	H??EDA}
+CL.S4b u complete to B, u!~x	13	96	95	H?bB@bI
+CL.S4b u complete to B, u!~x	14	32575	31963	H??EFA|
+CL.S4b u complete to B, u!~x	15	3	0	
+CL.S4c u complete to A, u~x	4	93	89	H??EDai
+CL.S4c u complete to A, u~x	5	2	0	
+CL.S4c u complete to A, u~x	6	674	636	H??EFAq
+CL.S4c u complete to A, u~x	7	21	0	
+CL.S4c u complete to A, u~x	8	4243	4086	HCOedJX
+CL.S4c u complete to A, u~x	9	54	0	
+CL.S4c u complete to A, u~x	10	17467	16135	HCOedHw
+CL.S4c u complete to A, u~x	11	186	0	
+CL.S4c u complete to A, u~x	12	13705	13223	H??EDam
+CL.S4c u complete to A, u~x	13	10	0	
+CL.S4c u complete to A, u~x	14	28014	27215	H??EFA]
+CL.S4c u complete to A, u~x	15	3	0	
+CL.S5 terminal crossing homogeneous	4	1	0	
+CL.S5 terminal crossing homogeneous	5	2	0	
+CL.S5 terminal crossing homogeneous	6	168	0	
+CL.S5 terminal crossing homogeneous	7	104	0	
+CL.S5 terminal crossing homogeneous	8	81	0	
+CL.S5 terminal crossing homogeneous	9	12	0	
+CL.S5 terminal crossing homogeneous	10	1969	0	
+CL.S5 terminal crossing homogeneous	11	448	0	
+CL.S5 terminal crossing homogeneous	12	66	0	
+CL.S5 terminal crossing homogeneous	13	18	0	
+CL.S5 terminal crossing homogeneous	14	1271	0	
+CL.S5 terminal crossing homogeneous	15	39	0	
+GRAPHS	3	414	0	
+GRAPHS	4	550	0	
+GRAPHS	5	30	0	
+GRAPHS	6	9078	0	
+GRAPHS	7	391	0	
+GRAPHS	8	9739	0	
+GRAPHS	9	197	0	
+GRAPHS	10	45789	0	
+GRAPHS	11	560	0	
+GRAPHS	12	26882	0	
+GRAPHS	13	109	0	
+GRAPHS	14	84925	0	
+GRAPHS	15	39	0	
+GRAPHS	19	155	0	
+GRAPHS	20	158	0	
+GRAPHS	21	58	0	
+GRAPHS	22	2126	0	
+GRAPHS	23	628	0	
+GRAPHS	24	3456	0	
+GRAPHS	25	82	0	
+GRAPHS	26	39642	0	
+GRAPHS	27	3130	0	
+GRAPHS	28	5233	0	
+GRAPHS	29	174	0	
+GRAPHS	30	40920	0	
+GRAPHS	31	203	0	
+RED.a smaller	3	312	0	
+RED.a smaller	4	2	0	
+RED.a smaller	5	2	0	
+RED.a smaller	6	467	0	
+RED.a smaller	7	260	0	
+RED.a smaller	8	99	0	
+RED.a smaller	9	12	0	
+RED.a smaller	10	2643	0	
+RED.a smaller	11	448	0	
+RED.a smaller	12	78	0	
+RED.a smaller	13	18	0	
+RED.a smaller	14	1674	0	
+RED.a smaller	15	39	0	
+RED.a smaller	24	7	0	
+RED.a smaller	26	1165	0	
+RED.a smaller	27	1130	0	
+RED.a smaller	30	301	0	
+RED.b claw,net inherited	3	312	0	
+RED.b claw,net inherited	4	2	0	
+RED.b claw,net inherited	5	2	0	
+RED.b claw,net inherited	6	467	0	
+RED.b claw,net inherited	7	260	0	
+RED.b claw,net inherited	8	99	0	
+RED.b claw,net inherited	9	12	0	
+RED.b claw,net inherited	10	2643	0	
+RED.b claw,net inherited	11	448	0	
+RED.b claw,net inherited	12	78	0	
+RED.b claw,net inherited	13	18	0	
+RED.b claw,net inherited	14	1674	0	
+RED.b claw,net inherited	15	39	0	
+RED.b claw,net inherited	24	7	0	
+RED.b claw,net inherited	26	1165	0	
+RED.b claw,net inherited	27	1130	0	
+RED.b claw,net inherited	30	301	0	
+RED.c alpha equal	3	312	0	
+RED.c alpha equal	4	2	0	
+RED.c alpha equal	5	2	0	
+RED.c alpha equal	6	467	0	
+RED.c alpha equal	7	260	0	
+RED.c alpha equal	8	99	0	
+RED.c alpha equal	9	12	0	
+RED.c alpha equal	10	2643	0	
+RED.c alpha equal	11	448	0	
+RED.c alpha equal	12	78	0	
+RED.c alpha equal	13	18	0	
+RED.c alpha equal	14	1674	0	
+RED.c alpha equal	15	39	0	
+RED.c alpha equal	24	7	0	
+RED.c alpha equal	26	1165	0	
+RED.c alpha equal	27	1130	0	
+RED.c alpha equal	30	301	0	
+RED.d G' connected	3	312	312	HCOceRQ
+RED.d G' connected	4	2	2	H?`FBVJ
+RED.d G' connected	5	2	2	H?`DEEF
+RED.d G' connected	6	467	467	H??CF@b
+RED.d G' connected	7	260	260	H???EB?
+RED.d G' connected	8	99	0	
+RED.d G' connected	9	12	0	
+RED.d G' connected	10	2643	0	
+RED.d G' connected	11	448	0	
+RED.d G' connected	12	78	0	
+RED.d G' connected	13	18	0	
+RED.d G' connected	14	1674	0	
+RED.d G' connected	15	39	0	
+RED.d G' connected	24	7	0	
+RED.d G' connected	26	1165	0	
+RED.d G' connected	27	1130	0	
+RED.d G' connected	30	301	0	
+RED.d' G conn => G' conn	8	99	0	
+RED.d' G conn => G' conn	9	12	0	
+RED.d' G conn => G' conn	10	2643	0	
+RED.d' G conn => G' conn	11	448	0	
+RED.d' G conn => G' conn	12	78	0	
+RED.d' G conn => G' conn	13	18	0	
+RED.d' G conn => G' conn	14	1674	0	
+RED.d' G conn => G' conn	15	39	0	
+RED.d' G conn => G' conn	24	7	0	
+RED.d' G conn => G' conn	26	1165	0	
+RED.d' G conn => G' conn	27	1130	0	
+RED.d' G conn => G' conn	30	301	0	
+ST.a=>b	19	137	0	
+ST.a=>b	23	502	0	
+ST.a=>b	27	1963	557	HQhTUji
+ST.a=>b	31	203	0	
+ST.a=>c	19	137	0	
+ST.a=>c	23	502	0	
+ST.a=>c	27	1963	0	
+ST.a=>c	31	203	0	
+ST.b=>a	3	102	102	HCOecrI
+ST.b=>a	4	548	548	H??EDAq
+ST.b=>a	5	28	28	H?AEBBD
+ST.b=>a	6	8611	8611	H???EB_
+ST.b=>a	7	131	131	H??ED@b
+ST.b=>a	8	9640	9640	HCOeeRe
+ST.b=>a	9	185	185	HCOedJH
+ST.b=>a	10	43146	43146	HCOceRq
+ST.b=>a	11	112	112	HCQtezZ
+ST.b=>a	12	26804	26804	H??EDA}
+ST.b=>a	13	91	91	H?bB@bI
+ST.b=>a	14	83251	83251	H??CBB{
+ST.b=>a	19	155	18	HCOcePY
+ST.b=>a	20	158	158	H??CEAp
+ST.b=>a	21	58	58	H??CEA`
+ST.b=>a	22	2126	2126	H????B_
+ST.b=>a	23	628	126	H??CE@A
+ST.b=>a	24	3449	3449	HCOceRd
+ST.b=>a	25	82	82	HCOceQd
+ST.b=>a	26	38477	38477	HCOcaRc
+ST.b=>a	27	2000	594	HCQrUxn
+ST.b=>a	28	5233	5233	H??CEA|
+ST.b=>a	29	174	174	H?BD?qT
+ST.b=>a	30	40619	40619	H????B~
+ST.b=>a	31	203	0	
+ST.b=>c	3	102	102	HCOecrI
+ST.b=>c	4	548	548	H??EDAq
+ST.b=>c	5	28	28	H?AEBBD
+ST.b=>c	6	8611	8611	H???EB_
+ST.b=>c	7	131	131	H??ED@b
+ST.b=>c	8	9640	9640	HCOeeRe
+ST.b=>c	9	185	185	HCOedJH
+ST.b=>c	10	43146	43146	HCOceRq
+ST.b=>c	11	112	112	HCQtezZ
+ST.b=>c	12	26804	26804	H??EDA}
+ST.b=>c	13	91	91	H?bB@bI
+ST.b=>c	14	83251	83251	H??CBB{
+ST.b=>c	19	155	0	
+ST.b=>c	20	158	0	
+ST.b=>c	21	58	0	
+ST.b=>c	22	2126	0	
+ST.b=>c	23	628	0	
+ST.b=>c	24	3449	0	
+ST.b=>c	25	82	0	
+ST.b=>c	26	38477	0	
+ST.b=>c	27	2000	0	
+ST.b=>c	28	5233	0	
+ST.b=>c	29	174	0	
+ST.b=>c	30	40619	0	
+ST.b=>c	31	203	0	
+ST.c=>a (Prop arc)	19	155	18	HCOcePY
+ST.c=>a (Prop arc)	20	158	158	H??CEAp
+ST.c=>a (Prop arc)	21	58	58	H??CEA`
+ST.c=>a (Prop arc)	22	2126	2126	H????B_
+ST.c=>a (Prop arc)	23	628	126	H??CE@A
+ST.c=>a (Prop arc)	24	3456	3456	HCOceRd
+ST.c=>a (Prop arc)	25	82	82	HCOceQd
+ST.c=>a (Prop arc)	26	39642	39642	HCOcaRc
+ST.c=>a (Prop arc)	27	3130	1167	HCQrUxn
+ST.c=>a (Prop arc)	28	5233	5233	H??CEA|
+ST.c=>a (Prop arc)	29	174	174	H?BD?qT
+ST.c=>a (Prop arc)	30	40920	40920	H????B~
+ST.c=>a (Prop arc)	31	203	0	
+ST.c=>b	19	155	0	
+ST.c=>b	20	158	0	
+ST.c=>b	21	58	0	
+ST.c=>b	22	2126	0	
+ST.c=>b	23	628	0	
+ST.c=>b	24	3456	7	HCQe^i|
+ST.c=>b	25	82	0	
+ST.c=>b	26	39642	1165	HCOcfX|
+ST.c=>b	27	3130	1130	HCQrTlm
+ST.c=>b	28	5233	0	
+ST.c=>b	29	174	0	
+ST.c=>b	30	40920	301	H??CFx~
+ST.c=>b	31	203	0	
