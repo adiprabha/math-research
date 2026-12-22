@@ -2,9 +2,10 @@ In decreasing order of concern.
 \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{The full formal proof is hours old and has been built once.} Theorem~B, the assembly and the full
 statement were formalized in Lean in one night (\S7a). \input{vr-weakest-audit}
-What a kernel cannot check is that the formal statement is the conjecture: that rests on six short definitions
-(\p{claw}, \p{net}, \p{HasInduced}, \p{chromSym}, \p{EPositive}, and Mathlib's \p{esymm}), which were read, compared
-and tested on small graphs, by automated agents only.
+What a kernel cannot check is that the formal statement is the conjecture. The auditor reduced this to Mathlib's own
+notions (simple graph, induced containment, $K_{1,3}$, power series, elementary symmetric polynomials) plus the
+edge list of the net and the definition of $X_G$ as a sum over proper colourings, by theorems checked in Lean; reading
+those remaining few lines is the part no machine has done and no human has done yet.
 \item \textbf{The manuscript's text of Part~B is certified only indirectly.} The Lean proof of Theorem~B follows the
 manuscript's architecture but departs from its text in the places listed in \S7a. The text itself rests on blind AI
 review (short), on exhaustive computation of every intermediate statement on all graphs of the class with at most
@@ -19,7 +20,7 @@ or 10 vertices, and its regime with three peelable pairs (first possible on a pa
 \item \textbf{The external theorem.} \textsf{[EXT~V]} is an unrefereed single-author preprint two months old. Its formal
 proof is accepted by two kernels and its statement was matched to our use, so the residual risk is in the meaning of the
 definitions (read and compared, and tested on small cases in Lean), not in the proof.
-\item \textbf{The bridge from the formal notion of $e$-positivity to coefficients} is machine-checked for Theorem~A
-(\p{Bridge5.lean}); for the main theorem it is the same lemma applied to the same formal notion.
+\item \textbf{The bridge from the formal notion of $e$-positivity to coefficients} is machine-checked, for Theorem~A
+(\p{Bridge5.lean}) and for the full statement (\p{experiments/lean-full/audit/FinalStatement.lean}).
 \item \textbf{Priority.} Whether the result is new was searched only in sources reachable from this environment.
 \end{enumerate}

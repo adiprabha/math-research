@@ -1,0 +1,13 @@
+'FHM.fhm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+export rc=0
+-rw-r--r-- 1 root root 236285687 Dec 22 06:58 neg1.export
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"293d5d0c0c3f3dded4688b3ccd6a33939ac5102b","version":"4.34.0"}}}
+nanoda rc=1
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+
+real	0m4.949s
+user	0m4.682s
+sys	0m0.238s
+nanoda rc=1

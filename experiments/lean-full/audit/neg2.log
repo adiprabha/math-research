@@ -1,0 +1,120 @@
+⚠ [8926/8965] Replayed TheoremA.Heap
+warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8930/8965] Replayed TheoremA.Finite6
+warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8933/8965] Replayed TheoremA.Finite5
+warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8934/8965] Built TheoremA.Statement (6.4s)
+✔ [8935/8965] Built TheoremA.Chrom (12s)
+✖ [8936/8965] Building TheoremA.Tuples (25s)
+error: TheoremA/Tuples.lean:104:2: unsolved goals
+case refine_2.«2».«5»
+V : Type u_1
+inst✝ : DecidableEq V
+G : SimpleGraph V
+h : NetFree G
+x1 x2 x3 a b c : V
+h12 : ¬x1 = x2 ∧ ¬G.Adj x1 x2
+h13 : ¬x1 = x3 ∧ ¬G.Adj x1 x3
+h23 : ¬x2 = x3 ∧ ¬G.Adj x2 x3
+a2 : ¬a = x2 ∧ ¬G.Adj x2 a
+a3 : ¬a = x3 ∧ ¬G.Adj x3 a
+b1 : ¬b = x1 ∧ ¬G.Adj x1 b
+b3 : ¬b = x3 ∧ ¬G.Adj x3 b
+c1 : ¬c = x1 ∧ ¬G.Adj x1 c
+c2 : ¬c = x2 ∧ ¬G.Adj x2 c
+a1 : bb G a x1 = false
+b2 : bb G b x2 = false
+c3 : bb G c x3 = false
+ab : bb G a b = false
+ac : bb G a c = false
+bc : bb G b c = false
+key : ∀ (u v w : V), bb G u v = false → bb G u w = true → bb G v w = false → G.Adj u v
+key' : ∀ (u v w : V), bb G u v = false → bb G u w = false → bb G v w = true → G.Adj u v
+e1 : G.Adj a b
+e2 : G.Adj a c
+e3 : G.Adj b c
+e4 : G.Adj x1 a
+e5 : G.Adj x2 b
+e6 : G.Adj x3 c
+this✝⁴ : ¬a = b
+this✝³ : ¬a = c
+this✝² : ¬b = c
+this✝¹ : ¬a = x1
+this✝ : ¬b = x2
+this : ¬c = x3
+⊢ False
+
+case refine_2.«5».«2»
+V : Type u_1
+inst✝ : DecidableEq V
+G : SimpleGraph V
+h : NetFree G
+x1 x2 x3 a b c : V
+h12 : ¬x1 = x2 ∧ ¬G.Adj x1 x2
+h13 : ¬x1 = x3 ∧ ¬G.Adj x1 x3
+h23 : ¬x2 = x3 ∧ ¬G.Adj x2 x3
+a2 : ¬a = x2 ∧ ¬G.Adj x2 a
+a3 : ¬a = x3 ∧ ¬G.Adj x3 a
+b1 : ¬b = x1 ∧ ¬G.Adj x1 b
+b3 : ¬b = x3 ∧ ¬G.Adj x3 b
+c1 : ¬c = x1 ∧ ¬G.Adj x1 c
+c2 : ¬c = x2 ∧ ¬G.Adj x2 c
+a1 : bb G a x1 = false
+b2 : bb G b x2 = false
+c3 : bb G c x3 = false
+ab : bb G a b = false
+ac : bb G a c = false
+bc : bb G b c = false
+key : ∀ (u v w : V), bb G u v = false → bb G u w = true → bb G v w = false → G.Adj u v
+key' : ∀ (u v w : V), bb G u v = false → bb G u w = false → bb G v w = true → G.Adj u v
+e1 : G.Adj a b
+e2 : G.Adj a c
+e3 : G.Adj b c
+e4 : G.Adj x1 a
+e5 : G.Adj x2 b
+e6 : G.Adj x3 c
+this✝⁴ : ¬a = b
+this✝³ : ¬a = c
+this✝² : ¬b = c
+this✝¹ : ¬a = x1
+this✝ : ¬b = x2
+this : ¬c = x3
+⊢ False
+Some required targets logged failures:
+- TheoremA.Tuples
+error: build failed

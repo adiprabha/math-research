@@ -69,6 +69,8 @@ version~1 (tags stripped) by the director, not re-reviewed blind.
 5 & Lean formalization of Theorem~A & \input{vr-check5-result} & \input{vr-check5-line}\\
 6 & External citations & \PASS{} for the mathematics; defects found in bibliographic data (corrected); two items unverifiable here & Wrong author initial, wrong conjecture number, unlisted uses of \textsf{[EXT~Sym]}, an uncited formula in an example. Macdonald's item number and the journal numbering of the conjecture could not be opened from this environment.\\
 7 & Blind review of Theorem~B and of the outside $\alpha\ge4$ routes & \PASS{} (no break found) & One fresh reviewer for our Part~B and front matter, and one for each of the five outside drafts' $\alpha\ge4$ routes: no step found that does not follow. Four of the five outside routes depend on their own $\alpha\le3$ sections (not re-reviewed in this phase).\\
+\midrule
++ & \emph{After the checks:} Lean formalization of Theorem~B, the assembly and the full statement (\S7a) & \PASS{} (compiles; audited; second kernel accepts) & \p{FHM.fhm}: every finite graph with no induced claw and no induced net is $e$-positive, derived in Lean from Theorem~A, Theorem~B and the formal proof of \textsf{[EXT~V]}. No \p{sorry}, no added axiom. Three builds; nanoda: 31{,}931 declarations, no errors. Hours old; no human has read the statement or anything else.\\
 \end{longtable}
 
 \textbf{Errors found in the mathematics of the manuscript during this phase: none.} Defects found: book-keeping of

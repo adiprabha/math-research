@@ -1,0 +1,8 @@
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+
+real	0m4.949s
+user	0m4.682s
+sys	0m0.238s
+nanoda rc=1

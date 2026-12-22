@@ -1,0 +1,559 @@
+Tue Dec 22 06:43:01 UTC 2026
+✔ [8927/8970] Built ProperCircularArc.Laurent (6.9s)
+⚠ [8930/8975] Replayed TheoremA.Heap
+warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8935/8975] Replayed TheoremA.Finite6
+warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8940/8975] Replayed TheoremA.Finite5
+warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8950/8975] Replayed FHM.B.Averaging
+info: FHM/B/Averaging.lean:231:0: 'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8951/8975] Replayed FHM.B.PCABlow
+info: FHM/B/PCABlow.lean:186:0: 'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8952/8975] Replayed FHM.B.ReductionClass
+info: FHM/B/ReductionClass.lean:136:0: 'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8953/8975] Replayed FHM.B.C4Stable
+info: FHM/B/C4Stable.lean:166:0: 'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8954/8975] Replayed FHM.B.C4Sides
+info: FHM/B/C4Sides.lean:199:0: 'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8955/8975] Replayed FHM.B.ForcedClosure
+info: FHM/B/ForcedClosure.lean:293:0: 'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8958/8975] Replayed FHM.B.PathOrCycle
+info: FHM/B/PathOrCycle.lean:150:0: 'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8963/8975] Replayed FHM.B.ClassesToOrder
+info: FHM/B/ClassesToOrder.lean:259:0: 'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8964/8975] Replayed FHM.B.OrderToPCA
+info: FHM/B/OrderToPCA.lean:198:0: 'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8966/8977] Built ProperCircularArc.Coefficients (9.9s)
+✔ [8967/8977] Built ProperCircularArc.PowerSum (9.5s)
+⚠ [8969/9003] Built ProperCircularArc.Block (13s)
+⚠ [8970/9003] Built ProperCircularArc.ScalarIdentities (18s)
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [8971/9003] Built ProperCircularArc.Color (31s)
+✔ [8972/9003] Built ProperCircularArc.Specialize (7.9s)
+⚠ [8973/9003] Built ProperCircularArc.Tableau (10s)
+warning: ProperCircularArc/Tableau.lean:257:29: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8974/9003] Built ProperCircularArc.Rank (12s)
+warning: ProperCircularArc/Rank.lean:342:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/Rank.lean:342:40: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8975/9003] Built ProperCircularArc.TableauIdentities (17s)
+⚠ [8976/9003] Built ProperCircularArc.Construction (8.1s)
+warning: ProperCircularArc/Construction.lean:121:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8977/9003] Built ProperCircularArc.Span (6.2s)
+⚠ [8978/9003] Built ProperCircularArc.Admissible (8.7s)
+✔ [8979/9003] Built ProperCircularArc.Intertwine (12s)
+⚠ [8980/9003] Built ProperCircularArc.FiniteColor (12s)
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+⚠ [8981/9003] Built ProperCircularArc.FiniteU (4.9s)
+warning: ProperCircularArc/FiniteU.lean:60:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8982/9003] Built ProperCircularArc.Invertible (6.8s)
+⚠ [8983/9003] Built ProperCircularArc.Trace (2.8s)
+warning: ProperCircularArc/Trace.lean:68:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8984/9003] Built ProperCircularArc.Positivity (4.8s)
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {a a' : α} {b : M} [inst_1 : Decidable (a = a')],
+    (fun₀ | a => b) a' = if a = a' then b else 0
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {a a' : M} {b : R} [inst_1 : Decidable (a = a')],
+    (single a b).coeff a' = if a = a' then b else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_single_apply` to `Finsupp.single_apply x`).
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : R[M]), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `coeff_add x`).
+✔ [8985/9003] Built ProperCircularArc.TraceEpos (3.8s)
+⚠ [8986/9003] Built ProperCircularArc.Graphs (9.9s)
+warning: ProperCircularArc/Graphs.lean:169:18: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Graphs.lean:169:20: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8987/9003] Built ProperCircularArc.TraceGraph (3.7s)
+warning: ProperCircularArc/TraceGraph.lean:65:15: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/TraceGraph.lean:65:17: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/TraceGraph.lean:66:19: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8988/9003] Built ProperCircularArc.MainWord (2.9s)
+⚠ [8989/9003] Built ProperCircularArc.NUIG (6.0s)
+warning: ProperCircularArc/NUIG.lean:422:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/NUIG.lean:422:12: Unused tactic linter: `simp [e.toEquiv.symm_apply_apply]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8990/9003] Built ProperCircularArc.PCATrace (2.7s)
+warning: ProperCircularArc/PCATrace.lean:30:15: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/PCATrace.lean:30:17: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/PCATrace.lean:31:19: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8991/9003] Built ProperCircularArc.Arcs (8.4s)
+warning: ProperCircularArc/Arcs.lean:49:15: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Arcs.lean:49:17: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Arcs.lean:50:19: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Arcs.lean:224:15: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Arcs.lean:224:17: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ProperCircularArc/Arcs.lean:225:19: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8992/9003] Built ProperCircularArc.Hikita (7.9s)
+⚠ [8993/9003] Built ProperCircularArc.Tableaux (5.2s)
+✔ [8994/9003] Built ProperCircularArc.Infinite (12s)
+✔ [8995/9003] Built ProperCircularArc.Gluing (16s)
+✔ [8996/9003] Built ProperCircularArc.DeletionContraction (16s)
+✔ [8997/9003] Built ProperCircularArc.Probability (18s)
+⚠ [8998/9003] Built ProperCircularArc.ExamplesMatrices (49s)
+warning: ProperCircularArc/ExamplesMatrices.lean:98:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8999/9003] Built ProperCircularArc.ExamplesCertificates (57s)
+warning: ProperCircularArc/ExamplesCertificates.lean:70:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:70:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:114:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:114:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:136:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:136:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:147:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:147:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:161:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:161:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:218:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:218:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:240:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:240:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:251:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:251:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:265:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:265:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:344:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:344:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:366:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:366:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:377:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:377:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:391:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:391:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:492:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:492:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:514:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:514:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:525:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:525:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:539:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:539:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:618:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:618:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:632:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:632:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:678:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:678:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:689:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:689:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:703:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:703:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:771:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:771:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:782:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:782:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:796:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:796:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:864:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:864:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:878:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:878:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:935:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:935:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:949:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:949:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1006:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1006:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1020:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1020:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1036:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1036:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1106:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1106:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1155:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1155:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1226:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1226:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1286:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1286:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1335:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1335:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1384:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1384:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1470:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1470:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1560:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1560:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1582:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1582:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1593:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1593:2: Unused tactic linter: `all_goals ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1607:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1607:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1678:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1678:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1749:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1749:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1765:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ProperCircularArc/ExamplesCertificates.lean:1765:4: Unused tactic linter: `all_goals tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9000/9003] Built ProperCircularArc.Examples (6.0s)
+✔ [9001/9003] Built ProperCircularArc (2.3s)
+✔ [9002/9003] Built FHMFinal (6.9s)
+Build completed successfully (9003 jobs).
+
+real	4m19.646s
+user	4m48.836s
+sys	0m24.586s
+rc=0
+FHM.fhm : ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.EPositive G
+def FHM.EPositive.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G =>
+  ∃ P,
+    (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧
+      ∀ (N : ℕ), (MvPolynomial.aeval fun j => MvPolynomial.esymm (Fin N) ℚ (j + 1)) P = FHM.chromSym N G
+def FHM.ClawFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ¬FHM.HasInduced FHM.claw G
+def FHM.NetFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ¬FHM.HasInduced FHM.net G
+'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pcaPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.conditionalMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit rc=0
+Tue Dec 22 06:47:28 UTC 2026

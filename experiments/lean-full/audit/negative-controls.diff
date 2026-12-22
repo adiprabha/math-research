@@ -1,0 +1,148 @@
+diff -r -x .lake -x final src/FHM/FHM/B/Between.lean neg1/FHM/FHM/B/Between.lean
+14,67c14
+< theorem between : Between := by
+<   intro V _ G m s A i v t y hvy h
+<   have hm := A.four
+<   have h1 := add_one_ne hm i
+<   have h2 := add_one_ne hm (i + 1)
+<   have h3 := add_two_ne hm i
+<   have ab := A.ne h1.symm
+<   have ac := A.ne h3.symm
+<   have bc := A.ne h2.symm
+<   rcases h with ⟨hv, ht, hy⟩ | ⟨hv, ht, hy⟩
+<   · -- (3a)
+<     obtain ⟨vb1, vb2, vb3, vb4⟩ := hv.not_near h1
+<     obtain ⟨ya1, ya2, ya3, ya4⟩ := hy.not_near h1.symm
+<     obtain ⟨ta, tb⟩ := A.tw_adj ht
+<     have va : G.Adj v (s i) := hv.near.adj fun e => ya1 (e ▸ hvy.symm)
+<     have yb : G.Adj y (s (i + 1)) := hy.near.adj fun e => vb1 (e ▸ hvy)
+<     have vt : v ≠ t := fun e => vb1 (e ▸ tb)
+<     have yt : y ≠ t := fun e => ya1 (e ▸ ta)
+<     have hvt : G.Adj v t := by
+<       by_contra n
+<       by_cases k : G.Adj t y
+<       · exact A.avoid (s i) v y t ⟨va.symm, hvy, k.symm, ta, ya2, n, ya4, vt⟩ i rfl
+<       · have hd := A.dom5 (s i) v y (s (i + 1)) t
+<           ⟨va.symm, hvy, yb, tb.symm, ta, ya2, vb1, fun q => k q.symm, A.stable _ _,
+<             fun q => n q.symm⟩ (s (i + 1 + 1))
+<         rcases hd with q | q | q | q | q
+<         · exact A.stable _ _ q
+<         · exact (hv.not_near h3).2.1 q
+<         · exact (hy.not_near h2).2.1 q
+<         · exact A.stable _ _ q
+<         · exact (ht.not_near h3 h2).2.1 q
+<     refine ⟨hvt, ?_⟩
+<     by_contra n
+<     exact A.avoid (s (i + 1)) y v t
+<       ⟨yb.symm, hvy.symm, hvt, tb, vb2, fun q => n q.symm, vb4, yt⟩ (i + 1) rfl
+<   · -- (3b)
+<     obtain ⟨va, vb⟩ := A.tw_adj hv
+<     obtain ⟨yb, yc⟩ := A.tw_adj hy
+<     obtain ⟨vc1, vc2, vc3, vc4⟩ := hv.not_near h3 h2
+<     obtain ⟨ya1, ya2, ya3, ya4⟩ := hy.not_near h1.symm h3.symm
+<     obtain ⟨tc1, tc2, tc3, tc4⟩ := ht.not_near h2
+<     obtain ⟨ta1, ta2, ta3, ta4⟩ := ht.not_near h1.symm
+<     have tv : t ≠ v := fun e => ta1 (e ▸ va)
+<     have ty : t ≠ y := fun e => tc1 (e ▸ yc)
+<     have hvt : G.Adj v t := by
+<       by_contra n
+<       by_cases k : G.Adj t y
+<       · exact A.claw.elim k.symm hvy.symm yc tv tc3 vc3 (fun q => n q.symm) tc1 vc1
+<       · have tb : G.Adj t (s (i + 1)) := ht.near.adj fun e => n (e ▸ vb)
+<         exact A.net.elim vb.symm hvy yb.symm tb.symm va yc (A.stable _ _) (A.stable _ _) n vc1
+<           (fun q => k q.symm) ya1 ta1 tc1 (A.stable _ _)
+<     refine ⟨hvt, ?_⟩
+<     by_contra n
+<     exact A.claw.elim hvt hvy va ty ta3 ya3 n ta1 ya1
+---
+> theorem between : Between := sorry
+Only in neg1: out
+diff -r -x .lake -x final src/TheoremA/TheoremA/Statement.lean neg2/TheoremA/TheoremA/Statement.lean
+44c44
+<     (i, j) ∈ [((0 : Fin 6), (1 : Fin 6)), (1, 2), (0, 2), (0, 3), (1, 4), (2, 5)]
+---
+>     (i, j) ∈ [((0 : Fin 6), (1 : Fin 6)), (1, 2), (0, 2), (0, 3), (1, 4)]
+85,87d84
+< theorem net_adj_iff : ∀ i j, net.Adj i j ↔
+<     (i ≠ j ∧ ((i.val < 3 ∧ j.val < 3) ∨ i.val + 3 = j.val ∨ j.val + 3 = i.val)) := by decide
+< 
+95a93,96
+> theorem net_adj_iff : ∀ i j, net.Adj i j ↔
+>     (i ≠ j ∧ ((i.val < 3 ∧ j.val < 3) ∨ (i.val + 3 = j.val ∧ i.val ≠ 2) ∨
+>       (j.val + 3 = i.val ∧ j.val ≠ 2))) := by decide
+> 
+107,126d107
+< 
+< /-- The net is claw-free and has `α ≤ 3`: net-freeness is not implied by the others. -/
+< theorem net_other : ClawFree net ∧ AlphaLeThree net := by
+<   constructor
+<   · rintro ⟨f, hf, h⟩
+<     have key : ∀ a b c d : Fin 6, ¬(net.Adj a b ∧ net.Adj a c ∧ net.Adj a d ∧
+<         b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ ¬net.Adj b c ∧ ¬net.Adj b d ∧ ¬net.Adj c d) := by
+<       decide +kernel
+<     exact key (f 0) (f 1) (f 2) (f 3) ⟨(h 0 1).1 (by decide), (h 0 2).1 (by decide),
+<       (h 0 3).1 (by decide), hf.ne (by decide), hf.ne (by decide), hf.ne (by decide),
+<       fun x => absurd ((h 1 2).2 x) (by decide), fun x => absurd ((h 1 3).2 x) (by decide),
+<       fun x => absurd ((h 2 3).2 x) (by decide)⟩
+<   · rintro ⟨f, hf, h⟩
+<     have key : ∀ a b c d : Fin 6, ¬(a ≠ b ∧ a ≠ c ∧ a ≠ d ∧
+<         b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ ¬net.Adj a b ∧ ¬net.Adj a c ∧ ¬net.Adj a d ∧
+<         ¬net.Adj b c ∧ ¬net.Adj b d ∧ ¬net.Adj c d) := by
+<       decide +kernel
+<     exact key (f 0) (f 1) (f 2) (f 3) ⟨hf.ne (by decide), hf.ne (by decide), hf.ne (by decide),
+<       hf.ne (by decide), hf.ne (by decide), hf.ne (by decide), h _ _, h _ _, h _ _, h _ _,
+<       h _ _, h _ _⟩
+diff -r -x .lake -x final src/TheoremA/TheoremA/Statement.lean neg3/TheoremA/TheoremA/Statement.lean
+52c52
+<   ∃ f : W → V, Function.Injective f ∧ ∀ i j, H.Adj i j ↔ G.Adj (f i) (f j)
+---
+>   ∃ f : W → V, ∀ i j, H.Adj i j ↔ G.Adj (f i) (f j)
+78c78
+<   h ⟨id, Function.injective_id, fun _ _ => Iff.rfl⟩
+---
+>   h ⟨id, fun _ _ => Iff.rfl⟩
+81c81
+<   h ⟨id, Function.injective_id, fun _ _ => Iff.rfl⟩
+---
+>   h ⟨id, fun _ _ => Iff.rfl⟩
+87,126d86
+< 
+< /-- The complete graph on three vertices satisfies all three hypotheses. -/
+< theorem K3_ok : ClawFree (⊤ : SimpleGraph (Fin 3)) ∧ NetFree (⊤ : SimpleGraph (Fin 3)) ∧
+<     AlphaLeThree (⊤ : SimpleGraph (Fin 3)) := by
+<   refine ⟨?_, ?_, ?_⟩
+<   · rintro ⟨f, hf, -⟩; have := Fintype.card_le_of_injective f hf; simp at this
+<   · rintro ⟨f, hf, -⟩; have := Fintype.card_le_of_injective f hf; simp at this
+<   · rintro ⟨f, hf, -⟩; have := Fintype.card_le_of_injective f hf; simp at this
+< 
+< /-- The claw is net-free and has `α ≤ 3`: claw-freeness is not implied by the others. -/
+< theorem claw_other : NetFree claw ∧ AlphaLeThree claw := by
+<   constructor
+<   · rintro ⟨f, hf, -⟩; have := Fintype.card_le_of_injective f hf; simp at this
+<   · rintro ⟨f, hf, h⟩
+<     have hs : Function.Surjective f := Finite.injective_iff_surjective.mp hf
+<     obtain ⟨a, ha⟩ := hs 0
+<     obtain ⟨b, hb⟩ := hs 1
+<     have := h a b
+<     rw [ha, hb] at this
+<     exact this (by decide)
+< 
+< /-- The net is claw-free and has `α ≤ 3`: net-freeness is not implied by the others. -/
+< theorem net_other : ClawFree net ∧ AlphaLeThree net := by
+<   constructor
+<   · rintro ⟨f, hf, h⟩
+<     have key : ∀ a b c d : Fin 6, ¬(net.Adj a b ∧ net.Adj a c ∧ net.Adj a d ∧
+<         b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ ¬net.Adj b c ∧ ¬net.Adj b d ∧ ¬net.Adj c d) := by
+<       decide +kernel
+<     exact key (f 0) (f 1) (f 2) (f 3) ⟨(h 0 1).1 (by decide), (h 0 2).1 (by decide),
+<       (h 0 3).1 (by decide), hf.ne (by decide), hf.ne (by decide), hf.ne (by decide),
+<       fun x => absurd ((h 1 2).2 x) (by decide), fun x => absurd ((h 1 3).2 x) (by decide),
+<       fun x => absurd ((h 2 3).2 x) (by decide)⟩
+<   · rintro ⟨f, hf, h⟩
+<     have key : ∀ a b c d : Fin 6, ¬(a ≠ b ∧ a ≠ c ∧ a ≠ d ∧
+<         b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ ¬net.Adj a b ∧ ¬net.Adj a c ∧ ¬net.Adj a d ∧
+<         ¬net.Adj b c ∧ ¬net.Adj b d ∧ ¬net.Adj c d) := by
+<       decide +kernel
+<     exact key (f 0) (f 1) (f 2) (f 3) ⟨hf.ne (by decide), hf.ne (by decide), hf.ne (by decide),
+<       hf.ne (by decide), hf.ne (by decide), hf.ne (by decide), h _ _, h _ _, h _ _, h _ _,
+<       h _ _, h _ _⟩

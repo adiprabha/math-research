@@ -1,0 +1,146 @@
+@ProperCircularArc.pca_graph_epositive_infinite : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  ProperCircularArc.IsPCA G →
+    (∀ (d : ℕ →₀ ℕ), 0 ≤ (ProperCircularArc.chromSymInf G).coeff d) ∧
+      ∀ (N : ℕ), (ProperCircularArc.specializeSymm N) (ProperCircularArc.chromSymInf G) = ProperCircularArc.chromSym N G
+'ProperCircularArc.pca_graph_epositive_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.chromSym_eq_lib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.isPCA_to_lib' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ProperCircularArc.IsPCA.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∃ P, P.graph = G
+structure ProperCircularArc.PCAModel.{u_1} (V : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  ProperCircularArc.PCAModel.s : V → ℝ
+  ProperCircularArc.PCAModel.len : V → ℝ
+  ProperCircularArc.PCAModel.len_nonneg : ∀ (v : V), 0 ≤ self.len v
+  ProperCircularArc.PCAModel.len_lt_one : ∀ (v : V), self.len v < 1
+  ProperCircularArc.PCAModel.proper : ∀ (u v : V),
+      u ≠ v → ¬ProperCircularArc.arcLift (self.s u) (self.len u) ⊆ ProperCircularArc.arcLift (self.s v) (self.len v)
+constructor:
+  ProperCircularArc.PCAModel.mk.{u_1} {V : Type u_1} (s len : V → ℝ) (len_nonneg : ∀ (v : V), 0 ≤ len v)
+    (len_lt_one : ∀ (v : V), len v < 1)
+    (proper : ∀ (u v : V), u ≠ v → ¬ProperCircularArc.arcLift (s u) (len u) ⊆ ProperCircularArc.arcLift (s v) (len v)) :
+    ProperCircularArc.PCAModel V
+def ProperCircularArc.PCAModel.graph.{u_1} : {V : Type u_1} → ProperCircularArc.PCAModel V → SimpleGraph V :=
+fun {V} P =>
+  {
+    Adj := fun u v =>
+      u ≠ v ∧ (ProperCircularArc.arcLift (P.s u) (P.len u) ∩ ProperCircularArc.arcLift (P.s v) (P.len v)).Nonempty,
+    symm := ⋯, loopless := ⋯ }
+def ProperCircularArc.IsProper.{u_1} : {V : Type u_1} → SimpleGraph V → {N : ℕ} → (V → Fin N) → Prop :=
+fun {V} G {N} κ => ∀ (u v : V), G.Adj u v → κ u ≠ κ v
+def ProperCircularArc.chromSym.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (N : ℕ) → SimpleGraph V → ProperCircularArc.Pol N :=
+fun {V} [Fintype V] [DecidableEq V] N G => ∑ κ, if ProperCircularArc.IsProper G κ then ∏ v, MvPolynomial.X (κ v) else 0
+def ProperCircularArc.specializeSymm : (N : ℕ) → ProperCircularArc.Symm →ₐ[ℚ] ProperCircularArc.Pol N :=
+fun N => MvPolynomial.aeval fun j => MvPolynomial.esymm (Fin N) ℚ (j + 1)
+@[reducible] def ProperCircularArc.Symm : Type :=
+MvPolynomial ℕ ℚ
+@[reducible] def ProperCircularArc.Pol : ℕ → Type :=
+fun N => MvPolynomial (Fin N) ℚ
+def FHM.EPositive.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop :=
+fun {V} [inst : Fintype V] [inst_1 : DecidableEq V] G =>
+  ∃ P,
+    And
+      (∀ (d : @Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)),
+        @LE.le Rat Rat.instLE (@OfNat.ofNat Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))
+          (@DFunLike.coe
+            (@Finsupp (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat
+              (@MulZeroClass.toZero Rat
+                (@instMulZeroClassOfSemiring Rat (@CommSemiring.toSemiring Rat Rat.commSemiring))))
+            (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) (fun x => Rat)
+            (@Finsupp.instFunLike (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat
+              (@MulZeroClass.toZero Rat
+                (@instMulZeroClassOfSemiring Rat (@CommSemiring.toSemiring Rat Rat.commSemiring))))
+            (@AddMonoidAlgebra.coeff Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+              (@CommSemiring.toSemiring Rat Rat.commSemiring) P)
+            d))
+      (∀ (N : Nat),
+        @Eq (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+          (@DFunLike.coe
+            (@AlgHom Rat (@MvPolynomial Nat Rat Rat.commSemiring) (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              Rat.commSemiring
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@CommSemiring.toSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+                (@AddMonoidAlgebra.commSemiring Rat
+                  (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat.commSemiring
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))))
+            (@MvPolynomial Nat Rat Rat.commSemiring) (fun x => @MvPolynomial (Fin N) Rat Rat.commSemiring)
+            (@AlgHom.funLike Rat (@MvPolynomial Nat Rat Rat.commSemiring) (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              Rat.commSemiring
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@CommSemiring.toSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+                (@AddMonoidAlgebra.commSemiring Rat
+                  (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat.commSemiring
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))))
+            (@MvPolynomial.aeval Rat (@MvPolynomial (Fin N) Rat Rat.commSemiring) Nat Rat.commSemiring
+              (@AddMonoidAlgebra.commSemiring Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              fun j =>
+              @MvPolynomial.esymm (Fin N) Rat Rat.commSemiring (Fin.fintype N)
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            P)
+          (@FHM.chromSym V inst inst_1 N G))
+def FHM.chromSym.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (N : Nat) → SimpleGraph V → @MvPolynomial (Fin N) Rat Rat.commSemiring :=
+fun {V} [inst : Fintype V] [DecidableEq V] N G =>
+  ∑ κ,
+    @ite (@MvPolynomial (Fin N) Rat Rat.commSemiring) (∀ (u v : V), @SimpleGraph.Adj V G u v → @Ne (Fin N) (κ u) (κ v))
+      (@Fintype.decidableForallFintype V (fun u => ∀ (v : V), @SimpleGraph.Adj V G u v → @Ne (Fin N) (κ u) (κ v))
+        (fun a =>
+          @Fintype.decidableForallFintype V (fun v => @SimpleGraph.Adj V G a v → @Ne (Fin N) (κ a) (κ v))
+            (fun a_1 =>
+              @forall_prop_decidable (@SimpleGraph.Adj V G a a_1) (fun a_2 => @Ne (Fin N) (κ a) (κ a_1))
+                (Classical.propDecidable (@SimpleGraph.Adj V G a a_1)) fun h =>
+                (fun a a_2 => @instDecidableNot (@Eq (Fin N) (κ a) (κ a_2)) (instDecidableEqFin N (κ a) (κ a_2))) a a_1)
+            inst)
+        inst)
+      (∏ v, @MvPolynomial.X Rat (Fin N) Rat.commSemiring (κ v))
+      (@OfNat.ofNat (@MvPolynomial (Fin N) Rat Rat.commSemiring) (nat_lit 0)
+        (@Zero.toOfNat0 (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+          (@MulZeroClass.toZero (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+            (@instMulZeroClassOfSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid (Fin N) Nat Nat.instAddMonoid))))))
+modules loaded: 10820
+roots: [Init, Std, Lean, Batteries, Mathlib, ImportGraph, Aesop, Qq, Plausible, LeanSearchClient, ProofWidgets, Lake, TheoremA, FHM, ProperCircularArc, FHMFinal]
+FHM/TheoremA/PCA modules: [TheoremA.FinBase, TheoremA.Statement, TheoremA.Heap, TheoremA.SqFree, TheoremA.Roots, TheoremA.Chrom, TheoremA.Tuples, TheoremA.Finite4, TheoremA.Finite6, TheoremA.Finite8, TheoremA.PowerSums, TheoremA.PairSums, TheoremA.PairHeap, TheoremA.Finite5, TheoremA.Step, TheoremA.Insertion, TheoremA.Main, FHM.B.Defs, FHM.B.Components, FHM.B.Reduction, FHM.B.Basics, FHM.B.Structure, FHM.B.Assembly, FHM.B.Averaging, FHM.B.PCABlow, FHM.B.ReductionClass, FHM.B.C4Stable, FHM.B.C4Sides, FHM.B.ForcedClosure, FHM.B.C5Dom, FHM.B.LinkingGraph, FHM.B.PathOrCycle, FHM.B.TraceTools, FHM.B.CompareMixed, FHM.B.CompareOut, FHM.B.Between, FHM.B.ClassesToOrder, FHM.B.OrderToPCA, FHM.Main, ProperCircularArc.Laurent, ProperCircularArc.Coefficients, ProperCircularArc.ScalarIdentities, ProperCircularArc.Color, ProperCircularArc.Tableau, ProperCircularArc.TableauIdentities, ProperCircularArc.Block, ProperCircularArc.Rank, ProperCircularArc.PowerSum, ProperCircularArc.Construction, ProperCircularArc.Span, ProperCircularArc.Intertwine, ProperCircularArc.Specialize, ProperCircularArc.Admissible, ProperCircularArc.FiniteColor, ProperCircularArc.FiniteU, ProperCircularArc.Invertible, ProperCircularArc.Trace, ProperCircularArc.Positivity, ProperCircularArc.TraceEpos, ProperCircularArc.Graphs, ProperCircularArc.TraceGraph, ProperCircularArc.MainWord, ProperCircularArc.NUIG, ProperCircularArc.PCATrace, ProperCircularArc.Arcs, ProperCircularArc.Hikita, ProperCircularArc.Tableaux, ProperCircularArc.Infinite, ProperCircularArc.Gluing, ProperCircularArc.Probability, ProperCircularArc.DeletionContraction, ProperCircularArc.ExamplesCertificates, ProperCircularArc.Examples, ProperCircularArc.ExamplesMatrices, ProperCircularArc, FHMFinal]
+Challenge/Comparator present: false
+axiom Classical.choice in Init.Prelude
+axiom lcVoid in Init.Prelude
+axiom lcCast in Init.Prelude
+axiom lcErased in Init.Prelude
+axiom lcProof in Init.Prelude
+axiom sorryAx in Init.Prelude
+axiom Quot.sound in Init.Prelude
+axiom propext in Init.Core
+axiom Lean.ofReduceNat in Init.Core
+axiom lcUnreachable in Init.Prelude
+axiom Quot.lcInv in Init.Prelude
+axiom Lean.trustCompiler in Init.Core
+axiom isScalarObj in Init.Prelude
+axiom Lean.ofReduceBool in Init.Core
+axiom lcAny in Init.Prelude

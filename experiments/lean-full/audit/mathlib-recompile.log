@@ -1,0 +1,10 @@
+RingTheory/MvPolynomial/Symmetric/Defs rc=0 olean:same olean.server:same olean.private:same 
+Algebra/MvPolynomial/Basic rc=0 olean:same olean.server:same olean.private:same 
+Algebra/MvPolynomial/Eval rc=0 olean:same olean.server:same olean.private:same 
+Combinatorics/SimpleGraph/Basic rc=0 olean:same olean.server:same olean.private:same 
+Combinatorics/SimpleGraph/Maps rc=0 olean:same olean.server:same olean.private:same 
+Algebra/MonoidAlgebra/Defs rc=0 olean:same olean.server:same olean.private:same 
+Algebra/BigOperators/Group/Finset/Defs rc=0 olean:same olean.server:same olean.private:same 
+Data/Finsupp/Defs rc=0 olean:same olean.server:same olean.private:same 
+Combinatorics/Enumerative/Partition/Basic rc=0 olean:same olean.server:same olean.private:same 
+RingTheory/MvPowerSeries/Basic rc=0 olean:same olean.server:same olean.private:same 

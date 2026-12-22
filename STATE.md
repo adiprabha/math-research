@@ -3,39 +3,57 @@
 **No error in the mathematics has been found in phase 2.** Nothing announced, nothing merged, nothing posted.
 (If a check finds an error it is written HERE, above everything else, and the formalization stops.)
 
-Last rewritten: 2026-12-22 06:38 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and the owner's
+Last rewritten: 2026-12-22 07:11 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and the owner's
 overnight instruction: (1) Lean formalization of Theorem B and of the assembly, (2) extend the exhaustive checks of
 Theorem B past 12 vertices, (3) commit/push at every milestone, both PDFs in the repo, STATE.md rewritten each time.
 
 ## Where things stand (read this first)
 
-**Overnight task 1 (Lean): the formalization did not stall. In the director's build the FULL statement compiles:**
+**Overnight task 1 (Lean): DONE — the formalization did not stall. The full statement is machine-checked:**
 
     theorem FHM.fhm (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
         ClawFree G → NetFree G → EPositive G        -- lean/FHM/final/FHMFinal.lean
 
-with `#print axioms FHM.fhm` = [propext, Classical.choice, Quot.sound]; no sorry, no added axiom, no native_decide.
-It is built from `FHM.theoremA` (lean/TheoremA), `FHM.conditionalMain` (lean/FHM: Theorem B + assembly, 14 components,
-all proved) and Vailaya's formal theorem `ProperCircularArc.pca_graph_epositive_infinite` (third-party library, commit
-9c0f9ab). **Treat this as "accepted by the Lean kernel once, hours old" until the independent audit is filed**
-(running: clean rebuild, second kernel nanoda on FHM.fhm, statement check, escape-hatch search, negative controls →
-`reviews/lean-fhm-audit.md`). It is NOT an announcement and nothing has been announced. Even with a clean audit, what a
-kernel cannot check is that the formal statement is the conjecture (six short definitions; read and tested by agents
-only), and no human has looked at anything.
+No sorry, no added axiom, no native_decide; axioms [propext, Classical.choice, Quot.sound]. Built from `FHM.theoremA`
+(lean/TheoremA), `FHM.conditionalMain` (lean/FHM: Theorem B + assembly, 14 components, all proved) and Vailaya's formal
+theorem `ProperCircularArc.pca_graph_epositive_infinite` (third-party library, commit 9c0f9ab).
+
+Evidence (all 22 Dec 2026, all by automated agents, on one machine, one toolchain):
+- director's clean build 06:30–06:36 UTC (`lake build` lean/FHM: 8965 jobs; FHMFinal as a single file);
+- independent audit 06:37–07:10 UTC (`reviews/lean-fhm-audit.md`, `experiments/lean-full/audit/`): NO loophole, NO
+  mismatch. Rebuilt lean/FHM and lean/FHM/final as Lake projects (9003 jobs); third-party library recompiled from a
+  fresh clone at 9c0f9ab; second kernel nanoda accepts FHM.fhm with all dependencies (31,931 declarations, no errors);
+  leanchecker passed on 77 modules; the auditor proved in Lean (nanoda, 55,089 declarations) that the formal
+  definitions are equivalent to the textbook ones and derived the textbook wording: for every finite simple graph with
+  no induced K_{1,3} and no induced net, the e-expansion of X_G exists, is unique, and all c_λ ≥ 0
+  (`experiments/lean-full/audit/FinalStatement.lean`). Negative controls behave (sorry detected; weakened net breaks
+  the proof; dropping either hypothesis is refuted in Lean). Director checked: the 55 audited source files have the
+  same SHA-256 as the committed files; read the nanoda logs.
+- Note from the audit: `#print axioms` alone can be fooled (a fake proof with the kernel check off shows no axiom);
+  nanoda and leanchecker reject it. Cite the second-kernel result, not the axiom list.
+
+WHAT THIS IS NOT: not announced, not posted, not merged; not read by any human; hours old. A kernel does not check
+that the formal statement is the conjecture — that now rests on a handful of lines (Mathlib's SimpleGraph, induced
+containment, K_{1,3}, esymm, power series; the net's edge list; chromSym as a sum over proper colourings). An outside
+reader should start there: `lean/TheoremA/TheoremA/Statement.lean` and `experiments/lean-full/audit/FinalStatement.lean`.
+Priority re-check #3 (07:11 UTC, arXiv only, 6 queries): nothing new; arXiv:2612.27462v1 (16 Dec 2026) still says the
+conjecture is open. CLAUDE.md rule 5 (full literature re-check incl. sources not reachable here) still applies before
+any announcement.
 
 | item | status |
 |---|---|
 | Manuscript `manuscript/fhm-proof.pdf` (47 pp., version 2) | written; built by `manuscript/assemble.sh`; unchanged tonight |
-| Verification report `manuscript/verification-report.pdf` (12 pp.) | built; §7a = the full Lean formalization; rebuilt as items finish |
+| Verification report `manuscript/verification-report.pdf` (12 pp.) | built; §7a = the full Lean formalization and its audit; to be rebuilt when the n = 13/14 extension returns |
 | Theorem A (α ≤ 3) | machine-checked in Lean (`lean/TheoremA/`), audited (statement, nanoda 20,501 declarations, negative controls) |
 | External theorem V (Vailaya) | machine-checked (two kernels, comparator exit 0); statement matched (check 4) |
-| Theorem B + assembly | **compiles in Lean** (`lean/FHM/`, `FHM.conditionalMain`; director's clean `lake build` 06:30–06:36 UTC, 8965 jobs, standard axioms). Independent audit RUNNING. Also: blind review no break; exhaustive n ≤ 12; extension to n = 13/14 RUNNING |
-| Full statement | **compiles in Lean** (`FHM.fhm`, single-file build against the prebuilt third-party library; not yet built as a Lake project — `lean/FHM/final/` has no manifest). Independent audit RUNNING |
+| Theorem B + assembly | **machine-checked in Lean** (`lean/FHM/`, `FHM.conditionalMain`), audited, second kernel. Also: blind review no break; exhaustive n ≤ 12; extension to n = 13/14 RUNNING |
+| Full statement | **machine-checked in Lean** (`FHM.fhm`, `lean/FHM/final/`, manifest committed), audited, second kernel (nanoda 31,931 declarations) |
 
-Weakest remaining links (verification report §10): (1) the full formal proof has been built once and is not yet
-independently audited; (2) fidelity of the formal statement to the conjecture rests on definitions read by agents only;
-(3) the manuscript's TEXT of Parts A and B is certified only indirectly — the Lean proofs take different routes in
-places (listed in report §7 and §7a); (4) no human has read anything; (5) priority search limited to reachable sources.
+Weakest remaining links (verification report §10): (1) the formal proof is hours old; three builds and one
+independent kernel, all by agents on one machine; (2) fidelity of the formal statement to the conjecture: reduced by
+Lean theorems to Mathlib notions plus a few lines, which no human has read; (3) the manuscript's TEXT of Parts A and B
+is certified only indirectly — the Lean proofs take different routes in places (report §7, §7a); (4) no human has read
+anything; (5) priority search limited to reachable sources.
 
 Surprising and recorded: the four Lean provers for Theorem B each returned within 5 minutes (stage 1 took 15). The
 evidence is the compiler, not their reports.
@@ -64,14 +82,11 @@ evidence is the compiler, not their reports.
 
 ## Running now (background agents; results arrive as hand-backs; all Opus, fresh contexts)
 
-- Independent audit of `FHM.fhm` (launched 06:37 UTC): → `reviews/lean-fhm-audit.md`, `experiments/lean-full/audit/`.
-  When it returns: file it, update report §7a/§10 (files `manuscript/vr-leanfull-audit.tex`,
-  `vr-leanfull-machine-audit.tex`, `vr-weakest-audit.tex`), this file, LOG. If it finds a loophole: put it at the top
-  of this file and say plainly that the formal claim does not stand.
 - Extension of the Part B exhaustive checks to n = 13 (and 14 if practical) → `reviews/check2/partB-extension.md`,
   `experiments/check2B-ext/`.
 
-Done tonight: deep blind review of the weighted-insertion section (55 min; no break; `reviews/check7-partA-insertion.md`).
+Done tonight: deep blind review of the weighted-insertion section (55 min; no break; `reviews/check7-partA-insertion.md`);
+Lean formalization of Theorem B, assembly and full statement; its independent audit (`reviews/lean-fhm-audit.md`).
 
 ## If you are resuming with no other context
 

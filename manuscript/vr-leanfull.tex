@@ -16,8 +16,8 @@ lemmas identify our \p{chromSym} and \p{IsPCA} with the library's.
 \end{itemize}
 Director's build from a clean copy of the committed sources: \p{lake build} of \p{lean/FHM} succeeded (8{,}965 jobs,
 Mathlib prebuilt); \p{\#print axioms} gives \p{propext}, \p{Classical.choice}, \p{Quot.sound} for
-\p{FHM.conditionalMain}, for each of the fourteen components, and for \p{FHM.fhm} (the last one compiled as a single file
-against the prebuilt third-party library, not yet as a Lake project). A search of the sources for \p{sorry},
+\p{FHM.conditionalMain}, for each of the fourteen components, and for \p{FHM.fhm} (the last one compiled by the director
+as a single file against the prebuilt third-party library; built as a Lake project by the auditor, below). A search of the sources for \p{sorry},
 \p{axiom}, \p{native\_decide}, \p{unsafe}, \p{implemented\_by}, \p{extern}, \p{opaque} finds nothing. Logs:
 \p{experiments/lean-full/}.
 

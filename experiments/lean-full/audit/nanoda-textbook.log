@@ -1,0 +1,151 @@
+theorem AuditFHM.fhm_textbook.{u_1} :
+  forall {V : Type u_1} [inst._@.FinalStatement.950780142._hygCtx._hyg.3 : Fintype V]
+    (G : SimpleGraph V),
+  Not
+      (SimpleGraph.IsIndContained
+        (completeBipartiteGraph (Fin (OfNat.ofNat 1)) (Fin (OfNat.ofNat 3))) G) →
+  Not (SimpleGraph.IsIndContained FHM.net G) → And
+    (ExistsUnique (fun (c : Nat.Partition (Fintype.card V) → Rat) => Check5.IsExpansion G c))
+    (forall (c : Nat.Partition (Fintype.card V) → Rat),
+    Check5.IsExpansion G c → (forall (l : Nat.Partition (Fintype.card V)),
+    LE.le (OfNat.ofNat 0) (c l))) :=
+  _
+
+theorem AuditFHM.fhm_manuscript.{u_1} :
+  forall {V : Type u_1} [inst._@.FinalStatement.147657264._hygCtx._hyg.3 : Fintype V]
+    (G : SimpleGraph V),
+  Not (Exists (fun (S : Set V) => Nonempty (SimpleGraph.Iso FHM.claw (SimpleGraph.induce S G)))) →
+  Not (Exists (fun (S : Set V) => Nonempty (SimpleGraph.Iso FHM.net (SimpleGraph.induce S G)))) →
+  And (ExistsUnique (fun (c : Nat.Partition (Fintype.card V) → Rat) => Check5.IsExpansion G c))
+    (forall (c : Nat.Partition (Fintype.card V) → Rat),
+    Check5.IsExpansion G c → (forall (l : Nat.Partition (Fintype.card V)),
+    LE.le (OfNat.ofNat 0) (c l))) :=
+  _
+
+theorem AuditFHM.fhm_unfolded :
+  forall (V : Type 0) [inst._@.FinalStatement.2515262222._hygCtx._hyg.5 : Fintype V]
+    [inst._@.FinalStatement.2515262222._hygCtx._hyg.8 : DecidableEq V] (G : SimpleGraph V),
+  Not
+      (Exists
+        (fun (f : Fin (OfNat.ofNat 4) → V) =>
+        And (Function.Injective f)
+          (forall (i j : Fin (OfNat.ofNat 4)),
+          Iff
+            (And (Ne i j)
+              (Or
+                (Membership.mem
+                  (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+                      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3)) List.nil)))
+                  (Prod.mk i j))
+                (Membership.mem
+                  (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+                      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3)) List.nil)))
+                  (Prod.mk j i)))) (SimpleGraph.Adj G (f i) (f j))))) →
+  Not
+      (Exists
+        (fun (f : Fin (OfNat.ofNat 6) → V) =>
+        And (Function.Injective f)
+          (forall (i j : Fin (OfNat.ofNat 6)),
+          Iff
+            (And (Ne i j)
+              (Or
+                (Membership.mem
+                  (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 2))
+                      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+                        (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3))
+                          (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 4))
+                            (List.cons (Prod.mk (OfNat.ofNat 2) (OfNat.ofNat 5)) List.nil))))))
+                  (Prod.mk i j))
+                (Membership.mem
+                  (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 2))
+                      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+                        (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3))
+                          (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 4))
+                            (List.cons (Prod.mk (OfNat.ofNat 2) (OfNat.ofNat 5)) List.nil))))))
+                  (Prod.mk j i)))) (SimpleGraph.Adj G (f i) (f j))))) →
+  Exists
+    (fun (P : MvPolynomial Nat Rat) =>
+    And
+      (forall (d : Finsupp Nat Nat),
+      LE.le (OfNat.ofNat 0) (DFunLike.coe (AddMonoidAlgebra.coeff P) d))
+      (forall (N : Nat),
+      Eq
+        (DFunLike.coe
+          (MvPolynomial.aeval
+            (fun (j : Nat) => MvPolynomial.esymm (Fin N) Rat (HAdd.hAdd j (OfNat.ofNat 1)))) P)
+        (Finset.sum Finset.univ
+          (fun (κ : V → Fin N) =>
+          ite (forall (u v : V), SimpleGraph.Adj G u v → Ne (κ u) (κ v))
+            (Finset.prod Finset.univ (fun (v : V) => MvPolynomial.X (κ v))) (OfNat.ofNat 0))))) :=
+  _
+
+def Check5.IsExpansion.{u_1} :
+  forall {V : Type u_1} [inst._@.Bridge5.64173367._hygCtx._hyg.3 : Fintype V],
+  SimpleGraph V → (Nat.Partition (Fintype.card V) → Rat) → Sort 0 :=
+  fun {V : Type u_1} [inst._@.Bridge5.64173367._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    (c : Nat.Partition (Fintype.card V) → Rat) =>
+  Eq (Check5.XG G)
+    (Finset.sum Finset.univ
+      (fun (l : Nat.Partition (Fintype.card V)) => HSMul.hSMul (c l) (Check5.eLam l)))
+
+def Check5.XG.{u_1} :
+  forall {V : Type u_1} [inst._@.Bridge5.2156783182._hygCtx._hyg.3 : Fintype V],
+  SimpleGraph V → MvPowerSeries Nat Rat :=
+  fun {V : Type u_1} [inst._@.Bridge5.2156783182._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    (d : Finsupp Nat Nat) =>
+  Nat.cast
+    (Nat.card
+      (Subtype
+        (fun (κ : V → Nat) =>
+        And (forall (u v : V), SimpleGraph.Adj G u v → Ne (κ u) (κ v))
+          (Eq (Finset.sum Finset.univ (fun (v : V) => Finsupp.single (κ v) (OfNat.ofNat 1))) d))))
+
+def Check5.eInf (k : Nat) : MvPowerSeries Nat Rat :=
+  fun (d : Finsupp Nat Nat) =>
+  ite
+    (Exists
+      (fun (t : Finset Nat) =>
+      And (Eq (Finset.card t) k)
+        (Eq (Finset.sum t (fun (i : Nat) => Finsupp.single i (OfNat.ofNat 1))) d))) (OfNat.ofNat 1)
+    (OfNat.ofNat 0)
+
+def Check5.eLam :
+  forall {n : Nat}, Nat.Partition n → MvPowerSeries Nat Rat :=
+  fun {n : Nat} (l : Nat.Partition n) =>
+  Multiset.prod (Multiset.map Check5.eInf (Nat.Partition.parts l))
+
+def SimpleGraph.IsIndContained.{u_1 u_2} :
+  forall {V : Type u_1} {W : Type u_2}, SimpleGraph V → SimpleGraph W → Sort 0 :=
+  fun {V : Type u_1} {W : Type u_2} (G : SimpleGraph V) (H : SimpleGraph W) =>
+  Nonempty (SimpleGraph.Embedding G H)
+
+def completeBipartiteGraph.{u_1 u_2} (V : Type u_1) (W : Type u_2) : SimpleGraph (Sum V W) :=
+  SimpleGraph.mk
+    (fun (v w : Sum V W) =>
+    Or (And (Eq (Sum.isLeft v) Bool.true) (Eq (Sum.isRight w) Bool.true))
+      (And (Eq (Sum.isRight v) Bool.true) (Eq (Sum.isLeft w) Bool.true))) _ _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 55089 declarations with no errors
+
+real	3m18.918s
+user	4m12.121s
+sys	0m3.566s
+nanoda rc=0

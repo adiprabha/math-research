@@ -1,0 +1,11 @@
+'AuditFHM.claw_iso_K13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.hasInduced_iff_mathlib' does not depend on any axioms
+'AuditFHM.hasInduced_iff_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.C8_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.sun3_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.sun3_compl_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.big_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.epos_K1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.claw_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.net_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]

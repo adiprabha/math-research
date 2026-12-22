@@ -1,0 +1,116 @@
+Tue Dec 22 06:37:24 UTC 2026
+✔ [8925/8965] Built TheoremA.SqFree (15s)
+⚠ [8926/8965] Built TheoremA.Heap (15s)
+warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8927/8965] Built TheoremA.Roots (20s)
+✔ [8928/8965] Built TheoremA.FinBase (9.5s)
+✔ [8929/8965] Built TheoremA.Statement (12s)
+⚠ [8930/8965] Built TheoremA.Finite5 (9.6s)
+warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8931/8965] Built TheoremA.PowerSums (19s)
+✔ [8932/8965] Built TheoremA.Finite4 (9.9s)
+✔ [8933/8965] Built TheoremA.Finite8 (25s)
+✔ [8934/8965] Built TheoremA.Chrom (13s)
+✔ [8935/8965] Built TheoremA.Tuples (29s)
+⚠ [8936/8965] Built TheoremA.Finite6 (78s)
+warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8937/8965] Built TheoremA.PairSums (27s)
+✔ [8938/8965] Built TheoremA.PairHeap (11s)
+✔ [8939/8965] Built TheoremA.Step (11s)
+✔ [8940/8965] Built TheoremA.Insertion (14s)
+✔ [8941/8965] Built TheoremA.Main (10s)
+✔ [8942/8965] Built FHM.B.Defs (6.5s)
+✔ [8943/8965] Built FHM.B.Components (4.0s)
+✔ [8944/8965] Built FHM.B.Basics (13s)
+ℹ [8945/8965] Built FHM.B.Averaging (12s)
+info: FHM/B/Averaging.lean:231:0: 'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8946/8965] Built FHM.B.Reduction (13s)
+ℹ [8947/8965] Built FHM.B.PCABlow (13s)
+info: FHM/B/PCABlow.lean:186:0: 'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8948/8965] Built FHM.B.Structure (14s)
+ℹ [8949/8965] Built FHM.B.C4Stable (13s)
+info: FHM/B/C4Stable.lean:166:0: 'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8950/8965] Built FHM.B.TraceTools (9.5s)
+ℹ [8951/8965] Built FHM.B.PathOrCycle (11s)
+info: FHM/B/PathOrCycle.lean:150:0: 'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8952/8965] Built FHM.B.ClassesToOrder (13s)
+info: FHM/B/ClassesToOrder.lean:259:0: 'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8953/8965] Built FHM.B.OrderToPCA (13s)
+info: FHM/B/OrderToPCA.lean:198:0: 'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8954/8965] Built FHM.B.C5Dom (36s)
+ℹ [8955/8965] Built FHM.B.ReductionClass (10s)
+info: FHM/B/ReductionClass.lean:136:0: 'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8956/8965] Built FHM.B.Assembly (9.0s)
+✔ [8957/8965] Built FHM.B.Between (9.7s)
+✔ [8958/8965] Built FHM.B.CompareOut (10s)
+ℹ [8959/8965] Built FHM.B.C4Sides (17s)
+info: FHM/B/C4Sides.lean:199:0: 'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8960/8965] Built FHM.B.CompareMixed (9.0s)
+✔ [8961/8965] Built FHM.B.LinkingGraph (9.5s)
+ℹ [8962/8965] Built FHM.B.ForcedClosure (8.0s)
+info: FHM/B/ForcedClosure.lean:293:0: 'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8963/8965] Built FHM.Main (5.7s)
+✔ [8964/8965] Built FHM (5.4s)
+Build completed successfully (8965 jobs).
+
+real	5m5.436s
+user	7m21.853s
+sys	0m58.953s
+rc=0
+Tue Dec 22 06:42:29 UTC 2026
+FHM.conditionalMain : FHM.ConditionalMain
+def FHM.ConditionalMain : Prop :=
+FHM.PCAPositive →
+  ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+    FHM.ClawFree G → FHM.NetFree G → FHM.EPositive G
+def FHM.PCAPositive : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V), FHM.IsPCA G → FHM.EPositive G
+'FHM.conditionalMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pcaBlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.reductionClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c4Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c4Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.forcedClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.c5Dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.linkingGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pathOrCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.compareMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.compareOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.classesToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.orderToPCA' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -205,3 +205,17 @@
     the statement and of the sources, 'lake build' of final/ as a project (no manifest yet), second kernel (nanoda) on
     FHM.fhm, negative controls. Nothing announced.
   - 06:38 UTC STATE.md rewritten; verification report rebuilt (12 pp.) with §7a (full Lean formalization; audit pending). Independent audit of FHM.fhm launched 06:37 UTC (fresh Opus agent).
+  - 07:11 UTC INDEPENDENT AUDIT of FHM.fhm filed (reviews/lean-fhm-audit.md; experiments/lean-full/audit/; fresh agent,
+    06:37–07:10 UTC): no loophole, no mismatch. lean/FHM rebuilt (8965 jobs); lean/FHM/final built as a Lake project
+    (9003 jobs; manifest now committed); third-party library recompiled from a fresh clone at 9c0f9ab, sources identical
+    to the prebuilt copy; nanoda on FHM.fhm: "Checked 31931 declarations with no errors", axioms propext /
+    Classical.choice / Quot.sound; leanchecker OK on 77 modules; textbook wording derived in Lean and checked by nanoda
+    (55,089 declarations); negative controls: sorry detected; fake False proof with kernel check off is invisible to
+    '#print axioms' but rejected by nanoda and leanchecker; weakened net / non-injective HasInduced break the proof;
+    dropping a hypothesis refuted. Director: SHA-256 of the 55 audited sources equal the committed files; read
+    nanoda-fhm.log, nanoda-textbook.log, leanchecker.log, nanoda-bad.log, build-final.log.
+  - 07:11 UTC priority re-check #3 (arXiv API only; 6 queries: "e-positive"+"net-free"; "e-positivity"+"claw-free";
+    "chromatic symmetric"+"net-free"; "chromatic symmetric function"+"claw"; "proper circular arc"+"e-positive";
+    Foley+Merkel+conjecture): no new item since check #2; newest relevant is still arXiv:2612.27462v1 (16 Dec 2026),
+    whose abstract says the conjecture "remains open". Not checked: MathOverflow, Scholar, citation indexes (unreachable).
+    Nothing announced, posted or merged.

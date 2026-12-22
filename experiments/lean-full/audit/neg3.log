@@ -1,0 +1,60 @@
+⚠ [8926/8965] Replayed TheoremA.Heap
+warning: TheoremA/Heap.lean:366:54: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_product, mem_univ, mem_heaps] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8930/8965] Replayed TheoremA.Finite6
+warning: TheoremA/Finite6.lean:172:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8933/8965] Replayed TheoremA.Finite5
+warning: TheoremA/Finite5.lean:28:50: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:29:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:78:51: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TheoremA/Finite5.lean:79:5: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8934/8965] Built TheoremA.Statement (6.8s)
+✔ [8935/8965] Built TheoremA.Chrom (18s)
+✖ [8936/8965] Building TheoremA.Tuples (15s)
+trace: .> LEAN_PATH=/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/Cli/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/batteries/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/Qq/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/aesop/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/proofwidgets/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/importGraph/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/plausible/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/vailaya/build/.lake/packages/mathlib/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/.lake/build/lib/lean:/tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/FHM/.lake/build/lib/lean /tmp/claude-0/s/469761105518/scratchpad/vailaya/lean/bin/lean /tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/TheoremA/Tuples.lean -o /tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/.lake/build/lib/lean/TheoremA/Tuples.olean -i /tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/.lake/build/lib/lean/TheoremA/Tuples.ilean -c /tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/.lake/build/ir/TheoremA/Tuples.c --setup /tmp/claude-0/s/469761105518/scratchpad/h/audit-fhm/neg3/TheoremA/.lake/build/ir/TheoremA/Tuples.setup.json --json
+error: TheoremA/Tuples.lean:64:11: Invalid `⟨...⟩` notation: The expected type
+  ∀ (i j : Fin 4), claw.Adj i j ↔ G.Adj (![v, a, b, c] i) (![v, a, b, c] j)
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+error: TheoremA/Tuples.lean:65:2: No goals to be solved
+error: TheoremA/Tuples.lean:101:11: Invalid `⟨...⟩` notation: The expected type
+  ∀ (i j : Fin 6), net.Adj i j ↔ G.Adj (![a, b, c, x1, x2, x3] i) (![a, b, c, x1, x2, x3] j)
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+error: TheoremA/Tuples.lean:102:2: No goals to be solved
+Some required targets logged failures:
+- TheoremA.Tuples
+error: build failed
+rc=1

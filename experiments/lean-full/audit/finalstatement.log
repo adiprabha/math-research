@@ -1,0 +1,29 @@
+@AuditFHM.fhm_textbook : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  ¬(completeBipartiteGraph (Fin 1) (Fin 3)).IsIndContained G →
+    ¬FHM.net.IsIndContained G →
+      (∃! c, Check5.IsExpansion G c) ∧
+        ∀ (c : (Fintype.card V).Partition → ℚ), Check5.IsExpansion G c → ∀ (l : (Fintype.card V).Partition), 0 ≤ c l
+@AuditFHM.fhm_manuscript : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  (¬∃ S, Nonempty (FHM.claw ≃g SimpleGraph.induce S G)) →
+    (¬∃ S, Nonempty (FHM.net ≃g SimpleGraph.induce S G)) →
+      (∃! c, Check5.IsExpansion G c) ∧
+        ∀ (c : (Fintype.card V).Partition → ℚ), Check5.IsExpansion G c → ∀ (l : (Fintype.card V).Partition), 0 ≤ c l
+'AuditFHM.fhm_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.XG_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.epositive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.fhm_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.fhm_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.hyps_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.C8_epos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditFHM.weak_net_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def AddMonoidAlgebra.coeff.{u_8, u_9} : {R : Type u_8} →
+  {M : Type u_9} → [inst : Semiring R] → AddMonoidAlgebra R M → M →₀ R :=
+fun R M [Semiring R] self => self.1
+def MvPolynomial.esymm.{u_5, u_6} : (σ : Type u_5) →
+  (R : Type u_6) → [inst : CommSemiring R] → [Fintype σ] → ℕ → MvPolynomial σ R :=
+fun σ R [CommSemiring R] [Fintype σ] n => ∑ t ∈ powersetCard n univ, ∏ i ∈ t, MvPolynomial.X i
+@[reducible] def MvPolynomial.{u_1, u_2} : Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1) :=
+fun σ R [CommSemiring R] => AddMonoidAlgebra R (σ →₀ ℕ)
+@MvPolynomial.aeval_X : ∀ {R : Type u_1} {S₁ : Type u_2} {σ : Type u_3} [inst : CommSemiring R]
+  [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁] (f : σ → S₁) (s : σ),
+  (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
