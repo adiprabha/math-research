@@ -1,0 +1,10 @@
+4 {}
+5 {}
+6 {}
+7 {'connected': 3, 'DOM': 3, 'max_sets': 3, 'path': 3, 'orders': 6, '3b': 6, 'twin_extensions': 21}
+8 {'connected': 34, 'DOM': 31, 'max_sets': 53, 'path': 46, 'tied_pairs': 46, 'orders': 106, 'twin_extensions': 248, '3b': 124, 'cycle': 7, 'wrapped_arrows': 22, 'DOM_with_C4': 1, 'C4_by_vertex_sets': 1, 'C5': 1}
+9 {'connected': 242, 'DOM': 203, 'max_sets': 551, 'path': 468, 'tied_pairs': 1142, 'orders': 1102, '3b': 1592, 'twin_extensions': 1827, '3a': 24, 'cycle': 83, 'wrapped_arrows': 293, 'C5': 18, 'DOM_with_C4': 3, 'C4_by_vertex_sets': 4}
+10 {'connected': 1510, 'DOM': 1158, 'max_sets': 4508, 'path': 3671, 'tied_pairs': 14856, 'orders': 9016, '3b': 16400, 'twin_extensions': 11580, '3a': 592, 'cycle': 837, 'wrapped_arrows': 3193, 'C5': 241, 'DOM_with_C4': 26, 'C4_by_vertex_sets': 42}
+11 {'connected': 8437, 'DOM': 5882, 'max_sets': 31268, 'path': 23929, 'tied_pairs': 140766, 'orders': 62536, '3b': 144520, 'twin_extensions': 64702, '3a': 8684, 'cycle': 7339, 'wrapped_arrows': 31479, 'C5': 2555, 'DOM_with_C4': 152, 'C4_by_vertex_sets': 292}
+Total {'connected': 10226, 'DOM': 7277, 'max_sets': 36383, 'path': 28117, 'orders': 72766, '3b': 162642, 'twin_extensions': 78378, 'tied_pairs': 156810, 'cycle': 8266, 'wrapped_arrows': 34987, 'DOM_with_C4': 182, 'C4_by_vertex_sets': 339, 'C5': 2815, '3a': 9300}
+All checks passed.

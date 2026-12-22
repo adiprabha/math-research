@@ -1,0 +1,33 @@
+Tue Dec 22 16:15:29 UTC 2026
+Saving this run in ./rerun.Zv5kLcKm
+Checking closure
+  All assertions passed and the recorded output matches.
+Checking ordering
+  All assertions passed and the recorded output matches.
+Checking structure
+  All assertions passed and the recorded output matches.
+Checking local
+  All assertions passed and the recorded output matches.
+Checking averaging
+  All assertions passed and the recorded output matches.
+Checking chain
+  All assertions passed and the recorded output matches.
+Checking assembly
+  All assertions passed and the recorded output matches.
+Checking coefficients
+  All assertions passed and the recorded output matches.
+Checking heaps
+  All assertions passed and the recorded output matches.
+Checking pairs
+  All assertions passed and the recorded output matches.
+Checking flow_sources
+  All assertions passed and the recorded output matches.
+Checking flow
+  All assertions passed and the recorded output matches.
+All programs completed. Outputs are in ./rerun.Zv5kLcKm.
+
+real	9m36.691s
+user	9m33.066s
+sys	0m0.936s
+run.sh rc=0
+Tue Dec 22 16:25:05 UTC 2026

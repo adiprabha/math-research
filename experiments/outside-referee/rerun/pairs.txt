@@ -1,0 +1,11 @@
+n = 2 {'labeled graphs': 2, '5.11 graphs': 2, 'with big piece': 0}
+n = 4 {'labeled graphs': 64, '5.2a pair partitions': 48, '5.3 graphs': 59, '5.11 graphs': 59, 'with big piece': 0}
+n = 5 {'labeled graphs': 1024, '5.2b configurations': 1620}
+n = 6 {'labeled graphs': 32768, '5.7 graphs': 13526, '5.11 graphs': 13526, 'with big piece': 420, '5.2c configurations': 7200, '5.4 nonvacuous graphs': 1320}
+5.5-5.6: all 512 cross matrices, 22 witness rows, permitted counts {'C6': 6, 'P6': 36, 'P4+K2': 36, 'P3+P3': 9, '3K2': 6}
+5.8: all 64 tournaments {'outdegree 3': 32, 'B': 24, 'A': 8}
+5.9: {'pairwise commuting': 531441, 'alpha<=3': 1888, 'also claw-free': 192, 'also net-free': 96}
+5.9 diagram A {'completions': 4096, 'alpha<=3': 13}
+5.9 diagram B {'completions': 4096, 'alpha<=3': 9}
+5.11, degree 4: {'extensions': 40960, '5.11 graphs': 2115, 'with big piece': 867}
+8.2-8.4: claw -2, net -6, empty 4-vertex graph i2 vs s1 s3 = 3 vs 4.

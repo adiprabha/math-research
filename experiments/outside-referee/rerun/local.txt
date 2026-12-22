@@ -1,0 +1,3 @@
+9.5-9.6 {'deletions and twin additions': 8554, 'graphs': 1136}
+6.1 5 {'admitted': 46, 1: 21, 2: 12, 3: 13}
+6.1 6 {'admitted': 247, 1: 84, 2: 72, 3: 91}

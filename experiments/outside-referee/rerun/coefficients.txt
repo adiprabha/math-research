@@ -1,0 +1,2 @@
+claw/net-free and independence at most 3 {'graphs': 5547, 'triple deletions': 17723, '3.5': 63068, 'equal parts': 1021, 'b=d': 4334, '3.6': 35732, 'd>b': 10975, 'b>d': 5459}
+all atlas graphs of independence at most 3, including obstructions {'graphs': 852, 'triple deletions': 2079, '3.5': 6523, 'equal parts': 132, 'b=d': 124, '3.6': 3172, 'd>b': 1529, 'b>d': 714}

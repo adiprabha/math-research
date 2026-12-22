@@ -1,0 +1,14 @@
+0 {'graphs': 1, 'empty': 1, 'mixed component regimes': 0, 'alpha<=3': 1}
+1 {'graphs': 1, 'alpha<=3': 1, 'deletions': 1}
+2 {'graphs': 2, 'disconnected': 1, 'mixed component regimes': 0, 'alpha<=3': 2, 'deletions': 4}
+3 {'graphs': 4, 'disconnected': 2, 'mixed component regimes': 0, 'alpha<=3': 4, 'deletions': 12}
+4 {'graphs': 10, 'disconnected': 5, 'mixed component regimes': 0, 'alpha>=4': 1, 'deletions': 40, 'alpha<=3': 9}
+5 {'graphs': 26, 'disconnected': 12, 'mixed component regimes': 0, 'alpha>=4': 3, 'deletions': 130, 'alpha<=3': 23}
+6 {'graphs': 84, 'disconnected': 35, 'mixed component regimes': 0, 'alpha>=4': 13, 'deletions': 504, 'alpha<=3': 71}
+7 {'graphs': 294, 'disconnected': 110, 'mixed component regimes': 0, 'alpha>=4': 56, 'deletions': 2058, 'alpha<=3': 238}
+8 {'graphs': 1206, 'disconnected': 395, 'mixed component regimes': 3, 'alpha>=4': 267, 'deletions': 9648, 'alpha<=3': 939}
+9 {'graphs': 5520, 'disconnected': 1588, 'mixed component regimes': 40, 'alpha>=4': 1261, 'deletions': 49680, 'alpha<=3': 4259}
+10 {'graphs': 29551, 'disconnected': 7165, 'mixed component regimes': 322, 'alpha>=4': 6212, 'deletions': 295510, 'alpha<=3': 23339}
+total {'graphs': 36699, 'empty': 1, 'mixed component regimes': 365, 'alpha<=3': 28886, 'deletions': 357587, 'disconnected': 9313, 'alpha>=4': 7813}
+obstruction 4 {(2, 1, 1): 1, (2, 2): -2, (3, 1): 5, (4,): 4}
+obstruction 6 {(3, 2, 1): 6, (4, 1, 1): 6, (3, 3): -6, (4, 2): 12, (5, 1): 18, (6,): 12}

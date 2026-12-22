@@ -1,0 +1,12 @@
+0 {'graphs': 1}
+1 {'graphs': 1}
+2 {'graphs': 2}
+3 {'graphs': 4, 'starts': 1, 'local_p0': 1, 'paths': 3, 'targets': 6, 'reverse_sources_removed': 3, 'coefficients': 4}
+4 {'graphs': 9, 'starts': 3, 'local_p0': 3, 'paths': 4, 'targets': 20, 'reverse_sources_removed': 4, 'coefficients': 9}
+5 {'graphs': 23, 'starts': 27, 'local_p0': 27, 'paths': 43, 'targets': 267, 'reverse_sources_removed': 43, 'coefficients': 46, '6.1i': 11}
+6 {'graphs': 71, 'starts': 185, 'local_p0': 185, 'paths': 425, 'targets': 3316, 'reverse_sources_removed': 540, 'coefficients': 142, '6.1i': 161, '6.1ii': 60, 'local_p1': 60}
+7 {'graphs': 238, 'starts': 3176, 'local_p0': 3176, 'paths': 7136, 'targets': 63226, 'reverse_sources_removed': 8344, 'coefficients': 714, '6.1i': 1511, '6.1ii': 612, 'local_p1': 272}
+8 {'graphs': 939, 'coefficients': 1878, '6.1i': 12349, 'targets': 368506, '6.1ii': 6330, 'starts': 3116, 'local_p0': 3116, 'local_p1': 5302, 'paths': 7487, 'reverse_sources_removed': 40777}
+9 {'graphs': 4259, 'coefficients': 8518, '6.1i': 97823, 'targets': 3752950, '6.1ii': 56634, 'reverse_sources_removed': 364530, 'starts': 55820, 'local_p0': 55820, 'paths': 137413, 'local_p1': 13668, 'fractional_paths': 734, 'big_sink_starts': 284}
+Total {'graphs': 5547, 'starts': 62328, 'local_p0': 62328, 'paths': 152511, 'targets': 4188291, 'reverse_sources_removed': 414241, 'coefficients': 11311, '6.1i': 111855, '6.1ii': 63636, 'local_p1': 19302, 'fractional_paths': 734, 'big_sink_starts': 284}
+Selected 45-vertex starts, one prefix per start and all last choices {'local_p0': 21, 'local_p1': 105, 'local_p2': 84, 'local_p3': 63, 'last_steps': 63}

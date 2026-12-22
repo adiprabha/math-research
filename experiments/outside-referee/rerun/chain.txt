@@ -1,0 +1,27 @@
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 1, 1, 1), (1, 1, 1, 1)] links (1, 1, 1) blown-up order 11 positive branches 4 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 1, 1, 1), (2, 1, 1, 1)] links (1, 1, 1) blown-up order 12 positive branches 6 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 1, 1, 1), (0, 0, 1, 2)] links (1, 1, 1) blown-up order 10 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 1, 1, 1), (1, 2, 0, 0)] links (1, 1, 1) blown-up order 10 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 1, 1, 1), (0, 0, 0, 0)] links (1, 1, 1) blown-up order 7 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(2, 1, 1, 1), (1, 1, 1, 1)] links (1, 1, 1) blown-up order 12 positive branches 6 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(2, 1, 1, 1), (2, 1, 1, 1)] links (1, 1, 1) blown-up order 13 positive branches 9 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(2, 1, 1, 1), (0, 0, 1, 2)] links (1, 1, 1) blown-up order 11 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(2, 1, 1, 1), (1, 2, 0, 0)] links (1, 1, 1) blown-up order 11 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(2, 1, 1, 1), (0, 0, 0, 0)] links (0, 1, 0) blown-up order 6 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 1, 2), (1, 1, 1, 1)] links (1, 1, 1) blown-up order 10 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 1, 2), (2, 1, 1, 1)] links (1, 1, 1) blown-up order 11 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 1, 2), (0, 0, 1, 2)] links (1, 1, 1) blown-up order 9 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 1, 2), (1, 2, 0, 0)] links (0, 1, 0) blown-up order 7 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 1, 2), (0, 0, 0, 0)] links (0, 1, 0) blown-up order 4 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 2, 0, 0), (1, 1, 1, 1)] links (1, 1, 1) blown-up order 10 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 2, 0, 0), (2, 1, 1, 1)] links (1, 1, 1) blown-up order 11 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 2, 0, 0), (0, 0, 1, 2)] links (0, 1, 0) blown-up order 7 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 2, 0, 0), (1, 2, 0, 0)] links (0, 1, 0) blown-up order 7 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(1, 2, 0, 0), (0, 0, 0, 0)] links (0, 1, 0) blown-up order 4 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 0, 0), (1, 1, 1, 1)] links (1, 1, 1) blown-up order 7 positive branches 2 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 0, 0), (2, 1, 1, 1)] links (0, 1, 0) blown-up order 6 positive branches 3 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 0, 0), (0, 0, 1, 2)] links (0, 1, 0) blown-up order 4 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 0, 0), (1, 2, 0, 0)] links (0, 1, 0) blown-up order 4 positive branches 1 profiles match
+blocks 2 base order 11 alpha 4 multiplicity rows [(0, 0, 0, 0), (0, 0, 0, 0)] links (0, 1, 0) blown-up order 1 positive branches 1 profiles match
+blocks 3 base order 16 alpha 6 multiplicity rows [(1, 1, 1, 1), (1, 1, 1, 1), (1, 1, 1, 1)] links (0, 1, 1, 0) blown-up order 14 positive branches 8 profiles match
+blocks 3 base order 16 alpha 6 multiplicity rows [(2, 1, 1, 1), (1, 1, 2, 1), (1, 1, 1, 1)] links (0, 0, 0, 0) blown-up order 14 positive branches 18 profiles match

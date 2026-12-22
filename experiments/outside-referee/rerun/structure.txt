@@ -1,0 +1,8 @@
+4 PCA catalog size 10 {}
+5 PCA catalog size 25 {}
+6 PCA catalog size 75 {}
+7 PCA catalog size 230 {'total': 3, 'PCA without C4': 3}
+8 PCA catalog size 789 {'total': 34, 'PCA without C4': 30, 'non-PCA': 3, 'PCA with C4': 1}
+9 PCA catalog size 2805 {'total': 242, 'PCA without C4': 200, 'non-PCA': 39, 'PCA with C4': 3}
+10 PCA catalog size 10453 {'total': 1510, 'PCA without C4': 1132, 'non-PCA': 352, 'PCA with C4': 26}
+11 PCA catalog size 39754 {'total': 8437, 'PCA without C4': 5730, 'non-PCA': 2555, 'PCA with C4': 152}

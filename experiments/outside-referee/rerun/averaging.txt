@@ -1,0 +1,6 @@
+Theorem 10.1, n<=8 and at most 3 outside vertices: {0: 1, 1: 2, 2: 7, 3: 31, 4: 179, 5: 1403, 6: 4011, 7: 23307, 8: 189899} 218840
+Lemma 13.2, fixed crossing after relabeling: {'bases': 12521, 'connected': 11234, 'vectors': 72009, 'zero smaller side': 10057, 'swapped': 22639}
+Examples 14.1 and 14.2, c_(2,2,1) = -3 and c_(4,3) = -2
+Control P4 without homogeneity, shape (3,1): 0 vs 1/2 as expected
+Connected claw/net-free, alpha>=4 among 16,384 fixed crossings (2,2,4): 120
+Two attached paths, ternary multiplicities: 6561 and direct e-positivity checks (1..9 vertices): 4849
