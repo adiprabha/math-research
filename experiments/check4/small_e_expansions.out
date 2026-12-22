@@ -1,0 +1,10 @@
+empty graph      n=0 1*e[] | e-positive: True | one P for all N<=2: True
+K1               n=1 1*e[1] | e-positive: True | one P for all N<=3: True
+2K1              n=2 1*e[1, 1] | e-positive: True | one P for all N<=4: True
+K2               n=2 2*e[2] | e-positive: True | one P for all N<=4: True
+K3 (twins)       n=3 6*e[3] | e-positive: True | one P for all N<=5: True
+K2+K1            n=3 2*e[2, 1] | e-positive: True | one P for all N<=5: True
+C4               n=4 2*e[2, 2] + 12*e[4] | e-positive: True | one P for all N<=6: True
+C5               n=5 10*e[3, 2] + 20*e[5] | e-positive: True | one P for all N<=7: True
+C4 with a twin   n=5 4*e[3, 2] + 6*e[4, 1] + 50*e[5] | e-positive: True | one P for all N<=7: True
+claw (not PCA)   n=4 1*e[2, 1, 1] + -2*e[2, 2] + 5*e[3, 1] + 4*e[4] | e-positive: False | one P for all N<=6: True
