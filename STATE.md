@@ -25,7 +25,8 @@ Exhaustive evidence: no counterexample on ≤ 14 vertices — two independent im
 Outside referee (Astra #7, not blind) on the α ≤ 3 write-up: no break; two wording defects fixed (memos/astra/R7-referee/).
 
 ## Before any claim (none made so far)
- 1. Priority re-check #2 (agent running, scratchpad/literature2/) — rule 5. THE remaining gate.
+ 1. DONE 02:36: priority re-check #2 — nothing found within scope (limits under Priority below). A human should
+    still check MathOverflow / citing-works lists and read Brandstädt–Dragan 2003 before any public claim.
  2. Counterexample engineer: STOPPED 02:36 (by owner/app) without a report; its finished runs are recorded in
     memos/cex/README.md — own code, all connected CN-free α ≥ 3 graphs n ≤ 14 e-positive (18,387,659 at n = 14).
  3. Owner decides what to do with the result (nothing is to be submitted/posted by the director). Packet draft:
@@ -54,13 +55,18 @@ refuted: none filed as lemma (see "Falsified").
 - X_G of a CN-free α ≥ 4 graph is a convex combination of X of PCA graphs / α ≤ 3 graphs (L8, L306).
 
 ## Priority
-Check #1, 01:17–01:32 UTC: conjecture OPEN as far as searchable (arXiv:2612.27462, 16 Dec 2026, says so);
-literature/R1-priority-check.md. Astra #1 and #5 (full web access) also report it open as of 21 Dec 2026.
-Not searchable from here: citation indexes, MathOverflow, Google Scholar. Check #2 running.
+Check #1 01:17–01:32 UTC, check #2 02:05–02:36 UTC 22 Dec 2026 (literature/R1-priority-check.md, R2-priority-check.md,
+R2-query-log.md): NO prior proof, conditional proof or counterexample of FHM, of Theorem A, or of the reduction found;
+arXiv:2612.27462v1 (16 Dec 2026) still states the conjecture open. Astra #1, #5, #7 (web access) report the same as of
+21 Dec 2026. Overlaps to cite are listed in memos/writeup/PACKET.md Part 4 (Hermelin et al. 1012.0012 Lemma 5.4 /
+Thm 6.8 for the structure theorem; Guay-Paquet and Crew et al. for averaging; Hwang 2208.09857 and Josuat-Vergès
+1203.3157 for heaps; Kravitz 2606.10176 makes L15(a) known).
+NOT searchable from here: MathOverflow, Google Scholar, citation indexes; Brandstädt–Dragan 2003 full text not read.
+Refresh again immediately before any public claim.
 
 ## Queued work (in order)
-a. Process literature2 (priority re-check #2) and cex reports when they return; complete PACKET.md Part 4.
-b. Final session report to the owner; open PR for claude/round-1 (do not merge).
+a. DONE: literature2 processed, PACKET Part 4 completed, PR for claude/round-1 opened (not merged).
+b. Owner decides how to proceed with the result; the director submits/posts nothing.
 c. Optional: blind referee for Astra's α ≥ 4 routes (L300, L303, L305, L306 §6, L307 §3–5); reviews of L1–L4, L9,
    L15, L16; comparator run; write-up of Theorem B.
 

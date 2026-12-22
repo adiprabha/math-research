@@ -63,20 +63,37 @@ item 3 (i_3 ≤ s_3²). A does not use B or V. B uses V only at PCA graphs; B do
 has α ≤ 3. No lemma with status `claimed` is used as a hypothesis except L13 itself (the assembly) and the external V.
 Not used anywhere in the chain: L1–L4, L6(c), L9, L15, L16 (all `claimed`).
 
-## Part 4 — novelty comparison (to be completed by priority re-check #2)
+## Part 4 — novelty comparison (from priority re-check #2, 02:05–02:36 UTC 22 Dec 2026, literature/R2-priority-check.md, and Astra #7's web search to 21 Dec 2026)
 
-- Conjecture: Foley–Hoàng–Merkel, Electron. J. Combin. 26(3) P3.51 (arXiv:1808.03391), Conj. 4.2/4.3. Recorded as open
-  in Bayer–Castellano–Celano, arXiv:2612.27462v1 (16 Dec 2026).
-- V: Vailaya, arXiv:2609.33124 (v1 27 Sep 2026, v3 26 Oct 2026). Without V nothing here settles α ≥ 4.
-- B2: Guay-Paquet's modular/averaging idea (arXiv:1306.2400) transferred to homogeneous pairs of cliques.
-- B1: related to Nobili–Sassano (arXiv:1501.05851) on {claw, net}-free graphs with α ≥ 4, and to Chudnovsky–Seymour
-  quasi-line structure; the exact equivalence is proved here from scratch.
-- A: heaps of pieces (Cartier–Foata, Viennot), Greene–Zaslavsky unique-sink orientations, Stanley's G-homomorphism;
-  the pair monoid and the P6/C6 correction are, as far as searched, new.
-- Independent outside drafts with the same architecture (Astra, 21–22 Dec 2026): lemmas/L300–L307. These are the
+Within the searched scope NO prior proof, conditional proof, counterexample, announcement or withdrawal was found for
+(i) Theorem A, (ii) the full conjecture or its α ≥ 4 part, (iii) the reduction to proper circular arc graphs.
+- Conjecture: Foley–Hoàng–Merkel, Electron. J. Combin. 26(3) P3.51 (arXiv:1808.03391), Conj. 4.2/4.3 (21–22 in the
+  journal version). Stated open in Bayer–Castellano–Celano, arXiv:2612.27462v1 (16 Dec 2026).
+- V: Vailaya, arXiv:2609.33124 (v3 26 Oct 2026); does not mention FHM; no paper found deriving FHM from it.
+- Theorem A, special cases known: α ≤ 2 (Stanley; FHM Thm 2.3(4)); α = 3 unit interval graphs (Cho–Hong
+  arXiv:1910.07308); α = 3 PCA (Vailaya); Li–Li–Wang–Yang arXiv:1912.09717; Hamel–Hoàng–Tuero arXiv:1709.03354.
+  Hikita (arXiv:2410.12758) does not cover it (C7).
+- B1 (structure): MUST be compared with and cite Hermelin–Mnich–van Leeuwen–Woeginger arXiv:1012.0012v3, Lemma 5.4
+  ("a thickening of a circular interval trigraph is a proper circular-arc graph or contains a proper W-join") and
+  Theorem 6.8; Oriolo–Pietropaoli–Stauffer arXiv:1104.2251; Nobili–Sassano arXiv:1501.05851; Brandstädt–Dragan, DAM
+  129 (2003) 285–303 (doubly dominating cycles — FULL TEXT NOT READ by us; needed before calling the C4 criterion
+  new); Chudnovsky–Seymour, Claw-free graphs III. The three-way equivalence itself was not found.
+- B2 (averaging): present as an application/extension of Guay-Paquet arXiv:1306.2400 (Props 3.1, 4.1) and
+  Crew–Haithcock–Reynes–Spirkl arXiv:2209.14176 (Cor. 26), who raise the C4-to-homogeneous-pair idea without proof.
+- Technique of A: Stanley's G-homomorphism (formal roots; Stanley 1998 Prop 2.1, Cor 2.2(b)); heaps (Viennot 1986;
+  Greene–Zaslavsky 1983; Gebhard–Sagan math/9907078; Bernardi–Nadeau arXiv:1904.01262); heaps for e-coefficients with
+  VERTICES as pieces: Hwang arXiv:2208.09857v2 (main precedent); pair generators with square-zero variables:
+  Josuat-Vergès arXiv:1203.3157. Not found anywhere: non-edges as pieces with commutation by a stable triple, the
+  P6/C6 degree-3 correction pieces, weighted insertion / Hall-matching insertion.
+- By-products: c_(n−1,1) ≥ 0 is KNOWN (Kravitz arXiv:2606.10176, all hooks) — do not claim. The two-part formula is
+  a direct consequence of Stanley's homomorphism (Rok–Szenes arXiv:2305.00963 §4.1; Paunov arXiv:1702.05787) — do not
+  claim. c_(n−2,2) ≥ 0 for all claw-free graphs: not found (known for (3+1)-free posets: Rok–Szenes Thm 1.20); it
+  partially answers a question in Kravitz §1.2.
+- Independent outside drafts with the same architecture (Astra, 21–22 Dec 2026): lemmas/L300–L308. These are the
   owner's own collaborator runs, not prior literature.
-Searches run and their limits: literature/R1-priority-check.md; re-check #2 pending. Not searchable from this
-environment: MathOverflow, Google Scholar, citation indexes.
+NOT searchable from this environment (proxy): MathOverflow, Google Scholar, Semantic Scholar, OpenAlex, citing-works
+lists, combinatorics.org; arXiv titles Nov–Dec 2026 were keyword-filtered, not read one by one. A human with library
+access should read Brandstädt–Dragan 2003 and run citing-works lists for 1808.03391, 2606.10176, 2609.33124.
 
 ## Part 5 — reproduction
 

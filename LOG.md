@@ -108,3 +108,13 @@
     confirmed against our text and corrected. Literature from Astra: L15(a) is known (Kravitz arXiv:2606.10176, checked
     on arXiv); FHM and Theorem A not found resolved as of 21 Dec 2026. Filed L308 (claimed): Astra's proof of
     c_(n−2,2) ≥ 0 for claw-free graphs; its --side check re-run (rc 0).
+  - 02:36 UTC priority re-check #2 finished (02:05:08–02:36:32; literature/R2-priority-check.md, R2-query-log.md):
+    R1 Theorem A, R2 FHM in full / α ≥ 4, R6 counterexamples/announcements — nothing found within scope; R3 structure —
+    partial overlap (Hermelin–Mnich–van Leeuwen–Woeginger 1012.0012 Lemma 5.4, Thm 6.8; Brandstädt–Dragan 2003 not
+    read); R4 heaps — vertices-as-pieces precedent (Hwang 2208.09857), pair pieces not found; R5 — (a) known (Kravitz),
+    two-part formula = Stanley's homomorphism, (b) not found. Blocked: MathOverflow, Scholar, citation indexes.
+  - 02:39 UTC director re-ran Astra #7's fhm_audit.py 9 9 4: "All checks passed", 5,547 graphs, 3,717,537 paths —
+    same counts as reported (memos/astra/R7-referee/main9.director.out).
+  Failed approaches this session (one line each; details in STATE "Falsified"): single-G′ reduction for all
+  multiplicities (house-graph gap); rooted cut inequality; monotonicity c_(a+1,b−1) ≥ c_(a,b); unit-weight source
+  insertion; equal-share transport; bounded-radius reorientation for b = 3; base at 3b − 2; log-concavity in a.
