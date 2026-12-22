@@ -154,3 +154,10 @@
     manuscript's claim "each use of a hypothesis is marked" is false — untagged α uses (A:lem:localsum Step 2 via
     A:lem:choose(i); A:prop:Mheaps Step 4; A:prop:heaps Step 3; A:lem:peel Steps 4–5; several m ≥ 3 uses in Part B),
     incomplete tables, [EXT Sym] promised as marked in Part A but not marked. To be corrected in manuscript v2.
+  - 05:17 UTC check 6 (reviews/check6-citations.md): no citation error affects a proof step. DEFECTS FOUND and corrected
+    in the front matter: first author of the conjecture paper is A. M. Foley (we had "J. Foley"); the conjecture is
+    Conjecture 4.3 (equivalently 4.2) of arXiv:1808.03391v1 — journal numbering not checkable here; [EXT Sym] uses in
+    Part B were unlisted/untagged; "no other external theorem is used" overlooked Stanley's power-sum expansion in one
+    example (not in a proof); Lean statement had no source reference; additivity of the formal logarithm was used
+    silently (now proved in A:lem:Dheaps Step 2). NOT verifiable here: Macdonald's numbering (2.4) (book unreachable;
+    statement confirmed via arXiv:1505.06940v1 Cor. 1.23), journal version of Foley–Hoàng–Merkel.

@@ -63,8 +63,14 @@ $e$-positive.
 
 Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and Theorem~\ref{F:thm:B} is called
 Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B.
-The conjecture is Conjecture~4.2 of J.~Foley, C.~Ho\`ang and O.~Merkel, \emph{Classes of graphs with $e$-positive
-chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51 (arXiv:1808.03391).
+The conjecture is due to A.~M.~Foley, C.~T.~Ho\`ang and O.~D.~Merkel, \emph{Classes of graphs with $e$-positive
+chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51. In the preprint version
+arXiv:1808.03391v1 it is Conjecture~4.3: ``if $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
+net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}. Conjecture~4.2 of the same preprint
+states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
+induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
+net has no induced claw and no induced net, and the claw and the net are not $e$-positive
+(Section~\ref{A:sec:hyp}). The numbering of the journal version was not available to us and may differ.
 
 \subsection*{External results used}
 
@@ -80,12 +86,16 @@ homogeneous symmetric functions of degree $n$ in infinitely many variables with 
 elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
 the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials},
 2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
-(Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, and in Part~A only through the linear independence of the
-$e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4); the three-variable case needed in Part~A is proved there
-(Lemma~\ref{A:lem:roots}).
+(Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
+$e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
+Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b) and, through the definition of the coefficients,
+wherever a coefficient $c_\lambda$ is mentioned. Each of these uses is marked by the tag \EXT{Sym}.
 \end{description}
 
-No other external theorem is used. In particular, no characterisation of proper circular arc graphs by forbidden
+No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
+proof, also use the expansion of $X_G$ in power sums (R.~P.~Stanley, \emph{A symmetric function generalization of the
+chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5) and Newton's identities; this is said where
+it happens. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
 
 \section{Definitions}\label{F:sec:defs}
@@ -142,7 +152,9 @@ The graph with no vertices is a proper circular arc graph.
 \end{definition}
 
 \begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
-The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4. Its statement of Theorem~21 uses the
+The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4
+(\texttt{github.com/goombamaui/ProperCircularArcGraphs}, commit \texttt{9c0f9ab}; the statement referred to here is
+the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}). Its statement of Theorem~21 uses the
 definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
 and expresses $e$-positivity as follows: there is a polynomial $P$ with non-negative rational coefficients in
 variables $y_0,y_1,\dots$ such that for every $N\ge 0$ the polynomial
@@ -559,7 +571,7 @@ Let $\alpha(G)\le3$, $d\ge1$ and $S\subseteq V$. Then $\coef{z^S}{\phi(p_d(r))}$
 \mathcal J(t)=1-s_1t+s_2t^2-s_3t^3=\phi\bigl((1-r_1t)(1-r_2t)(1-r_3t)\bigr).
 \]
 
-\Step{2} In $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
+\Step{2} The logarithm of power series in $t$ with constant term $1$ over a commutative $\Q$-algebra is additive: $\log(FG)=\log F+\log G$. Indeed, differentiating $\log F=-\sum_{k\ge1}(1-F)^k/k$ term by term with respect to $t$ gives $\sum_{k\ge1}(1-F)^{k-1}F'=F'/F$, because $\sum_{k\ge0}(1-F)^k=1/F$; so $\log(FG)$ and $\log F+\log G$ have the same derivative $F'/F+G'/G$ and the same constant term $0$, and a power series over a $\Q$-algebra is determined by its derivative and its constant term. Also $-\log(1-rt)=\sum_{d\ge1}r^dt^d/d$ by the definition of the logarithm. Hence in $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
 
 \Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second.
 \end{proof}
@@ -918,7 +930,7 @@ summed over the connected $M$-heaps $M$ with degree $b$ and support $S$. In part
 \]
 where the last equality is \eqref{A:eq:qrelations}.
 
-\Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$. Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
+\Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$, by the additivity of the logarithm (proof of Lemma~\ref{A:lem:Dheaps}, Step~2). Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
 
 \Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a), and this is a sum of positive integers, possibly empty.
 \end{proof}
@@ -2128,7 +2140,7 @@ It is not PCA, because the net $\netof{p,q,r}{x,y,z}$ is not. To see this, let $
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall that by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
 $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}
@@ -2163,7 +2175,7 @@ These two graphs show that the structure theorem fails, and hence that the reduc
 \begin{proof}
 \Step{1} \emph{(a).} There is no edge between $V(G_1)$ and $V(G_2)$. So $\kappa\mapsto(\kappa|_{V(G_1)},\kappa|_{V(G_2)})$ is a bijection from the proper colourings of $G$ to the pairs of proper colourings of $G_1$ and $G_2$, and the monomial of $\kappa$ is the product of the monomials of its two restrictions.
 
-\Step{2} \emph{(b).} By definition $e_\lambda=\prod_ie_{\lambda_i}$, so $e_\lambda e_\mu=e_{\lambda\cup\mu}$, where $\lambda\cup\mu$ is the partition whose multiset of parts is the union, with multiplicities, of those of $\lambda$ and $\mu$. So a product of two linear combinations of the $e_\lambda$ with non-negative coefficients is again such a linear combination, and (a) applies.
+\Step{2} \emph{(b).} The coefficients $c_\lambda$ are defined through \EXT{Sym}. By definition $e_\lambda=\prod_ie_{\lambda_i}$, so $e_\lambda e_\mu=e_{\lambda\cup\mu}$, where $\lambda\cup\mu$ is the partition whose multiset of parts is the union, with multiplicities, of those of $\lambda$ and $\mu$. So a product of two linear combinations of the $e_\lambda$ with non-negative coefficients is again such a linear combination, and (a) applies.
 \end{proof}
 
 \begin{theorem}[main theorem]\label{B:thm:main}

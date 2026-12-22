@@ -377,7 +377,7 @@ Let $\alpha(G)\le3$, $d\ge1$ and $S\subseteq V$. Then $\coef{z^S}{\phi(p_d(r))}$
 \mathcal J(t)=1-s_1t+s_2t^2-s_3t^3=\phi\bigl((1-r_1t)(1-r_2t)(1-r_3t)\bigr).
 \]
 
-\Step{2} In $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
+\Step{2} The logarithm of power series in $t$ with constant term $1$ over a commutative $\Q$-algebra is additive: $\log(FG)=\log F+\log G$. Indeed, differentiating $\log F=-\sum_{k\ge1}(1-F)^k/k$ term by term with respect to $t$ gives $\sum_{k\ge1}(1-F)^{k-1}F'=F'/F$, because $\sum_{k\ge0}(1-F)^k=1/F$; so $\log(FG)$ and $\log F+\log G$ have the same derivative $F'/F+G'/G$ and the same constant term $0$, and a power series over a $\Q$-algebra is determined by its derivative and its constant term. Also $-\log(1-rt)=\sum_{d\ge1}r^dt^d/d$ by the definition of the logarithm. Hence in $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
 
 \Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second.
 \end{proof}
@@ -736,7 +736,7 @@ summed over the connected $M$-heaps $M$ with degree $b$ and support $S$. In part
 \]
 where the last equality is \eqref{A:eq:qrelations}.
 
-\Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$. Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
+\Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$, by the additivity of the logarithm (proof of Lemma~\ref{A:lem:Dheaps}, Step~2). Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
 
 \Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a), and this is a sum of positive integers, possibly empty.
 \end{proof}

@@ -160,7 +160,7 @@ The second fact, Σ_{k≥1} (−1)^{k−1} p_k t^k/k = log Σ_{k≥0} e_k t^k, i
 
 All coefficients quoted in the examples were recomputed exactly, with new code that counts colourings by class sizes and inverts the e-to-m matrix:
 c_(2,2)(claw) = −2; c_(3,3)(net) = −6; c_(2,2,1)(K_{1,4}) = −3; c_(4,3)(net with one extended leaf) = −2. All agree with the text. The graph H of Example
-`B:ex:alpha` is e-positive, consistent with l.2153. As a check of the code, the X_G in the preprint's worked example
+`B:ex:alpha` is e-positive, consistent with l.2152. As a check of the code, the X_G in the preprint's worked example
 (16e_1e_5 + 20e_2e_4 + 12e_3² + 84e_6) was reproduced.
 
 ### 11-12. Attribution remark (l.544)
