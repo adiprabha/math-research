@@ -41,3 +41,7 @@
     exact check: all CN-free α≤3 graphs with n ≤ 12 e-positive.
     Failed there: equal-share transport over non-edges (DEk, (3,2), slack −4); bounded-radius reorientation for b=3
     (GCQees, n=8); base of the recurrence at |K| = 3b−2 (false for b=2,3,4); monotonicity ρ_b ≥ ρ_{b+1} for singleton D.
+  - 02:05–02:10 UTC director read-only pass on the external dependency (literature/vailaya-dependency-notes.md):
+    Vailaya's theorem and its Lean statement `pca_epositive` assert e-positivity for ALL proper circular arc graphs
+    (standard definition, no connectivity/twin hypothesis). Proof body NOT audited; Lean repo NOT cloned/built
+    (agent launch for that was blocked by auto mode; awaiting owner decision).
