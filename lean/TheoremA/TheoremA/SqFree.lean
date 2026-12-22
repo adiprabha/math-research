@@ -92,6 +92,8 @@ theorem Pos.pow {m : ℕ} {f : SF V} (hf : f ∈ Pos m) (k : ℕ) : f ^ k ∈ Po
   | zero => simpa using Pos.one
   | succ k ih => rw [pow_succ, Nat.succ_mul]; exact Pos.mul ih hf
 
+theorem sf_smul (q : ℚ) (x : SF V) : q • x = algebraMap ℚ (SF V) q * x := Algebra.smul_def q x
+
 /-- The exponent vector `(1, …, 1)`. -/
 noncomputable def ones : V →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => 1
 

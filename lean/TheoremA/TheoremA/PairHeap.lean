@@ -59,7 +59,7 @@ theorem cpc_sq (x : Pc G) : cpc x * cpc x = 0 := by
 
 theorem zs_pos (S : Finset V) : zs S ∈ Pos S.card := by
   have := Pos.prod S (fun v => zv v) (fun _ => 1) (fun v _ => Pos.zv v)
-  simpa using this
+  simpa [zs] using this
 
 theorem cpc_pos (x : Pc G) : cpc x ∈ Pos (2 * dpc x) := by
   cases x with

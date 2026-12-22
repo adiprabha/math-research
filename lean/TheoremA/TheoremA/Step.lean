@@ -87,8 +87,8 @@ theorem src_nonadj (hN : ∀ i j, N i j → N j i) {h : ι → ℕ} {i j : ι} (
 theorem hdeg_push (deg : ι → ℕ) {h : ι → ℕ} {g : ι} (hg : h g = 0) :
     hdeg deg (push N h {g}) = deg g + hdeg deg h := by
   unfold hdeg
-  rw [← Finset.add_sum_erase univ _ (mem_univ g), ← Finset.add_sum_erase univ _ (mem_univ g)
-    (f := fun i => if h i = 0 then 0 else deg i), if_neg push_self, if_pos hg, zero_add]
+  rw [← Finset.add_sum_erase univ _ (mem_univ g), 
+    ← Finset.add_sum_erase univ (fun i => if h i = 0 then 0 else deg i) (mem_univ g), if_neg push_self, if_pos hg, zero_add]
   congr 1
   apply Finset.sum_congr rfl
   intro i hi
@@ -195,7 +195,7 @@ theorem P2 (hα : ∀ S : Finset V, Stable G.Adj S → S.card ≤ 3) {h : V → 
     (hv : v ∉ e.1) (hs : Stable G.Adj (insert v e.1))
     (hv' : v' ∉ e.1) (hs' : Stable G.Adj (insert v' e.1)) : v = v' := by
   by_contra hne
-  have h1 := src_nonadj (fun _ _ h => G.symm h) hv0 hv0'
+  have h1 := src_nonadj (fun _ _ h => h.symm) hv0 hv0'
   refine stable_insert2 hα (v := v) hs' ?_ ?_ ?_
   · rw [Finset.card_insert_of_notMem hv', e.2.1]
   · simp [hne, hv]
@@ -239,7 +239,7 @@ theorem peel_push (hα : ∀ S : Finset V, Stable G.Adj S → S.card ≤ 3) {x :
       · have := src_nonadj Npc_symm s1 h1
         by_contra hn
         exact this ⟨Ne.symm he, hn⟩
-      · exact src_nonadj (fun _ _ h => G.symm h) s2 h2
+      · exact src_nonadj (fun _ _ h => h.symm) s2 h2
 
 theorem peel_push_mem {x : State G} {T : Tr G} {u : V} (hu : u ∈ T.1) :
     (er T u, u) ∈ Peel (ps x T u) := by
@@ -269,7 +269,7 @@ theorem snd_stable (x : State G) : Stable G.Adj ((Peel x).image Prod.snd) := by
   intro v hv v' hv'
   obtain ⟨p, hp, rfl⟩ := Finset.mem_image.1 hv
   obtain ⟨p', hp', rfl⟩ := Finset.mem_image.1 hv'
-  exact src_nonadj (fun _ _ h => G.symm h) (mem_Peel.1 hp).2.1 (mem_Peel.1 hp').2.1
+  exact src_nonadj (fun _ _ h => h.symm) (mem_Peel.1 hp).2.1 (mem_Peel.1 hp').2.1
 
 theorem peel_card (hα : ∀ S : Finset V, Stable G.Adj S → S.card ≤ 3) (x : State G) :
     (Peel x).card ≤ 3 := by

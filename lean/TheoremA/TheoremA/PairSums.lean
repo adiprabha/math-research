@@ -96,7 +96,11 @@ theorem sg_one : sg G 1 = ∑ a, zv a := by
   symm
   refine Finset.sum_bij (fun a _ => {a}) ?_ ?_ ?_ ?_
   · intro a _
-    simp [Stable]
+    rw [mem_filter]
+    refine ⟨mem_univ _, ?_, card_singleton _⟩
+    intro i hi j hj
+    rw [mem_singleton] at hi hj
+    subst hi; subst hj; exact G.irrefl
   · intro a _ b _ h; simpa using h
   · intro S hS
     simp only [mem_filter, mem_univ, true_and] at hS
@@ -165,6 +169,22 @@ theorem two_ii : 2 * ii G 2 = ∑ e : Pr G, ∑ f : Pr G,
     apply propext
     tauto
 
+theorem stable3 {ι : Type*} [DecidableEq ι] {N : ι → ι → Prop} (hN : ∀ i j, N i j → N j i)
+    (hi : ∀ i, ¬N i i) {e f g : ι} :
+    Stable N {e, f, g} ↔ ¬N e f ∧ ¬N e g ∧ ¬N f g := by
+  constructor
+  · intro h
+    exact ⟨h e (by simp) f (by simp), h e (by simp) g (by simp), h f (by simp) g (by simp)⟩
+  · rintro ⟨h1, h2, h3⟩ i hi' j hj'
+    simp only [mem_insert, mem_singleton] at hi' hj'
+    rcases hi' with rfl | rfl | rfl <;> rcases hj' with rfl | rfl | rfl <;>
+      first
+      | exact hi _
+      | assumption
+      | exact fun h => h1 (hN _ _ h)
+      | exact fun h => h2 (hN _ _ h)
+      | exact fun h => h3 (hN _ _ h)
+
 open Classical in
 theorem six_ii : 6 * ii G 3 = ∑ e : Pr G, ∑ f : Pr G, ∑ g : Pr G,
     if HasTri G (e.1 ∪ f.1) ∧ HasTri G (e.1 ∪ g.1) ∧ HasTri G (f.1 ∪ g.1) then
@@ -203,7 +223,9 @@ theorem six_ii : 6 * ii G 3 = ∑ e : Pr G, ∑ f : Pr G, ∑ g : Pr G,
     simp [← mul_assoc, zs_mul_self e.not_disjoint]
   by_cases heg : e = g
   · subst heg
-    simp [mul_left_comm, zs_mul_self e.not_disjoint]
+    have : zs e.1 * (zs f.1 * zs e.1) = 0 := by
+      rw [mul_left_comm, zs_mul_self e.not_disjoint, mul_zero]
+    simp [this]
   by_cases hfg : f = g
   · subst hfg
     simp [zs_mul_self f.not_disjoint]
@@ -212,15 +234,7 @@ theorem six_ii : 6 * ii G 3 = ∑ e : Pr G, ∑ f : Pr G, ∑ g : Pr G,
   have a1 : Np e f ↔ ¬HasTri G (e.1 ∪ f.1) := by simp [Np, hef]
   have a2 : Np e g ↔ ¬HasTri G (e.1 ∪ g.1) := by simp [Np, heg]
   have a3 : Np f g ↔ ¬HasTri G (f.1 ∪ g.1) := by simp [Np, hfg]
-  have b1 : Np e f ↔ Np f e := ⟨Np_symm _ _, Np_symm _ _⟩
-  have b2 : Np e g ↔ Np g e := ⟨Np_symm _ _, Np_symm _ _⟩
-  have b3 : Np f g ↔ Np g f := ⟨Np_symm _ _, Np_symm _ _⟩
-  have c1 : ¬Np e e := by simp [Np]
-  have c2 : ¬Np f f := by simp [Np]
-  have c3 : ¬Np g g := by simp [Np]
-  simp only [Stable, mem_insert, mem_singleton, forall_eq_or_imp, forall_eq]
-  apply propext
-  tauto
+  rw [stable3 Np_symm (fun e h => h.1 rfl), a1, a2, a3, not_not, not_not, not_not]
 
 theorem sum4 (F : V → V → V → V → SF V) :
     ∑ a, ∑ b, ∑ c, ∑ d, F a b c d = ∑ f : Fin 4 → V, F (f 0) (f 1) (f 2) (f 3) := by
@@ -232,11 +246,11 @@ theorem sum6 (F : V → V → V → V → V → V → SF V) :
   simp only [sum_cons, sum_nil]; rfl
 
 theorem W4 (f : Fin 4 → V) : W f = zv (f 0) * zv (f 1) * (zv (f 2) * zv (f 3)) := by
-  simp [W, Fin.prod_univ_succ]; ring_nf; rfl
+  simp [W, Fin.prod_univ_succ]; ring
 
 theorem W6 (f : Fin 6 → V) : W f = zv (f 0) * zv (f 1) * (zv (f 2) * zv (f 3) *
     (zv (f 4) * zv (f 5))) := by
-  simp [W, Fin.prod_univ_succ]; ring_nf; rfl
+  simp [W, Fin.prod_univ_succ]; ring
 
 open Classical in
 theorem eight_ii : 8 * ii G 2 = ∑ f : Fin 4 → V, ind (Phi4 (bb G) f) * W f := by
@@ -252,8 +266,11 @@ theorem eight_ii : 8 * ii G 2 = ∑ f : Fin 4 → V, ind (Phi4 (bb G) f) * W f :
         rw [two_ii, Finset.mul_sum]
     _ = _ := by
       simp_rw [h1]
-      rw [h2, ← sum4 fun a b c d => ind (phi2 (bb G a b) (bb G c d) (bb G a c) (bb G a d)
-        (bb G b c) (bb G b d)) * (zv a * zv b * (zv c * zv d))]
+      rw [h2]
+      have := sum4 fun a b c d => ind (phi2 (bb G a b) (bb G c d) (bb G a c) (bb G a d)
+        (bb G b c) (bb G b d)) * (zv a * zv b * (zv c * zv d))
+      simp only [W4]
+      refine Eq.trans ?_ this
       · apply Finset.sum_congr rfl; intro a _
         apply Finset.sum_congr rfl; intro b _
         rw [Finset.mul_sum]
@@ -362,10 +379,10 @@ theorem s33_36 : 36 * (sg G 3 * sg G 3) = ∑ f : Fin 6 → V, ind (Psi6 (bb G) 
   apply Finset.sum_congr rfl; intro x _
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl; intro y _
-  have : psi3 (bb G a b) (bb G a c) (bb G b c) (bb G d x) (bb G d y) (bb G x y) =
-      ((bb G a b && (bb G a c && bb G b c)) && (bb G d x && (bb G d y && bb G x y))) := by
-    simp [psi3, Bool.and_assoc]
-  rw [this, ind_and]
+  have : (ind (psi3 (bb G a b) (bb G a c) (bb G b c) (bb G d x) (bb G d y) (bb G x y)) : SF V) =
+      ind (bb G a b && (bb G a c && bb G b c)) * ind (bb G d x && (bb G d y && bb G x y)) := by
+    rw [← ind_and]; simp [psi3, Bool.and_assoc]
+  rw [this]
   ring
 
 theorem cancelQ {A : Type*} [CommRing A] [Algebra ℚ A] {n : ℕ} (hn : n ≠ 0) {x y : A}
@@ -418,10 +435,10 @@ theorem lemma4b (hK : HK (bb G)) (hC : HC (bb G)) (hS : HS (bb G)) :
     intro f _
     have hc := count6' bb_symm hK hC hS f
     have e1 : (720 : SF V) * dl G f • W f = (720 * dl G f) • W f := by
-      rw [Algebra.smul_def, Algebra.smul_def, map_mul, map_ofNat, mul_assoc]
+      rw [sf_smul, sf_smul, map_mul, map_ofNat, mul_assoc]
     rw [e1]
     unfold dl
-    rw [mul_div_cancel₀ _ (by norm_num : (720 : ℚ) ≠ 0), Algebra.smul_def, map_natCast,
+    rw [mul_div_cancel₀ _ (by norm_num : (720 : ℚ) ≠ 0), sf_smul, map_natCast,
       Nat.cast_sub hc]
     push_cast
     ring

@@ -45,10 +45,9 @@ theorem wt_push (deg : ι → ℕ) {h : ι → ℕ} (hh : IsHeap N h) {g : ι} (
 
 theorem mon_factor {A : Type*} [CommRing A] (a : ι → A) {h : ι → ℕ} {i : ι} (hi : h i ≠ 0) :
     ∃ r, mon a h = a i * r := by
-  refine ⟨_, ?_⟩
-  swap
-  · unfold mon
-    rw [← Finset.mul_prod_erase univ _ (mem_univ i), if_neg hi]
+  refine ⟨∏ j ∈ univ.erase i, if h j = 0 then 1 else a j, ?_⟩
+  unfold mon
+  rw [← Finset.mul_prod_erase univ _ (mem_univ i), if_neg hi]
 
 theorem mon_zero {A : Type*} [CommRing A] (a : ι → A) {h : ι → ℕ} (hi : ∀ i, h i = 0) :
     mon a h = 1 := by simp [mon, hi]
@@ -72,7 +71,7 @@ end gen
 variable {V : Type u} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
 
 noncomputable def mS (x : State G) : SF V := mon cpc x.1 * mon zv x.2
-def wS (x : State G) : ℚ := (wt dpc x.1 : ℕ)
+noncomputable def wS (x : State G) : ℚ := (wt dpc x.1 : ℕ)
 
 theorem wS_nonneg (x : State G) : 0 ≤ wS x := by unfold wS; positivity
 
@@ -155,7 +154,7 @@ theorem ps_mem {b d : ℕ} {x : State G} (hx : x ∈ Sts G b d) {T : Tr G} (hg :
   rw [mem_Sts] at hx ⊢
   obtain ⟨huT, hv⟩ := Finset.mem_filter.1 hu
   refine ⟨⟨hx.1.1.push Npc_symm (by simpa using hg.er_zero huT) (single_stable Npc_irrefl _),
-    hx.1.2.push (fun _ _ h => G.symm h) (by simpa using hg.2 u huT)
+    hx.1.2.push (fun _ _ h => h.symm) (by simpa using hg.2 u huT)
       (single_stable (fun _ => G.irrefl) _)⟩, hv, ?_, ?_, Or.inr (Or.inr ⟨_, peel_push_mem huT⟩)⟩
   · simp only [ps]
     rw [hdeg_push _ (hg.er_zero huT), hx.2.2.1, add_comm]; rfl
@@ -289,9 +288,9 @@ theorem step_ineq (hα : ∀ S : Finset V, Stable G.Adj S → S.card ≤ 3)
       apply Pos.smul
       · apply Pos.smul _ (wS_nonneg x)
         have := Pos.mul (mS_pos x) (zs_pos T.1)
-        rw [hx'.2.2.1, hx'.2.2.2.1, T.2.1] at this
-        convert this using 1
-        ring
+        rw [hx'.2.2.1, hx'.2.2.2.1, T.2.1,
+          show 2 * b + d + 3 = 2 * (b + 1) + (d + 1) by ring] at this
+        exact this
       · have := claimII hα hK hC hS hx'.2.1 hg hx'.2.2.2.2
         have hcc : (∀ i, x.1 i = 0) ∧ (∀ i, x.2 i = 0) ↔ b = 0 ∧ d = 0 := by
           rw [← hx'.2.2.1, ← hx'.2.2.2.1, hdeg_eq_zero dpc_pos, hdeg_eq_zero (fun _ => le_rfl)]
@@ -306,7 +305,9 @@ theorem step_ineq (hα : ∀ S : Finset V, Stable G.Adj S → S.card ≤ 3)
     intro q hq
     have hq' := (Finset.mem_sdiff.1 hq).1
     simp only [Q, mem_filter, mem_product] at hq'
-    exact Pos.smul (hApos _ hq'.1.1) (by simp only [k]; positivity)
+    have h0 : 0 ≤ 1 / k q.1 := div_nonneg zero_le_one (Nat.cast_nonneg _)
+    show (1 / k q.1) • A q.1 ∈ _
+    exact Pos.smul (hApos _ hq'.1.1) h0
   · apply Pos.sum
     intro y hy
     split_ifs
@@ -332,7 +333,7 @@ theorem EE_le {b d : ℕ} (hb : 1 ≤ b) (hd : 1 ≤ d) :
       unfold wS wt
       rw [if_neg]
       intro h; rw [h] at hx; simp at hx
-    rw [hs, hw, Nat.cast_one, one_mul, mS, Algebra.smul_def, map_natCast, mul_assoc]
+    rw [hs, hw, Nat.cast_one, one_mul, mS, sf_smul, map_natCast, mul_assoc]
   have hsub : Sts G b d ⊆ PS := by
     intro x hx
     rw [mem_Sts] at hx
@@ -386,7 +387,7 @@ theorem EE_zero_right {b : ℕ} (hb : 1 ≤ b) : EE G b 0 = HP (Npc (G := G)) cp
     have h0 := (hdeg_eq_zero (deg := fun _ => 1) (fun _ => le_rfl)).1 hx.2.2.2.1
     have hne : snk x.1 ≠ ∅ := by
       rw [Ne, snk_empty_iff hx.1.1, ← hdeg_eq_zero dpc_pos]; omega
-    rw [mS, mon_zero _ h0, mul_one, wS, wt, if_neg hne, Algebra.smul_def, map_natCast]
+    rw [mS, mon_zero _ h0, mul_one, wS, wt, if_neg hne, sf_smul, map_natCast]
 
 theorem EE_zero_left {d : ℕ} (hd : 1 ≤ d) : EE G 0 d = HP G.Adj zv (fun _ => 1) d := by
   classical
