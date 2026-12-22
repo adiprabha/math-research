@@ -1281,6 +1281,9 @@ $3\cdot2=6$. Therefore $c_{(3,3)}(G)=12-3\cdot6+3\cdot0=-6$.
 \providecommand{\hNET}{\textbf{[NET]}}
 \providecommand{\hALPHA}{\textbf{[ALPHA$\ge$4]}}
 \providecommand{\hCONN}{\textbf{[CONN]}}
+\providecommand{\hDOM}{\textbf{[DOM]}}
+\providecommand{\hMAX}{\textbf{[MAX]}}
+\providecommand{\hvia}[2]{(via #1: #2)}
 \providecommand{\Arc}{\operatorname{Arc}}
 \providecommand{\clawof}[2]{\mathrm{claw}(#1;\,#2)}
 \providecommand{\netof}[2]{\mathrm{net}(#1;\,#2)}
@@ -1304,8 +1307,12 @@ We write $\clawof{c}{x,y,z}$ for the graph in which $c$ is adjacent to $x,y,z$ a
 non-adjacent, and $\netof{p,q,r}{x,y,z}$ for the graph in which $p,q,r$ are pairwise adjacent, $x\sim p$, $y\sim q$,
 $z\sim r$, and there are no other edges. Whenever we say that a graph \emph{contains}
 $\clawof{c}{x,y,z}$ or $\netof{p,q,r}{x,y,z}$ we mean that the named vertices are distinct and induce exactly this
-graph. The four hypotheses of Theorem~\ref{B:thm:B} are marked at each place where they are used:
+graph. The four hypotheses of Theorem~\ref{B:thm:B} are denoted by the tags
 \hCLAW{} (no induced claw), \hNET{} (no induced net), \hALPHA{} ($\alpha(G)\ge4$), \hCONN{} ($G$ is connected).
+In a proof, a tag standing alone marks a direct use of the hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the
+quotation of an earlier statement and name the hypotheses under which that statement was proved; if a step quotes the same statement
+several times, they are given once. Where a step uses an earlier step of the same proof, the tags of the earlier step are not repeated.
+The tags are collected in Section~\ref{B:sec:hyp}.
 
 \begin{definition}[blow-up]\label{B:def:blowup}
 Let $G=(V,E)$ be a graph. A \emph{multiplicity vector} on $V$ is a function $\mu:V\to\Z_{\ge0}$. The
@@ -1346,7 +1353,8 @@ $\blow G\mu$ is $e$-positive. In particular $G$ itself is $e$-positive.
 \end{theorem}
 
 The connectedness and the bound on $\alpha$ are required of the base graph $G$ only; $\blow G\mu$ may be
-disconnected, may be empty, and may have a smaller independence number. The proof is given in
+disconnected, may be empty, and may have a smaller independence number. The statement covers all blow-ups of $G$; it contains the Theorem~B of the front matter,
+Theorem~\ref{F:thm:B}, as the case $\mu\equiv1$. The proof is given in
 Section~\ref{B:sec:reduction}. It uses the averaging identity of Section~\ref{B:sec:averaging} and the structure
 theorem, Theorem~\ref{B:thm:structure}, whose proof occupies Sections~\ref{B:sec:C4} and~\ref{B:sec:arcs}.
 
@@ -1568,7 +1576,7 @@ centre $c_i$, a contradiction \hCLAW.
 
 \Step{5} \emph{$E_*\ne\emptyset$.} Suppose $E_*=\emptyset$. By Step~1, $V=C\cup D_*\cup Z$. There is no edge between
 $Z$ and $C$ by definition and none between $Z$ and $D_*$ by Step~3. As $G$ is connected and $C\neq\emptyset$, $Z=\emptyset$ \hCONN. So $V=C\cup D_*$ and $\alpha(G)\le2$ by
-Step~4, a contradiction \hALPHA.
+Step~4, a contradiction \hALPHA{} (only $\alpha(G)\ge3$ is needed here).
 
 \Step{6} \emph{If $P$ is a stable set with $P\cap Z=\emptyset$ and $|P|\ge4$, then $|P|=4$ and $|P\cap E_i|=1$ for
 every $i$.} If $c_i\notin P$, then $c_i$ has at most two neighbours in $P$, since three of them would be the leaves of an
@@ -1641,7 +1649,7 @@ not dominating, then $G$ has a crossing homogeneous pair of cliques.
 \end{lemma}
 \begin{proof}
 \Step{1} \emph{Start.} Let $c_1c_2c_3c_4$ be a non-dominating induced $C_4$. By Lemma~\ref{B:lem:C4} it is of type~I
-\hCLAW{} \hNET{} \hALPHA{} \hCONN, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
+\hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
 the sequence $c_1c_2c_3c_4$ by its cyclic shift $c_jc_{j+1}c_{j+2}c_{j+3}$, which is again an induced $C_4$ with the
 same vertex set, we may assume $j=1$: $x$ is adjacent to $c_1,c_2$ and not to $c_3,c_4$. Put $A_0=\{c_1,c_2\}$, $B_0=\{c_3,c_4\}$.
 
@@ -1659,7 +1667,7 @@ $N(c_3)\cap A_0=\{c_2\}$, $N(c_4)\cap A_0=\{c_1\}$.
 
 \Step{3} \emph{Key fact.} Let $(A,B)$ satisfy (J1), let $a,a'\in A$, $b,b'\in B$ with $a\sim b$, $a'\sim b'$,
 $a\nadj b'$, $a'\nadj b$. Then $C'=a\,a'\,b'\,b$ is an induced $C_4$. By (J1) $z$ has no neighbour in $C'$, so $C'$ is not dominating and is of type I
-by Lemma~\ref{B:lem:C4} \hCLAW{} \hNET{} \hALPHA{} \hCONN. By (J1) the neighbours of $x$ in $C'$ are exactly $a$ and $a'$. So, by the first
+by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. By (J1) the neighbours of $x$ in $C'$ are exactly $a$ and $a'$. So, by the first
 statement in (I), no vertex outside $C'$ has $\{a',b'\}$ or $\{a,b\}$ as its set of neighbours in $C'$. We claim:
 \begin{quote}
 $(\ast)$ if $u\notin C'$ is mixed on $\{a,a'\}$ or mixed on $\{b,b'\}$, then $u$ is adjacent to exactly three
@@ -1720,6 +1728,8 @@ dominating, then $G$ is a proper circular arc graph.
 
 \noindent\textbf{Standing assumptions of this section.} $G=(V,E)$ is a connected graph with no induced claw and no
 induced net, $m:=\alpha(G)\ge4$, every induced $C_4$ of $G$ is dominating, and $S$ is a fixed stable set with $|S|=m$.
+In this section \hALPHA{} is also used for $m=|S|\ge4$. Two further tags are used in this section only: \hDOM{} marks the use of the assumption that every
+induced $C_4$ of $G$ is dominating, and \hMAX{} marks the use of $|S|=\alpha(G)$ in the form that no stable set of $G$ has more elements than $S$.
 
 \begin{lemma}[two tools]\label{B:lem:tools}
 \begin{enumerate}[label=\textup{(T\arabic*)}]
@@ -1728,8 +1738,8 @@ induced net, $m:=\alpha(G)\ge4$, every induced $C_4$ of $G$ is dominating, and $
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} \emph{(T1).} $C$ is dominating, so it is of type II (Lemma~\ref{B:lem:C4}) \hCLAW{} \hNET{} \hALPHA{} \hCONN. As
-$|S|\ge4$, $S=\{e_1,\dots,e_4\}$ with $e_i\in E_i$. The $e_i$ are outside $C$ and have neighbours in $C$.
+\Step{1} \emph{(T1).} $C$ is dominating \hDOM, so it is of type II by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. As
+$|S|\ge4$ \hALPHA, $S=\{e_1,\dots,e_4\}$ with $e_i\in E_i$. The $e_i$ are outside $C$ and have neighbours in $C$.
 
 \Step{2} \emph{(T2).} Suppose some vertex of $V\setminus H$ has no neighbour in $H$. As $G$ is connected, a shortest path from
 such a vertex to $H$ has length at least $2$, and its last vertices before $H$ provide $z'\in V\setminus H$ without neighbours in $H$ and
@@ -1752,14 +1762,14 @@ $V_s=\{v:\trS(v)=\{s\}\}$, and for distinct $s,t\in S$ let $W_{st}=W_{ts}=\{v:\t
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} \emph{(a).} If $\trS(v)=\emptyset$, then $S\cup\{v\}$ is a stable set with $m+1$ elements, contrary to $|S|=\alpha(G)$. If $|\trS(v)|\ge3$, then
+\Step{1} \emph{(a).} If $\trS(v)=\emptyset$, then $S\cup\{v\}$ is a stable set with $m+1$ elements, contrary to $|S|=\alpha(G)$ \hMAX. If $|\trS(v)|\ge3$, then
 $v\notin S$ and three elements of $\trS(v)$ are the leaves of an induced claw with centre $v$ \hCLAW.
 
 \Step{2} \emph{(b) for $V_s$.} Let $v,v'\in V_s$ be distinct and non-adjacent. Every element of $V_s$ other than $s$ is adjacent to $s$, so $v,v'\neq s$. Then $(S\setminus\{s\})\cup\{v,v'\}$ is a stable set with $m+1$
-elements, a contradiction.
+elements, a contradiction \hMAX.
 
 \Step{3} \emph{(b) for $W_{st}$.} Let $w,w'\in W_{st}$ be distinct and non-adjacent. Then $s\,w\,t\,w'$ is an induced $C_4$ which contains
-$s\in S$, contrary to (T1).
+$s\in S$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
 
 \Step{4} \emph{(c).} Suppose $|\trS(w)|=2$, $\trS(w)=\{s,t\}$. Then $w\notin S$ and $w\sim s,t$. As $s,t\notin\trS(v)$, $v$ is different from
 and not adjacent to $s$ and $t$. So $G$ contains $\clawof{w}{s,t,v}$, a contradiction \hCLAW. Hence $|\trS(w)|=1$. The hypothesis of (c) is symmetric in $v$ and $w$, so exchanging the names $v$ and $w$ gives $|\trS(v)|=1$.
@@ -1776,7 +1786,7 @@ $L$ is connected, and every vertex of $L$ has degree at most $2$. So $L$ is a pa
 A vertex $v$ with $\trS(v)=\{s',s''\}$, $s'\in S'$, $s''\in S''$, does not exist, since it would link $s'$ and $s''$. So $V$ is the disjoint union of
 $V'=\{v:\trS(v)\subseteq S'\}\supseteq S'$ and $V''=\{v:\trS(v)\subseteq S''\}\supseteq S''$. As $G$ is connected, there are $v'\in V'$, $v''\in V''$ with
 $v'\sim v''$ \hCONN. Their traces are disjoint, so by Lemma~\ref{B:lem:classes}(c) $v'\in V_{s'}$, $v''\in V_{s''}$ with $s'\in S'$,
-$s''\in S''$, and these are linked, a contradiction.
+$s''\in S''$ \hvia{Lemma~\ref{B:lem:classes}(a),(c)}{\hCLAW{} \hMAX}, and these are linked, a contradiction.
 
 \Step{2} \emph{If $v\in V_s$ and $t,t'\in S\setminus\{s\}$ are distinct, then $v$ does not have both a neighbour $q\in V_t$ and a neighbour $q'\in V_{t'}$.} Suppose it does.
 Then $v\ne s$, because $s\notin\trS(q)$ gives $s\nadj q$. Also $q\ne t$ because $t\notin\trS(v)$, and $q'\neq t'$ because $t'\notin\trS(v)$. If $q\nadj q'$, then
@@ -1791,7 +1801,7 @@ distinct. No $q_j$ equals a $p_k$, because $s\in\trS(p_k)$.
 
 \Step{4} \emph{$p_1,p_2,p_3$ are distinct, and $p_k\nadj q_j$ for $j\ne k$.} Let $j\ne k$. Suppose $p_j=p_k$. The trace of $p_j$ is $\{s\}$ or $\{s,t_j\}$, the trace of $p_k$ is $\{s\}$ or $\{s,t_k\}$, and $t_j\ne t_k$; so the common trace is $\{s\}$,
 $p_j$ and $p_k$ are both of the second kind, and $p_j\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2. Suppose $p_k\sim q_j$. If $p_k$ is of the
-first kind, then $\trS(p_k)=\{s,t_k\}$ and $\trS(q_j)=\{t_j\}$ are disjoint, contrary to Lemma~\ref{B:lem:classes}(c). If $p_k$ is of the second kind,
+first kind, then $\trS(p_k)=\{s,t_k\}$ and $\trS(q_j)=\{t_j\}$ are disjoint, contrary to Lemma~\ref{B:lem:classes}(c) \hvia{Lemma~\ref{B:lem:classes}(c)}{\hCLAW{} \hMAX}. If $p_k$ is of the second kind,
 then $p_k\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2.
 
 \Step{5} \emph{$q_1,q_2,q_3$ are pairwise non-adjacent.} Let $j\neq k$ and suppose $q_j\sim q_k$. The trace of $q_k$ does not contain $t_j$, so
@@ -1806,10 +1816,10 @@ adjacent pairs among $p_1,p_2,p_3$.
 \item One: say $p_i\sim p_j$, $p_k\nadj p_i$, $p_k\nadj p_j$. Then $G$ contains $\netof{s,p_i,p_j}{p_k,q_i,q_j}$ \hNET.
 \item None: $G$ contains $\clawof{s}{p_1,p_2,p_3}$ \hCLAW.
 \end{itemize}
-So every vertex of $L$ has degree at most $2$. A connected graph with at least three vertices and all degrees at most $2$ is a path or a cycle.
+So every vertex of $L$ has degree at most $2$. A connected graph with at least three vertices and all degrees at most $2$ is a path or a cycle; here $L$ has $m\ge4$ vertices \hALPHA{} (only $m\ge3$ is needed).
 \end{proof}
 
-\noindent\textbf{Cyclic clique arrangement.} Number $S$ as $s_1,\dots,s_m$ along the path or cycle $L$, and read the indices modulo $m$. Then
+\noindent\textbf{Cyclic clique arrangement.} Number $S$ as $s_1,\dots,s_m$ along the path or cycle $L$ \hvia{Lemma~\ref{B:lem:linking}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}, and read the indices modulo $m$. Then
 \begin{equation}\label{B:eq:N}
 \text{if $s_i$ and $s_j$ are linked, then } j\equiv i+1\text{ or }j\equiv i-1 \pmod m .
 \end{equation}
@@ -1818,17 +1828,17 @@ this is permitted.) If $s_1,\dots,s_m$ is admissible, then so is the \emph{refle
 \[
 K_{2i-1}=V_i,\qquad K_{2i}=W_{i,i+1}\qquad(i\in\Z/m).
 \]
-So the cyclic order of the classes is $V_1,W_{1,2},V_2,W_{2,3},\dots,V_m,W_{m,1}$. Since $m\ge4$, the pairs $\{i,i+1\}$ are pairwise distinct \hALPHA. A non-empty $W_{st}$ links $s$ and
-$t$. So by \eqref{B:eq:N} and Lemma~\ref{B:lem:classes}, $V$ is the disjoint union of the cliques $K_1,\dots,K_{2m}$, some of which may be empty.
+So the cyclic order of the classes is $V_1,W_{1,2},V_2,W_{2,3},\dots,V_m,W_{m,1}$. Since $m\ge4$, the pairs $\{i,i+1\}$ are pairwise distinct \hALPHA{} (only $m\ge3$ is needed). A non-empty $W_{st}$ links $s$ and
+$t$. So by \eqref{B:eq:N} and Lemma~\ref{B:lem:classes}, $V$ is the disjoint union of the cliques $K_1,\dots,K_{2m}$, some of which may be empty \hvia{Lemma~\ref{B:lem:classes}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
 If $v\in K_c$ and $w\in K_d$ are adjacent, then
 \begin{equation}\label{B:eq:dist}
 d-c\in\{-2,-1,0,1,2\}\pmod{2m}.
 \end{equation}
-Indeed, if the traces are disjoint, then $v\in V_i$, $w\in V_j$ by Lemma~\ref{B:lem:classes}(c), $s_i$ and $s_j$ are linked, $j=i\pm1$ and $d-c=\pm2$. If the traces
+Indeed, if the traces are disjoint, then $v\in V_i$, $w\in V_j$ by Lemma~\ref{B:lem:classes}(c) \hvia{Lemma~\ref{B:lem:classes}(c)}{\hCLAW{} \hMAX}, $s_i$ and $s_j$ are linked, $j=i\pm1$ and $d-c=\pm2$. If the traces
 intersect, the possibilities are: both in $V_i$ ($d-c=0$); one in $V_i$ and the other in $W_{i,i+1}$ or $W_{i-1,i}$ ($d-c=\pm1$); one in $W_{i,i+1}$
 and the other in $W_{i,i+1}$, $W_{i-1,i}$ or $W_{i+1,i+2}$ ($d-c\in\{0,\pm2\}$).
 
-Since $2m\ge8$ \hALPHA, the residues $-2,-1,0,1,2$ are distinct modulo $2m$. For $v\in K_c$ let
+Since $2m\ge8$ \hALPHA{} (only $m\ge3$ is needed), the residues $-2,-1,0,1,2$ are distinct modulo $2m$. For $v\in K_c$ let
 \[
 \Nout(v)=N(v)\cap(K_{c+1}\cup K_{c+2}),\qquad \Nin(v)=N(v)\cap(K_{c-1}\cup K_{c-2}).
 \]
@@ -1853,37 +1863,37 @@ This relation is reflexive and transitive.
 If $u,v$ are in the same class, then $u\preceq v$ or $v\preceq u$.
 \end{lemma}
 \begin{proof}
-Let $u\ne v$ be in the class $K_c$. Then $u\sim v$ by Lemma~\ref{B:lem:classes}(b).
+Let $u\ne v$ be in the class $K_c$. Then $u\sim v$ by Lemma~\ref{B:lem:classes}(b) \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
 
 \Step{1} \emph{There are no $w^+\in\Nout(v)$, $w^-\in\Nin(v)$ with $u\nadj w^+$ and $u\nadj w^-$.} Suppose there are. If $w^+\nadj w^-$, then
 $G$ contains $\clawof{v}{u,w^+,w^-}$ \hCLAW, a contradiction. So $w^+\sim w^-$. Let $w^+\in K_{c+d}$, $w^-\in K_{c-d'}$ with $d,d'\in\{1,2\}$. By \eqref{B:eq:dist}, $d+d'$ is
-congruent to one of $-2,\dots,2$ modulo $2m$, and $2\le d+d'\le4\le 2m-4$, so $d+d'=2$ \hALPHA. So $w^+\in K_{c+1}$ and $w^-\in K_{c-1}$.
+congruent to one of $-2,\dots,2$ modulo $2m$ \hvia{\eqref{B:eq:dist}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}, and $2\le d+d'\le4\le 2m-4$, so $d+d'=2$ \hALPHA. So $w^+\in K_{c+1}$ and $w^-\in K_{c-1}$.
 
 \emph{Case $K_c=V_i$.} Then $w^+\in W_{i,i+1}$ and $w^-\in W_{i-1,i}$. The graph $G$ contains
 \[\netof{v,w^+,w^-}{u,s_{i+1},s_{i-1}}:\]
 the edges $v\sim w^+$, $v\sim w^-$, $w^+\sim w^-$,
 $u\sim v$, $s_{i+1}\sim w^+$, $s_{i-1}\sim w^-$ are present; $u$ is adjacent to neither $w^+$ nor $w^-$; $u,v\in V_i$ are not adjacent to
-$s_{i\pm1}$; $s_{i+1}\nadj w^-$ and $s_{i-1}\nadj w^+$ because $s_{i-1},s_i,s_{i+1}$ are distinct; and $s_{i+1}\nadj s_{i-1}$ \hNET. This is a contradiction.
+$s_{i\pm1}$; $s_{i+1}\nadj w^-$ and $s_{i-1}\nadj w^+$ because $s_{i-1},s_i,s_{i+1}$ are distinct \hALPHA{} (only $m\ge3$ is needed); and $s_{i+1}\nadj s_{i-1}$ \hNET. This is a contradiction.
 
 \emph{Case $K_c=W_{i,i+1}$.} Then $w^+\in V_{i+1}$, $w^-\in V_i$. We have $u\sim s_i$, $u\sim s_{i+1}$, so $w^-\ne s_i$ and $w^+\ne s_{i+1}$. Hence $s_i\sim w^-$, $w^-\sim w^+$, $w^+\sim s_{i+1}$,
 $s_{i+1}\sim u$, $u\sim s_i$, while $s_i\nadj w^+$, $s_i\nadj s_{i+1}$, $w^-\nadj s_{i+1}$, $w^-\nadj u$, $w^+\nadj u$. So $s_i\,w^-\,w^+\,s_{i+1}\,u$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so
-$s_{i+2}$ is not one of them and has no neighbour among them, contrary to (T2).
+$s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
 
 \Step{2} \emph{$\Nout(u)\subseteq\Nout(v)$ or $\Nout(v)\subseteq\Nout(u)$.} Suppose there are $w\in\Nout(v)\setminus\Nout(u)$ and
 $w'\in\Nout(u)\setminus\Nout(v)$. As $w,w'\in K_{c+1}\cup K_{c+2}$, this means $w\nadj u$ and $w'\nadj v$. So $u\sim v$, $v\sim w$, $u\sim w'$, $u\nadj w$, $v\nadj w'$, and $w\ne w'$.
 
 \emph{Case $w\sim w'$.} Then $C=u\,v\,w\,w'$ is an induced $C_4$. By \eqref{B:eq:outin} the traces of its vertices are contained in $\{s_i,s_{i+1}\}$ if
-$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. So $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1).
+$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. So $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
 
-\emph{Case $w\nadj w'$.} Since classes are cliques, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
+\emph{Case $w\nadj w'$.} Since classes are cliques \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
 assume $w\in K_{c+1}$ and $w'\in K_{c+2}$.
 
 If $K_c=V_i$, then $w\in W_{i,i+1}$ and $w'\in V_{i+1}$. We have $w\sim s_{i+1}$ and $w\nadj w'$, so $w'\ne s_{i+1}$ and $w'\sim s_{i+1}$. So
 $u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. So
-$u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them and has no neighbour among them, contrary to (T2).
+$u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
 
 If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. Then $G$ contains
-$\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct; and
+$\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct \hALPHA{} (only $m\ge3$ is needed); and
 $s_i,s_{i+1},s_{i+2}$ are pairwise non-adjacent \hNET. This is a contradiction.
 
 \Step{3} \emph{$\Nin(u)\subseteq\Nin(v)$ or $\Nin(v)\subseteq\Nin(u)$.} This is Step~2 for the reflected numbering, in which $u$ and $v$ are still in the same class and in which
@@ -1895,15 +1905,15 @@ hold, there are $w^+\in\Nout(u)\setminus\Nout(v)$ and $w^-\in\Nin(u)\setminus\Ni
 and ($1'$) hold, there are $w^+\in\Nout(v)\setminus\Nout(u)$ and $w^-\in\Nin(v)\setminus\Nin(u)$. Then $w^+,w^-\nadj u$, contrary to Step~1.
 \end{proof}
 
-\noindent\textbf{The cyclic order.} By Lemma~\ref{B:lem:compare} the relation $\preceq$ is a total preorder on each class. So each class can be listed in such a way that $u\preceq v$ whenever $u$ is listed before $v$; fix such a list (the order of vertices with $u\preceq v\preceq u$ is chosen arbitrarily). Concatenate the lists of
+\noindent\textbf{The cyclic order.} By Lemma~\ref{B:lem:compare} the relation $\preceq$ is a total preorder on each class \hvia{Lemma~\ref{B:lem:compare}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. So each class can be listed in such a way that $u\preceq v$ whenever $u$ is listed before $v$; fix such a list (the order of vertices with $u\preceq v\preceq u$ is chosen arbitrarily). Concatenate the lists of
 $K_1,K_2,\dots,K_{2m}$ to a list $v_1,\dots,v_n$ of $V$, $n=|V|$. Extend it to all $i\in\Z$ by $v_{i+n}=v_i$. For $1\le i\le n$ let $\gamma(i)\in\{1,\dots,2m\}$ be the index with $v_i\in K_{\gamma(i)}$, and extend
 this to $\Z$ by $\gamma(i+n)=\gamma(i)+2m$. Then $\gamma:\Z\to\Z$ is non-decreasing, and $v_i\in K_{\gamma(i)}$ for all $i$, where the index of $K$ is read modulo $2m$. If $i<j$ and $\gamma(i)=\gamma(j)$, then $i$ and $j$ lie in the same
-block of $n$ consecutive integers $kn+1,\dots,kn+n$, so
+block of $n$ consecutive integers $kn+1,\dots,kn+n$, so \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}
 \begin{equation}\label{B:eq:order}
 i<j,\ \gamma(i)=\gamma(j)\ \Longrightarrow\ v_i\ne v_j,\ v_i\sim v_j,\ v_i\preceq v_j .
 \end{equation}
 
-For integers $i<j$ write $i\to j$ if $\gamma(j)-\gamma(i)\le2$ and $v_i\sim v_j$. Note that $i\to j$ implies $j<i+n$, because $j\ge i+n$ would give $\gamma(j)\ge\gamma(i)+2m\geq \gamma(i)+8$. Also $i\to j$ if and only if $i+n\to j+n$. If $i<j$ and
+For integers $i<j$ write $i\to j$ if $\gamma(j)-\gamma(i)\le2$ and $v_i\sim v_j$. Note that $i\to j$ implies $j<i+n$, because $j\ge i+n$ would give $\gamma(j)\ge\gamma(i)+2m\geq \gamma(i)+8$ \hALPHA{} (only $m\ge2$ is needed). Also $i\to j$ if and only if $i+n\to j+n$. If $i<j$ and
 $\gamma(j)-\gamma(i)\in\{1,2\}$, then $i\to j$ is equivalent to $v_j\in\Nout(v_i)$ and to $v_i\in\Nin(v_j)$.
 
 \begin{lemma}\label{B:lem:edges}
@@ -1913,7 +1923,7 @@ Let $v,w\in V$ be distinct. Then $v\sim w$ if and only if there are integers $i<
 \Step{1} ``If'' holds by definition of $\to$.
 
 \Step{2} ``Only if'': let $v\sim w$. If $v,w$ are in the same class, then $v=v_i$, $w=v_j$ with $1\le i,j\le n$ and $\gamma(i)=\gamma(j)$, and $i\to j$ or $j\to i$ according to whether $i<j$ or $j<i$. Otherwise, by
-\eqref{B:eq:dist}, one of $w\in\Nout(v)$, $v\in\Nout(w)$ holds. Let $\{v,w\}=\{y,y'\}$ with $y'\in\Nout(y)$. Choose $i$ with $v_i=y$. There is an integer $j$ with $v_j=y'$ and
+\eqref{B:eq:dist}, one of $w\in\Nout(v)$, $v\in\Nout(w)$ holds \hvia{\eqref{B:eq:dist}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Let $\{v,w\}=\{y,y'\}$ with $y'\in\Nout(y)$. Choose $i$ with $v_i=y$. There is an integer $j$ with $v_j=y'$ and
 $\gamma(j)-\gamma(i)\in\{1,2\}$, because $\gamma$ takes on the set $\{j:v_j=y'\}$ exactly the values in one residue class modulo $2m$, and by $y'\in\Nout(y)$ this class contains $\gamma(i)+1$ or $\gamma(i)+2$. Since $\gamma$ is non-decreasing, $j>i$. So $i\to j$.
 \end{proof}
 
@@ -1923,21 +1933,21 @@ If $i<t<j$ and $i\to j$, then $i\to t$ and $t\to j$.
 \begin{proof}
 We have $\gamma(i)\le\gamma(t)\le\gamma(j)\le\gamma(i)+2$, so it remains to show $v_i\sim v_t$ and $v_t\sim v_j$.
 
-\Step{1} \emph{Case $\gamma(t)=\gamma(i)$.} By \eqref{B:eq:order} $v_i\sim v_t$ and $v_i\preceq v_t$. If $\gamma(j)=\gamma(i)$, then $\gamma(t)=\gamma(j)$ and $v_t\sim v_j$ by \eqref{B:eq:order}. Otherwise $v_j\in\Nout(v_i)\subseteq\Nout(v_t)$, so $v_t\sim v_j$.
+\Step{1} \emph{Case $\gamma(t)=\gamma(i)$.} By \eqref{B:eq:order} $v_i\sim v_t$ and $v_i\preceq v_t$ \hvia{\eqref{B:eq:order}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. If $\gamma(j)=\gamma(i)$, then $\gamma(t)=\gamma(j)$ and $v_t\sim v_j$ by \eqref{B:eq:order}. Otherwise $v_j\in\Nout(v_i)\subseteq\Nout(v_t)$, so $v_t\sim v_j$.
 
-\Step{2} \emph{Case $\gamma(i)<\gamma(t)=\gamma(j)$.} By \eqref{B:eq:order} $v_t\sim v_j$ and $v_t\preceq v_j$. So $v_i\in\Nin(v_j)\subseteq\Nin(v_t)$, and $v_i\sim v_t$.
+\Step{2} \emph{Case $\gamma(i)<\gamma(t)=\gamma(j)$.} By \eqref{B:eq:order} $v_t\sim v_j$ and $v_t\preceq v_j$ \hvia{\eqref{B:eq:order}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. So $v_i\in\Nin(v_j)\subseteq\Nin(v_t)$, and $v_i\sim v_t$.
 
 \Step{3} \emph{Case $\gamma(i)<\gamma(t)<\gamma(j)$.} Then $\gamma(t)=\gamma(i)+1$ and $\gamma(j)=\gamma(i)+2$. Write $v=v_i$, $y=v_j$, $t$ also for the vertex $v_t$. We know $v\sim y$ and must show $v\sim t$ and $t\sim y$.
 
 \emph{(3a) $v\in V_a$, $t\in W_{a,a+1}$, $y\in V_{a+1}$ for some $a\in\Z/m$.} Here $v\ne s_a$, since $s_a\notin\trS(y)$, and $y\neq s_{a+1}$, since $s_{a+1}\notin\trS(v)$. So $v\sim s_a$, $y\sim s_{a+1}$, $v\nadj s_{a+1}$, $y\nadj s_a$, and $t\sim s_a,s_{a+1}$.
 
-Suppose $v\nadj t$. If $t\sim y$, then $s_a\sim v\sim y\sim t\sim s_a$, $s_a\nadj y$, $v\nadj t$, so $s_a\,v\,y\,t$ is an induced $C_4$ containing $s_a\in S$, contrary to (T1). If $t\nadj y$, then
-$s_a\sim v\sim y\sim s_{a+1}\sim t\sim s_a$ and $s_a\nadj y$, $s_a\nadj s_{a+1}$, $v\nadj s_{a+1}$, $v\nadj t$, $y\nadj t$, so $s_a\,v\,y\,s_{a+1}\,t$ is an induced $C_5$. The traces of its vertices are contained in $\{s_a,s_{a+1}\}$, so $s_{a+2}$ is not one of them and has no neighbour among them,
-contrary to (T2). So $v\sim t$.
+Suppose $v\nadj t$. If $t\sim y$, then $s_a\sim v\sim y\sim t\sim s_a$, $s_a\nadj y$, $v\nadj t$, so $s_a\,v\,y\,t$ is an induced $C_4$ containing $s_a\in S$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}. If $t\nadj y$, then
+$s_a\sim v\sim y\sim s_{a+1}\sim t\sim s_a$ and $s_a\nadj y$, $s_a\nadj s_{a+1}$, $v\nadj s_{a+1}$, $v\nadj t$, $y\nadj t$, so $s_a\,v\,y\,s_{a+1}\,t$ is an induced $C_5$. The traces of its vertices are contained in $\{s_a,s_{a+1}\}$, so $s_{a+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them,
+contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}. So $v\sim t$.
 
 Suppose $t\nadj y$. Then $s_{a+1}\sim y\sim v\sim t\sim s_{a+1}$, $s_{a+1}\nadj v$, $y\nadj t$, so $s_{a+1}\,y\,v\,t$ is an induced $C_4$ containing $s_{a+1}\in S$, contrary to (T1). So $t\sim y$.
 
-\emph{(3b) $v\in W_{a,a+1}$, $t\in V_{a+1}$, $y\in W_{a+1,a+2}$ for some $a\in\Z/m$.} The elements $s_a,s_{a+1},s_{a+2}$ are distinct.
+\emph{(3b) $v\in W_{a,a+1}$, $t\in V_{a+1}$, $y\in W_{a+1,a+2}$ for some $a\in\Z/m$.} The elements $s_a,s_{a+1},s_{a+2}$ are distinct \hALPHA{} (only $m\ge3$ is needed).
 
 Suppose $v\nadj t$. If $t\sim y$, then $G$ contains $\clawof{y}{t,v,s_{a+2}}$, because $y\sim t$, $y\sim v$, $y\sim s_{a+2}$, $t\nadj v$, $t\nadj s_{a+2}$, $v\nadj s_{a+2}$ \hCLAW. If $t\nadj y$, then, since $v\sim s_{a+1}$ and $v\nadj t$, $t\neq s_{a+1}$ and $t\sim s_{a+1}$, and $G$ contains
 $\netof{s_{a+1},v,y}{t,s_a,s_{a+2}}$: the edges $s_{a+1}\sim v$, $s_{a+1}\sim y$, $v\sim y$, $t\sim s_{a+1}$, $s_a\sim v$, $s_{a+2}\sim y$ are present; $t\nadj v$, $t\nadj y$, $t\nadj s_a$, $t\nadj s_{a+2}$, $s_a\nadj y$, $s_{a+2}\nadj v$; and $s_a,s_{a+1},s_{a+2}$ are pairwise non-adjacent \hNET. Both are contradictory. So $v\sim t$.
@@ -1954,7 +1964,7 @@ Since the classes with odd index are the $V_a$ and those with even index are the
 \item for integers $i<j$: $i\to j$ if and only if $j\le R(i)$;
 \item $R(i)\le R(i+1)$.
 \end{enumerate}
-(R1) holds because $i\to j$ implies $j<i+n$, and $i\to j$ is equivalent to $i+n\to j+n$. In (R2), ``only if'' holds by definition; if $i<j\le R(i)$, then $i\to R(i)$, and Lemma~\ref{B:lem:interval} gives $i\to j$ (if $j=R(i)$ there is nothing to show). For (R3): if $R(i)\le i+1$, then $R(i)\le i+1\le R(i+1)$. If
+(R1) holds because $i\to j$ implies $j<i+n$, and $i\to j$ is equivalent to $i+n\to j+n$. In (R2), ``only if'' holds by definition; if $i<j\le R(i)$, then $i\to R(i)$, and Lemma~\ref{B:lem:interval} gives $i\to j$ \hvia{Lemma~\ref{B:lem:interval}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX} (if $j=R(i)$ there is nothing to show). For (R3): if $R(i)\le i+1$, then $R(i)\le i+1\le R(i+1)$. If
 $R(i)>i+1$, then $i<i+1<R(i)$ and $i\to R(i)$, so $i+1\to R(i)$ by Lemma~\ref{B:lem:interval} and $R(i+1)\ge R(i)$.
 
 \Step{2} \emph{Strictly increasing right ends.} For $i\in\Z$ the set $\{i'\in\Z:R(i')=R(i)\}$ consists of consecutive integers by (R3), and it has at most $n$ elements, because $R(i'+n)=R(i')+n\neq R(i')$. Let $f(i)$ be its smallest element, and put
@@ -1976,7 +1986,7 @@ some $k\in\Z$. Replacing $i$ by $i+kn$ we may assume $[j,g(j)]\subseteq[i,g(i)]$
 
 \Step{5} \emph{Condition \textup{(ii)}: adjacency.} Let $v,w\in V$ be distinct. By \eqref{B:eq:lift}, $I_v$ and $I_w$ meet if and only if there are $i,j\in\Z$ with $v_i=v$, $v_j=w$ and $J_i\cap J_j\ne\emptyset$. Here $i\neq j$. If $i<j$, then $[i,g(i)]$ and $[j,g(j)]$ meet if and only if $j\le g(i)$; since $j$ is an integer and
 $R(i)\le g(i)<R(i)+1$, this holds if and only if $j\le R(i)$, that is, if and only if $i\to j$ by (R2). If $j<i$, then exchanging the names of $i$ and $j$ in the previous sentence shows that the intervals meet if and only if $j\to i$. So $I_v$ and $I_w$ meet if and only if there are integers $i<j$ with $i\to j$ and $\{v_i,v_j\}=\{v,w\}$. By
-Lemma~\ref{B:lem:edges} this holds if and only if $v\sim w$.
+Lemma~\ref{B:lem:edges} this holds if and only if $v\sim w$ \hvia{Lemma~\ref{B:lem:edges}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
 
 So $s,l$ satisfy (i) and (ii), and $G$ is a proper circular arc graph.
 \end{proof}
@@ -1996,15 +2006,15 @@ Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)
 Only the implication (b)$\Rightarrow$(a) is used in the proof of Theorem~\ref{B:thm:B}. It is the combination of (b)$\Rightarrow$(c) and (c)$\Rightarrow$(a). The implications (a)$\Rightarrow$(c)$\Rightarrow$(b) are proved for completeness.
 
 \begin{proof}
-\Step{1} \emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If (c) fails, $G$ has a non-dominating induced $C_4$, and Lemma~\ref{B:lem:closure} gives a crossing homogeneous pair of cliques, so (b) fails \hCLAW{} \hNET{} \hALPHA{} \hCONN.
+\Step{1} \emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If (c) fails, $G$ has a non-dominating induced $C_4$, and Lemma~\ref{B:lem:closure} gives a crossing homogeneous pair of cliques, so (b) fails \hvia{Lemma~\ref{B:lem:closure}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}.
 
-\Step{2} \emph{\textup{(c)}$\Rightarrow$\textup{(a)}.} This is Proposition~\ref{B:prop:arc} \hCLAW{} \hNET{} \hALPHA{} \hCONN.
+\Step{2} \emph{\textup{(c)}$\Rightarrow$\textup{(a)}.} This is Proposition~\ref{B:prop:arc} \hvia{Proposition~\ref{B:prop:arc}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}.
 
 \Step{3} \emph{\textup{(a)}$\Rightarrow$\textup{(c)}} (no other hypothesis is used). Let $G$ be PCA with arcs $I_v$, let $C=c_1c_2c_3c_4$ be an induced $C_4$, and suppose that some $z\notin C$ has no neighbour in $C$. Then $I_z$ is disjoint from $I_{c_1},\dots,I_{c_4}$. Choose a point $x\in I_z$ and a representative
 $\tilde x\in\R$ of $x$. The arcs $I_{c_i}$ do not contain $x$, so each $I_{c_i}$ is the image of a closed interval $[l_i,r_i]\subset(\tilde x,\tilde x+1)$, and since $(\tilde x,\tilde x+1)$ is mapped injectively to $\R/\Z$, $I_{c_i}$ meets $I_{c_j}$ if and only if $[l_i,r_i]$ meets $[l_j,r_j]$. Let $i$ be such that $r_i$ is minimal among $r_1,\dots,r_4$. For $j=i-1$ and
 $j=i+1$ the intervals $[l_j,r_j]$ and $[l_i,r_i]$ meet, so $l_j\le r_i\le r_j$, that is, $r_i\in[l_j,r_j]$. So $I_{c_{i-1}}$ and $I_{c_{i+1}}$ meet, contrary to $c_{i-1}\nadj c_{i+1}$.
 
-\Step{4} \emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} Suppose (c) holds and $(A,B)$ is a homogeneous pair of cliques with a crossing $(a_1,a_2,b_1,b_2)$. Then $c_1c_2c_3c_4=a_1a_2b_2b_1$ is an induced $C_4$. It is dominating by (c), so it is of type II by Lemma~\ref{B:lem:C4} \hCLAW{} \hNET{} \hALPHA{} \hCONN, and there is
+\Step{4} \emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} Suppose (c) holds and $(A,B)$ is a homogeneous pair of cliques with a crossing $(a_1,a_2,b_1,b_2)$. Then $c_1c_2c_3c_4=a_1a_2b_2b_1$ is an induced $C_4$. It is dominating by (c), so it is of type II by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}, and there is
 a vertex $e\in E_2$: $e\notin\{a_1,a_2,b_1,b_2\}$, $e\sim a_2$, $e\sim b_2$, $e\nadj a_1$, $e\nadj b_1$. Since $A$ is a clique and $e\nadj a_1$, $e\notin A$. Since $B$ is a clique and $e\nadj b_1$, $e\notin B$. So $e\in V\setminus(A\cup B)$ is mixed on $A$, contrary to homogeneity.
 \end{proof}
 
@@ -2071,8 +2081,8 @@ We prove $\mathcal P(N)$ for all $N$ by strong induction on $N$. Let $G\in\mathc
 
 \Step{1} \emph{Case 1: $G$ is a proper circular arc graph.} By Lemma~\ref{B:lem:pca-blow}, $\blow G\mu$ is a proper circular arc graph (possibly disconnected, possibly with no vertices). By the external theorem \EXT{V} it is $e$-positive.
 
-\Step{2} \emph{Case 2: $G$ is not a proper circular arc graph.} By Theorem~\ref{B:thm:structure}, (b)$\Rightarrow$(a), $G$ has a homogeneous pair of cliques $(A,B)$ with a crossing $(a_1,a_2,b_1,b_2)$ \hCLAW{} \hNET{} \hALPHA{} \hCONN. Let $G',G''$ be as in Lemma~\ref{B:lem:reduction}. By parts (a)--(d) of that lemma, $G'$ and $G''$ are in $\mathcal C$
-and have fewer than $N$ vertices \hCLAW{} \hNET{} \hALPHA{} \hCONN. Let $H=G'$ if $\sum_{a\in A}\mu(a)\le\sum_{b\in B}\mu(b)$, and $H=G''$ otherwise. By part (e),
+\Step{2} \emph{Case 2: $G$ is not a proper circular arc graph.} By Theorem~\ref{B:thm:structure}, (b)$\Rightarrow$(a), $G$ has a homogeneous pair of cliques $(A,B)$ with a crossing $(a_1,a_2,b_1,b_2)$ \hvia{Theorem~\ref{B:thm:structure}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. Let $G',G''$ be as in Lemma~\ref{B:lem:reduction}. By parts (a)--(d) of that lemma, $G'$ and $G''$ are in $\mathcal C$
+and have fewer than $N$ vertices \hvia{Lemma~\ref{B:lem:reduction}(b),(c),(d)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. Let $H=G'$ if $\sum_{a\in A}\mu(a)\le\sum_{b\in B}\mu(b)$, and $H=G''$ otherwise. By part (e),
 \[
 X_{\blow G\mu}=\sum_kw_k\,X_{\blow H{\nu_k}}\qquad\text{with rational }w_k>0,\quad\sum_kw_k=1,
 \]
@@ -2084,43 +2094,77 @@ This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\
 \section{Where the hypotheses are used}
 \label{B:sec:hyp}
 
-The following table lists the direct uses of the four hypotheses. Steps which only quote an earlier lemma inherit its hypotheses and are listed in the last rows.
+The following table collects the tags of the four hypotheses. It has one row for each theorem, lemma and proposition of Part~B, separate rows
+for the parts of a lemma whose hypotheses differ, and two rows for the unnumbered paragraphs of Section~\ref{B:sec:arcs} which contain tags. The row of a theorem refers to its proof.
+Numbers without the word ``via'' are the steps of the proof with a direct use; ``via'' is followed by the earlier statements or displayed formulas
+through whose quotation the hypothesis is inherited. The word ``direct'' marks a direct use in one of the two paragraphs. A dash means that the hypothesis has no tag in the proof.
 
-\begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.55\textwidth}cccc}
+\begin{footnotesize}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}}
 \toprule
-Place & CLAW & NET & $\alpha\ge4$ & CONN\\
+Statement & CLAW & NET & $\alpha\ge4$ & CONN\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-Lemma~\ref{B:lem:pca-sub}, Lemma~\ref{B:lem:pca-blow}, Theorem~\ref{B:thm:avg} & -- & -- & -- & --\\
-Lemma~\ref{B:lem:C4}, Steps 1, 2, 3, 4 & yes & -- & -- & --\\
-Lemma~\ref{B:lem:C4}, Step 5 & -- & -- & yes & yes\\
-Lemma~\ref{B:lem:C4}, Step 6 & yes & -- & -- & --\\
-Lemma~\ref{B:lem:C4}, Step 7a & yes & yes & -- & --\\
-Lemma~\ref{B:lem:C4}, Step 7c & yes & yes & -- & yes\\
-Lemma~\ref{B:lem:C4}, Step 7d & yes & -- & -- & --\\
-Lemma~\ref{B:lem:C4}, Step 7e & yes & -- & yes & --\\
-Lemma~\ref{B:lem:C4}, Step 8 & -- & -- & yes & yes\\
-Lemma~\ref{B:lem:closure}, Steps 4a, 4b & yes & -- & -- & --\\
-Lemma~\ref{B:lem:tools}, (T2) & yes & yes & -- & yes\\
-Lemma~\ref{B:lem:classes}, (a) and (c) & yes & -- & -- & --\\
-Lemma~\ref{B:lem:linking}, Step 1 & -- & -- & -- & yes\\
-Lemma~\ref{B:lem:linking}, Steps 2, 6 & yes & yes & -- & --\\
-Lemma~\ref{B:lem:linking}, Step 5 & yes & -- & -- & --\\
-Cyclic clique arrangement, separation of $\Nout$ and $\Nin$ & -- & -- & yes & --\\
-Lemma~\ref{B:lem:compare}, Step 1 & yes & yes & yes & --\\
-Lemma~\ref{B:lem:compare}, Step 2 & -- & yes & yes & --\\
-Lemma~\ref{B:lem:interval}, Step 3b & yes & yes & -- & --\\
-Lemma~\ref{B:lem:reduction}, (d) & -- & -- & -- & yes\\
-\midrule
-Quoting Lemma~\ref{B:lem:C4}: Lemma~\ref{B:lem:closure} Steps 1, 3; Lemma~\ref{B:lem:tools} (T1); Theorem~\ref{B:thm:structure} Step 4 & yes & yes & yes & yes\\
-Quoting (T1): Lemma~\ref{B:lem:classes}(b) Step 3; Lemma~\ref{B:lem:compare} Step 2; Lemma~\ref{B:lem:interval} Step 3a & yes & yes & yes & yes\\
-Quoting (T2): Lemma~\ref{B:lem:compare} Steps 1, 2; Lemma~\ref{B:lem:interval} Step 3a & yes & yes & -- & yes\\
-Theorem~\ref{B:thm:structure} Steps 1, 2; Theorem~\ref{B:thm:B} Case 2 & yes & yes & yes & yes\\
+Lemma~\ref{B:lem:pca-sub} & -- & -- & -- & --\\
+Lemma~\ref{B:lem:pca-blow} & -- & -- & -- & --\\
+Theorem~\ref{B:thm:avg} & -- & -- & -- & --\\
+Lemma~\ref{B:lem:C4} & 1, 2, 3, 4, 6, 7a, 7c, 7d, 7e & 7a, 7c & 5, 7e, 8 & 5, 7c, 8\\
+Lemma~\ref{B:lem:closure} & 4a, 4b; via \ref{B:lem:C4} & via \ref{B:lem:C4} & via \ref{B:lem:C4} & via \ref{B:lem:C4}\\
+Proposition~\ref{B:prop:arc} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval}\\
+Lemma~\ref{B:lem:tools} (T1) & via \ref{B:lem:C4} & via \ref{B:lem:C4} & 1; via \ref{B:lem:C4} & via \ref{B:lem:C4}\\
+Lemma~\ref{B:lem:tools} (T2) & 2 & 2 & -- & 2\\
+Lemma~\ref{B:lem:classes}(a) & 1 & -- & -- & --\\
+Lemma~\ref{B:lem:classes}(b) & via (T1) & via (T1) & via (T1) & via (T1)\\
+Lemma~\ref{B:lem:classes}(c) & 4 & -- & -- & --\\
+Lemma~\ref{B:lem:linking} & 2, 5, 6; via \ref{B:lem:classes}(a),(c) & 2, 6 & 6 & 1\\
+Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking} & direct; via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
+Lemma~\ref{B:lem:compare} & 1; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2)\\
+Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & direct; via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
+Lemma~\ref{B:lem:edges} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist}\\
+Lemma~\ref{B:lem:interval} & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3a, 3b; via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}, (T1), (T2)\\
+Theorem~\ref{B:thm:structure} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc}\\
+Lemma~\ref{B:lem:reduction} & -- & -- & -- & 5\\
+Theorem~\ref{B:thm:B} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction}\\
+Lemma~\ref{B:lem:mult} & -- & -- & -- & --\\
+Theorem~\ref{B:thm:main} & 1; via Theorem~A, \ref{B:thm:B} & 1; via Theorem~A, \ref{B:thm:B} & via \ref{B:thm:B} & via \ref{B:thm:B}\\
 \end{longtable}
-\end{small}
+\end{footnotesize}
+
+The two further tags of Section~\ref{B:sec:arcs}, \hDOM{} (every induced $C_4$ is dominating) and \hMAX{} ($|S|=\alpha(G)$), occur in the following places.
+
+\begin{footnotesize}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}}
+\toprule
+Statement & DOM & MAX\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{B:lem:tools} (T1) & 1 & --\\
+Lemma~\ref{B:lem:classes}(a) & -- & 1\\
+Lemma~\ref{B:lem:classes}(b) & via (T1) & 2\\
+Lemma~\ref{B:lem:linking} & -- & via \ref{B:lem:classes}(a),(c)\\
+Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
+Lemma~\ref{B:lem:compare} & via \ref{B:lem:classes}(b), (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}\\
+Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
+Lemma~\ref{B:lem:edges} & -- & via \eqref{B:eq:dist}\\
+Lemma~\ref{B:lem:interval} & via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}\\
+Proposition~\ref{B:prop:arc} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval}\\
+\end{longtable}
+\end{footnotesize}
+
+Four comments on the tables.
+\begin{itemize}
+\item The following steps carry no tag and depend on the hypotheses through earlier steps of the same proof: Steps 7b and 9 of Lemma~\ref{B:lem:C4}; Steps 4c and 5 of Lemma~\ref{B:lem:closure};
+Steps 3 and 4 of Lemma~\ref{B:lem:compare}; Steps 2, 3 and 4 of the proof of Proposition~\ref{B:prop:arc}. The proof of Lemma~\ref{B:lem:classes}(c) uses part (a), and with it \hMAX.
+\item Lemmas~\ref{B:lem:compare}, \ref{B:lem:edges} and~\ref{B:lem:interval} are formulated in the notation of the paragraphs ``Cyclic clique arrangement'' and ``The cyclic order''. This notation is
+available under all the standing assumptions of Section~\ref{B:sec:arcs}. The use of the notation, and of the facts recorded in the running text of the two paragraphs, is not tagged; the quotation of a displayed formula is. For this reason all six tags are given where one of these three lemmas is quoted.
+\item The implication (a)$\Rightarrow$(c) of Theorem~\ref{B:thm:structure} (Step~3) uses none of the hypotheses. In Steps~2 and~4 the assumption that every induced $C_4$ is dominating is condition (c).
+\item Parts (b) and (c) of Lemma~\ref{B:lem:reduction} hold for every graph $G$ with a crossing homogeneous pair of cliques. In the proof of Theorem~\ref{B:thm:B} they pass \hCLAW, \hNET{} and \hALPHA{} from $G$ on to $G'$ and $G''$. In Step~3 of the
+proof of Theorem~\ref{B:thm:main} the hypotheses \hALPHA{} and \hCONN{} are those of the component $G_i$.
+\end{itemize}
 
 For each hypothesis we give a graph which satisfies the other three and for which the implication (b)$\Rightarrow$(a) of Theorem~\ref{B:thm:structure} fails. Each of these graphs has no induced $C_4$. So in each of them (c) holds trivially, and (b) holds as well, because a crossing yields an induced $C_4$. It then only has to be shown that the graph is not PCA.
 We use the following remark on arcs, valid for arcs $I,J$ of a PCA representation belonging to distinct vertices.
@@ -2161,7 +2205,7 @@ So $H$ satisfies all hypotheses of Theorem~\ref{B:thm:structure} except $\alpha\
 Let $2H$ be the disjoint union of two copies of $H$. It has no induced claw and no induced net, because these graphs are connected and $H$ contains neither; $\alpha(2H)=6$; it has no induced $C_4$, because $C_4$ is connected; and it is not PCA by Lemma~\ref{B:lem:pca-sub}. So it satisfies all hypotheses of Theorem~\ref{B:thm:structure} except connectedness, and (b) and (c) hold but (a) fails.
 \end{example}
 
-These two graphs show that the structure theorem fails, and hence that the reduction in the proof of Theorem~\ref{B:thm:B} cannot be carried out, without \hALPHA{} or without \hCONN. They do not show that the conclusion of Theorem~\ref{B:thm:B} fails: $H$ and, by multiplicativity, $2H$ are covered by Theorem~A.
+These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:thm:B} rests, namely that $G$ is a proper circular arc graph or has a crossing homogeneous pair of cliques, fails if the hypothesis $\alpha(G)\ge4$ is omitted ($H$) and fails if connectedness is omitted ($2H$). They do not show that the conclusion of Theorem~\ref{B:thm:B} fails: $H$ and, by multiplicativity, $2H$ are covered by Theorem~A.
 
 \section{Proof of the main theorem}
 \label{B:sec:assembly}
@@ -2182,11 +2226,11 @@ These two graphs show that the structure theorem fails, and hence that the reduc
 Assume that every proper circular arc graph is $e$-positive \EXT{V}. Then every graph with no induced claw and no induced net is $e$-positive.
 \end{theorem}
 \begin{proof}
-\Step{1} \emph{Components.} Let $G$ be a graph with no induced claw and no induced net. If $G$ has no vertices, then $X_G=1=e_\emptyset$. Otherwise let $G_1,\dots,G_r$ be its connected components. Each $G_i$ is an induced subgraph of $G$, so it has no induced claw and no induced net. By Lemma~\ref{B:lem:mult}(b) and induction on $r$ it suffices to show that each $G_i$ is $e$-positive.
+\Step{1} \emph{Components.} Let $G$ be a graph with no induced claw and no induced net. If $G$ has no vertices, then $X_G=1=e_\emptyset$. Otherwise let $G_1,\dots,G_r$ be its connected components. Each $G_i$ is an induced subgraph of $G$, so it has no induced claw and no induced net \hCLAW{} \hNET. By Lemma~\ref{B:lem:mult}(b) and induction on $r$ it suffices to show that each $G_i$ is $e$-positive.
 
-\Step{2} \emph{Components with $\alpha(G_i)\le3$.} Theorem~A states that every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive. So $G_i$ is $e$-positive. This case does not use \EXT{V}.
+\Step{2} \emph{Components with $\alpha(G_i)\le3$.} Theorem~A states that every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive. So $G_i$ is $e$-positive \hvia{Theorem~A}{\hCLAW{} \hNET}. This case does not use \EXT{V}.
 
-\Step{3} \emph{Components with $\alpha(G_i)\ge4$.} $G_i$ is connected, so Theorem~\ref{B:thm:B} with $\mu\equiv1$ shows that $G_i$ is $e$-positive. This case uses \EXT{V}, through Case~1 of the proof of Theorem~\ref{B:thm:B}.
+\Step{3} \emph{Components with $\alpha(G_i)\ge4$.} $G_i$ is connected, so Theorem~\ref{B:thm:B} with $\mu\equiv1$ shows that $G_i$ is $e$-positive \hvia{Theorem~\ref{B:thm:B}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. This case uses \EXT{V}, through Case~1 of the proof of Theorem~\ref{B:thm:B}.
 
 Since $\alpha(G_i)\le3$ or $\alpha(G_i)\ge4$ for every $i$, the proof is complete.
 \end{proof}
