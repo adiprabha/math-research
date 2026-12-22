@@ -1,0 +1,9 @@
+alpha3 263394 nonPCA 201394 prime(nonPCA,no crossing hompair) 111028 (irregular vertex:107815) twinfree prime 30760 (irregular:30749)
+  Vi-Vi nonadj 0 adj 4510794
+  Vi-Vj nonadj 5800772 adj 2124685
+  Vi-Wij nonadj 4249370 adj 14715846
+  Vi-Wjk nonadj 8429562 adj 0
+  Wij-Wij nonadj 1140858 adj 7740523
+  Wij-Wik nonadj 7784227 adj 7288271
+ ex KCQebQuZUvLn ex KCQebQuZ]uZ^ ex KCQebZYlevUz ex KCQebZYluvZ^ ex KCQebZYltmz] ex KCQebZYlutz^
+ quasi-line ex KCQuR^Ytm|zz quasi-line ex KCQrUrTq}zzv quasi-line ex KCXmdbYjU|Vv quasi-line ex KCXmdrMnU|Zn quasi-line ex KCXmdrMs}|zn quasi-line ex KCdbMrFnEnZv

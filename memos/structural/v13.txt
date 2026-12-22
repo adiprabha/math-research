@@ -1,0 +1,5 @@
+graphs 22882200 alpha>=4 227839 nonPCA 99681 labelled-C4s 2253280 typeI 2101816 typeII 151464 explicit-arc-models 128158 FAILURES 0
+
+real	4m20.886s
+user	3m23.812s
+sys	0m0.799s
