@@ -30,7 +30,7 @@
 \begin{document}
 \title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are}
 \author{Draft manuscript for outside review}
-\date{22 December 2026}
+\date{22 December 2026 (version 3)}
 \maketitle
 
 \begin{abstract}
@@ -40,7 +40,7 @@ $e$-positive chromatic symmetric function. This manuscript contains a proof of t
 self-contained. (B) If every proper circular arc graph is $e$-positive, then every connected claw-free, net-free graph
 with independence number at least $4$ is $e$-positive. Together they give: if every proper circular arc graph is
 $e$-positive, then the conjecture holds. The hypothesis is the statement of Theorem~21 of Vailaya's preprint
-arXiv:2609.33124v3; it is used as an external result and is not proved here.
+arXiv:2609.33124v3, combined with Lemma~6 of that preprint; it is used as an external result and is not proved here.
 \end{abstract}
 
 \section{Statements}\label{F:sec:statements}
@@ -70,13 +70,17 @@ net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}
 states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
 induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
 net has no induced claw and no induced net, and the claw and the net are not $e$-positive
-(Section~\ref{A:sec:hyp}). The numbering of the journal version was not available to us and may differ.
+(Section~\ref{A:sec:hyp}). In the journal version (p.~17) the first statement is Conjecture~22 and the second is
+Conjecture~21, where a graph is called strongly $e$-positive if all its induced subgraphs are $e$-positive.
 
 \subsection*{External results used}
 
 \begin{description}[leftmargin=1.6em]
 \item[\EXT{V}] A.~Vailaya, \emph{Proper circular arc graphs are $e$-positive}, arXiv:2609.33124v3 (26 October 2026),
-Theorem~21: every proper circular arc graph is $e$-positive. Here ``proper circular arc graph'' and ``$e$-positive''
+Lemma~6 and Theorem~21: every proper circular arc graph is $e$-positive. (Theorem~21 of the preprint is stated for a
+proper circular arc graph presented as the trace of a marked natural unit interval graph; Lemma~6 of the preprint
+states that every proper circular arc graph has such a presentation. The definition of proper circular arc graphs is
+in Definition~3 there.) Here ``proper circular arc graph'' and ``$e$-positive''
 are taken in the sense of Definitions~\ref{F:def:pca} and~\ref{F:def:epos} below, which are the definitions of the formal
 statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only, and every use is
 marked by the tag \EXT{V}.
@@ -88,8 +92,11 @@ the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symme
 2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
 (Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
 $e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
-Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b) and, through the definition of the coefficients,
-wherever a coefficient $c_\lambda$ is mentioned. Each of these uses is marked by the tag \EXT{Sym}.
+Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b), in the last sentence of the proof of Theorem~\ref{B:thm:avg} and in the
+proof of Theorem~\ref{B:thm:B} (linearity of the coefficients $c_\lambda$), and in Examples~\ref{B:ex:claw}
+and~\ref{B:ex:net} (algebraic independence of $e_1,e_2$ in two variables, and a homomorphism defined on the generators
+$e_i$). These places are marked by the tag \EXT{Sym}. Wherever else a coefficient $c_\lambda$ is mentioned, \EXT{Sym}
+enters only through Definition~\ref{F:def:epos} and is not tagged again.
 \end{description}
 
 No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
@@ -168,8 +175,10 @@ sense of Definition~\ref{F:def:epos}.
 \begin{lemma}\label{F:lem:bridge}
 Let $G$ be a graph with $n$ vertices. Suppose there is a polynomial $P\in\Q[y_0,y_1,\dots]$ with non-negative
 coefficients such that for every $N\ge 0$,
-$X_G(x_1,\dots,x_N)=P\bigl(e_1(x_1,\dots,x_N),e_2(x_1,\dots,x_N),\dots\bigr)$, where $y_j$ is replaced by
-$e_{j+1}(x_1,\dots,x_N)$. Then $G$ is $e$-positive in the sense of Definition~\ref{F:def:epos}.
+\[
+X_G(x_1,\dots,x_N)=P\bigl(e_1(x_1,\dots,x_N),\,e_2(x_1,\dots,x_N),\,\dots\bigr),
+\]
+where $y_j$ is replaced by $e_{j+1}(x_1,\dots,x_N)$ for every $j\ge0$. Then $G$ is $e$-positive in the sense of Definition~\ref{F:def:epos}.
 \end{lemma}
 
 \begin{proof}
@@ -185,7 +194,10 @@ $X_G(x_1,\dots,x_N)=\sum_{\lambda}d_\lambda\,e_\lambda(x_1,\dots,x_N)$, where th
 $d_{\lambda(a)}$ is the coefficient of $y^a$ in $P_n$, and $d_\lambda\ge 0$.
 
 \Step{3} Setting $x_i=0$ for $i>N$ in Definition~\ref{F:def:epos} gives
-$X_G(x_1,\dots,x_N)=\sum_\lambda c_\lambda(G)\,e_\lambda(x_1,\dots,x_N)$. All partitions $\lambda$ of $n$ have parts
+\[
+X_G(x_1,\dots,x_N)=\sum_\lambda c_\lambda(G)\,e_\lambda(x_1,\dots,x_N).
+\]
+All partitions $\lambda$ of $n$ have parts
 at most $n\le N$. By \EXT{Sym}, $e_1,\dots,e_N$ in $N$ variables are algebraically independent, so the polynomials
 $e_\lambda(x_1,\dots,x_N)$, $\lambda$ a partition of $n$, are linearly independent. Hence $c_\lambda(G)=d_\lambda\ge 0$
 for all $\lambda$.
@@ -825,17 +837,17 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then $i_3\le s_3^2$.
 \begin{lemma}\label{A:lem:tournaments}
 A tournament on four vertices in which every out-degree is at most $2$ has, after suitable naming of its vertices as $e,f,g,h$, one of the following two sets of arrows:
 \begin{enumerate}[label=(\Alph*)]
-\item $e\to f,\ f\to h,\ h\to e,\ e\to g,\ f\to g,\ h\to g$ (out-degrees $2,2,2,0$);
-\item $e\to f,\ e\to g,\ f\to g,\ h\to e,\ h\to f,\ g\to h$ (out-degrees $2,2,1,1$).
+\item $e\to f,\ f\to h,\ h\to e,\ e\to g,\ f\to g,\ h\to g$ (out-degrees $2,2,0,2$ at $e,f,g,h$; as a multiset, $\{2,2,2,0\}$);
+\item $e\to f,\ e\to g,\ f\to g,\ h\to e,\ h\to f,\ g\to h$ (out-degrees $2,1,1,2$ at $e,f,g,h$; as a multiset, $\{2,2,1,1\}$).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} There are six arrows, so the out-degrees sum to $6$. The four numbers $2-(\text{out-degree})$ are non-negative integers with sum $8-6=2$. So they are $0,0,0,2$ or $0,0,1,1$ in some order, and the out-degrees are $2,2,2,0$ or $2,2,1,1$.
+\Step{1} There are six arrows, so the out-degrees sum to $6$. The four numbers $2-(\text{out-degree})$ are non-negative integers with sum $8-6=2$. So they are $0,0,0,2$ or $0,0,1,1$ in some order, and the multiset of out-degrees is $\{2,2,2,0\}$ or $\{2,2,1,1\}$.
 
-\Step{2} \emph{Out-degrees $2,2,2,0$.} Name the vertex of out-degree $0$ by $g$. Each other vertex has an arrow to $g$ and therefore exactly one arrow to another of the remaining three. A tournament on three vertices with all out-degrees $1$ is a directed $3$-cycle: from any vertex $e$ there is an arrow to some $f$; the arrow out of $f$ cannot go to $e$, so it goes to the third vertex $h$; and the arrow
+\Step{2} \emph{Multiset of out-degrees $\{2,2,2,0\}$.} Name the vertex of out-degree $0$ by $g$. Each other vertex has an arrow to $g$ and therefore exactly one arrow to another of the remaining three. A tournament on three vertices with all out-degrees $1$ is a directed $3$-cycle: from any vertex $e$ there is an arrow to some $f$; the arrow out of $f$ cannot go to $e$, so it goes to the third vertex $h$; and the arrow
 out of $h$ cannot go to $f$, so it goes to $e$. This is (A).
 
-\Step{3} \emph{Out-degrees $2,2,1,1$.} One of the two vertices of out-degree $2$ has an arrow to the other. Name them so that $h\to e$, both having out-degree $2$. The vertex $h$ has exactly one further out-neighbour; name it $f$, and name the fourth vertex $g$. Then $h\to f$ and $g\to h$. The vertex $e$ has out-degree $2$ and $h$ is not an out-neighbour of $e$, so $e\to f$ and $e\to g$.
+\Step{3} \emph{Multiset of out-degrees $\{2,2,1,1\}$.} One of the two vertices of out-degree $2$ has an arrow to the other. Name them so that $h\to e$, both having out-degree $2$. The vertex $h$ has exactly one further out-neighbour; name it $f$, and name the fourth vertex $g$. Then $h\to f$ and $g\to h$. The vertex $e$ has out-degree $2$ and $h$ is not an out-neighbour of $e$, so $e\to f$ and $e\to g$.
 The vertex $g$ has out-degree $1$ and $g\to h$, so $g\not\to f$, that is, $f\to g$. This is (B), and it has out-degrees $2,1,1,2$ at $e,f,g,h$.
 \end{proof}
 
@@ -1146,7 +1158,7 @@ summed over the valid choices $u$ for $T_{i+1}$ in $s_i$.
 \Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$ \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}, so the recursion gives
 $W(u_1,\dots,u_i)\ge1$.
 
-\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and the sum is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
+\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
 \end{proof}
 
 \begin{lemma}\label{A:lem:in}
@@ -1154,7 +1166,7 @@ For every target $\tau$, $\sum_{(\sigma,\pi)}\operatorname{wt}(\sigma,\pi)\le1$,
 \end{lemma}
 \begin{proof}
 \Step{1} \emph{A random process.} Define a random process with initial state $\tau$ and at most $m$ rounds. In each round, let $s$ be the current state and $j$ the number of its peelable pairs. If $j=0$, the process stops. If $j\ge1$, one of the $j$ peelable pairs $(e,v)$ of $s$ is selected, each with probability $1/j$, independently of the past given $s$. Then the source $e$ is removed from the $M$-heap and the source $v$ from the $D$-heap,
-and the result is the new current state. It is again a state in the sense of Definition~\ref{A:def:state}, since restricting an orientation keeps it acyclic and supports only shrink; it need not be good. Peelable pairs are defined for all states, so the next round is defined. After $m$ rounds the process stops. Big pieces are never removed, since the first component of a peelable pair is a pair. Pieces of a possible base are treated like all other pieces.
+and the result is the new current state. It is again a state in the sense of Definition~\ref{A:def:state}, since restricting an orientation keeps it acyclic and supports only shrink. Whether the new state is good plays no role in this proof: peelable pairs are defined for all states, so the next round is defined. After $m$ rounds the process stops. Big pieces are never removed, since the first component of a peelable pair is a pair. Pieces of a possible base are treated like all other pieces.
 
 \Step{2} For a sequence $\rho=\bigl((e^1,v^1),\dots,(e^m,v^m)\bigr)$ let $\mathcal E_\rho$ be the event that the process completes $m$ rounds and removes $(e^i,v^i)$ in round $i$ for $i=1,\dots,m$. For different $\rho$ these events are disjoint, so $\sum_\rho\Pr(\mathcal E_\rho)\le1$.
 
@@ -1205,7 +1217,7 @@ The proof is by induction on $n=|V|$.
 
 \Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps} \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}.
 
-\Step{5} If $\lambda$ has two different parts, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
+\Step{5} If $\lambda$ has exactly two parts and $\lambda_1>\lambda_2$, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
 
 \Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} \Avia{Lemma~\ref{A:lem:threeparts}}{\ALPHA} gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
 \end{proof}
@@ -1554,7 +1566,7 @@ them. Hence
 \sum_kw_kX_{G_k}=\sum_j\Big(\sum_kw_k\,m_j(D_k)\Big)\Phi_j=\sum_jm_j(D)\,\Phi_j=X_{G\langle D\rangle}=X_G .
 \]
 The statement about $c_\lambda$ follows since $c_\lambda$ is the coefficient of $X$ with respect to the basis
-$(e_\lambda)$ and so is linear in $X$.
+$(e_\lambda)$ and so is linear in $X$ \EXT{Sym}.
 \end{proof}
 
 \begin{remark}\label{B:rem:swap}
@@ -1918,16 +1930,16 @@ $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neigh
 $w'\in\Nout(u)\setminus\Nout(v)$. As $w,w'\in K_{c+1}\cup K_{c+2}$, this means $w\nadj u$ and $w'\nadj v$. So $u\sim v$, $v\sim w$, $u\sim w'$, $u\nadj w$, $v\nadj w'$, and $w\ne w'$.
 
 \emph{Case $w\sim w'$.} Then $C=u\,v\,w\,w'$ is an induced $C_4$. By \eqref{B:eq:outin} the traces of its vertices are contained in $\{s_i,s_{i+1}\}$ if
-$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. So $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
+$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. The trace of $s_{i+3}$ contains $s_{i+3}$, so $s_{i+3}$ is not a vertex of $C$; and a neighbour of $s_{i+3}$ has $s_{i+3}$ in its trace, so $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
 
 \emph{Case $w\nadj w'$.} Since classes are cliques \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
 assume $w\in K_{c+1}$ and $w'\in K_{c+2}$.
 
 If $K_c=V_i$, then $w\in W_{i,i+1}$ and $w'\in V_{i+1}$. We have $w\sim s_{i+1}$ and $w\nadj w'$, so $w'\ne s_{i+1}$ and $w'\sim s_{i+1}$. So
-$u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. So
+$u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. The five vertices $u,v,w,s_{i+1},w'$ are distinct: $u\ne v$ are in $V_i$, $w$ is in $W_{i,i+1}$, and $w'\ne s_{i+1}$ are in $V_{i+1}$, and different classes are disjoint by Lemma~\ref{B:lem:classes}(a). So
 $u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
 
-If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. Then $G$ contains
+If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. The six vertices $s_{i+1},u,w',w,s_i,s_{i+2}$ are distinct: they lie in the classes $V_{i+1}$, $W_{i,i+1}$, $W_{i+1,i+2}$, $V_{i+1}$, $V_i$, $V_{i+2}$ respectively, different classes are disjoint by Lemma~\ref{B:lem:classes}(a), and $w\ne s_{i+1}$. Then $G$ contains
 $\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct \hALPHA{} (only $m\ge3$ is needed); and
 $s_i,s_{i+1},s_{i+2}$ are pairwise non-adjacent \hNET. This is a contradiction.
 
@@ -2085,7 +2097,7 @@ not adjacent to some vertex of $A$ is anticomplete to $A$, and a vertex of $U$ w
 \end{itemize}
 
 \Step{5} \emph{(d).} Let $G$ be connected \hCONN. Define $\theta:V\to V(G')$ by $\theta(u)=u$ for $u\in U$, $\theta(a)=a_1$ for $a\in A$, $\theta(b)=b_1$ for $b\in B$. We check that $v\sim w$ in $G$ implies $\theta(v)=\theta(w)$ or $\theta(v)\sim\theta(w)$. If $v,w\in U$, then $\theta(v)=v\sim w=\theta(w)$. If $v,w\in A$, then $\theta(v)=\theta(w)=a_1$. If $v,w\in B$, then $\theta(v)=\theta(w)=b_1$. If $v\in A$ and $w\in B$, then $\theta(v)=a_1\sim b_1=\theta(w)$.
-If $v\in U$ and $w\in A$, then $v$ is complete to $A$ by homogeneity, so $v\sim a_1$. If $v\in U$ and $w\in B$, then $v$ is complete to $B$, so $v\sim b_1$. The remaining cases arise by exchanging the names $v$ and $w$. So $\theta$ maps walks in $G$ to walks (with possible repetitions) in $G'$, and any two vertices of $\theta(V)=U\cup\{a_1,b_1\}$ are joined by a walk in $G'$. Since $a_2\sim a_1$, $G'$ is connected.
+If $v\in U$ and $w\in A$, then $v$ is complete to $A$ by homogeneity, so $v\sim a_1$. If $v\in U$ and $w\in B$, then $v$ is complete to $B$, so $v\sim b_1$. The remaining cases arise by exchanging the names $v$ and $w$. Now let $x,y\in U\cup\{a_1,b_1\}=\theta(V)$; then $\theta(x)=x$ and $\theta(y)=y$. Since $G$ is connected, there is a walk $x=v_0,v_1,\dots,v_r=y$ in $G$. Any two consecutive terms of the sequence $\theta(v_0),\theta(v_1),\dots,\theta(v_r)$ are equal or adjacent in $G$, by what was just checked. All its terms are vertices of $G'$, and $G'$ is an induced subgraph of $G$, so consecutive terms which are adjacent in $G$ are adjacent in $G'$. The sequence itself need not be a walk, because consecutive terms may be equal (for example, the edge $a_2a_1$ of $G$ is mapped to the pair $(a_1,a_1)$). Deleting every term that is equal to its predecessor leaves a walk in $G'$ from $x$ to $y$. So any two vertices of $U\cup\{a_1,b_1\}$ are joined by a walk in $G'$. The only other vertex of $G'$ is $a_2$, and $a_2\sim a_1$. So $G'$ is connected.
 
 \Step{6} \emph{(e): the blown-up pair.} Let $p\le q$ and $J=\blow G\mu$. Let $\tilde A=\{(a,i)\in V(J):a\in A\}$ and $\tilde B=\{(b,i)\in V(J):b\in B\}$. These are disjoint cliques of $J$ with $|\tilde A|=p$ and $|\tilde B|=q$. A vertex $(u,i)$ of $J$ outside $\tilde A\cup\tilde B$ has $u\in U$. If $u$ is complete to $A$ in $G$, then $(u,i)$ is complete to $\tilde A$, and if $u$ is anticomplete to
 $A$, then $(u,i)$ is anticomplete to $\tilde A$; the same two statements hold with $A,\tilde A$ replaced by $B,\tilde B$. So $(\tilde A,\tilde B)$ is a homogeneous pair of cliques of $J$; one or both of its members may be empty. Theorem~\ref{B:thm:avg} gives $X_J=\sum_{k=0}^pw_kX_{J_k}$ with rational $w_k\ge0$ of sum $1$, where $J_k$ is the graph on $V(J)$ in which $k$ vertices of $\tilde A$ are anticomplete to $\tilde B$, the other $p-k$ vertices of
@@ -2121,7 +2133,7 @@ and have fewer than $N$ vertices \hvia{Lemma~\ref{B:lem:reduction}(b),(c),(d)}{\
 \[
 X_{\blow G\mu}=\sum_kw_k\,X_{\blow H{\nu_k}}\qquad\text{with rational }w_k>0,\quad\sum_kw_k=1,
 \]
-and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathcal P(|V(H)|)$ each $\blow H{\nu_k}$ is $e$-positive. So $c_\lambda(\blow G\mu)=\sum_kw_k\,c_\lambda(\blow H{\nu_k})\ge0$ for every $\lambda$.
+and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathcal P(|V(H)|)$ each $\blow H{\nu_k}$ is $e$-positive. The coefficients with respect to the basis $(e_\lambda)$ are linear \EXT{Sym}, so $c_\lambda(\blow G\mu)=\sum_kw_k\,c_\lambda(\blow H{\nu_k})\ge0$ for every $\lambda$.
 
 This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\equiv1$, where $\blow G\mu\cong G$.
 \end{proof}
@@ -2210,7 +2222,7 @@ Indeed $J\not\subseteq I$ and $J\cap I\ne\emptyset$, so the connected set $J$ co
 
 \begin{example}[claw-freeness cannot be omitted]\label{B:ex:claw}
 Let $G=K_{1,4}$. It is connected, has no triangle and hence no induced net, $\alpha(G)=4$, and it has no cycle. It is not PCA: if $I$ is the arc of the centre and $J_1,J_2,J_3$ are the arcs of three leaves, then by \eqref{B:eq:end} each $J_k$ contains one of the at most two end points of $I$, so two of the $J_k$ meet, a contradiction.
-The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then $e_3=e_4=e_5=0$, while $e_1$ and $e_2$ remain algebraically independent, and $X_G$ becomes $x_1x_2^4+x_1^4x_2=e_2(e_1^3-3e_1e_2)$. So $c_{(2,2,1)}(G)=-3$.
+The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then $e_3=e_4=e_5=0$, while $e_1$ and $e_2$ remain algebraically independent \EXT{Sym}, and $X_G$ becomes $x_1x_2^4+x_1^4x_2=e_2(e_1^3-3e_1e_2)$. So $c_{(2,2,1)}(G)=-3$.
 \end{example}
 
 \begin{example}[net-freeness cannot be omitted]\label{B:ex:net}
@@ -2219,7 +2231,7 @@ It is not PCA, because the net $\netof{p,q,r}{x,y,z}$ is not. To see this, let $
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
 $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}
@@ -2240,7 +2252,7 @@ So $H$ satisfies all hypotheses of Theorem~\ref{B:thm:structure} except $\alpha\
 Let $2H$ be the disjoint union of two copies of $H$. It has no induced claw and no induced net, because these graphs are connected and $H$ contains neither; $\alpha(2H)=6$; it has no induced $C_4$, because $C_4$ is connected; and it is not PCA by Lemma~\ref{B:lem:pca-sub}. So it satisfies all hypotheses of Theorem~\ref{B:thm:structure} except connectedness, and (b) and (c) hold but (a) fails.
 \end{example}
 
-These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:thm:B} rests, namely that $G$ is a proper circular arc graph or has a crossing homogeneous pair of cliques, fails if the hypothesis $\alpha(G)\ge4$ is omitted ($H$) and fails if connectedness is omitted ($2H$). They do not show that the conclusion of Theorem~\ref{B:thm:B} fails: $H$ and, by multiplicativity, $2H$ are covered by Theorem~A.
+These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:thm:B} rests, namely that $G$ is a proper circular arc graph or has a crossing homogeneous pair of cliques, fails if the hypothesis $\alpha(G)\ge4$ is omitted ($H$) and fails if connectedness is omitted ($2H$). They do not show that the conclusion of Theorem~\ref{B:thm:B} fails, either for the graphs themselves or for their blow-ups. Let $\mu$ be a multiplicity vector on $V(H)$. Two copies $(v,i)$, $(v,j)$ of one vertex are adjacent in $\blow H\mu$ and have the same neighbours among the other vertices. No two adjacent vertices of the claw, and no two adjacent vertices of the net, have the same neighbours among the other vertices of that graph. So an induced claw or net of $\blow H\mu$ contains at most one copy of each vertex of $H$, and the vertices of $H$ whose copies it contains induce a claw or a net in $H$; there is none. A stable set of $\blow H\mu$ also contains at most one copy of each vertex, so $\alpha(\blow H\mu)\le\alpha(H)=3$. Hence $\blow H\mu$ is $e$-positive by Theorem~A. A blow-up of $2H$ is the disjoint union of two blow-ups of $H$, so it is $e$-positive by Lemma~\ref{B:lem:mult}(b).
 
 \section{Proof of the main theorem}
 \label{B:sec:assembly}

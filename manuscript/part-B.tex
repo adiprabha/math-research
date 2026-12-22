@@ -241,7 +241,7 @@ them. Hence
 \sum_kw_kX_{G_k}=\sum_j\Big(\sum_kw_k\,m_j(D_k)\Big)\Phi_j=\sum_jm_j(D)\,\Phi_j=X_{G\langle D\rangle}=X_G .
 \]
 The statement about $c_\lambda$ follows since $c_\lambda$ is the coefficient of $X$ with respect to the basis
-$(e_\lambda)$ and so is linear in $X$.
+$(e_\lambda)$ and so is linear in $X$ \EXT{Sym}.
 \end{proof}
 
 \begin{remark}\label{B:rem:swap}
@@ -605,16 +605,16 @@ $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neigh
 $w'\in\Nout(u)\setminus\Nout(v)$. As $w,w'\in K_{c+1}\cup K_{c+2}$, this means $w\nadj u$ and $w'\nadj v$. So $u\sim v$, $v\sim w$, $u\sim w'$, $u\nadj w$, $v\nadj w'$, and $w\ne w'$.
 
 \emph{Case $w\sim w'$.} Then $C=u\,v\,w\,w'$ is an induced $C_4$. By \eqref{B:eq:outin} the traces of its vertices are contained in $\{s_i,s_{i+1}\}$ if
-$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. So $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
+$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. The trace of $s_{i+3}$ contains $s_{i+3}$, so $s_{i+3}$ is not a vertex of $C$; and a neighbour of $s_{i+3}$ has $s_{i+3}$ in its trace, so $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
 
 \emph{Case $w\nadj w'$.} Since classes are cliques \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
 assume $w\in K_{c+1}$ and $w'\in K_{c+2}$.
 
 If $K_c=V_i$, then $w\in W_{i,i+1}$ and $w'\in V_{i+1}$. We have $w\sim s_{i+1}$ and $w\nadj w'$, so $w'\ne s_{i+1}$ and $w'\sim s_{i+1}$. So
-$u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. So
+$u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. The five vertices $u,v,w,s_{i+1},w'$ are distinct: $u\ne v$ are in $V_i$, $w$ is in $W_{i,i+1}$, and $w'\ne s_{i+1}$ are in $V_{i+1}$, and different classes are disjoint by Lemma~\ref{B:lem:classes}(a). So
 $u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
 
-If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. Then $G$ contains
+If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. The six vertices $s_{i+1},u,w',w,s_i,s_{i+2}$ are distinct: they lie in the classes $V_{i+1}$, $W_{i,i+1}$, $W_{i+1,i+2}$, $V_{i+1}$, $V_i$, $V_{i+2}$ respectively, different classes are disjoint by Lemma~\ref{B:lem:classes}(a), and $w\ne s_{i+1}$. Then $G$ contains
 $\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct \hALPHA{} (only $m\ge3$ is needed); and
 $s_i,s_{i+1},s_{i+2}$ are pairwise non-adjacent \hNET. This is a contradiction.
 
@@ -772,7 +772,7 @@ not adjacent to some vertex of $A$ is anticomplete to $A$, and a vertex of $U$ w
 \end{itemize}
 
 \Step{5} \emph{(d).} Let $G$ be connected \hCONN. Define $\theta:V\to V(G')$ by $\theta(u)=u$ for $u\in U$, $\theta(a)=a_1$ for $a\in A$, $\theta(b)=b_1$ for $b\in B$. We check that $v\sim w$ in $G$ implies $\theta(v)=\theta(w)$ or $\theta(v)\sim\theta(w)$. If $v,w\in U$, then $\theta(v)=v\sim w=\theta(w)$. If $v,w\in A$, then $\theta(v)=\theta(w)=a_1$. If $v,w\in B$, then $\theta(v)=\theta(w)=b_1$. If $v\in A$ and $w\in B$, then $\theta(v)=a_1\sim b_1=\theta(w)$.
-If $v\in U$ and $w\in A$, then $v$ is complete to $A$ by homogeneity, so $v\sim a_1$. If $v\in U$ and $w\in B$, then $v$ is complete to $B$, so $v\sim b_1$. The remaining cases arise by exchanging the names $v$ and $w$. So $\theta$ maps walks in $G$ to walks (with possible repetitions) in $G'$, and any two vertices of $\theta(V)=U\cup\{a_1,b_1\}$ are joined by a walk in $G'$. Since $a_2\sim a_1$, $G'$ is connected.
+If $v\in U$ and $w\in A$, then $v$ is complete to $A$ by homogeneity, so $v\sim a_1$. If $v\in U$ and $w\in B$, then $v$ is complete to $B$, so $v\sim b_1$. The remaining cases arise by exchanging the names $v$ and $w$. Now let $x,y\in U\cup\{a_1,b_1\}=\theta(V)$; then $\theta(x)=x$ and $\theta(y)=y$. Since $G$ is connected, there is a walk $x=v_0,v_1,\dots,v_r=y$ in $G$. Any two consecutive terms of the sequence $\theta(v_0),\theta(v_1),\dots,\theta(v_r)$ are equal or adjacent in $G$, by what was just checked. All its terms are vertices of $G'$, and $G'$ is an induced subgraph of $G$, so consecutive terms which are adjacent in $G$ are adjacent in $G'$. The sequence itself need not be a walk, because consecutive terms may be equal (for example, the edge $a_2a_1$ of $G$ is mapped to the pair $(a_1,a_1)$). Deleting every term that is equal to its predecessor leaves a walk in $G'$ from $x$ to $y$. So any two vertices of $U\cup\{a_1,b_1\}$ are joined by a walk in $G'$. The only other vertex of $G'$ is $a_2$, and $a_2\sim a_1$. So $G'$ is connected.
 
 \Step{6} \emph{(e): the blown-up pair.} Let $p\le q$ and $J=\blow G\mu$. Let $\tilde A=\{(a,i)\in V(J):a\in A\}$ and $\tilde B=\{(b,i)\in V(J):b\in B\}$. These are disjoint cliques of $J$ with $|\tilde A|=p$ and $|\tilde B|=q$. A vertex $(u,i)$ of $J$ outside $\tilde A\cup\tilde B$ has $u\in U$. If $u$ is complete to $A$ in $G$, then $(u,i)$ is complete to $\tilde A$, and if $u$ is anticomplete to
 $A$, then $(u,i)$ is anticomplete to $\tilde A$; the same two statements hold with $A,\tilde A$ replaced by $B,\tilde B$. So $(\tilde A,\tilde B)$ is a homogeneous pair of cliques of $J$; one or both of its members may be empty. Theorem~\ref{B:thm:avg} gives $X_J=\sum_{k=0}^pw_kX_{J_k}$ with rational $w_k\ge0$ of sum $1$, where $J_k$ is the graph on $V(J)$ in which $k$ vertices of $\tilde A$ are anticomplete to $\tilde B$, the other $p-k$ vertices of
@@ -808,7 +808,7 @@ and have fewer than $N$ vertices \hvia{Lemma~\ref{B:lem:reduction}(b),(c),(d)}{\
 \[
 X_{\blow G\mu}=\sum_kw_k\,X_{\blow H{\nu_k}}\qquad\text{with rational }w_k>0,\quad\sum_kw_k=1,
 \]
-and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathcal P(|V(H)|)$ each $\blow H{\nu_k}$ is $e$-positive. So $c_\lambda(\blow G\mu)=\sum_kw_k\,c_\lambda(\blow H{\nu_k})\ge0$ for every $\lambda$.
+and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathcal P(|V(H)|)$ each $\blow H{\nu_k}$ is $e$-positive. The coefficients with respect to the basis $(e_\lambda)$ are linear \EXT{Sym}, so $c_\lambda(\blow G\mu)=\sum_kw_k\,c_\lambda(\blow H{\nu_k})\ge0$ for every $\lambda$.
 
 This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\equiv1$, where $\blow G\mu\cong G$.
 \end{proof}
@@ -897,7 +897,7 @@ Indeed $J\not\subseteq I$ and $J\cap I\ne\emptyset$, so the connected set $J$ co
 
 \begin{example}[claw-freeness cannot be omitted]\label{B:ex:claw}
 Let $G=K_{1,4}$. It is connected, has no triangle and hence no induced net, $\alpha(G)=4$, and it has no cycle. It is not PCA: if $I$ is the arc of the centre and $J_1,J_2,J_3$ are the arcs of three leaves, then by \eqref{B:eq:end} each $J_k$ contains one of the at most two end points of $I$, so two of the $J_k$ meet, a contradiction.
-The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then $e_3=e_4=e_5=0$, while $e_1$ and $e_2$ remain algebraically independent, and $X_G$ becomes $x_1x_2^4+x_1^4x_2=e_2(e_1^3-3e_1e_2)$. So $c_{(2,2,1)}(G)=-3$.
+The conclusion of Theorem~\ref{B:thm:B} also fails. Set $x_3=x_4=\dots=0$. Then $e_3=e_4=e_5=0$, while $e_1$ and $e_2$ remain algebraically independent \EXT{Sym}, and $X_G$ becomes $x_1x_2^4+x_1^4x_2=e_2(e_1^3-3e_1e_2)$. So $c_{(2,2,1)}(G)=-3$.
 \end{example}
 
 \begin{example}[net-freeness cannot be omitted]\label{B:ex:net}
@@ -906,7 +906,7 @@ It is not PCA, because the net $\netof{p,q,r}{x,y,z}$ is not. To see this, let $
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. From
 $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}
@@ -927,7 +927,7 @@ So $H$ satisfies all hypotheses of Theorem~\ref{B:thm:structure} except $\alpha\
 Let $2H$ be the disjoint union of two copies of $H$. It has no induced claw and no induced net, because these graphs are connected and $H$ contains neither; $\alpha(2H)=6$; it has no induced $C_4$, because $C_4$ is connected; and it is not PCA by Lemma~\ref{B:lem:pca-sub}. So it satisfies all hypotheses of Theorem~\ref{B:thm:structure} except connectedness, and (b) and (c) hold but (a) fails.
 \end{example}
 
-These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:thm:B} rests, namely that $G$ is a proper circular arc graph or has a crossing homogeneous pair of cliques, fails if the hypothesis $\alpha(G)\ge4$ is omitted ($H$) and fails if connectedness is omitted ($2H$). They do not show that the conclusion of Theorem~\ref{B:thm:B} fails: $H$ and, by multiplicativity, $2H$ are covered by Theorem~A.
+These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:thm:B} rests, namely that $G$ is a proper circular arc graph or has a crossing homogeneous pair of cliques, fails if the hypothesis $\alpha(G)\ge4$ is omitted ($H$) and fails if connectedness is omitted ($2H$). They do not show that the conclusion of Theorem~\ref{B:thm:B} fails, either for the graphs themselves or for their blow-ups. Let $\mu$ be a multiplicity vector on $V(H)$. Two copies $(v,i)$, $(v,j)$ of one vertex are adjacent in $\blow H\mu$ and have the same neighbours among the other vertices. No two adjacent vertices of the claw, and no two adjacent vertices of the net, have the same neighbours among the other vertices of that graph. So an induced claw or net of $\blow H\mu$ contains at most one copy of each vertex of $H$, and the vertices of $H$ whose copies it contains induce a claw or a net in $H$; there is none. A stable set of $\blow H\mu$ also contains at most one copy of each vertex, so $\alpha(\blow H\mu)\le\alpha(H)=3$. Hence $\blow H\mu$ is $e$-positive by Theorem~A. A blow-up of $2H$ is the disjoint union of two blow-ups of $H$, so it is $e$-positive by Lemma~\ref{B:lem:mult}(b).
 
 \section{Proof of the main theorem}
 \label{B:sec:assembly}

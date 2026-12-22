@@ -1,0 +1,33 @@
+'P7_epos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C8_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AuditFHM.P7 : SimpleGraph (Fin 7) :=
+mk 7 [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)]
+def AuditFHM.C8 : SimpleGraph (Fin 8) :=
+mk 8 [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0)]
+@[reducible] def AuditFHM.mk : (n : ℕ) → List (Fin n × Fin n) → SimpleGraph (Fin n) :=
+fun n l => SimpleGraph.fromRel fun i j => (i, j) ∈ l
+def Check5.IsExpansion.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SimpleGraph V → ((Fintype.card V).Partition → ℚ) → Prop :=
+fun {V} [Fintype V] G c => XG G = ∑ l, c l • eLam l
+def Check5.XG.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → MvPowerSeries ℕ ℚ :=
+fun {V} [Fintype V] G d => ↑(Nat.card { κ // (∀ (u v : V), G.Adj u v → κ u ≠ κ v) ∧ (∑ v, fun₀ | κ v => 1) = d })
+def Check5.eInf : ℕ → MvPowerSeries ℕ ℚ :=
+fun k d => if ∃ t, t.card = k ∧ (∑ i ∈ t, fun₀ | i => 1) = d then 1 else 0
+def Check5.eLam : {n : ℕ} → n.Partition → MvPowerSeries ℕ ℚ :=
+fun {n} l => (Multiset.map eInf l.parts).prod
+structure Nat.Partition (n : ℕ) : Type
+number of parameters: 1
+fields:
+  Nat.Partition.parts : Multiset ℕ
+  Nat.Partition.parts_pos : ∀ {i : ℕ}, i ∈ self.parts → 0 < i
+  Nat.Partition.parts_sum : self.parts.sum = n
+constructor:
+  Nat.Partition.mk {n : ℕ} (parts : Multiset ℕ) (parts_pos : ∀ {i : ℕ}, i ∈ parts → 0 < i) (parts_sum : parts.sum = n) :
+    n.Partition
+fhm : ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V), ClawFree G → NetFree G → EPositive G
+'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	5m2.153s
+user	0m4.669s
+sys	0m5.737s

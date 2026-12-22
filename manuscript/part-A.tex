@@ -631,17 +631,17 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then $i_3\le s_3^2$.
 \begin{lemma}\label{A:lem:tournaments}
 A tournament on four vertices in which every out-degree is at most $2$ has, after suitable naming of its vertices as $e,f,g,h$, one of the following two sets of arrows:
 \begin{enumerate}[label=(\Alph*)]
-\item $e\to f,\ f\to h,\ h\to e,\ e\to g,\ f\to g,\ h\to g$ (out-degrees $2,2,2,0$);
-\item $e\to f,\ e\to g,\ f\to g,\ h\to e,\ h\to f,\ g\to h$ (out-degrees $2,2,1,1$).
+\item $e\to f,\ f\to h,\ h\to e,\ e\to g,\ f\to g,\ h\to g$ (out-degrees $2,2,0,2$ at $e,f,g,h$; as a multiset, $\{2,2,2,0\}$);
+\item $e\to f,\ e\to g,\ f\to g,\ h\to e,\ h\to f,\ g\to h$ (out-degrees $2,1,1,2$ at $e,f,g,h$; as a multiset, $\{2,2,1,1\}$).
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} There are six arrows, so the out-degrees sum to $6$. The four numbers $2-(\text{out-degree})$ are non-negative integers with sum $8-6=2$. So they are $0,0,0,2$ or $0,0,1,1$ in some order, and the out-degrees are $2,2,2,0$ or $2,2,1,1$.
+\Step{1} There are six arrows, so the out-degrees sum to $6$. The four numbers $2-(\text{out-degree})$ are non-negative integers with sum $8-6=2$. So they are $0,0,0,2$ or $0,0,1,1$ in some order, and the multiset of out-degrees is $\{2,2,2,0\}$ or $\{2,2,1,1\}$.
 
-\Step{2} \emph{Out-degrees $2,2,2,0$.} Name the vertex of out-degree $0$ by $g$. Each other vertex has an arrow to $g$ and therefore exactly one arrow to another of the remaining three. A tournament on three vertices with all out-degrees $1$ is a directed $3$-cycle: from any vertex $e$ there is an arrow to some $f$; the arrow out of $f$ cannot go to $e$, so it goes to the third vertex $h$; and the arrow
+\Step{2} \emph{Multiset of out-degrees $\{2,2,2,0\}$.} Name the vertex of out-degree $0$ by $g$. Each other vertex has an arrow to $g$ and therefore exactly one arrow to another of the remaining three. A tournament on three vertices with all out-degrees $1$ is a directed $3$-cycle: from any vertex $e$ there is an arrow to some $f$; the arrow out of $f$ cannot go to $e$, so it goes to the third vertex $h$; and the arrow
 out of $h$ cannot go to $f$, so it goes to $e$. This is (A).
 
-\Step{3} \emph{Out-degrees $2,2,1,1$.} One of the two vertices of out-degree $2$ has an arrow to the other. Name them so that $h\to e$, both having out-degree $2$. The vertex $h$ has exactly one further out-neighbour; name it $f$, and name the fourth vertex $g$. Then $h\to f$ and $g\to h$. The vertex $e$ has out-degree $2$ and $h$ is not an out-neighbour of $e$, so $e\to f$ and $e\to g$.
+\Step{3} \emph{Multiset of out-degrees $\{2,2,1,1\}$.} One of the two vertices of out-degree $2$ has an arrow to the other. Name them so that $h\to e$, both having out-degree $2$. The vertex $h$ has exactly one further out-neighbour; name it $f$, and name the fourth vertex $g$. Then $h\to f$ and $g\to h$. The vertex $e$ has out-degree $2$ and $h$ is not an out-neighbour of $e$, so $e\to f$ and $e\to g$.
 The vertex $g$ has out-degree $1$ and $g\to h$, so $g\not\to f$, that is, $f\to g$. This is (B), and it has out-degrees $2,1,1,2$ at $e,f,g,h$.
 \end{proof}
 
@@ -952,7 +952,7 @@ summed over the valid choices $u$ for $T_{i+1}$ in $s_i$.
 \Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$ \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}, so the recursion gives
 $W(u_1,\dots,u_i)\ge1$.
 
-\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and the sum is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
+\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
 \end{proof}
 
 \begin{lemma}\label{A:lem:in}
@@ -960,7 +960,7 @@ For every target $\tau$, $\sum_{(\sigma,\pi)}\operatorname{wt}(\sigma,\pi)\le1$,
 \end{lemma}
 \begin{proof}
 \Step{1} \emph{A random process.} Define a random process with initial state $\tau$ and at most $m$ rounds. In each round, let $s$ be the current state and $j$ the number of its peelable pairs. If $j=0$, the process stops. If $j\ge1$, one of the $j$ peelable pairs $(e,v)$ of $s$ is selected, each with probability $1/j$, independently of the past given $s$. Then the source $e$ is removed from the $M$-heap and the source $v$ from the $D$-heap,
-and the result is the new current state. It is again a state in the sense of Definition~\ref{A:def:state}, since restricting an orientation keeps it acyclic and supports only shrink; it need not be good. Peelable pairs are defined for all states, so the next round is defined. After $m$ rounds the process stops. Big pieces are never removed, since the first component of a peelable pair is a pair. Pieces of a possible base are treated like all other pieces.
+and the result is the new current state. It is again a state in the sense of Definition~\ref{A:def:state}, since restricting an orientation keeps it acyclic and supports only shrink. Whether the new state is good plays no role in this proof: peelable pairs are defined for all states, so the next round is defined. After $m$ rounds the process stops. Big pieces are never removed, since the first component of a peelable pair is a pair. Pieces of a possible base are treated like all other pieces.
 
 \Step{2} For a sequence $\rho=\bigl((e^1,v^1),\dots,(e^m,v^m)\bigr)$ let $\mathcal E_\rho$ be the event that the process completes $m$ rounds and removes $(e^i,v^i)$ in round $i$ for $i=1,\dots,m$. For different $\rho$ these events are disjoint, so $\sum_\rho\Pr(\mathcal E_\rho)\le1$.
 
@@ -1011,7 +1011,7 @@ The proof is by induction on $n=|V|$.
 
 \Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps} \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}.
 
-\Step{5} If $\lambda$ has two different parts, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
+\Step{5} If $\lambda$ has exactly two parts and $\lambda_1>\lambda_2$, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
 
 \Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} \Avia{Lemma~\ref{A:lem:threeparts}}{\ALPHA} gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
 \end{proof}

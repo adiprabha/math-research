@@ -1,0 +1,126 @@
+# Builds the three Lean projects from a fresh checkout with the pinned toolchain and the pinned
+# dependency commits, prints the axioms of FHM.fhm, and re-checks the compiled modules with the
+# toolchain's kernel re-checker (lean4checker, shipped with the toolchain as `leanchecker`).
+#
+# What this does and does not show:
+#  - Mathlib itself is not compiled here: its compiled files for the pinned commit are downloaded
+#    with `lake exe cache get`. Everything else (the third-party library ProperCircularArc at its
+#    pinned commit, lean/TheoremA, lean/FHM, lean/FHM/final) is compiled from source.
+#  - leanchecker re-checks the listed modules in the kernel; it does not re-check Mathlib.
+name: Lean build and check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/round-1]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      MATHLIB_REV: 5ed2965256430c3649e86755f9576b54eca72435
+      PCA_REV: 9c0f9ab3b479150f811577d9d851c03d122e938f
+      TOOLCHAIN: leanprover/lean4:v4.34.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pins in the repository are the expected ones
+        run: |
+          set -eu
+          for d in lean/TheoremA lean/FHM lean/FHM/final; do
+            test "$(cat $d/lean-toolchain)" = "$TOOLCHAIN"
+            grep -q "\"rev\": \"$MATHLIB_REV\"" $d/lake-manifest.json
+          done
+          grep -q "\"rev\": \"$PCA_REV\"" lean/FHM/final/lake-manifest.json
+          # no sorry, no added axiom, no native_decide, no unsafe/implemented_by in our sources
+          if grep -rnE '\bsorry\b|^\s*axiom\b|native_decide|implemented_by|^\s*unsafe\b|ofReduceBool' \
+               --include='*.lean' lean/TheoremA/TheoremA lean/TheoremA/TheoremA.lean lean/FHM/FHM lean/FHM/FHM.lean lean/FHM/final; then
+            echo "forbidden token found in the sources"; exit 1
+          fi
+          df -h . | tail -1
+
+      - name: Install elan and the pinned toolchain
+        run: |
+          set -eu
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean/FHM/final
+          lean --version
+          lake --version
+
+      - name: Fetch dependencies at the pinned commits (one shared copy)
+        run: |
+          set -eu
+          cd lean/FHM/final
+          cp lake-manifest.json /tmp/manifest.before
+          lake exe cache get
+          cmp lake-manifest.json /tmp/manifest.before
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
+          test "$(git -C .lake/packages/ProperCircularArc rev-parse HEAD)" = "$PCA_REV"
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p lean/TheoremA/.lake lean/FHM/.lake
+          ln -s "$GITHUB_WORKSPACE/lean/FHM/final/.lake/packages" lean/TheoremA/.lake/packages
+          ln -s "$GITHUB_WORKSPACE/lean/FHM/final/.lake/packages" lean/FHM/.lake/packages
+          df -h . | tail -1
+
+      - name: Build lean/TheoremA
+        run: |
+          set -eu
+          cd lean/TheoremA
+          cp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m
+
+      - name: Build lean/FHM
+        run: |
+          set -eu
+          cd lean/FHM
+          cp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m
+
+      - name: Build lean/FHM/final
+        run: |
+          set -eu
+          cd lean/FHM/final
+          cp lake-manifest.json /tmp/m; lake build; cmp lake-manifest.json /tmp/m
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
+          test "$(git -C .lake/packages/ProperCircularArc rev-parse HEAD)" = "$PCA_REV"
+
+      - name: Print the statement and the axioms of FHM.fhm
+        run: |
+          set -eu
+          cd lean/FHM/final
+          lake env lean Audit.lean | tee /tmp/audit.out
+          grep -Fx "'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/audit.out
+          if grep -q "sorryAx" /tmp/audit.out; then echo "sorryAx found"; exit 1; fi
+          {
+            echo '### Statement and axioms (output of lean/FHM/final/Audit.lean)'
+            echo '```'; cat /tmp/audit.out; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Re-check the compiled modules in the kernel (leanchecker)
+        run: |
+          set -eu
+          mods() { ( cd "$1" && find . -name '*.olean' | sed -e 's|^\./||' -e 's|\.olean$||' -e 's|/|.|g' | sort ); }
+          {
+            mods lean/TheoremA/.lake/build/lib/lean
+            mods lean/FHM/.lake/build/lib/lean
+            mods lean/FHM/final/.lake/packages/ProperCircularArc/.lake/build/lib/lean
+            mods lean/FHM/final/.lake/build/lib/lean
+          } > /tmp/modules.txt
+          wc -l < /tmp/modules.txt
+          test "$(wc -l < /tmp/modules.txt)" -ge 40
+          grep -Fxq FHMFinal /tmp/modules.txt
+          cd lean/FHM/final
+          fail=0
+          while read -r m; do
+            if lake env leanchecker "$m"; then echo "leanchecker $m: ok"; else echo "leanchecker $m: FAILED"; fail=1; fi
+          done < /tmp/modules.txt
+          {
+            echo "### leanchecker"
+            echo "$(wc -l < /tmp/modules.txt) modules re-checked; failures: $fail"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $fail

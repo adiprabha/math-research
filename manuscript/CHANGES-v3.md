@@ -1,0 +1,48 @@
+# Changes from version 2 to version 3 of manuscript/fhm-proof (22 December 2026)
+
+Source of the changes: the outside referee report filed in `reviews/outside/FHM-referee-report.pdf`
+(each item checked against the source before it was changed; see `reviews/outside/referee-report-check.md`),
+plus three clarifying sentences suggested by the blind review `reviews/check7-lemma12.5-step2.md`.
+No statement of a theorem, lemma or definition was changed. Page numbers of version 2 in brackets.
+Numbering of statements is unchanged; version 3 has 49 pages (version 2: 47).
+
+## Repairs of proofs (two)
+
+1. **Lemma 13.2 (reduction lemma), Step 5** [p. 43]. Old text: "So θ maps walks in G to walks (with possible
+   repetitions) in G′, and any two vertices of θ(V) = U ∪ {a1, b1} are joined by a walk in G′. Since a2 ∼ a1, G′ is
+   connected." The image of a walk is in general not a walk (the edge a2a1 is mapped to the pair (a1, a1)). New
+   text: take x, y in U ∪ {a1, b1} (so θ fixes them), a walk from x to y in G, note that consecutive terms of the
+   image sequence are equal or adjacent in G, hence (G′ is induced) equal or adjacent in G′, delete every term equal
+   to its predecessor to get a walk in G′; then attach a2 by the edge a2a1.
+2. **Lemma 6.15 (incoming weight), Step 1** [p. 24]. Old text: "…supports only shrink; it need not be good.
+   Peelable pairs are defined for all states, so the next round is defined." The remark "it need not be good" was
+   not used and is not accurate. New text: "Whether the new state is good plays no role in this proof: peelable
+   pairs are defined for all states, so the next round is defined."
+
+## Other changes (wording, references, layout)
+
+3. **Abstract and [EXT V]** [pp. 1–2]. The external theorem is now cited as Lemma 6 together with Theorem 21 of
+   arXiv:2609.33124v3 (Theorem 21 is stated for a graph presented as a trace; Lemma 6 supplies the presentation),
+   with a pointer to Definition 3 there.
+4. **Conjecture paragraph** [p. 1]. The sentence "The numbering of the journal version was not available to us"
+   is replaced by the journal numbering: Conjecture 22 (the statement proved here) and Conjecture 21 (the
+   "strongly e-positive" form), p. 17 of Electron. J. Combin. 26(3) (2019), P3.51.
+5. **[EXT Sym]** [p. 2]. The sentence "Each of these uses is marked by the tag" was inaccurate. The item now lists
+   every place where the tag stands, and the tag was added at four places in Part B that lacked it: the last
+   sentence of the proof of Theorem 10.1, the coefficient comparison in the proof of Theorem 9.4 (Section 13),
+   Example 14.1 (algebraic independence of e1, e2 in two variables) and Example 14.2 (existence of the
+   homomorphism to Q[e3, e4]).
+6. **Lemma 2.7, statement and Step 3** [p. 3]. Two formulas that ran into the right margin are now displayed.
+7. **Lemma 5.8, (A) and (B), and its proof** [p. 16]. "(out-degrees 2,2,2,0)" and "(out-degrees 2,2,1,1)" listed
+   the degrees in sorted order, not at e, f, g, h. Now: "2,2,0,2 at e,f,g,h; as a multiset {2,2,2,0}" and
+   "2,1,1,2 at e,f,g,h; as a multiset {2,2,1,1}"; Steps 1–3 of the proof speak of the multiset of out-degrees.
+8. **Lemma 6.14, Step 3** [p. 24]. "the sum is 3 = c" / "the sum is at least 1 = c": the sum is now named
+   (the sum of 1/k(u) over the valid choices for T1).
+9. **Section 7, proof of Theorem A, Step 5** [p. 25]. "If λ has two different parts" → "If λ has exactly two
+   parts and λ1 > λ2".
+10. **After Example 14.3** [p. 47]. The closing sentence now also treats blow-ups: a blow-up of H is claw-free,
+    net-free and has α ≤ 3 (twins argument written out), so Theorem A applies; a blow-up of 2H is a disjoint
+    union of two blow-ups of H (Lemma 15.1(b)).
+11. **Lemma 12.5, Step 2** [p. 39]. Three clarifying sentences: s_{i+3} is not a vertex of the 4-cycle C; the
+    five vertices of the 5-cycle are distinct; the six vertices of the net are distinct.
+12. Title block: "(version 3)".

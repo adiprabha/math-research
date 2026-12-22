@@ -1,6 +1,6 @@
 \title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are}
 \author{Draft manuscript for outside review}
-\date{22 December 2026}
+\date{22 December 2026 (version 3)}
 \maketitle
 
 \begin{abstract}
@@ -10,7 +10,7 @@ $e$-positive chromatic symmetric function. This manuscript contains a proof of t
 self-contained. (B) If every proper circular arc graph is $e$-positive, then every connected claw-free, net-free graph
 with independence number at least $4$ is $e$-positive. Together they give: if every proper circular arc graph is
 $e$-positive, then the conjecture holds. The hypothesis is the statement of Theorem~21 of Vailaya's preprint
-arXiv:2609.33124v3; it is used as an external result and is not proved here.
+arXiv:2609.33124v3, combined with Lemma~6 of that preprint; it is used as an external result and is not proved here.
 \end{abstract}
 
 \section{Statements}\label{F:sec:statements}
@@ -40,13 +40,17 @@ net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}
 states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
 induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
 net has no induced claw and no induced net, and the claw and the net are not $e$-positive
-(Section~\ref{A:sec:hyp}). The numbering of the journal version was not available to us and may differ.
+(Section~\ref{A:sec:hyp}). In the journal version (p.~17) the first statement is Conjecture~22 and the second is
+Conjecture~21, where a graph is called strongly $e$-positive if all its induced subgraphs are $e$-positive.
 
 \subsection*{External results used}
 
 \begin{description}[leftmargin=1.6em]
 \item[\EXT{V}] A.~Vailaya, \emph{Proper circular arc graphs are $e$-positive}, arXiv:2609.33124v3 (26 October 2026),
-Theorem~21: every proper circular arc graph is $e$-positive. Here ``proper circular arc graph'' and ``$e$-positive''
+Lemma~6 and Theorem~21: every proper circular arc graph is $e$-positive. (Theorem~21 of the preprint is stated for a
+proper circular arc graph presented as the trace of a marked natural unit interval graph; Lemma~6 of the preprint
+states that every proper circular arc graph has such a presentation. The definition of proper circular arc graphs is
+in Definition~3 there.) Here ``proper circular arc graph'' and ``$e$-positive''
 are taken in the sense of Definitions~\ref{F:def:pca} and~\ref{F:def:epos} below, which are the definitions of the formal
 statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only, and every use is
 marked by the tag \EXT{V}.
@@ -58,8 +62,11 @@ the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symme
 2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
 (Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
 $e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
-Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b) and, through the definition of the coefficients,
-wherever a coefficient $c_\lambda$ is mentioned. Each of these uses is marked by the tag \EXT{Sym}.
+Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b), in the last sentence of the proof of Theorem~\ref{B:thm:avg} and in the
+proof of Theorem~\ref{B:thm:B} (linearity of the coefficients $c_\lambda$), and in Examples~\ref{B:ex:claw}
+and~\ref{B:ex:net} (algebraic independence of $e_1,e_2$ in two variables, and a homomorphism defined on the generators
+$e_i$). These places are marked by the tag \EXT{Sym}. Wherever else a coefficient $c_\lambda$ is mentioned, \EXT{Sym}
+enters only through Definition~\ref{F:def:epos} and is not tagged again.
 \end{description}
 
 No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
@@ -138,8 +145,10 @@ sense of Definition~\ref{F:def:epos}.
 \begin{lemma}\label{F:lem:bridge}
 Let $G$ be a graph with $n$ vertices. Suppose there is a polynomial $P\in\Q[y_0,y_1,\dots]$ with non-negative
 coefficients such that for every $N\ge 0$,
-$X_G(x_1,\dots,x_N)=P\bigl(e_1(x_1,\dots,x_N),e_2(x_1,\dots,x_N),\dots\bigr)$, where $y_j$ is replaced by
-$e_{j+1}(x_1,\dots,x_N)$. Then $G$ is $e$-positive in the sense of Definition~\ref{F:def:epos}.
+\[
+X_G(x_1,\dots,x_N)=P\bigl(e_1(x_1,\dots,x_N),\,e_2(x_1,\dots,x_N),\,\dots\bigr),
+\]
+where $y_j$ is replaced by $e_{j+1}(x_1,\dots,x_N)$ for every $j\ge0$. Then $G$ is $e$-positive in the sense of Definition~\ref{F:def:epos}.
 \end{lemma}
 
 \begin{proof}
@@ -155,7 +164,10 @@ $X_G(x_1,\dots,x_N)=\sum_{\lambda}d_\lambda\,e_\lambda(x_1,\dots,x_N)$, where th
 $d_{\lambda(a)}$ is the coefficient of $y^a$ in $P_n$, and $d_\lambda\ge 0$.
 
 \Step{3} Setting $x_i=0$ for $i>N$ in Definition~\ref{F:def:epos} gives
-$X_G(x_1,\dots,x_N)=\sum_\lambda c_\lambda(G)\,e_\lambda(x_1,\dots,x_N)$. All partitions $\lambda$ of $n$ have parts
+\[
+X_G(x_1,\dots,x_N)=\sum_\lambda c_\lambda(G)\,e_\lambda(x_1,\dots,x_N).
+\]
+All partitions $\lambda$ of $n$ have parts
 at most $n\le N$. By \EXT{Sym}, $e_1,\dots,e_N$ in $N$ variables are algebraically independent, so the polynomials
 $e_\lambda(x_1,\dots,x_N)$, $\lambda$ a partition of $n$, are linearly independent. Hence $c_\lambda(G)=d_\lambda\ge 0$
 for all $\lambda$.
