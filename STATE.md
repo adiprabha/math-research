@@ -26,6 +26,17 @@ and before any claim. See literature/R1-priority-check.md.
   CONDITIONAL on Vailaya arXiv:2609.33124v3 Thm 21 (PCA ⇒ e-positive; preprint + author's Lean, not audited by us).
 - L9 signed recursion for two-part coefficients when α ≤ 3 (boundary table not machine-checked).
 
+## NEW 01:43 UTC — claimed proof for α ≤ 3 (UNREVIEWED; do not announce)
+- L10 local lemmas on "linked pairs" (finite statements on 4/6/8 vertices; checked by author and, independently, by
+  the director: experiments/check_gamma.py, 9/71/939 graphs).
+- L11 c_(b,b) = weighted count of pyramids of pairs and blocks (Cartier–Foata/Viennot).
+- L12 every CN-free graph with α ≤ 3 is e-positive (Hall-matching injections). Proof: memos/cert/MEMO.md.
+- L13 assembly: FHM holds if every PCA graph is e-positive (Vailaya Thm 21). (★) below would then be settled by L12.
+Referees running: referee_alpha3 (L10–L12), referee_struct (L7/L8). Still to do before any claim: reviews of L1–L5;
+priority re-check (rule 5); decide on auditing Vailaya's proof / building its Lean development.
+Astra: the owner already sent five prompts of their own (full, structural, symmetric functions, bijective,
+counterexample) before seeing astra/requests/A1–A6; replies will arrive in astra/responses/.
+
 ## Reduction chain (all links claimed, none verified)
 FHM ⟸ [Vailaya Thm 21] + L2 + L5 + L7 + L8 + (★), where
 (★) c_(a,b)(H^w) ≥ 0 for every "prime α = 3 core" H (connected, twin-free, CN-free, α = 3, not PCA, no crossing
