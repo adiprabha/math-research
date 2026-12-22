@@ -1,0 +1,7 @@
+control: 4 (2, 2) -2
+control: 6 (3, 3) -6
+seed bound 2 nonempty multiplicity vectors 2186
+coefficient tests 7108 {'zero': 1650, 'positive': 5458, 'full support tests': 640}
+All two-part tests passed, no conclusion about unbounded multiplicity.
+exact spanning-subgraph cross-checks 5117
+orientations 72 class counts [(6, 4), (6, 4), (6, 12), (6, 12)] e_(4,2) 8
