@@ -1,0 +1,47 @@
+\textbf{Result: pass --- Theorem~A is formalized completely; no step stalled.}
+Files: \p{lean/TheoremA/} (sources; \p{REPORT.md} maps each lemma to its Lean name), \p{experiments/check5/}.
+
+\emph{Statement that is machine-checked} (\p{TheoremA/Statement.lean}, \p{Main.lean}):
+\begin{quote}\small
+\texttt{theorem FHM.theoremA :} $\forall$ \texttt{(V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),}\\
+\texttt{\ \ \ \ ClawFree G} $\to$ \texttt{NetFree G} $\to$ \texttt{AlphaLeThree G} $\to$ \texttt{EPositive G}
+\end{quote}
+where \p{ClawFree}/\p{NetFree} mean that there is no injective map from the claw/net to $G$ preserving adjacency and
+non-adjacency, \p{AlphaLeThree} that there are no four distinct pairwise non-adjacent vertices, and \p{EPositive G} that
+there is one $P\in\mathbb Q[y_0,y_1,\dots]$ with non-negative coefficients such that for every $N$,
+$P(e_1,e_2,\dots)=\sum_{\kappa\ \mathrm{proper}}\prod_vx_{\kappa(v)}$ in $N$ variables --- the same form as the formal
+statement of \textsf{[EXT~V]}. A universe-polymorphic version \p{FHM.epositive_of_alpha_le_three} is proved as well.
+
+\emph{Axioms.} \p{'FHM.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]} (the three standard axioms of
+Lean/Mathlib). No \p{sorry}, no \p{axiom} declaration, no \p{native_decide}, no \p{unsafe}/\p{implemented_by}/\p{extern}/\p{opaque}
+in the sources (searched). The finite case analyses (adjacency patterns on 4, 5, 6 and 8 vertices) are proved by
+\p{decide +kernel}, i.e.\ evaluated by the kernel itself.
+
+\emph{Who checked what.} The formalizing agent built the project and ran \p{leanchecker} on all 18 modules. The director
+copied the committed sources into an empty directory, ran \p{lake build} (success, 8{,}943 jobs with Mathlib prebuilt) and
+\p{lake env lean TheoremA/Audit.lean}, and read \p{Statement.lean}
+(\p{experiments/check5/director-clean-rebuild.log}). \input{vr-check5-audit}
+
+\emph{What is and is not covered.}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Covered: the \emph{statement} of Theorem~A, for all finite graphs, in the formal sense above. With the bridge lemma of
+the manuscript (front matter) this gives $c_\lambda(G)\ge0$ for all $\lambda$; the bridge itself uses the fundamental theorem of
+symmetric functions and truncation to finitely many variables, which are not formalized.
+\item The Lean proof follows the earlier internal write-up \p{memos/writeup/alpha3-proof.md}, on which Part~A of the
+manuscript is based, with these departures from the text: heaps are formalized as level functions rather than acyclic
+orientations, and only the square-zero form of the heap identity that the proof needs is proved (the general statement about
+$-\log J$ is not stated in Lean); the lemma $i_3\le s_3^2$ is proved as an identity $i_3+\Delta=s_3^2$ with $\Delta$ a non-negative
+combination of monomials, by a kernel-checked finite search instead of the five-row table; big pieces carry rational weights;
+the weighted insertion is proved one insertion at a time rather than over whole paths. So the machine check certifies
+Theorem~A and the strategy, \emph{not} each sentence of Part~A of the manuscript.
+\item Not formalized in this check: Theorem~B, the assembly, and the bridge lemma.
+\item Trusted: the Lean kernel, the three axioms, the Mathlib definitions of \p{SimpleGraph}, \p{MvPolynomial}, \p{esymm}, \p{aeval},
+and the prebuilt Mathlib object files (rebuilt nowhere in this phase, but re-checked declaration by declaration by nanoda
+in check~4 for the part \textsf{[EXT~V]} depends on).
+\end{itemize}
+
+\emph{By-products.} The formalization confirms two redundancies also seen in checks 1 and 2: the lemma ``splitting a triple''
+needs only $\alpha\le3$, and $i_3\le s_3^2$ needs only $\alpha\le3$ and net-freeness.
+
+\emph{Reproduce.} \p{cd lean/TheoremA && lake exe cache get && lake build && lake env lean TheoremA/Audit.lean} (about three
+minutes after the Mathlib cache is fetched).

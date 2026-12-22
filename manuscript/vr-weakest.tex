@@ -1,0 +1,24 @@
+In decreasing order of concern.
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Theorem~B (Part~B of the manuscript) is not machine-checked.} Its structural core --- the $C_4$ lemma, the
+forced closure, and above all the construction of an arc model when every induced $C_4$ is dominating (about twenty pages of
+case analysis) --- rests on (a) blind AI review: one dedicated reviewer, one hypothesis auditor, and the ten calibration
+reviewers, all of whom read it in a few minutes to half an hour; (b) exhaustive computation of every intermediate statement
+on all graphs of the class with at most 12 vertices, which cannot see an error that first appears on larger graphs; (c) the
+survival of five independently written outside routes for $\alpha\ge4$. None of these is a proof. This is the weakest link.
+A Lean formalization of Theorem~B and of the assembly has been started after this report was drafted; its status is in
+\p{STATE.md}.
+\item \textbf{All review is by instances of one model family, and no human has read anything.} The calibration shows that
+these reviewers find planted local slips; it says nothing about errors that such reviewers and the writers would both
+overlook. The reviews were short.
+\item \textbf{The manuscript text of Part~A is certified only indirectly.} Theorem~A is machine-checked, but along a route
+that departs from the text in the places listed in \S7; the text itself has been AI-reviewed and tested exhaustively up to 9
+or 10 vertices, and its regime with three peelable pairs (first possible at 12 vertices) only by a local enumeration and
+samples.
+\item \textbf{The external theorem.} \textsf{[EXT~V]} is an unrefereed single-author preprint two months old. Its formal
+proof is accepted by two kernels and its statement was matched to our use, so the residual risk is in the meaning of the
+definitions (read and compared, and tested on small cases in Lean), not in the proof.
+\item \textbf{The bridge from the formal notion of $e$-positivity to coefficients} uses the fundamental theorem of symmetric
+functions (not formalized; textbook).
+\item \textbf{Priority.} Whether the result is new was searched only in sources reachable from this environment.
+\end{enumerate}

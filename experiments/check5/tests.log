@@ -1,0 +1,14 @@
+== Tests
+'Check5.hasInduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.alpha_iff_indepNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.C5_epos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.chrom_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.epos_K1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.any_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.chk8_true' does not depend on any axioms
+'FHM.net_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== Bridge5
+'Check5.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check5.theoremA_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

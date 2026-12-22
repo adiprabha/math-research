@@ -1,0 +1,63 @@
+theorem Check5.theoremA_manuscript (V : Type 0) :
+  forall [inst._@.Bridge5.930467063._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V),
+  Not (Exists (fun (S : Set V) => Nonempty (SimpleGraph.Iso FHM.claw (SimpleGraph.induce S G)))) →
+  Not (Exists (fun (S : Set V) => Nonempty (SimpleGraph.Iso FHM.net (SimpleGraph.induce S G)))) →
+  (forall (S : Finset V),
+    SimpleGraph.IsIndepSet G (SetLike.coe S) → LE.le (Finset.card S) (OfNat.ofNat 3)) →
+  And (ExistsUnique (fun (c : Nat.Partition (Fintype.card V) → Rat) => Check5.IsExpansion G c))
+    (forall (c : Nat.Partition (Fintype.card V) → Rat),
+    Check5.IsExpansion G c → (forall (l : Nat.Partition (Fintype.card V)),
+    LE.le (OfNat.ofNat 0) (c l))) :=
+  _
+
+def Check5.IsExpansion.{u_1} :
+  forall {V : Type u_1} [inst._@.Bridge5.64173367._hygCtx._hyg.3 : Fintype V],
+  SimpleGraph V → (Nat.Partition (Fintype.card V) → Rat) → Sort 0 :=
+  fun {V : Type u_1} [inst._@.Bridge5.64173367._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    (c : Nat.Partition (Fintype.card V) → Rat) =>
+  Eq (Check5.XG G)
+    (Finset.sum Finset.univ
+      (fun (l : Nat.Partition (Fintype.card V)) => HSMul.hSMul (c l) (Check5.eLam l)))
+
+def Check5.XG.{u_1} :
+  forall {V : Type u_1} [inst._@.Bridge5.2156783182._hygCtx._hyg.3 : Fintype V],
+  SimpleGraph V → MvPowerSeries Nat Rat :=
+  fun {V : Type u_1} [inst._@.Bridge5.2156783182._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    (d : Finsupp Nat Nat) =>
+  Nat.cast
+    (Nat.card
+      (Subtype
+        (fun (κ : V → Nat) =>
+        And (forall (u v : V), SimpleGraph.Adj G u v → Ne (κ u) (κ v))
+          (Eq (Finset.sum Finset.univ (fun (v : V) => Finsupp.single (κ v) (OfNat.ofNat 1))) d))))
+
+def Check5.eInf (k : Nat) : MvPowerSeries Nat Rat :=
+  fun (d : Finsupp Nat Nat) =>
+  ite
+    (Exists
+      (fun (t : Finset Nat) =>
+      And (Eq (Finset.card t) k)
+        (Eq (Finset.sum t (fun (i : Nat) => Finsupp.single i (OfNat.ofNat 1))) d))) (OfNat.ofNat 1)
+    (OfNat.ofNat 0)
+
+def Check5.eLam :
+  forall {n : Nat}, Nat.Partition n → MvPowerSeries Nat Rat :=
+  fun {n : Nat} (l : Nat.Partition n) =>
+  Multiset.prod (Multiset.map Check5.eInf (Nat.Partition.parts l))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 22068 declarations with no errors
+exit 0

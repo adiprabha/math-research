@@ -1,0 +1,39 @@
+293c293
+< theorem chk8_true : chk8 = true := by decide +kernel
+---
+> theorem chk8_true : chk8 = true := sorry
+warning: TheoremA/Finite8.lean:293:8: declaration uses `sorry`
+Build completed successfully (8943 jobs).
+'FHM.theoremA' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FHM.epositive_of_alpha_le_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FHM.theorem7' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FHM.prop5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FHM.lemma4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma4c' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FHM.lemma6i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma6ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.chrom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.claw_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.net_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.conditionalMain_of_alpha_ge_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+nanoda rc=1
+---- control 2
+59c59
+<   ¬∃ f : Fin 4 → V, Function.Injective f ∧ ∀ i j, ¬G.Adj (f i) (f j)
+---
+>   ¬∃ f : Fin 5 → V, Function.Injective f ∧ ∀ i j, ¬G.Adj (f i) (f j)
+error: TheoremA/Statement.lean:101:39: Type mismatch
+Some required targets logged failures:
+error: build failed
+---- control 2b: same change, sanity theorems claw_other/net_other removed from Statement.lean
+✖ [8935/8943] Building TheoremA.Tuples (24s)
+error: TheoremA/Tuples.lean:40:12: Application type mismatch: The argument
+error: TheoremA/Tuples.lean:112:23: Application type mismatch: The argument
+error: TheoremA/Tuples.lean:113:27: Application type mismatch: The argument
+error: TheoremA/Tuples.lean:113:42: Application type mismatch: The argument
+error: build failed

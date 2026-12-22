@@ -1,0 +1,20 @@
+@FHM.epositive_of_alpha_le_three : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.AlphaLeThree G → FHM.EPositive G
+FHM.theoremA : FHM.TheoremA
+def FHM.TheoremA : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.AlphaLeThree G → FHM.EPositive G
+'FHM.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.epositive_of_alpha_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.prop5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma4c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma6i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.lemma6ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.chrom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.claw_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.net_not_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHM.conditionalMain_of_alpha_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]

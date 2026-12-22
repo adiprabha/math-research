@@ -1,0 +1,130 @@
+theorem FHM.theoremA : FHM.TheoremA := _
+
+def FHM.TheoremA :
+  Sort 0 :=
+  forall (V : Type 0) [inst._@.TheoremA.Statement.1442547126._hygCtx._hyg.6 : Fintype V]
+    [inst._@.TheoremA.Statement.1442547126._hygCtx._hyg.9 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.AlphaLeThree G → FHM.EPositive G
+
+theorem FHM.epositive_of_alpha_le_three.{u} :
+  forall {V : Type u} [inst._@.TheoremA.Main.2393027053._hygCtx._hyg.3 : Fintype V]
+    [inst._@.TheoremA.Main.2393027053._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V),
+  FHM.ClawFree G → FHM.NetFree G → FHM.AlphaLeThree G → FHM.EPositive G :=
+  _
+
+def FHM.EPositive.{u_1} :
+  forall {V : Type u_1} [inst._@.TheoremA.Statement.487007098._hygCtx._hyg.3 : Fintype V]
+    [inst._@.TheoremA.Statement.487007098._hygCtx._hyg.6 : DecidableEq V],
+  SimpleGraph V → Sort 0 :=
+  fun {V : Type u_1} [inst._@.TheoremA.Statement.487007098._hygCtx._hyg.3 : Fintype V]
+    [inst._@.TheoremA.Statement.487007098._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V) =>
+  Exists
+    (fun (P : MvPolynomial Nat Rat) =>
+    And
+      (forall (d : Finsupp Nat Nat),
+      LE.le (OfNat.ofNat 0) (DFunLike.coe (AddMonoidAlgebra.coeff P) d))
+      (forall (N : Nat),
+      Eq
+        (DFunLike.coe
+          (MvPolynomial.aeval
+            (fun (j : Nat) => MvPolynomial.esymm (Fin N) Rat (HAdd.hAdd j (OfNat.ofNat 1)))) P)
+        (FHM.chromSym N G)))
+
+def FHM.chromSym.{u_1} :
+  forall {V : Type u_1} [inst._@.TheoremA.Statement.85535550._hygCtx._hyg.3 : Fintype V]
+    [inst._@.TheoremA.Statement.85535550._hygCtx._hyg.6 : DecidableEq V] (N : Nat),
+  SimpleGraph V → MvPolynomial (Fin N) Rat :=
+  fun {V : Type u_1} [inst._@.TheoremA.Statement.85535550._hygCtx._hyg.3 : Fintype V]
+    [inst._@.TheoremA.Statement.85535550._hygCtx._hyg.6 : DecidableEq V] (N : Nat)
+    (G : SimpleGraph V) =>
+  Finset.sum Finset.univ
+    (fun (κ : V → Fin N) =>
+    ite (forall (u v : V), SimpleGraph.Adj G u v → Ne (κ u) (κ v))
+      (Finset.prod Finset.univ (fun (v : V) => MvPolynomial.X (κ v))) (OfNat.ofNat 0))
+
+def FHM.ClawFree.{u_1} :
+  forall {V : Type u_1}, SimpleGraph V → Sort 0 :=
+  fun {V : Type u_1} (G : SimpleGraph V) => Not (FHM.HasInduced FHM.claw G)
+
+def FHM.NetFree.{u_1} :
+  forall {V : Type u_1}, SimpleGraph V → Sort 0 :=
+  fun {V : Type u_1} (G : SimpleGraph V) => Not (FHM.HasInduced FHM.net G)
+
+def FHM.AlphaLeThree.{u_1} :
+  forall {V : Type u_1}, SimpleGraph V → Sort 0 :=
+  fun {V : Type u_1} (G : SimpleGraph V) =>
+  Not
+    (Exists
+      (fun (f : Fin (OfNat.ofNat 4) → V) =>
+      And (Function.Injective f)
+        (forall (i j : Fin (OfNat.ofNat 4)), Not (SimpleGraph.Adj G (f i) (f j)))))
+
+def FHM.HasInduced.{u_1 u_2} :
+  forall {W : Type u_1} {V : Type u_2}, SimpleGraph W → SimpleGraph V → Sort 0 :=
+  fun {W : Type u_1} {V : Type u_2} (H : SimpleGraph W) (G : SimpleGraph V) =>
+  Exists
+    (fun (f : W → V) =>
+    And (Function.Injective f)
+      (forall (i j : W), Iff (SimpleGraph.Adj H i j) (SimpleGraph.Adj G (f i) (f j))))
+
+def FHM.claw :
+  SimpleGraph (Fin (OfNat.ofNat 4)) :=
+  SimpleGraph.fromRel
+    (fun (i j : Fin (OfNat.ofNat 4)) =>
+    Membership.mem
+      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+          (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3)) List.nil))) (Prod.mk i j))
+
+def FHM.net :
+  SimpleGraph (Fin (OfNat.ofNat 6)) :=
+  SimpleGraph.fromRel
+    (fun (i j : Fin (OfNat.ofNat 6)) =>
+    Membership.mem
+      (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 2))
+          (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))
+            (List.cons (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 3))
+              (List.cons (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 4))
+                (List.cons (Prod.mk (OfNat.ofNat 2) (OfNat.ofNat 5)) List.nil)))))) (Prod.mk i j))
+
+def SimpleGraph.fromRel.{u} :
+  forall {V : Type u}, (V → V → Sort 0) → SimpleGraph V :=
+  fun {V : Type u} (r : V → V → Sort 0) =>
+  SimpleGraph.mk (fun (a b : V) => And (Ne a b) (Or (r a b) (r b a))) _ _
+
+inductive SimpleGraph.{u} : Type u → Type u
+
+def MvPolynomial.esymm.{u_5 u_6} (σ : Type u_5) (R : Type u_6) :
+  forall [inst._@.Mathlib.RingTheory.MvPolynomial.Symmetric.Defs.2624024678._hygCtx._hyg.8 :
+      CommSemiring R]
+    [inst._@.Mathlib.RingTheory.MvPolynomial.Symmetric.Defs.2624024678._hygCtx._hyg.14 :
+      Fintype σ],
+  Nat → MvPolynomial σ R :=
+  fun [inst._@.Mathlib.RingTheory.MvPolynomial.Symmetric.Defs.2624024678._hygCtx._hyg.8 :
+      CommSemiring R]
+    [inst._@.Mathlib.RingTheory.MvPolynomial.Symmetric.Defs.2624024678._hygCtx._hyg.14 : Fintype σ]
+    (n : Nat) =>
+  Finset.sum (Finset.powersetCard n Finset.univ)
+    (fun (t : Finset σ) => Finset.prod t (fun (i : σ) => MvPolynomial.X i))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 20501 declarations with no errors
+
+real	2m53.235s
+user	3m9.636s
+sys	0m3.440s
+exit 0

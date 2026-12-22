@@ -1,0 +1,93 @@
+def FHM.EPositive.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop :=
+fun {V} [inst : Fintype V] [inst_1 : DecidableEq V] G =>
+  ∃ P,
+    And
+      (∀ (d : @Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)),
+        @LE.le Rat Rat.instLE (@OfNat.ofNat Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))
+          (@DFunLike.coe
+            (@Finsupp (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat
+              (@MulZeroClass.toZero Rat
+                (@instMulZeroClassOfSemiring Rat (@CommSemiring.toSemiring Rat Rat.commSemiring))))
+            (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) (fun x => Rat)
+            (@Finsupp.instFunLike (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat
+              (@MulZeroClass.toZero Rat
+                (@instMulZeroClassOfSemiring Rat (@CommSemiring.toSemiring Rat Rat.commSemiring))))
+            (@AddMonoidAlgebra.coeff Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+              (@CommSemiring.toSemiring Rat Rat.commSemiring) P)
+            d))
+      (∀ (N : Nat),
+        @Eq (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+          (@DFunLike.coe
+            (@AlgHom Rat (@MvPolynomial Nat Rat Rat.commSemiring) (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              Rat.commSemiring
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@CommSemiring.toSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+                (@AddMonoidAlgebra.commSemiring Rat
+                  (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat.commSemiring
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))))
+            (@MvPolynomial Nat Rat Rat.commSemiring) (fun x => @MvPolynomial (Fin N) Rat Rat.commSemiring)
+            (@AlgHom.funLike Rat (@MvPolynomial Nat Rat Rat.commSemiring) (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              Rat.commSemiring
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@CommSemiring.toSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+                (@AddMonoidAlgebra.commSemiring Rat
+                  (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Rat.commSemiring
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid Nat Nat Nat.instAddMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))))
+            (@MvPolynomial.aeval Rat (@MvPolynomial (Fin N) Rat Rat.commSemiring) Nat Rat.commSemiring
+              (@AddMonoidAlgebra.commSemiring Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid))
+              (@AddMonoidAlgebra.algebra Rat Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Rat.commSemiring (@CommSemiring.toSemiring Rat Rat.commSemiring) (@Algebra.id Rat Rat.commSemiring)
+                (@AddCommMonoid.toAddMonoid (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@Finsupp.instAddCommMonoid (Fin N) Nat Nat.instAddCommMonoid)))
+              fun j =>
+              @MvPolynomial.esymm (Fin N) Rat Rat.commSemiring (Fin.fintype N)
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) j
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            P)
+          (@FHM.chromSym V inst inst_1 N G))
+def FHM.chromSym.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (N : Nat) → SimpleGraph V → @MvPolynomial (Fin N) Rat Rat.commSemiring :=
+fun {V} [inst : Fintype V] [DecidableEq V] N G =>
+  ∑ κ,
+    @ite (@MvPolynomial (Fin N) Rat Rat.commSemiring) (∀ (u v : V), @SimpleGraph.Adj V G u v → @Ne (Fin N) (κ u) (κ v))
+      (@Fintype.decidableForallFintype V (fun u => ∀ (v : V), @SimpleGraph.Adj V G u v → @Ne (Fin N) (κ u) (κ v))
+        (fun a =>
+          @Fintype.decidableForallFintype V (fun v => @SimpleGraph.Adj V G a v → @Ne (Fin N) (κ a) (κ v))
+            (fun a_1 =>
+              @forall_prop_decidable (@SimpleGraph.Adj V G a a_1) (fun a_2 => @Ne (Fin N) (κ a) (κ a_1))
+                (Classical.propDecidable (@SimpleGraph.Adj V G a a_1)) fun h =>
+                (fun a a_2 => @instDecidableNot (@Eq (Fin N) (κ a) (κ a_2)) (instDecidableEqFin N (κ a) (κ a_2))) a a_1)
+            inst)
+        inst)
+      (∏ v, @MvPolynomial.X Rat (Fin N) Rat.commSemiring (κ v))
+      (@OfNat.ofNat (@MvPolynomial (Fin N) Rat Rat.commSemiring) (nat_lit 0)
+        (@Zero.toOfNat0 (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+          (@MulZeroClass.toZero (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+            (@instMulZeroClassOfSemiring (@MvPolynomial (Fin N) Rat Rat.commSemiring)
+              (@AddMonoidAlgebra.semiring Rat (@Finsupp (Fin N) Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                (@CommSemiring.toSemiring Rat Rat.commSemiring)
+                (@Finsupp.instAddMonoid (Fin N) Nat Nat.instAddMonoid))))))
+def FHM.AlphaLeThree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G =>
+  Not
+    (∃ f,
+      And (@Function.Injective (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) V f)
+        (∀ (i j : Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))),
+          Not (@SimpleGraph.Adj V G (f i) (f j))))

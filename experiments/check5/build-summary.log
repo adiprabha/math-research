@@ -1,0 +1,22 @@
+✔ [8924/8943] Built TheoremA.Statement (9.3s)
+✔ [8925/8943] Built TheoremA.SqFree (9.3s)
+⚠ [8926/8943] Built TheoremA.Heap (9.9s)
+✔ [8927/8943] Built TheoremA.FinBase (7.4s)
+✔ [8928/8943] Built TheoremA.Roots (12s)
+✔ [8929/8943] Built TheoremA.Finite4 (8.8s)
+✔ [8930/8943] Built TheoremA.Finite8 (19s)
+⚠ [8931/8943] Built TheoremA.Finite5 (6.4s)
+✔ [8932/8943] Built TheoremA.PowerSums (12s)
+✔ [8933/8943] Built TheoremA.Chrom (14s)
+✔ [8934/8943] Built TheoremA.Tuples (31s)
+⚠ [8935/8943] Built TheoremA.Finite6 (76s)
+⚠ [8936/8943] Built TheoremA.Sanity (22s)
+✔ [8937/8943] Built TheoremA.PairSums (24s)
+✔ [8938/8943] Built TheoremA.PairHeap (12s)
+✔ [8939/8943] Built TheoremA.Step (11s)
+✔ [8940/8943] Built TheoremA.Insertion (12s)
+✔ [8941/8943] Built TheoremA.Main (10s)
+✔ [8942/8943] Built TheoremA (5.8s)
+Build completed successfully (8943 jobs).
+real	3m0.368s
+rc=0

@@ -4,10 +4,13 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,longtable,array,enumitem}
+\usepackage[obeyspaces,spaces]{url}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \emergencystretch=3em
-\newcommand{\p}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\p}{\begingroup\urlstyle{tt}\Url}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-\do\=\do\&}\makeatother
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
 \newcommand{\PASS}{\textbf{pass}}
 \newcommand{\FAIL}{\textbf{fail}}
 \newcommand{\INC}{\textbf{incomplete}}
@@ -48,7 +51,7 @@ version~1 (tags stripped) by the director, not re-reviewed blind.
 
 \section*{1. Summary: one row per check}
 
-\begin{longtable}{@{}L{0.5cm}L{3.1cm}L{1.9cm}L{10.3cm}@{}}
+\begin{longtable}{@{}L{0.4cm}L{2.9cm}L{2.1cm}L{9.6cm}@{}}
 \toprule
 \# & check & result & one-line finding\\
 \midrule
@@ -141,7 +144,7 @@ Files: \p{reviews/check1/partA-hypothesis-audit.md}, \p{reviews/check1/partB-hyp
 
 \emph{Covered.} Every step of Part~A and of Part~B was listed with the hypotheses it uses. The argument was then run on
 graphs outside the hypotheses, and the first step that fails was named:
-\begin{longtable}{@{}L{3.6cm}L{12.3cm}@{}}
+\begin{longtable}{@{}L{3.6cm}L{11.6cm}@{}}
 \toprule
 graph & first failing step; what goes wrong\\
 \midrule
@@ -185,7 +188,7 @@ listed below.}
 Files: \p{reviews/check3/round1-doc1..5.md}, \p{reviews/check3/round2-m1..5.md}; generators \p{experiments/check3/mkplant.py},
 \p{mkplant2.py}; reviewers' scripts in \p{experiments/check3/reviewer-scripts/}.
 
-\begin{longtable}{@{}L{1.3cm}L{7.3cm}L{2.2cm}L{4.6cm}@{}}
+\begin{longtable}{@{}L{1.1cm}L{7.0cm}L{2.2cm}L{4.2cm}@{}}
 \toprule
 copy & planted error & caught? & other error-level findings\\
 \midrule
@@ -232,7 +235,7 @@ instruction given to each reviewer is quoted in \p{LOG.md}.
 coefficients $\ge0$ such that for all $N$, $P$ evaluated at $y_j=e_{j+1}(x_1,\dots,x_N)$ equals
 $\sum_{\kappa}\prod_v x_{\kappa(v)}$ over proper colourings $\kappa\colon V\to\{1,\dots,N\}$.
 
-\begin{longtable}{@{}L{3.4cm}L{12.5cm}@{}}
+\begin{longtable}{@{}L{3.4cm}L{11.8cm}@{}}
 \toprule
 item compared & finding\\
 \midrule
@@ -267,7 +270,7 @@ as a single script), then \p{sh experiments/check4/run_comparator.sh} and \p{sh 
 \textbf{Result: pass for the mathematics; bibliographic defects found and corrected; two items unverifiable from this
 environment.} File: \p{reviews/check6-citations.md} (with the commands used to fetch each source).
 
-\begin{longtable}{@{}L{4.2cm}L{8.4cm}L{3.1cm}@{}}
+\begin{longtable}{@{}L{4.0cm}L{8.0cm}L{2.8cm}@{}}
 \toprule
 item & finding & verdict\\
 \midrule
@@ -287,7 +290,7 @@ All coefficients quoted in the examples were recomputed with new exact code and 
 \subsection*{Check 7 --- blind review of Theorem~B and of the outside $\alpha\ge4$ routes}
 \textbf{Result: pass (no break found in any).}
 
-\begin{longtable}{@{}L{3.9cm}L{6.6cm}L{5.2cm}@{}}
+\begin{longtable}{@{}L{3.7cm}L{6.3cm}L{4.8cm}@{}}
 \toprule
 document; report & what the reviewer did & finding\\
 \midrule
