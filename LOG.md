@@ -12,3 +12,12 @@
     square-semi-homogeneous clique strips for G−X and assume twin-free. L1(b) is known (Sagan–Tom alpha-omega lemma).
   - Director experiment: L(K6) (15 vertices, CN-free, α=3, complement of GQ(2,2)) and ALL its 2^15 induced subgraphs:
     114,688 two-part coefficients, none negative (5,224 zero) ⇒ by L2 all are e-positive [conditional on L2,L3 claimed].
+  - 01:36 UTC structural worker memo (memos/structural/MEMO.md): claims L7/L8 — connected CN-free α≥4: PCA ⟺ no crossing
+    homogeneous pair ⟺ all C4 dominating; with L5 averaging and Vailaya Thm 21, all CN-free α≥4 graphs e-positive
+    (conditional). Machine-checked n ≤ 13. Kit claim "α≥4 extremal graph is PCA via Nobili–Sassano interface" not needed.
+    FALSE statements found: "α≥4 ⇒ PCA" (8-vertex witness), "consecutive-clique cyclic partition exists" (C_29^6).
+  - Director: Schläfli graph (27 vertices, CN-free, α=3) — two-part coefficients of G and of 5,605 random induced
+    subgraphs (34,765 coefficients): none negative (experiments/schlafli_sample.summary). Exact 128-bit C code.
+  - 01:40 UTC owner addendum: collaborators Codex + Astra Pro. Branch claude/collab-setup (from main) with AGENTS.md,
+    exchange/, astra/, codex/, kit/; PR https://github.com/adiprabha/math-research/pull/1 (owner merges).
+    Standing instruction: at the start of each round fetch codex/* and read exchange/TO_CLAUDE.md.
