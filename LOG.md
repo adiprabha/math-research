@@ -125,3 +125,32 @@
     assembly; writers, not reviewers); check 4 agent (Vailaya statement fidelity + comparator); check 5 agent (Lean
     attempt at Theorem A); two blind reviewers of outside α ≥ 4 routes (Astra #2 = L300, Astra #1 = L303), isolated
     folders scratchpad/h/revA, revB with neutral file names, no access to earlier reviews by instruction.
+  - 04:58 UTC manuscript v1 assembled (manuscript/assemble.sh; front + Part A + Part B), 44 pp., commit 6408e18.
+    Writers reported no failing step; changes against the source write-ups: old "Lemma 6" (now A:lem:choose) needs
+    only α ≤ 3, not claw-freeness; the blow-up lemma B:lem:pca-blow needs a thicken-then-shift (the memo's bare
+    shift fails for length-0 arcs and single-point contacts — a gap in memos/, repaired in the manuscript).
+  - 04:58–05:02 UTC launched (all Opus, fresh, isolated folders under scratchpad/h/): check 1 (hypothesis audit,
+    one agent per part), check 2 (lemma-level brute force with new code, one agent per part), check 6 (citations),
+    check 7 (blind review of front matter + Part B; blind reviews of the remaining outside routes Astra #4 = L305,
+    Astra #5 = L307 §§3–5, Astra #3 §6 = L306), check 3 round 1 (five reviewers: four planted copies + the real one).
+    Up to 14 agents ran at once (more than the 2–3 of the original brief).
+  - check 3 round 1 (reviews/check3/round1-doc*.md; generator experiments/check3/mkplant.py): planted errors
+    P1 (A:lem:i4 Case B Step 8: K4 without one edge), P2 (A:lem:localsum Step 7: three choices silently distinct),
+    P3 (B:lem:reduction (c) Step 4: vertex not in G′), P4 (B:lem:pca-blow: thickening removed) — ALL FOUR CAUGHT,
+    each as the reviewer's only error-level finding; real copy: no gap found. Weaknesses, recorded plainly: every
+    review ran 2–4 minutes; the common instruction contained a checklist written after the plants were chosen.
+  - 05:07 UTC check 3 round 2 launched to remove the checklist bias (bare instruction "find the first step that
+    does not follow"; experiments/check3/mkplant2.py): Q1 (A:prop:heaps: disjoint supports dropped), Q2 (two-part
+    formula: exponent b for d), Q3 (B:lem:reduction (d): θ(a) = a_2), Q4 (main theorem: Theorem B applied to
+    components of a graph with α(G) ≥ 4). By 05:11 UTC: ALL FOUR CAUGHT, each as the only finding; real copy: "no
+    such step found" (reviews/check3/round2-m*.md). Reviews again ran 1.5–3 minutes each.
+  - check 7 (outside routes): L300 (Astra #2), L303 (Astra #1), L307 §§3–5 (Astra #5): no break found, reviewers'
+    own exhaustive structure checks to n = 12 (reviews/L300.md, L303.md, L307.md). Finding common to L303 and L307:
+    those drafts' α ≥ 4 inductions leave the class (averaged graphs can have α ≤ 3 or be disconnected), so they
+    depend on the same drafts' α ≤ 3 sections. (Our Part B does not: its reduction keeps α and connectivity.)
+  - check 1 (reviews/check1/partA-hypothesis-audit.md, partB-hypothesis-audit.md; code experiments/check1A, check1B):
+    no mathematical gap; every hypothesis is used and necessary for the proof; first failing steps named for claw,
+    net, α = 4 (Part A) and K_{1,4}, extended net, α = 3, disconnected (Part B). DEFECTS FOUND (bookkeeping): the
+    manuscript's claim "each use of a hypothesis is marked" is false — untagged α uses (A:lem:localsum Step 2 via
+    A:lem:choose(i); A:prop:Mheaps Step 4; A:prop:heaps Step 3; A:lem:peel Steps 4–5; several m ≥ 3 uses in Part B),
+    incomplete tables, [EXT Sym] promised as marked in Part A but not marked. To be corrected in manuscript v2.
