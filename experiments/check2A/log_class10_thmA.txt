@@ -1,0 +1,4 @@
+graphs read 23339 mode 0
+def:Mheap defined (Delta>=0)                            | class     | graphs 23339 inst 23339 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 23339 inst 23339 BADgraphs 0 
+COUNT graphs                                        | class     | 23339

@@ -1,0 +1,7 @@
+graphs read 1287 mode 16
+[extra] localsum b, ANY state with peelable pair        | class     | graphs 183 inst 13332 BADgraphs 0 
+[extra] localsum b, ANY state, one heap empty           | class     | graphs 704 inst 88247 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | class     | graphs 1287 inst 1287 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 1287 inst 1287 BADgraphs 0 
+COUNT all (state,T) pairs                           | class     | 143471
+COUNT graphs                                        | class     | 1287

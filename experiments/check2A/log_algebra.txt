@@ -1,0 +1,30 @@
+eq:qrelations                                                  OK  [symbolic]
+lem:twoparts a: m_(b,b)=p_b(q)                                 OK  [b<=8 symbolic]
+lem:twoparts b: m=E-K                                          OK  [b,d<=7]
+lem:twoparts c: K cases                                        OK  [b,d<=7]
+lem:threeparts: m_l=e3 m_mu                                    OK  [a<=6]
+p2(q),p3 identities (sec. claw/net)                            OK  [symbolic]
+lem:roots leading terms                                        OK  [a,b,c<=3]
+lem:coeff Step 2 identity N=3                                  OK  [symbolic]
+lem:coeff Step 2 identity N=4                                  OK  [symbolic]
+eq:sinksstable, sinks nonempty                                 OK  [all 52 graphs N, |C|<=5, all A]
+lem:ext                                                        OK  [same]
+lem:inverse                                                    OK  [same, full power series]
+lem:log (all g)                                                OK  [same]
+lem:inverse, lem:log at A=C, |C|=6                             OK  [152 graphs with <=12 edges]
+prop:heaps                                                     OK  [1500 random piece systems (895 with equal, 663 with overlapping supports), 20394 connected heaps]
+prop:heaps exhaustive small                                    OK  [1880 systems |V|<=2, |C|<=3, w<=2]
+lem:tournaments                                                OK  [all 64 tournaments: (A) 8, (B) 24, neither 0]
+{'3K_2': 3, 'P_4+K_2': 4, 'P_3+P_3': 4, 'P_6': 5, 'C_6': 6}
+   3K_2 splittings 1 kind I 0 kind II 0 rows 3 complete True
+   P_4+K_2 splittings 1 kind I 0 kind II 1 rows 4 complete True
+   P_3+P_3 splittings 2 kind I 0 kind II 4 rows 4 complete True
+   P_6 splittings 2 kind I 0 kind II 4 rows 5 complete True
+   C_6 splittings 4 kind I 2 kind II 6 rows 6 complete True
+lem:table: all rows, witnesses, failure reasons, kind totals   OK  [5 types, 22 rows parsed from TeX]
+lem:split Step 4 K4 lists                                      OK  [9 edges, 3 items]
+lem:i4 Case A Step 3 / Case B Step 6 K4 lists                  OK  [edges 16,16; items 6,7]
+lem:i4 Steps 2,5 edge lists = arrows                           OK  []
+lem:i4 case A: every completion excluded                       OK  [{'tot': 4096, 'noK4': 13, 'noK4_nosun': 0, 'noK4_noclaw': 0, 'noK4_noclaw_nosun': 0}]
+lem:i4 case B: every completion excluded                       OK  [{'tot': 4096, 'noK4': 9, 'noK4_nosun': 1, 'noK4_noclaw': 1, 'noK4_noclaw_nosun': 0}]
+   claw needed, example B-edges: ['e_1-e_2', 'e_1-f_1', 'e_1-f_2', 'e_1-g_2', 'e_1-h_1', 'e_2-g_1', 'e_2-g_2', 'e_2-h_1', 'f_1-f_2', 'f_1-g_1', 'f_1-g_2', 'f_1-h_2', 'f_2-h_1', 'f_2-h_2', 'g_1-g_2', 'g_1-h_1', 'g_1-h_2', 'h_1-h_2']

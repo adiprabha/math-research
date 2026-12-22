@@ -1,0 +1,31 @@
+graphs read 4259 mode 1
+def:Mheap defined (Delta>=0)                            | class     | graphs 4259 inst 4259 BADgraphs 0 
+i0=1,i1=s2                                              | class     | graphs 4259 inst 4259 BADgraphs 0 
+lem:arrows a                                            | class     | graphs 4250 inst 525124 BADgraphs 0 
+lem:arrows b                                            | class     | graphs 2362 inst 434190 BADgraphs 0 
+lem:arrows c                                            | class     | graphs 674 inst 33759 BADgraphs 0 
+lem:choose i                                            | class     | graphs 2343 inst 97823 BADgraphs 0 
+lem:choose ii                                           | class     | graphs 775 inst 56634 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | class     | graphs 4259 inst 51108 BADgraphs 0 
+lem:coeff (>3 parts)                                    | class     | graphs 4259 inst 76662 BADgraphs 0 
+lem:i2 i2=s1s3                                          | class     | graphs 4259 inst 4259 BADgraphs 0 
+lem:i3 i3<=s3^2                                         | class     | graphs 4259 inst 4259 BADgraphs 0 
+lem:i4 (n>=8)                                           | class     | graphs 4259 inst 4259 BADgraphs 0 
+lem:split                                               | class     | graphs 674 inst 4932 BADgraphs 0 
+lem:table i3 row                                        | class     | graphs 775 inst 18878 BADgraphs 0 
+lem:table s3^2 row                                      | class     | graphs 775 inst 18878 BADgraphs 0 
+lem:threeparts                                          | class     | graphs 4259 inst 29813 BADgraphs 0 
+lem:translate a                                         | class     | graphs 2362 inst 86838 BADgraphs 0 
+lem:translate b                                         | class     | graphs 2362 inst 86838 BADgraphs 0 
+lem:translate c (no sun)                                | class     | graphs 4259 inst 4259 BADgraphs 0 
+lem:twoparts b                                          | class     | graphs 4259 inst 17036 BADgraphs 0 
+lem:twoparts c (after phi)                              | class     | graphs 4259 inst 17036 BADgraphs 0 
+lem:types                                               | class     | graphs 775 inst 18878 BADgraphs 0 
+s_i=0 for i>=4                                          | class     | graphs 4259 inst 4259 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 4259 inst 4259 BADgraphs 0 
+COUNT graphs                                        | class     | 4259
+COUNT type 3K2                                      | class     | 1036
+COUNT type C6                                       | class     | 3616
+COUNT type P3+P3                                    | class     | 2904
+COUNT type P4+K2                                    | class     | 3694
+COUNT type P6                                       | class     | 7628

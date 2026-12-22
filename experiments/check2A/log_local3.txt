@@ -1,0 +1,18 @@
+== local3 0 0 0 0
+drop claw/net/alpha=000 nodes per level: 1 1 1 1 3 4 25 29 267 228 6446 52273 92199
+leaves(12-vertex configs) 92199; some u covers nothing 0; some T\u commutes with all e_i 0; sum<1 0; sum==1 3783
+== local3 0 1 0 0
+drop claw/net/alpha=010 nodes per level: 1 1 1 1 3 4 26 29 313 244 7596 67226 123167
+leaves(12-vertex configs) 123167; some u covers nothing 0; some T\u commutes with all e_i 252; sum<1 0; sum==1 4046
+== local3 0 0 0 0 1
+drop claw/net/alpha=000 nodes per level: 1 1 1 1 3 4 25 29 267 228 6446 0 0
+leaves(12-vertex configs) 0; some u covers nothing 0; some T\u commutes with all e_i 0; sum<1 0; sum==1 0
+== local3 0 1 0 0 1
+drop claw/net/alpha=010 nodes per level: 1 1 1 1 3 4 26 29 313 244 7596 84 252
+leaves(12-vertex configs) 252; some u covers nothing 0; some T\u commutes with all e_i 252; sum<1 0; sum==1 114
+== local3 1 0 0 0 1
+drop claw/net/alpha=100 nodes per level: 1 1 1 1 3 4 41 74 2045 2657 418870 174 1434
+leaves(12-vertex configs) 1434; some u covers nothing 0; some T\u commutes with all e_i 1434; sum<1 0; sum==1 282
+== local3 1 1 0 0 1
+drop claw/net/alpha=110 nodes per level: 1 1 1 1 3 4 42 74 2344 2987 644162 195556 14202678
+leaves(12-vertex configs) 14202678; some u covers nothing 0; some T\u commutes with all e_i 14202678; sum<1 0; sum==1 1996675

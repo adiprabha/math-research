@@ -1,0 +1,73 @@
+graphs read 939 mode 63
+H1                                                      | class     | graphs 529 inst 1312560 BADgraphs 0 
+H2                                                      | class     | graphs 529 inst 656280 BADgraphs 0 
+H3                                                      | class     | graphs 529 inst 656280 BADgraphs 0 
+[extra, not claimed] localsum without peelable pair     | class     | graphs 511 inst 27428 BADgraphs 119 GCOedc T={0,4,5}
+def:Mheap defined (Delta>=0)                            | class     | graphs 939 inst 939 BADgraphs 0 
+def:cover k(u)=#peelable of new state                   | class     | graphs 529 inst 656280 BADgraphs 0 
+i0=1,i1=s2                                              | class     | graphs 939 inst 939 BADgraphs 0 
+lem:Dheaps                                              | class     | graphs 939 inst 7512 BADgraphs 0 
+lem:Dheaps c_(n)>=0                                     | class     | graphs 939 inst 939 BADgraphs 0 
+lem:EK E                                                | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:EK K                                                | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:arrows a                                            | class     | graphs 931 inst 70910 BADgraphs 0 
+lem:arrows b                                            | class     | graphs 529 inst 52420 BADgraphs 0 
+lem:arrows c                                            | class     | graphs 132 inst 3833 BADgraphs 0 
+lem:choose i                                            | class     | graphs 515 inst 12349 BADgraphs 0 
+lem:choose ii                                           | class     | graphs 152 inst 6330 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | class     | graphs 939 inst 9390 BADgraphs 0 
+lem:coeff (>3 parts)                                    | class     | graphs 939 inst 11268 BADgraphs 0 
+lem:good                                                | class     | graphs 524 inst 158355 BADgraphs 0 
+lem:good/paths states good                              | class     | graphs 498 inst 135669 BADgraphs 0 
+lem:i2 i2=s1s3                                          | class     | graphs 939 inst 939 BADgraphs 0 
+lem:i3 i3<=s3^2                                         | class     | graphs 939 inst 939 BADgraphs 0 
+lem:i4 (n>=8)                                           | class     | graphs 939 inst 939 BADgraphs 0 
+lem:in Pr(rho)=wt and base recovered                    | class     | graphs 498 inst 130367 BADgraphs 0 
+lem:in injectivity                                      | class     | graphs 498 inst 130367 BADgraphs 0 
+lem:in weight<=1                                        | class     | graphs 498 inst 130367 BADgraphs 0 
+lem:localsum b (one empty)                              | class     | graphs 435 inst 50220 BADgraphs 0 
+lem:localsum b (peelable, p=1)                          | class     | graphs 152 inst 5302 BADgraphs 0 
+lem:out                                                 | class     | graphs 498 inst 53336 BADgraphs 0 
+lem:paths has peelable                                  | class     | graphs 498 inst 135669 BADgraphs 0 
+lem:paths sink weight                                   | class     | graphs 498 inst 130367 BADgraphs 0 
+lem:paths target                                        | class     | graphs 498 inst 130367 BADgraphs 0 
+lem:peel P1                                             | class     | graphs 939 inst 7968480 BADgraphs 0 
+lem:peel P2                                             | class     | graphs 939 inst 7968480 BADgraphs 0 
+lem:peel P3                                             | class     | graphs 939 inst 7968480 BADgraphs 0 
+lem:peel P4                                             | class     | graphs 529 inst 656280 BADgraphs 0 
+lem:split                                               | class     | graphs 132 inst 542 BADgraphs 0 
+lem:table i3 row                                        | class     | graphs 152 inst 2110 BADgraphs 0 
+lem:table s3^2 row                                      | class     | graphs 152 inst 2110 BADgraphs 0 
+lem:threeparts                                          | class     | graphs 939 inst 4695 BADgraphs 0 
+lem:translate a                                         | class     | graphs 529 inst 13105 BADgraphs 0 
+lem:translate b                                         | class     | graphs 529 inst 13105 BADgraphs 0 
+lem:translate c (no sun)                                | class     | graphs 939 inst 939 BADgraphs 0 
+lem:twoparts a                                          | class     | graphs 939 inst 939 BADgraphs 0 
+lem:twoparts b                                          | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:twoparts c (after phi)                              | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:types                                               | class     | graphs 152 inst 2110 BADgraphs 0 
+prop:Mheaps                                             | class     | graphs 939 inst 3756 BADgraphs 0 
+prop:Mheaps c_(b,b)>=0                                  | class     | graphs 939 inst 939 BADgraphs 0 
+s_i=0 for i>=4                                          | class     | graphs 939 inst 939 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 939 inst 939 BADgraphs 0 
+thm:EK E>=K                                             | class     | graphs 939 inst 2817 BADgraphs 0 
+thm:EK Phi<=E                                           | class     | graphs 939 inst 2817 BADgraphs 0 
+thm:EK Phi>=K                                           | class     | graphs 939 inst 2817 BADgraphs 0 
+COUNT all (state,T) pairs                           | class     | 135810
+COUNT all states supp V                             | class     | 7885530
+COUNT good (state,T) pairs                          | class     | 82950
+COUNT graphs                                        | class     | 939
+COUNT localsum tight                                | class     | 3303
+COUNT max #peelable                                 | class     | 2
+COUNT paths                                         | class     | 130367
+COUNT starts                                        | class     | 53336
+COUNT states with p=0                               | class     | 7563414
+COUNT states with p=1                               | class     | 397400
+COUNT states with p=2                               | class     | 7666
+COUNT targets                                       | class     | 1515082
+COUNT targets hit                                   | class     | 130367
+COUNT type 3K2                                      | class     | 116
+COUNT type C6                                       | class     | 424
+COUNT type P3+P3                                    | class     | 356
+COUNT type P4+K2                                    | class     | 386
+COUNT type P6                                       | class     | 828

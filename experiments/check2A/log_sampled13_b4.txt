@@ -1,0 +1,19 @@
+graphs read 40 mode 128
+H1                                                      | class     | graphs 40 inst 776280 BADgraphs 0 
+H2                                                      | class     | graphs 40 inst 388140 BADgraphs 0 
+H3                                                      | class     | graphs 40 inst 388140 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | class     | graphs 40 inst 40 BADgraphs 0 
+def:cover k(u)=#peelable of new state                   | class     | graphs 40 inst 388140 BADgraphs 0 
+lem:peel P4                                             | class     | graphs 40 inst 388140 BADgraphs 0 
+sampled lem:in weight<=1                                | class     | graphs 40 inst 44889 BADgraphs 0 
+sampled lem:out                                         | class     | graphs 40 inst 16000 BADgraphs 0 
+sampled lem:paths target                                | class     | graphs 40 inst 135774 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 40 inst 40 BADgraphs 0 
+COUNT graphs                                        | class     | 40
+COUNT sampled incoming paths                        | class     | 58142
+COUNT sampled starts                                | class     | 16000
+COUNT sampled steps k=1                             | class     | 215348
+COUNT sampled steps k=2                             | class     | 33169
+COUNT sampled steps k=3                             | class     | 637
+COUNT sampled targets                               | class     | 44889
+COUNT sampled targets with in=1                     | class     | 44889

@@ -1,0 +1,13 @@
+graphs read 10833 mode 16
+[extra] localsum b, ANY state with peelable pair        | claw      | graphs 7507 inst 1176032 BADgraphs 0 
+[extra] localsum b, ANY state, one heap empty           | claw      | graphs 10686 inst 9270112 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | claw      | graphs 10686 inst 10686 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | net       | graphs 29 inst 29 BADgraphs 29 HCQ`eqt 
+def:Mheap defined (Delta>=0)                            | a>=4      | graphs 118 inst 118 BADgraphs 118 H?`@?aG 
+thm:A e-positive                                        | claw      | graphs 10686 inst 10686 BADgraphs 0 
+thm:A e-positive                                        | net       | graphs 29 inst 29 BADgraphs 0 
+thm:A e-positive                                        | a>=4      | graphs 118 inst 118 BADgraphs 0 
+COUNT all (state,T) pairs                           | claw      | 14326364
+COUNT graphs                                        | claw      | 10686
+COUNT graphs                                        | net       | 29
+COUNT graphs                                        | a>=4      | 118

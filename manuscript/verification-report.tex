@@ -1,0 +1,327 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\emergencystretch=3em
+\newcommand{\p}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\PASS}{\textbf{pass}}
+\newcommand{\FAIL}{\textbf{fail}}
+\newcommand{\INC}{\textbf{incomplete}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Verification report}\\[3pt]
+for the manuscript \emph{Claw-free, net-free graphs are $e$-positive, given that proper circular arc graphs are}
+(\p{manuscript/fhm-proof.pdf})\\[3pt]
+repository branch \p{claude/round-1}; all paths below are relative to the repository root; 22 December 2026
+\end{center}
+
+\section*{0. How to read this report}
+
+The manuscript claims: \emph{if} every proper circular arc graph is $e$-positive (external theorem \textsf{[EXT~V]},
+A.~Vailaya, arXiv:2609.33124v3, Theorem~21), \emph{then} every graph with no induced claw and no induced net is
+$e$-positive. Theorem~A (independence number $\le 3$) is unconditional; Theorem~B (connected, independence number
+$\ge 4$) uses \textsf{[EXT~V]}.
+
+Seven checks were requested. Each was carried out by automated agents (language-model instances) started with a fresh
+context and working in an isolated folder that contained only the document to be checked; all of them are instances
+of the same model family, so their blind spots may be correlated. \textbf{No human has checked any part of the
+manuscript.} ``No gap found'' by such a reviewer is evidence, not proof. The four kinds of evidence are kept apart
+throughout:
+
+\begin{description}[leftmargin=2.6cm,style=nextline,itemsep=1pt]
+\item[machine-checked] accepted by a proof-assistant kernel;
+\item[exhaustively computed] every instance in a stated finite range was computed, in exact arithmetic where the claim is an identity or an inequality;
+\item[AI-reviewed] read by a blind automated reviewer; sampling and random tests are also listed here, not as exhaustive;
+\item[unchecked] not examined, or examined only by the authors of the text.
+\end{description}
+
+The manuscript was revised during this phase (version~1, commit \p{6408e18}, 44 pages; version~2, the delivered
+PDF). Versions differ only in book-keeping (hypothesis tags, tables, citations, three wording corrections, one added
+elementary remark on logarithms, one added example); Section~9 lists every defect found and what was changed.
+\textbf{All reviews and computations below were made on version~1.} The changes were compared mechanically with
+version~1 (tags stripped) by the director, not re-reviewed blind.
+
+\section*{1. Summary: one row per check}
+
+\begin{longtable}{@{}L{0.5cm}L{3.1cm}L{1.9cm}L{10.3cm}@{}}
+\toprule
+\# & check & result & one-line finding\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Hypothesis audit & \PASS{} (defects in book-keeping found, corrected) & Claw-freeness, net-freeness, the bound on $\alpha$ and connectivity are each used and each needed by the proof; the first failing step was named for the claw, the net, $\alpha=4$ (Part~A), $K_{1,4}$, an extended net, $\alpha=3$ and a disconnected graph (Part~B). No hypothesis is idle. The manuscript's claim that every use is tagged was false in version~1.\\
+2 & Lemma-level brute force (new code) & \input{vr-check2-result} & \input{vr-check2-line}\\
+3 & Planted-error calibration & \PASS{} (8 of 8 planted errors caught; weak in ways stated in \S5) & Two rounds, ten fresh reviewers. Every planted error was reported as the first failing step and nothing else was flagged as an error; both reviewers of the unmodified manuscript reported no gap. Reviews were short (1.5--4 minutes each) and the plants are local slips; this does not measure sensitivity to a conceptual gap.\\
+4 & Vailaya statement fidelity & \PASS{} & No mismatch between the Lean statement and the manuscript's use. Comparator run completed (exit~0); second kernel (nanoda) and Lean kernel accept; axioms: \p{propext}, \p{Quot.sound}, \p{Classical.choice}. \p{verify.sh} itself could not be run unmodified (blocked host); its steps were reproduced with the same pinned versions.\\
+5 & Lean formalization of Theorem~A & \input{vr-check5-result} & \input{vr-check5-line}\\
+6 & External citations & \PASS{} for the mathematics; defects found in bibliographic data (corrected); two items unverifiable here & Wrong author initial, wrong conjecture number, unlisted uses of \textsf{[EXT~Sym]}, an uncited formula in an example. Macdonald's item number and the journal numbering of the conjecture could not be opened from this environment.\\
+7 & Blind review of Theorem~B and of the outside $\alpha\ge4$ routes & \PASS{} (no break found) & One fresh reviewer for our Part~B and front matter, and one for each of the five outside drafts' $\alpha\ge4$ routes: no step found that does not follow. Four of the five outside routes depend on their own $\alpha\le3$ sections (not re-reviewed in this phase).\\
+\end{longtable}
+
+\textbf{Errors found in the mathematics of the manuscript during this phase: none.} Defects found: book-keeping of
+hypotheses (checks 1, 2), bibliographic data and tagging of citations (check~6), three imprecise sentences (check~7), a
+silently used elementary fact (check~6). One genuine gap was found \emph{in an earlier internal write-up} while the
+manuscript was being written (the argument that blow-ups of proper circular arc graphs are proper circular arc graphs);
+the manuscript contains a repaired proof, see \S9.
+
+\section*{2. Evidence by kind}
+
+\subsection*{Machine-checked}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textsf{[EXT~V]} in the form used by the manuscript: theorem \p{Comparator.pca_epositive} of
+\p{github.com/goombamaui/ProperCircularArcGraphs}, commit \p{9c0f9ab}, Lean~4.34.0. Accepted by the Lean kernel and by
+the independent kernel nanoda (25{,}169 declarations including the Mathlib part it depends on); comparator run with the
+repository's own configuration inside its sandbox: exit code~0. Four negative controls (altered definition, forbidden
+axiom, \p{sorry}, swapped proof term) were rejected.
+\item Equivalence of the manuscript's literal definition of ``proper circular arc graph'' (arcs as subsets of
+$\mathbb R/\mathbb Z$) with the Lean predicate \p{IsPCA}; small cases of the definition (\p{experiments/check4/Fidelity.lean}).
+\item The step from the Lean conclusion (one polynomial $P$ with non-negative coefficients, valid for all numbers of
+variables) to ``all $c_\lambda\ge0$'', except the two facts named in \S6 (\p{experiments/check4/Bridge.lean}).
+\input{vr-check5-machine}
+\end{itemize}
+What machine-checking does \emph{not} cover: that the Lean definitions of the chromatic symmetric function and of the
+elementary symmetric polynomials (Mathlib) mean what the manuscript means (they were read and compared, \S6); the
+source code of the kernels; anything in Parts A and B of the manuscript beyond the item above.
+
+\subsection*{Exhaustively computed (new code written for this phase)}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Part~B: every step of the $C_4$ lemma and of the forced closure, every lemma of the arc-model section with the literal
+conditions (i), (ii) of the definition, and all six implications of the structure theorem, on all connected claw-free, net-free
+graphs with $\alpha\ge4$ and at most 12 vertices (3, 34, 242, 1510, 8437, 44{,}704 graphs for $n=7,\dots,12$), for every
+maximum stable set; the averaging identity on all graphs with at most 7 vertices and all homogeneous pairs of cliques
+(75{,}581 instances) and all pairs with smaller side $\ge2$ at $n=8$; parts (a)--(d) of the reduction lemma on all graphs
+with at most 9 vertices; $e$-positivity of all connected claw-free, net-free graphs with $\alpha\ge4$ and $n\le11$.
+\input{vr-check2-exh}
+\item Hypothesis necessity: for each statement of Part~B, all graphs with at most 9 vertices violating exactly one
+hypothesis (10 for net and $\alpha$); the matrix with witness graphs is in \p{reviews/check2/partB-bruteforce.md}.
+\item Earlier phases (not repeated here): no counterexample to the main theorem among all claw-free, net-free graphs with at
+most 14 vertices, by two independent implementations (\p{memos/cex/}).
+\end{itemize}
+
+\subsection*{AI-reviewed (including sampled computation)}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Whole manuscript, version~1, unmodified: two blind reviewers (calibration rounds 1 and 2), no gap; whole
+manuscript with one planted error: eight blind reviewers, who also reported that they found no \emph{other} gap.
+\item Part~B and front matter: one further blind reviewer with own code (check~7); two hypothesis auditors (check~1), who
+read every step of Parts A and B respectively.
+\item Sampled, not exhaustive: the blow-up construction for proper circular arc graphs (1{,}500 exact rational models and
+about 32{,}000 blow-ups); part (e) of the reduction lemma with random multiplicities; the full recursion of Theorem~B on all
+non-PCA bases with $8\le n\le 11$ and total multiplicity $\le 13$; the case $p=3$ of the local-sum lemma of Part~A, which does
+not occur on small graphs (\S3, \S4).
+\item Outside drafts (five independent routes for $\alpha\ge4$): one blind reviewer each (check~7).
+\item Earlier phases: two reviews of Theorem~A's two proofs, reviews of the lemmas behind Theorem~B, an outside referee
+report (\p{reviews/L5.md}, \p{L7.md}, \p{L8.md}, \p{L12.md}, \p{L14.md}; \p{memos/astra/R7-referee/}).
+\end{itemize}
+
+\subsection*{Unchecked}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item No human has read the manuscript or any report.
+\item The written proof in Vailaya's preprint was not refereed in this phase (an earlier hand audit found no gap); the
+manuscript relies on the formal statement, which is machine-checked.
+\item Version~2 of the manuscript (book-keeping changes only) has not been re-reviewed blind.
+\item Macdonald's item number (2.4) for the fundamental theorem of symmetric functions (book not reachable; the statement was
+confirmed from another source and re-proved by the checker); the numbering of the conjecture in the journal version of
+Foley--Ho\`ang--Merkel.
+\item Graphs with 13 or more vertices are covered by the proofs only, not by exhaustive computation of the intermediate
+statements.
+\item Priority: the literature search of the earlier phase could not reach MathOverflow, Google Scholar or citation
+indexes (\p{literature/R2-priority-check.md}).
+\end{itemize}
+
+\section*{3. Check 1 --- hypothesis audit}
+\textbf{Result: pass; book-keeping defects found and corrected.}
+Files: \p{reviews/check1/partA-hypothesis-audit.md}, \p{reviews/check1/partB-hypothesis-audit.md}; code and outputs in
+\p{experiments/check1A/}, \p{experiments/check1B/}.
+
+\emph{Covered.} Every step of Part~A and of Part~B was listed with the hypotheses it uses. The argument was then run on
+graphs outside the hypotheses, and the first step that fails was named:
+\begin{longtable}{@{}L{3.6cm}L{12.3cm}@{}}
+\toprule
+graph & first failing step; what goes wrong\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+claw (Part A) & Lemma $i_2=s_1s_3$, Step~4: the centre has no non-neighbour in the stable triple. Then $c_{(2,2)}=-2$ from the manuscript's own formulas.\\
+net (Part A) & Splitting lemma, Step~5: three pairwise commuting pairs that are not a union of two triples. Then $\Delta=-2$ and $c_{(3,3)}=-6$.\\
+$4K_1$, $P_7$, $C_8$ ($\alpha=4$; Part A) & Three-parts lemma, Step~1 (``each stable set has at most three elements''). These graphs are $e$-positive; only the proof stops applying.\\
+$K_{1,4}$ (claw; Part B) & Lemma on classes, (a), Step~1: the trace of the centre has four elements. $c_{(2,2,1)}=-3$.\\
+claw with subdivided leaves; $C_4$ with four pendant vertices & linking-graph lemma, Step~6; (T1) via the $C_4$ lemma, Step~1. $c_{(4,3)}=-7$; $c_{(5,3)}=-24$.\\
+net with one leaf extended (Part B) & linking-graph lemma, Step~6 (a vertex of degree 3). $c_{(4,3)}=-2$.\\
+5-wheel plus a vertex ($\alpha=3$) & comparability lemma, Step~1 ($d+d'=2$ fails). The graph is $e$-positive (Theorem~A).\\
+two copies of that graph; $C_6+K_1$ (disconnected) & (T2), Step~2 (``as $G$ is connected''); linking-graph lemma, Step~1.\\
+\end{longtable}
+Claw-freeness and net-freeness are needed for the conclusion; $\alpha\ge4$ and connectivity are needed only by the proof of
+Theorem~B (the main theorem covers the other graphs through Theorem~A and multiplicativity). One auditor observed
+that the conclusion of the lemma $i_3\le s_3^2$ does not need claw-freeness although its proof uses it, and that some uses of
+net-freeness in Part~B repeat a net already excluded: harmless redundancy.
+
+\emph{Defects found} (version~1): several uses of the bound on $\alpha$ were not tagged (in Part~A: local-sum lemma, Step~2;
+pair-heap proposition, Step~4; heap proposition, Step~3; peelable-pair lemma, Steps~4--5; in Part~B: several places needing
+$|S|\ge3$); the tables of uses omitted rows; ``each use of a hypothesis is marked'' was therefore false. Corrected in
+version~2 (\p{manuscript/CHANGES-partB-v2.md}, \p{manuscript/CHANGES-partA-v2.md}).
+
+\emph{Not covered.} The audits are readings by one agent per part plus finite computations (Part~A: all graphs with at
+most 7 vertices having at most one defect, 349 inside the hypotheses; Part~B: all 1{,}789 graphs of the class with at most 10
+vertices). The case $p=3$ of the local-sum lemma does not occur for $n\le7$; it was found on graphs with 12 and with
+18--22 vertices and only sampled there.
+
+\emph{Reproduce.} \p{cd experiments/check1A && python3 audit.py && python3 atlas.py && python3 ablate2.py && python3 p3b.py && python3 i4ex.py};
+\p{cd experiments/check1B && python3 runner.py && python3 named.py && python3 sweep.py && python3 nec.py}
+(the reports give the exact invocations and expected output).
+
+\section*{4. Check 2 --- lemma-level brute force with new code}
+\input{vr-check2-section}
+
+\section*{5. Check 3 --- planted-error calibration}
+\textbf{Result: 8 of 8 planted errors caught, 0 false alarms, 2 of 2 ``no gap'' on the real manuscript. Weak in the ways
+listed below.}
+Files: \p{reviews/check3/round1-doc1..5.md}, \p{reviews/check3/round2-m1..5.md}; generators \p{experiments/check3/mkplant.py},
+\p{mkplant2.py}; reviewers' scripts in \p{experiments/check3/reviewer-scripts/}.
+
+\begin{longtable}{@{}L{1.3cm}L{7.3cm}L{2.2cm}L{4.6cm}@{}}
+\toprule
+copy & planted error & caught? & other error-level findings\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Round 1 (instruction contained a checklist of kinds of slips)}}\\
+doc3 & Part A, lemma $i_k=0$ ($k\ge4$), Case (B), Step~8: a $K_4$ asserted without one of its edges & yes, exact step & none\\
+doc5 & Part A, local-sum lemma, Step~7: three chosen elements silently assumed distinct & yes, exact step; reviewer also produced a 12-vertex example where they coincide and a repair & none\\
+doc1 & Part B, reduction lemma (c), Step~4: stable set uses a vertex not in $G'$ & yes, exact step & none\\
+doc4 & Part B, blow-up lemma: the thickening of arcs removed, so that the proof fails for arcs of length 0 and arcs meeting in one point & yes, both failures with examples; reviewer re-derived the thickening & none\\
+doc2 & none (version 1 unmodified) & --- & none (``no gap''); one table remark\\
+\multicolumn{4}{@{}l}{\emph{Round 2 (bare instruction: ``find the first step that does not follow'')}}\\
+m4 & Part A, heap proposition, Steps~2--3: disjointness of supports dropped & yes, exact step, with a 3-vertex example & none\\
+m1 & Part A, two-part formula: exponent $b$ in place of $d$ (statement, proof, and one later use) & yes, with a numerical counterexample; the dependent later step also found & none\\
+m5 & Part B, reduction lemma (d): the retraction sends $A$ to $a_2$, which is not adjacent to $b_1$ & yes, exact step & none\\
+m2 & Part B, proof of the main theorem: Theorem~B applied to components of a graph with $\alpha(G)\ge4$ (components may have $\alpha\le3$) & yes, exact step & none\\
+m3 & none (version 1 unmodified) & --- & none (``no such step found'')\\
+\end{longtable}
+
+\emph{Why this is weaker than it looks.}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item Round~1's common instruction contained a checklist written after the plants had been chosen, naming the kinds of slip
+that were planted. Round~2 was added to remove this bias, with new plants and a one-sentence instruction.
+\item Every review was short: between 1.5 and 4 minutes of wall-clock time, with 5--12 tool calls; six of the ten ran no
+computation. A reviewer that reads 44 pages in three minutes has not re-derived every step, whatever it reports.
+\item The plants were written by the director, who knows the proof; all are \emph{local} inconsistencies (a wrong vertex, a
+missing case, a wrong exponent, a wrong quantifier). The result shows that reviewers of this kind find local slips of this
+kind reliably. It does not show that they would find a gap that is locally consistent --- for example a lemma whose
+proof is internally coherent but proves less than is used later, or a false statement that every step supports.
+\item Reviewers and plants come from the same model family.
+\end{enumerate}
+Accordingly the two ``no gap'' verdicts on the real manuscript are counted as AI review, and nothing more.
+
+\emph{Reproduce.} \p{cd <empty dir> && python3 experiments/check3/mkplant2.py} rebuilds the round-2 copies from
+\p{manuscript/fhm-proof.tex} at commit \p{6408e18} (the script asserts that each replaced passage occurs exactly once); the
+instruction given to each reviewer is quoted in \p{LOG.md}.
+
+\section*{6. Check 4 --- fidelity of the Lean statement of Vailaya's theorem}
+\textbf{Result: pass (no mismatch).} Files: \p{reviews/check4-vailaya-fidelity.md}; \p{experiments/check4/}.
+
+\emph{Lean statement} (\p{comparator/Challenge.lean}, theorem \p{pca_epositive}): for every type $V$ with \p{Fintype} and
+\p{DecidableEq}, and every simple graph $G$ on $V$: if \p{IsPCA G} then there is $P\in\mathbb Q[y_0,y_1,\dots]$ with all
+coefficients $\ge0$ such that for all $N$, $P$ evaluated at $y_j=e_{j+1}(x_1,\dots,x_N)$ equals
+$\sum_{\kappa}\prod_v x_{\kappa(v)}$ over proper colourings $\kappa\colon V\to\{1,\dots,N\}$.
+
+\begin{longtable}{@{}L{3.4cm}L{12.5cm}@{}}
+\toprule
+item compared & finding\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+graph class & \p{IsPCA}: closed arcs $[s_v,s_v+\ell_v]$ on $\mathbb R/\mathbb Z$, $0\le\ell_v<1$, no arc contained in another, adjacency iff distinct and arcs meet. Proved in Lean to be equivalent to the manuscript's Definition of a proper circular arc graph. Empty graph, disconnected graphs, twins, complete graphs are included. The preprint's prose definition is looser (it does not say whether arcs are closed or whether a point is an arc); the manuscript therefore cites the Lean form, and Part~B produces arcs satisfying it literally.\\
+definition of $X_G$ & sum over proper colourings with $N$ colours of the product of the variables; the same as the manuscript's definition after truncation to $N$ variables.\\
+$e$-positivity & one polynomial $P$, chosen before $N$. The manuscript's bridge lemma deduces $c_\lambda\ge0$ for all $\lambda$; the deduction from the truncated statement with $N=|V|$ is machine-checked (\p{Bridge.lean}). Two ordinary facts are not formalised: truncation from infinitely many variables to $N$, and the fundamental theorem of symmetric functions, which defines $c_\lambda$.\\
+side conditions & none: no connectivity, no $n\ge1$, no vertex order.\\
+\end{longtable}
+
+\emph{Second kernel and comparator.} Run on the repository's \p{config.json} inside the \p{landrun} sandbox (a write outside
+the allowed paths was confirmed to be denied): ``Nanoda kernel accepts the solution'', ``Lean default kernel accepts the
+solution'', ``Your solution is okay!'', exit code~0 (\p{experiments/check4/comparator-run.log}). nanoda directly on the
+export of \p{pca_epositive}: ``Checked 25169 declarations with no errors'' (\p{nanoda-direct.log}).
+
+\emph{Not covered / caveats.} \p{verify.sh} was not run unmodified because it downloads from a blocked host; its steps were
+carried out by hand with the versions pinned in \p{versions.env} (checksums matched), Lean being taken from GitHub release
+assets. The comparator binary is built with its own pinned Lean 4.32.0-rc1, so its ``Lean default kernel'' is that version.
+The source code of the kernels, exporter and comparator was not audited. The preprint's written proof was not refereed here.
+
+\emph{Reproduce.} \p{sh experiments/check4/setup_tools.sh} (collects the commands that were run one by one; not re-run
+as a single script), then \p{sh experiments/check4/run_comparator.sh} and \p{sh experiments/check4/tests.sh}.
+
+\section*{7. Check 5 --- Lean formalization of Theorem~A}
+\input{vr-check5-section}
+
+\section*{8. Checks 6 and 7}
+
+\subsection*{Check 6 --- external citations}
+\textbf{Result: pass for the mathematics; bibliographic defects found and corrected; two items unverifiable from this
+environment.} File: \p{reviews/check6-citations.md} (with the commands used to fetch each source).
+
+\begin{longtable}{@{}L{4.2cm}L{8.4cm}L{3.1cm}@{}}
+\toprule
+item & finding & verdict\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textsf{[EXT~V]} Vailaya, arXiv:2609.33124v3, Thm~21 & identifier, version, date (26 October 2026), title, author and theorem number as cited; applied once (Theorem~B, Case~1), to a graph shown to be a proper circular arc graph in the literal sense & OK\\
+Foley--Ho\`ang--Merkel conjecture & version~1 had ``J.~Foley'' and ``Conjecture~4.2'' attached to the journal reference. Correct: A.~M.~Foley, C.~T.~Ho\`ang, O.~D.~Merkel; the statement proved is Conjecture~4.3 of arXiv:1808.03391v1 (equivalent to 4.2). Journal numbering not checkable (site blocked) & corrected; journal numbering unverified\\
+\textsf{[EXT~Sym]} Macdonald I (2.4) & statement correct (found as Cor.~1.23 of arXiv:1505.06940v1; re-proved by the checker); item number not checkable (book unreachable). Uses in Part~B were unlisted & tags corrected; number unverified\\
+power-sum expansion of $X_G$ & used without citation in one example (not in a proof); it is Stanley, Adv.\ Math.\ 111 (1995), Thm~2.5 & citation added\\
+Lean statement remark & accurate; lacked a source reference & reference added\\
+unmarked dependencies & one worth stating: additivity of the formal logarithm (used twice in Part~A) & proof added\\
+no forbidden-subgraph characterisation & confirmed: the manuscript uses none (Part~B constructs the arcs) & OK\\
+\end{longtable}
+All coefficients quoted in the examples were recomputed with new exact code and agree ($-2$, $-6$, $-3$, $-2$).
+
+\subsection*{Check 7 --- blind review of Theorem~B and of the outside $\alpha\ge4$ routes}
+\textbf{Result: pass (no break found in any).}
+
+\begin{longtable}{@{}L{3.9cm}L{6.6cm}L{5.2cm}@{}}
+\toprule
+document; report & what the reviewer did & finding\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+our Part~B and front matter; \p{reviews/check7-theoremB.md} & one line-by-line pass; own code: exhaustive on the 10{,}226 graphs of the class with $n\le11$, random graphs up to 15 vertices, 37{,}067 random instances of the averaging identity & no step fails; three wording remarks (applied in version~2)\\
+outside draft, route of \p{lemmas/L300.md}; \p{reviews/L300.md} & line-by-line; structure exhaustive to $n=12$; averaging identity on 37{,}835 instances & no break (review ran about 6 minutes)\\
+\p{L303}; \p{reviews/L303.md} & line-by-line; structure exhaustive to order 12 & no break (about 6.5 minutes); depends on that draft's $\alpha\le3$ part\\
+\p{L305}; \p{reviews/L305.md} & line-by-line; structure exhaustive to $n=11$, partially $n=12$; formula checks & no break; depends on that draft's $\alpha\le3$ theorem\\
+\p{L306}; \p{reviews/L306.md} & line-by-line; structure exhaustive to $n=12$ & no break; depends on that draft's $\alpha\le3$ sections and on a cited characterisation (arXiv:2202.00854v1, Cor.~2.6; conference numbering unverified)\\
+\p{L307}; \p{reviews/L307.md} & line-by-line; structure exhaustive to $n=12$ & no break; depends on that draft's $\alpha\le3$ section\\
+\end{longtable}
+\emph{Not covered.} The $\alpha\le3$ parts of the outside drafts were not re-reviewed in this phase. Each review is a single
+pass by one agent. The outside drafts are independent derivations by a different system and were not edited by us; that
+five independently written routes for $\alpha\ge4$ survive is corroboration of Theorem~B, not proof.
+
+\section*{9. Defects found in this phase, and what was done}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \emph{Gap in an earlier internal write-up} (found by the writer of Part~B): the argument that a blow-up of a proper
+circular arc graph is one (``copy the arc and shift it slightly'') fails for arcs of length 0 and for arcs meeting in a single
+point. The manuscript first thickens all arcs and then shifts. The repaired lemma was re-derived independently by the reviewer
+of calibration copy doc4, read by the reviewers of the unmodified copies and of check~7, and tested on 1{,}500 exact models
+(sampled). Recorded in \p{lemmas/L8.md}.
+\item Hypothesis book-keeping (checks 1, 2, 7): untagged uses, incomplete tables, a false sentence about tagging. Corrected.
+\item Citations (check 6): see the table above. Corrected.
+\item Three imprecise sentences in Part~B (check 7). Corrected.
+\item The earlier internal write-up of Theorem~A listed claw-freeness as a hypothesis of a lemma (now ``splitting a triple'')
+that does not need it. The manuscript states the lemma without it.
+\item Not corrected, by choice: notation clashes in Part~A noted by an auditor ($s_i$ denotes both a ring element and a
+state; $e_i$, $c$, $H$ are overloaded). Renaming would have changed text that the reviewers had read.
+\end{enumerate}
+
+\section*{10. Weakest remaining links}
+\input{vr-weakest}
+
+\end{document}

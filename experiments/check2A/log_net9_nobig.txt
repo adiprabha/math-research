@@ -1,0 +1,44 @@
+graphs read 328 mode 28
+H1                                                      | net       | graphs 328 inst 1483308 BADgraphs 0 
+H2                                                      | net       | graphs 328 inst 741654 BADgraphs 0 
+H3                                                      | net       | graphs 328 inst 741654 BADgraphs 0 
+[extra, not claimed] localsum without peelable pair     | net       | graphs 328 inst 88142 BADgraphs 35 GCQbUW T={1,2,3}
+[extra] localsum b, ANY state with peelable pair        | net       | graphs 298 inst 64051 BADgraphs 0 
+[extra] localsum b, ANY state, one heap empty           | net       | graphs 328 inst 268328 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | net       | graphs 328 inst 328 BADgraphs 0 
+def:cover k(u)=#peelable of new state                   | net       | graphs 328 inst 741654 BADgraphs 0 
+lem:EK K                                                | net       | graphs 328 inst 1262 BADgraphs 25 HCOceQd  (b,d)=(4,1) starts 0 K -48
+lem:good                                                | net       | graphs 328 inst 564106 BADgraphs 0 
+lem:good/paths states good                              | net       | graphs 328 inst 450237 BADgraphs 0 
+lem:in Pr(rho)=wt and base recovered                    | net       | graphs 328 inst 426957 BADgraphs 0 
+lem:in injectivity                                      | net       | graphs 328 inst 426957 BADgraphs 0 
+lem:in weight<=1                                        | net       | graphs 328 inst 426808 BADgraphs 0 
+lem:localsum b (one empty)                              | net       | graphs 321 inst 132178 BADgraphs 0 
+lem:localsum b (peelable, p=1)                          | net       | graphs 298 inst 26898 BADgraphs 0 
+lem:out                                                 | net       | graphs 328 inst 140808 BADgraphs 0 
+lem:paths has peelable                                  | net       | graphs 328 inst 450237 BADgraphs 0 
+lem:paths sink weight                                   | net       | graphs 328 inst 426957 BADgraphs 0 
+lem:paths target                                        | net       | graphs 328 inst 426957 BADgraphs 0 
+lem:peel P1                                             | net       | graphs 328 inst 6749539 BADgraphs 0 
+lem:peel P2                                             | net       | graphs 328 inst 6749539 BADgraphs 0 
+lem:peel P3                                             | net       | graphs 328 inst 6749539 BADgraphs 0 
+lem:peel P4                                             | net       | graphs 328 inst 741654 BADgraphs 0 
+thm:A e-positive                                        | net       | graphs 328 inst 328 BADgraphs 0 
+thm:EK E>=K                                             | net       | graphs 328 inst 1262 BADgraphs 22 FCQeW  (b,d)=(3,1) E 0 K 4
+thm:EK Phi<=E                                           | net       | graphs 328 inst 1262 BADgraphs 28 FCQeW  (b,d)=(3,1)
+thm:EK Phi>=K                                           | net       | graphs 328 inst 1262 BADgraphs 0 
+COUNT all (state,T) pairs                           | net       | 496172
+COUNT all states supp V                             | net       | 6502321
+COUNT good (state,T) pairs                          | net       | 247218
+COUNT graphs                                        | net       | 328
+COUNT localsum tight                                | net       | 14091
+COUNT max #peelable                                 | net       | 3
+COUNT path steps with k=1                           | net       | 449939
+COUNT path steps with k=2                           | net       | 298
+COUNT paths                                         | net       | 426957
+COUNT starts                                        | net       | 140808
+COUNT states with p=0                               | net       | 5260869
+COUNT states with p=1                               | net       | 1461950
+COUNT states with p=2                               | net       | 26696
+COUNT states with p=3                               | net       | 24
+COUNT targets hit                                   | net       | 426808

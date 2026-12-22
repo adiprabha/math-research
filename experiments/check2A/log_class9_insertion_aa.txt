@@ -1,0 +1,45 @@
+graphs read 2130 mode 62
+H1                                                      | class     | graphs 1189 inst 16527120 BADgraphs 0 
+H2                                                      | class     | graphs 1189 inst 8263560 BADgraphs 0 
+H3                                                      | class     | graphs 1189 inst 8263560 BADgraphs 0 
+[extra, not claimed] localsum without peelable pair     | class     | graphs 1164 inst 305599 BADgraphs 214 HCOceer T={0,4,5}
+def:Mheap defined (Delta>=0)                            | class     | graphs 2130 inst 2130 BADgraphs 0 
+def:cover k(u)=#peelable of new state                   | class     | graphs 1189 inst 8263560 BADgraphs 0 
+lem:Dheaps                                              | class     | graphs 2130 inst 19170 BADgraphs 0 
+lem:Dheaps c_(n)>=0                                     | class     | graphs 2130 inst 2130 BADgraphs 0 
+lem:EK E                                                | class     | graphs 2130 inst 8520 BADgraphs 0 
+lem:EK K                                                | class     | graphs 2130 inst 8520 BADgraphs 0 
+lem:good                                                | class     | graphs 1184 inst 2145855 BADgraphs 0 
+lem:good/paths states good                              | class     | graphs 1162 inst 1823311 BADgraphs 0 
+lem:in Pr(rho)=wt and base recovered                    | class     | graphs 1162 inst 1780159 BADgraphs 0 
+lem:in injectivity                                      | class     | graphs 1162 inst 1780159 BADgraphs 0 
+lem:in weight<=1                                        | class     | graphs 1162 inst 1780022 BADgraphs 0 
+lem:localsum b (one empty)                              | class     | graphs 1090 inst 692450 BADgraphs 0 
+lem:localsum b (peelable, p=1)                          | class     | graphs 385 inst 47157 BADgraphs 0 
+lem:out                                                 | class     | graphs 1162 inst 711008 BADgraphs 0 
+lem:paths has peelable                                  | class     | graphs 1162 inst 1823311 BADgraphs 0 
+lem:paths sink weight                                   | class     | graphs 1162 inst 1780159 BADgraphs 0 
+lem:paths target                                        | class     | graphs 1162 inst 1780159 BADgraphs 0 
+lem:peel P1                                             | class     | graphs 2130 inst 135010508 BADgraphs 0 
+lem:peel P2                                             | class     | graphs 2130 inst 135010508 BADgraphs 0 
+lem:peel P3                                             | class     | graphs 2130 inst 135010508 BADgraphs 0 
+lem:peel P4                                             | class     | graphs 1189 inst 8263560 BADgraphs 0 
+prop:Mheaps                                             | class     | graphs 2130 inst 8520 BADgraphs 0 
+thm:A e-positive                                        | class     | graphs 2130 inst 2130 BADgraphs 0 
+thm:EK E>=K                                             | class     | graphs 2130 inst 8520 BADgraphs 0 
+thm:EK Phi<=E                                           | class     | graphs 2130 inst 8520 BADgraphs 0 
+thm:EK Phi>=K                                           | class     | graphs 2130 inst 8520 BADgraphs 0 
+COUNT all (state,T) pairs                           | class     | 1709314
+COUNT all states supp V                             | class     | 133965302
+COUNT good (state,T) pairs                          | class     | 1045206
+COUNT graphs                                        | class     | 2130
+COUNT localsum tight                                | class     | 25400
+COUNT max #peelable                                 | class     | 3
+COUNT paths                                         | class     | 1780159
+COUNT starts                                        | class     | 711008
+COUNT states with p=0                               | class     | 129914112
+COUNT states with p=1                               | class     | 5017993
+COUNT states with p=2                               | class     | 78103
+COUNT states with p=3                               | class     | 300
+COUNT targets                                       | class     | 25630774
+COUNT targets hit                                   | class     | 1780022

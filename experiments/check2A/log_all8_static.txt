@@ -1,0 +1,249 @@
+graphs read 12346 mode 1
+def:Mheap defined (Delta>=0)                            | class     | graphs 939 inst 939 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | claw      | graphs 5138 inst 5138 BADgraphs 0 
+def:Mheap defined (Delta>=0)                            | net       | graphs 43 inst 43 BADgraphs 43 GCOebK 
+def:Mheap defined (Delta>=0)                            | claw+net  | graphs 311 inst 311 BADgraphs 311 GCOefK 
+def:Mheap defined (Delta>=0)                            | a>=4      | graphs 267 inst 267 BADgraphs 258 G???E? 
+def:Mheap defined (Delta>=0)                            | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 4314 G???F? 
+def:Mheap defined (Delta>=0)                            | net,a>=4  | graphs 36 inst 36 BADgraphs 36 G?AEDC 
+def:Mheap defined (Delta>=0)                            | all3      | graphs 385 inst 385 BADgraphs 385 G?AEDc 
+i0=1,i1=s2                                              | class     | graphs 939 inst 939 BADgraphs 0 
+i0=1,i1=s2                                              | claw      | graphs 5138 inst 5138 BADgraphs 0 
+i0=1,i1=s2                                              | net       | graphs 43 inst 43 BADgraphs 0 
+i0=1,i1=s2                                              | claw+net  | graphs 311 inst 311 BADgraphs 0 
+i0=1,i1=s2                                              | a>=4      | graphs 267 inst 267 BADgraphs 0 
+i0=1,i1=s2                                              | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 0 
+i0=1,i1=s2                                              | net,a>=4  | graphs 36 inst 36 BADgraphs 0 
+i0=1,i1=s2                                              | all3      | graphs 385 inst 385 BADgraphs 0 
+lem:arrows a                                            | class     | graphs 931 inst 70910 BADgraphs 0 
+lem:arrows a                                            | claw      | graphs 5137 inst 415780 BADgraphs 0 
+lem:arrows a                                            | net       | graphs 43 inst 5370 BADgraphs 0 
+lem:arrows a                                            | claw+net  | graphs 311 inst 32042 BADgraphs 0 
+lem:arrows a                                            | a>=4      | graphs 267 inst 53118 BADgraphs 0 
+lem:arrows a                                            | claw,a>=4 | graphs 5227 inst 666062 BADgraphs 0 
+lem:arrows a                                            | net,a>=4  | graphs 36 inst 6180 BADgraphs 0 
+lem:arrows a                                            | all3      | graphs 385 inst 53574 BADgraphs 0 
+lem:arrows b                                            | class     | graphs 529 inst 52420 BADgraphs 0 
+lem:arrows b                                            | claw      | graphs 5122 inst 335392 BADgraphs 0 
+lem:arrows b                                            | net       | graphs 43 inst 6060 BADgraphs 0 
+lem:arrows b                                            | claw+net  | graphs 311 inst 34424 BADgraphs 0 
+lem:arrows b                                            | a>=4      | graphs 267 inst 89364 BADgraphs 267 G????? 
+lem:arrows b                                            | claw,a>=4 | graphs 5227 inst 923628 BADgraphs 4983 G???F? 
+lem:arrows b                                            | net,a>=4  | graphs 36 inst 9736 BADgraphs 36 G?AEDC 
+lem:arrows b                                            | all3      | graphs 385 inst 77808 BADgraphs 385 G?AEDc 
+lem:arrows c                                            | class     | graphs 132 inst 3833 BADgraphs 0 
+lem:arrows c                                            | claw      | graphs 1731 inst 12146 BADgraphs 0 
+lem:arrows c                                            | net       | graphs 36 inst 349 BADgraphs 0 
+lem:arrows c                                            | claw+net  | graphs 189 inst 1044 BADgraphs 0 
+lem:arrows c                                            | a>=4      | graphs 267 inst 51763 BADgraphs 261 G???E? 
+lem:arrows c                                            | claw,a>=4 | graphs 4803 inst 210589 BADgraphs 4628 G???F? 
+lem:arrows c                                            | net,a>=4  | graphs 36 inst 3344 BADgraphs 36 G?AEDC 
+lem:arrows c                                            | all3      | graphs 385 inst 15013 BADgraphs 385 G?AEDc 
+lem:choose i                                            | class     | graphs 515 inst 12349 BADgraphs 0 
+lem:choose i                                            | claw      | graphs 5114 inst 93707 BADgraphs 0 
+lem:choose i                                            | net       | graphs 43 inst 1600 BADgraphs 0 
+lem:choose i                                            | claw+net  | graphs 311 inst 9235 BADgraphs 0 
+lem:choose i                                            | a>=4      | graphs 267 inst 32599 BADgraphs 267 G????? {0,1,2}{3,4}
+lem:choose i                                            | claw,a>=4 | graphs 5226 inst 290881 BADgraphs 5216 G???F? {0,1,2}{3,4}
+lem:choose i                                            | net,a>=4  | graphs 36 inst 3110 BADgraphs 36 G?AEDC {0,1,2}{3,4}
+lem:choose i                                            | all3      | graphs 385 inst 23611 BADgraphs 385 G?AEDc {0,1,2}{3,4}
+lem:choose ii                                           | class     | graphs 152 inst 6330 BADgraphs 0 
+lem:choose ii                                           | claw      | graphs 2622 inst 51312 BADgraphs 0 
+lem:choose ii                                           | net       | graphs 36 inst 918 BADgraphs 0 
+lem:choose ii                                           | claw+net  | graphs 253 inst 5160 BADgraphs 0 
+lem:choose ii                                           | a>=4      | graphs 257 inst 45240 BADgraphs 257 G????? {0,1,2}{3,4}5
+lem:choose ii                                           | claw,a>=4 | graphs 4462 inst 257184 BADgraphs 4310 G???F? {0,1,2}{3,4}5
+lem:choose ii                                           | net,a>=4  | graphs 34 inst 3234 BADgraphs 34 G?AEDC {0,1,2}{3,4}5
+lem:choose ii                                           | all3      | graphs 375 inst 20496 BADgraphs 375 G?AEDc {0,1,2}{3,4}5
+lem:coeff (<=3 parts)                                   | class     | graphs 939 inst 9390 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | claw      | graphs 5138 inst 51380 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | net       | graphs 43 inst 430 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | claw+net  | graphs 311 inst 3110 BADgraphs 0 
+lem:coeff (<=3 parts)                                   | a>=4      | graphs 267 inst 2670 BADgraphs 267 G????? 
+lem:coeff (<=3 parts)                                   | claw,a>=4 | graphs 5227 inst 52270 BADgraphs 5227 G???F? 
+lem:coeff (<=3 parts)                                   | net,a>=4  | graphs 36 inst 360 BADgraphs 36 G?AEDC 
+lem:coeff (<=3 parts)                                   | all3      | graphs 385 inst 3850 BADgraphs 385 G?AEDc 
+lem:coeff (>3 parts)                                    | class     | graphs 939 inst 11268 BADgraphs 0 
+lem:coeff (>3 parts)                                    | claw      | graphs 5138 inst 61656 BADgraphs 0 
+lem:coeff (>3 parts)                                    | net       | graphs 43 inst 516 BADgraphs 0 
+lem:coeff (>3 parts)                                    | claw+net  | graphs 311 inst 3732 BADgraphs 0 
+lem:coeff (>3 parts)                                    | a>=4      | graphs 267 inst 3204 BADgraphs 267 G????? 
+lem:coeff (>3 parts)                                    | claw,a>=4 | graphs 5227 inst 62724 BADgraphs 5227 G???F? 
+lem:coeff (>3 parts)                                    | net,a>=4  | graphs 36 inst 432 BADgraphs 36 G?AEDC 
+lem:coeff (>3 parts)                                    | all3      | graphs 385 inst 4620 BADgraphs 385 G?AEDc 
+lem:i2 i2=s1s3                                          | class     | graphs 939 inst 939 BADgraphs 0 
+lem:i2 i2=s1s3                                          | claw      | graphs 5138 inst 5138 BADgraphs 5138 GCOcfO 
+lem:i2 i2=s1s3                                          | net       | graphs 43 inst 43 BADgraphs 0 
+lem:i2 i2=s1s3                                          | claw+net  | graphs 311 inst 311 BADgraphs 311 GCOefK 
+lem:i2 i2=s1s3                                          | a>=4      | graphs 267 inst 267 BADgraphs 267 G????? 
+lem:i2 i2=s1s3                                          | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 5227 G???F? 
+lem:i2 i2=s1s3                                          | net,a>=4  | graphs 36 inst 36 BADgraphs 36 G?AEDC 
+lem:i2 i2=s1s3                                          | all3      | graphs 385 inst 385 BADgraphs 385 G?AEDc 
+lem:i3 i3<=s3^2                                         | class     | graphs 939 inst 939 BADgraphs 0 
+lem:i3 i3<=s3^2                                         | claw      | graphs 5138 inst 5138 BADgraphs 0 
+lem:i3 i3<=s3^2                                         | net       | graphs 43 inst 43 BADgraphs 43 GCOebK 
+lem:i3 i3<=s3^2                                         | claw+net  | graphs 311 inst 311 BADgraphs 311 GCOefK 
+lem:i3 i3<=s3^2                                         | a>=4      | graphs 267 inst 267 BADgraphs 258 G???E? 
+lem:i3 i3<=s3^2                                         | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 4314 G???F? 
+lem:i3 i3<=s3^2                                         | net,a>=4  | graphs 36 inst 36 BADgraphs 36 G?AEDC 
+lem:i3 i3<=s3^2                                         | all3      | graphs 385 inst 385 BADgraphs 385 G?AEDc 
+lem:i4 (n>=8)                                           | class     | graphs 939 inst 939 BADgraphs 0 
+lem:i4 (n>=8)                                           | claw      | graphs 5138 inst 5138 BADgraphs 1 GCQb`o 
+lem:i4 (n>=8)                                           | net       | graphs 43 inst 43 BADgraphs 1 GCp`eg 
+lem:i4 (n>=8)                                           | claw+net  | graphs 311 inst 311 BADgraphs 5 GCQbdo 
+lem:i4 (n>=8)                                           | a>=4      | graphs 267 inst 267 BADgraphs 122 G????? 
+lem:i4 (n>=8)                                           | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 664 G???F? 
+lem:i4 (n>=8)                                           | net,a>=4  | graphs 36 inst 36 BADgraphs 20 G?AEDC 
+lem:i4 (n>=8)                                           | all3      | graphs 385 inst 385 BADgraphs 104 G?AEDc 
+lem:split                                               | class     | graphs 132 inst 542 BADgraphs 0 
+lem:split                                               | claw      | graphs 1731 inst 4094 BADgraphs 0 
+lem:split                                               | net       | graphs 43 inst 199 BADgraphs 43 GCOebK {0,1,2,4,6,7}
+lem:split                                               | claw+net  | graphs 311 inst 838 BADgraphs 311 GCOefK {1,2,3,4,6,7}
+lem:split                                               | a>=4      | graphs 267 inst 4355 BADgraphs 232 G??CCC {0,1,2,3,6,7}
+lem:split                                               | claw,a>=4 | graphs 4803 inst 35523 BADgraphs 3947 G???F_ {0,1,2,3,4,7}
+lem:split                                               | net,a>=4  | graphs 36 inst 559 BADgraphs 36 G?AEDC {0,1,2,3,6,7}
+lem:split                                               | all3      | graphs 385 inst 3806 BADgraphs 385 G?AEDc {0,1,2,4,6,7}
+lem:table i3 row                                        | class     | graphs 152 inst 2110 BADgraphs 0 
+lem:table i3 row                                        | claw      | graphs 1079 inst 5662 BADgraphs 0 
+lem:table i3 row                                        | net       | graphs 36 inst 306 BADgraphs 0 
+lem:table i3 row                                        | claw+net  | graphs 128 inst 612 BADgraphs 0 
+lem:table i3 row                                        | a>=4      | graphs 108 inst 1832 BADgraphs 0 
+lem:table i3 row                                        | claw,a>=4 | graphs 1165 inst 9392 BADgraphs 0 
+lem:table i3 row                                        | net,a>=4  | graphs 28 inst 298 BADgraphs 0 
+lem:table i3 row                                        | all3      | graphs 150 inst 914 BADgraphs 0 
+lem:table s3^2 row                                      | class     | graphs 152 inst 2110 BADgraphs 0 
+lem:table s3^2 row                                      | claw      | graphs 1079 inst 5662 BADgraphs 0 
+lem:table s3^2 row                                      | net       | graphs 36 inst 306 BADgraphs 0 
+lem:table s3^2 row                                      | claw+net  | graphs 128 inst 612 BADgraphs 0 
+lem:table s3^2 row                                      | a>=4      | graphs 108 inst 1832 BADgraphs 0 
+lem:table s3^2 row                                      | claw,a>=4 | graphs 1165 inst 9392 BADgraphs 0 
+lem:table s3^2 row                                      | net,a>=4  | graphs 28 inst 298 BADgraphs 0 
+lem:table s3^2 row                                      | all3      | graphs 150 inst 914 BADgraphs 0 
+lem:threeparts                                          | class     | graphs 939 inst 4695 BADgraphs 0 
+lem:threeparts                                          | claw      | graphs 5138 inst 25690 BADgraphs 0 
+lem:threeparts                                          | net       | graphs 43 inst 215 BADgraphs 0 
+lem:threeparts                                          | claw+net  | graphs 311 inst 1555 BADgraphs 0 
+lem:threeparts                                          | a>=4      | graphs 267 inst 1335 BADgraphs 260 G???E? 
+lem:threeparts                                          | claw,a>=4 | graphs 5227 inst 26135 BADgraphs 5199 G???F? 
+lem:threeparts                                          | net,a>=4  | graphs 36 inst 180 BADgraphs 36 G?AEDC 
+lem:threeparts                                          | all3      | graphs 385 inst 1925 BADgraphs 385 G?AEDc 
+lem:translate a                                         | class     | graphs 529 inst 13105 BADgraphs 0 
+lem:translate a                                         | claw      | graphs 5138 inst 104995 BADgraphs 0 
+lem:translate a                                         | net       | graphs 43 inst 1515 BADgraphs 0 
+lem:translate a                                         | claw+net  | graphs 311 inst 9705 BADgraphs 0 
+lem:translate a                                         | a>=4      | graphs 267 inst 24195 BADgraphs 267 G????? 
+lem:translate a                                         | claw,a>=4 | graphs 5227 inst 282010 BADgraphs 5227 G???F? 
+lem:translate a                                         | net,a>=4  | graphs 36 inst 2555 BADgraphs 36 G?AEDC 
+lem:translate a                                         | all3      | graphs 385 inst 22020 BADgraphs 385 G?AEDc 
+lem:translate b                                         | class     | graphs 529 inst 13105 BADgraphs 0 
+lem:translate b                                         | claw      | graphs 5138 inst 104995 BADgraphs 5138 GCOcfO 
+lem:translate b                                         | net       | graphs 43 inst 1515 BADgraphs 0 
+lem:translate b                                         | claw+net  | graphs 311 inst 9705 BADgraphs 311 GCOefK 
+lem:translate b                                         | a>=4      | graphs 267 inst 24195 BADgraphs 0 
+lem:translate b                                         | claw,a>=4 | graphs 5227 inst 282010 BADgraphs 5227 G???F? 
+lem:translate b                                         | net,a>=4  | graphs 36 inst 2555 BADgraphs 0 
+lem:translate b                                         | all3      | graphs 385 inst 22020 BADgraphs 385 G?AEDc 
+lem:translate c (no sun)                                | class     | graphs 939 inst 939 BADgraphs 0 
+lem:translate c (no sun)                                | claw      | graphs 5138 inst 5138 BADgraphs 0 
+lem:translate c (no sun)                                | net       | graphs 43 inst 43 BADgraphs 43 GCOebK 
+lem:translate c (no sun)                                | claw+net  | graphs 311 inst 311 BADgraphs 311 GCOefK 
+lem:translate c (no sun)                                | a>=4      | graphs 267 inst 267 BADgraphs 0 
+lem:translate c (no sun)                                | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 0 
+lem:translate c (no sun)                                | net,a>=4  | graphs 36 inst 36 BADgraphs 36 G?AEDC 
+lem:translate c (no sun)                                | all3      | graphs 385 inst 385 BADgraphs 385 G?AEDc 
+lem:twoparts a                                          | class     | graphs 939 inst 939 BADgraphs 0 
+lem:twoparts a                                          | claw      | graphs 5138 inst 5138 BADgraphs 0 
+lem:twoparts a                                          | net       | graphs 43 inst 43 BADgraphs 0 
+lem:twoparts a                                          | claw+net  | graphs 311 inst 311 BADgraphs 0 
+lem:twoparts a                                          | a>=4      | graphs 267 inst 267 BADgraphs 257 G????? 
+lem:twoparts a                                          | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 5119 G???F? 
+lem:twoparts a                                          | net,a>=4  | graphs 36 inst 36 BADgraphs 34 G?AEDC 
+lem:twoparts a                                          | all3      | graphs 385 inst 385 BADgraphs 381 G?AEDc 
+lem:twoparts b                                          | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:twoparts b                                          | claw      | graphs 5138 inst 15414 BADgraphs 0 
+lem:twoparts b                                          | net       | graphs 43 inst 129 BADgraphs 0 
+lem:twoparts b                                          | claw+net  | graphs 311 inst 933 BADgraphs 0 
+lem:twoparts b                                          | a>=4      | graphs 267 inst 801 BADgraphs 267 G????? 
+lem:twoparts b                                          | claw,a>=4 | graphs 5227 inst 15681 BADgraphs 5227 G???F? 
+lem:twoparts b                                          | net,a>=4  | graphs 36 inst 108 BADgraphs 36 G?AEDC 
+lem:twoparts b                                          | all3      | graphs 385 inst 1155 BADgraphs 385 G?AEDc 
+lem:twoparts c (after phi)                              | class     | graphs 939 inst 2817 BADgraphs 0 
+lem:twoparts c (after phi)                              | claw      | graphs 5138 inst 15414 BADgraphs 0 
+lem:twoparts c (after phi)                              | net       | graphs 43 inst 129 BADgraphs 0 
+lem:twoparts c (after phi)                              | claw+net  | graphs 311 inst 933 BADgraphs 0 
+lem:twoparts c (after phi)                              | a>=4      | graphs 267 inst 801 BADgraphs 0 
+lem:twoparts c (after phi)                              | claw,a>=4 | graphs 5227 inst 15681 BADgraphs 0 
+lem:twoparts c (after phi)                              | net,a>=4  | graphs 36 inst 108 BADgraphs 0 
+lem:twoparts c (after phi)                              | all3      | graphs 385 inst 1155 BADgraphs 0 
+lem:types                                               | class     | graphs 152 inst 2110 BADgraphs 0 
+lem:types                                               | claw      | graphs 2622 inst 17104 BADgraphs 2302 GCOcfO {0,1,2}{3,5,7}
+lem:types                                               | net       | graphs 36 inst 306 BADgraphs 0 
+lem:types                                               | claw+net  | graphs 253 inst 1720 BADgraphs 216 GCOefK {0,1,2}{3,4,7}
+lem:types                                               | a>=4      | graphs 257 inst 15080 BADgraphs 257 G????? {0,1,2}{3,4,5}
+lem:types                                               | claw,a>=4 | graphs 4462 inst 85728 BADgraphs 4462 G???F? {0,1,2}{3,4,5}
+lem:types                                               | net,a>=4  | graphs 34 inst 1078 BADgraphs 34 G?AEDC {0,1,2}{3,4,5}
+lem:types                                               | all3      | graphs 375 inst 6832 BADgraphs 375 G?AEDc {0,1,2}{3,4,5}
+s_i=0 for i>=4                                          | class     | graphs 939 inst 939 BADgraphs 0 
+s_i=0 for i>=4                                          | claw      | graphs 5138 inst 5138 BADgraphs 0 
+s_i=0 for i>=4                                          | net       | graphs 43 inst 43 BADgraphs 0 
+s_i=0 for i>=4                                          | claw+net  | graphs 311 inst 311 BADgraphs 0 
+s_i=0 for i>=4                                          | a>=4      | graphs 267 inst 267 BADgraphs 267 G????? 
+s_i=0 for i>=4                                          | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 5227 G???F? 
+s_i=0 for i>=4                                          | net,a>=4  | graphs 36 inst 36 BADgraphs 36 G?AEDC 
+s_i=0 for i>=4                                          | all3      | graphs 385 inst 385 BADgraphs 385 G?AEDc 
+thm:A e-positive                                        | class     | graphs 939 inst 939 BADgraphs 0 
+thm:A e-positive                                        | claw      | graphs 5138 inst 5138 BADgraphs 2011 GCOcfO 4 4 -> -16
+thm:A e-positive                                        | net       | graphs 43 inst 43 BADgraphs 8 GCOebK 4 4 -> -32
+thm:A e-positive                                        | claw+net  | graphs 311 inst 311 BADgraphs 153 GCOefK 4 4 -> -32
+thm:A e-positive                                        | a>=4      | graphs 267 inst 267 BADgraphs 0 
+thm:A e-positive                                        | claw,a>=4 | graphs 5227 inst 5227 BADgraphs 4367 G???F? 2 2 1 1 1 1 -> -2
+thm:A e-positive                                        | net,a>=4  | graphs 36 inst 36 BADgraphs 20 G?AEDC 3 3 1 1 -> -6
+thm:A e-positive                                        | all3      | graphs 385 inst 385 BADgraphs 303 G?AEDc 4 3 1 -> -2
+COUNT graphs                                        | class     | 939
+COUNT graphs                                        | claw      | 5138
+COUNT graphs                                        | net       | 43
+COUNT graphs                                        | claw+net  | 311
+COUNT graphs                                        | a>=4      | 267
+COUNT graphs                                        | claw,a>=4 | 5227
+COUNT graphs                                        | net,a>=4  | 36
+COUNT graphs                                        | all3      | 385
+COUNT type 3K2                                      | class     | 116
+COUNT type 3K2                                      | claw      | 434
+COUNT type 3K2                                      | net       | 8
+COUNT type 3K2                                      | claw+net  | 20
+COUNT type 3K2                                      | a>=4      | 18
+COUNT type 3K2                                      | claw,a>=4 | 564
+COUNT type 3K2                                      | net,a>=4  | 2
+COUNT type 3K2                                      | all3      | 26
+COUNT type C6                                       | class     | 424
+COUNT type C6                                       | claw      | 632
+COUNT type C6                                       | net       | 8
+COUNT type C6                                       | claw+net  | 16
+COUNT type C6                                       | a>=4      | 608
+COUNT type C6                                       | claw,a>=4 | 976
+COUNT type C6                                       | net,a>=4  | 16
+COUNT type C6                                       | all3      | 40
+COUNT type P3+P3                                    | class     | 356
+COUNT type P3+P3                                    | claw      | 892
+COUNT type P3+P3                                    | net       | 20
+COUNT type P3+P3                                    | claw+net  | 20
+COUNT type P3+P3                                    | a>=4      | 192
+COUNT type P3+P3                                    | claw,a>=4 | 1704
+COUNT type P3+P3                                    | net,a>=4  | 4
+COUNT type P3+P3                                    | all3      | 52
+COUNT type P4+K2                                    | class     | 386
+COUNT type P4+K2                                    | claw      | 1628
+COUNT type P4+K2                                    | net       | 170
+COUNT type P4+K2                                    | claw+net  | 356
+COUNT type P4+K2                                    | a>=4      | 222
+COUNT type P4+K2                                    | claw,a>=4 | 2776
+COUNT type P4+K2                                    | net,a>=4  | 64
+COUNT type P4+K2                                    | all3      | 336
+COUNT type P6                                       | class     | 828
+COUNT type P6                                       | claw      | 2076
+COUNT type P6                                       | net       | 100
+COUNT type P6                                       | claw+net  | 200
+COUNT type P6                                       | a>=4      | 792
+COUNT type P6                                       | claw,a>=4 | 3372
+COUNT type P6                                       | net,a>=4  | 212
+COUNT type P6                                       | all3      | 460
