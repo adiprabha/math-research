@@ -26,27 +26,27 @@ and before any claim. See literature/R1-priority-check.md.
   CONDITIONAL on Vailaya arXiv:2609.33124v3 Thm 21 (PCA ⇒ e-positive; preprint + author's Lean, not audited by us).
 - L9 signed recursion for two-part coefficients when α ≤ 3 (boundary table not machine-checked).
 
-## Position at 01:58 UTC 22 Dec 2026 (nothing announced; α ≤ 3 half still under review)
-- VERIFIED (blind adversarial referee, reviews/L7.md): L5 averaging identity; L7 (connected CN-free α≥4: PCA ⟺ no
-  crossing homogeneous pair ⟺ all induced C4 dominating); L8 rev.2 parts (a') and (b): every CN-free graph with
-  α ≥ 4 (and every blow-up) is e-positive IF every proper circular arc graph is (Vailaya arXiv:2609.33124v3 Thm 21,
-  NOT audited by us). The referee found a real gap in the first wording of L8(a) (fixed G' for all m); fixed by
-  using G' or G'' according to which blown-up side is smaller. L6(a),(b) reviewed; L6(c) unreviewed, unused.
-- CLAIMED, under review: L10–L12 (certificate worker: α ≤ 3 e-positive via linked pairs, heaps, Hall injections;
-  memos/cert/MEMO.md) — referee "referee_alpha3" running since 01:49. L14 (independent worker: same theorem,
-  same commutation rule found blind, but a weighted insertion map instead of injections; memos/indep/MEMO.md) —
-  referee to be launched. L14's author notes a naive unit-weight insertion is not injective: flag for L12 step S6.
-- CLAIMED, not reviewed: L1–L4, L9 (requested from Codex R1–R5). L12/L14 need only L4-type statement (S0), which
-  the α≤3 referee re-derives.
-- L13 = FHM conditional on Vailaya: needs L12 or L14 verified + L8 (done) + rule-5 priority re-check + a decision
-  on auditing Vailaya.
-- Astra: owner runs five own prompts (replies not yet in). A7 referee prompt to be re-issued as ONE message after
-  referee_alpha3 reports. A6 held back. Astra has no repo access: owner pastes replies here or into astra/responses/.
-- CLAIMED 02:01: L15 (c_(n−1,1) ≥ 0 all graphs; c_(n−2,2) ≥ 0 all CLAW-FREE graphs, any α), L16 (sink-deletion
-  recurrence, b=3,4 for CN-free α≤3, exact check: all CN-free α≤3 graphs n ≤ 12 e-positive). memos/algebraic/.
-  Third independent route; it does not reach b ≥ 5, so it does not replace L12/L14.
-- Workers still running: counterexample engineer (scratchpad/cex; heavy CPU jobs), referee_alpha3 (L10–L12),
-  referee_l14 (L14).
+## Position at 02:12 UTC 22 Dec 2026 — NOT announced; see "Before any claim"
+THEOREM A (verified under CLAUDE.md rule 2): every claw-free, net-free graph with independence number ≤ 3 is
+  e-positive. Proof: memos/indep/MEMO.md (L14; uses L10, L11 statements). Review: reviews/L14.md, no break.
+THEOREM B (verified, CONDITIONAL): if every proper circular arc graph is e-positive, then every claw-free, net-free
+  graph with α ≥ 4 is e-positive (L5, L7, L8 rev.2; reviews/L7.md, reviews/L8.md).
+ASSEMBLY (L13, claimed): A + B + multiplicativity ⇒ FHM conjecture holds if every proper circular arc graph is
+  e-positive (Vailaya arXiv:2609.33124, preprint + author's Lean formalization; statements match what we need —
+  literature/vailaya-dependency-notes.md; proof/Lean audit running in scratchpad/vailaya, owner approved the clone/build).
+
+Before any claim (none made so far):
+ 1. rule-5 priority re-check #2 under equivalent formulations (launch now; MathOverflow/citation indexes blocked here —
+    Astra's literature answers are the fallback);
+ 2. referee_alpha3 report on the second proof (L12, Hall injections) — running since 01:49;
+ 3. Vailaya audit result;
+ 4. outside review by Astra (single-message A7, to be issued) — reviewer and author so far are the same model family;
+ 5. statement-only referee packet + clean numbered write-up with the L14 reviewer's presentational corrections;
+ 6. L1–L4, L9 are still `claimed` but are NOT needed for Theorem A (memo re-derives what it uses) nor B.
+Other claimed results: L15 (c_(n−1,1) ≥ 0 all graphs; c_(n−2,2) ≥ 0 all claw-free), L16 (recurrence; b=3,4; exact check
+  n ≤ 12 for CN-free α ≤ 3). L6(c) unreviewed, unused.
+Workers running: counterexample engineer (scratchpad/cex), referee_alpha3, vailaya audit.
+Astra: owner runs five own prompts; A6 held back; replies arrive by paste or astra/responses/.
 
 ## Reduction chain (all links claimed, none verified)
 FHM ⟸ [Vailaya Thm 21] + L2 + L5 + L7 + L8 + (★), where

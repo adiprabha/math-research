@@ -45,3 +45,8 @@
     Vailaya's theorem and its Lean statement `pca_epositive` assert e-positivity for ALL proper circular arc graphs
     (standard definition, no connectivity/twin hypothesis). Proof body NOT audited; Lean repo NOT cloned/built
     (agent launch for that was blocked by auto mode; awaiting owner decision).
+  - 02:04 UTC referee report on L14 (reviews/L14.md, code reviews/code_L14/): no break on any step; own literal run of
+    the weighted insertion on all 707 CN-free α=3 classes n ≤ 8 + 63 nine-vertex classes; exhaustive (II) for p=2
+    (9 vertices) and p=3 (12 vertices, 599,654 configurations). L14, L10, L11 → verified. L12 (other proof) stays claimed.
+    Director hand re-derivation of Lemma 3 ⇒ Prop 5 and Theorem 7 agrees. No announcement: see STATE "Before any claim".
+  - 02:11 UTC owner approved the Vailaya clone/build audit; agent launched (scratchpad/vailaya).
