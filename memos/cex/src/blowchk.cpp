@@ -1,0 +1,5 @@
+// re-expand every line "g6 w=.. (lam) c=" of a blow output with method B (full power sums) on the explicit blown-up graph
+#include "ecore.h"
+int main(){string l;long ok=0,bad=0;set<int> sz;while(getline(cin,l)){size_t p=l.find(" w=");if(p==string::npos)continue;size_t b=l.rfind(' ',p-1);string s=l.substr(b==string::npos?0:b+1,p-(b==string::npos?0:b+1));u32 a[32],g[32]={0};int m=ung6(s,a);size_t q=l.find(" (",p);vector<int> w,own;{stringstream ss(l.substr(p+3,q-p-3));string x;while(getline(ss,x,','))w.push_back(stoi(x));}
+ for(int i=0;i<m;i++)for(int k=0;k<w[i];k++)own.push_back(i);int n=own.size();if(n>13)continue;for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j&&(own[i]==own[j]||(a[own[i]]>>own[j]&1)))g[i]|=1u<<j;
+ P lam;size_t e=l.find(')',q);{stringstream ss(l.substr(q+2,e-q-2));string x;while(getline(ss,x,','))lam.push_back(stoi(x));}I cc=stoll(l.substr(l.find("c=",e)+2));auto B=methodB(n,g);Tab&t=tab(n);if(B[t.id[lam]]==cc)ok++;else bad++;sz.insert(n);}printf("blowup recheck ok=%ld bad=%ld\n",ok,bad);}

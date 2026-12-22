@@ -1,0 +1,53 @@
+n=6 nets=0 graphs=14 negative=0 worst share 0.000e+00 
+n=6 nets=1 graphs=1 negative=1 worst share -2.500e-01 ECSw (3,3) c=-6 al=3
+ (3,3):1
+n=7 nets=0 graphs=80 negative=0 worst share 0.000e+00 
+n=7 nets=1 graphs=5 negative=2 worst share -6.667e-02 F?dXw (4,3) c=-6 al=4
+n=7 nets=2 graphs=2 negative=2 worst share -8.333e-02 F@MYw (4,3) c=-12 al=3
+ (4,3):4
+n=8 nets=0 graphs=405 negative=0 worst share 0.000e+00 
+n=8 nets=1 graphs=28 negative=4 worst share -1.053e-01 GAI?g[ (4,4) c=-8 al=4
+n=8 nets=2 graphs=33 negative=10 worst share -1.250e-01 G@_IHk (4,4) c=-16 al=4
+n=8 nets=3 graphs=4 negative=3 worst share -1.250e-01 G@MAH{ (5,3) c=-36 al=3
+n=8 nets=4 graphs=5 negative=5 worst share -3.333e-01 G?`HW{ (5,3) c=-48 al=4
+ (3,3,2):1 (4,3,1):1 (4,4):10 (5,3):11
+n=9 nets=0 graphs=2039 negative=0 worst share 0.000e+00 
+n=9 nets=1 graphs=103 negative=10 worst share -1.579e-01 HCO__SF (5,4) c=-18 al=4
+n=9 nets=2 graphs=224 negative=22 worst share -1.800e-01 H@`?OKr (5,4) c=-36 al=4
+n=9 nets=3 graphs=86 negative=12 worst share -9.474e-02 HR?GW[v (6,3) c=-108 al=4
+n=9 nets=4 graphs=118 negative=26 worst share -2.093e-01 H`?I@cN (5,4) c=-72 al=4
+n=9 nets=5 graphs=7 negative=2 worst share -4.762e-02 H@MAG{~ (6,3) c=-108 al=4
+n=9 nets=6 graphs=15 negative=8 worst share -7.500e-02 H@MAH{~ (6,3) c=-216 al=3
+n=9 nets=7 graphs=2 negative=2 worst share -1.250e-01 H?C[Y[n (6,3) c=-144 al=4
+n=9 nets=8 graphs=7 negative=6 worst share -2.500e-01 H`?M@cN (5,4) c=-144 al=3
+ (3,3,2,1):1 (3,3,3):13 (4,3,2):5 (4,4,1):18 (5,3,1):3 (5,4):43 (6,3):28
+n=10 nets=0 graphs=10219 negative=0 worst share 0.000e+00 
+n=10 nets=1 graphs=341 negative=37 worst share -1.047e-01 I?CXCDBN? (4,3,3) c=-108 al=4
+n=10 nets=2 graphs=890 negative=89 worst share -1.389e-01 I??KQScDG (7,3) c=-40 al=5
+n=10 nets=3 graphs=554 negative=66 worst share -8.621e-02 IGc?GLoFo (5,5) c=-120 al=4
+n=10 nets=4 graphs=1081 negative=138 worst share -1.250e-01 I_COXgjwW (4,4,1,1) c=-24 al=4
+n=10 nets=5 graphs=205 negative=34 worst share -1.250e-01 IpOWECrBw (4,4,1,1) c=-12 al=4
+n=10 nets=6 graphs=512 negative=89 worst share -1.250e-01 I`GYECjDw (4,4,1,1) c=-12 al=4
+n=10 nets=7 graphs=83 negative=25 worst share -1.154e-01 I?E?ICbEw (6,4) c=-72 al=5
+n=10 nets=8 graphs=234 negative=80 worst share -1.250e-01 IDX?GKjcw (4,4,1,1) c=-12 al=4
+n=10 nets=9 graphs=28 negative=15 worst share -1.136e-01 I`K?GLwPw (5,5) c=-360 al=3
+n=10 nets=10 graphs=34 negative=16 worst share -2.500e-01 I?AAHKVBw (7,3) c=-240 al=5
+n=10 nets=11 graphs=4 negative=2 worst share -5.926e-02 I?EBAKfFW (6,4) c=-192 al=4
+n=10 nets=12 graphs=29 negative=21 worst share -1.364e-01 I@?KACrBw (6,4) c=-144 al=4
+n=10 nets=13 graphs=2 negative=1 worst share -1.000e-01 I?EAHK^Fw (7,3) c=-432 al=4
+ (3,3,3,1):5 (4,3,2,1):1 (4,3,3):133 (4,4,1,1):57 (4,4,2):24 (5,3,1,1):1 (5,3,2):29 (5,4,1):51 (5,5):303 (6,3,1):9 (6,4):128 (7,3):104
+n=11 nets=0 graphs=53725 negative=0 worst share 0.000e+00 
+n=11 nets=1 graphs=1097 negative=121 worst share -1.111e-01 J`?I?CBKOX? (6,5) c=-88 al=4
+n=11 nets=2 graphs=3174 negative=286 worst share -1.264e-01 JK??gOHX?N? (6,5) c=-176 al=4
+n=11 nets=3 graphs=2150 negative=221 worst share -1.325e-01 JK?W?CBY?^? (6,5) c=-264 al=4
+n=11 nets=4 graphs=4899 negative=460 worst share -1.467e-01 J_O`G_PB_R_ (6,5) c=-352 al=4
+n=11 nets=5 graphs=1471 negative=142 worst share -1.000e-01 JBAGOCBKWZ_ (4,4,1,1,1) c=-12 al=5
+n=11 nets=6 graphs=4097 negative=363 worst share -1.549e-01 Ja?GX?`CW{_ (6,5) c=-528 al=4
+n=11 nets=7 graphs=986 negative=145 worst share -1.467e-01 J?D@?GB_Wr_ (7,4) c=-132 al=5
+n=11 nets=8 graphs=3275 negative=352 worst share -1.667e-01 J_Gg_f?BGF_ (6,5) c=-704 al=4
+n=11 nets=9 graphs=895 negative=118 worst share -1.642e-01 JgCW?CBN@F_ (6,5) c=-792 al=4
+n=11 nets=10 graphs=1200 negative=168 worst share -1.594e-01 J??O[@@GWN_ (8,3) c=-132 al=6
+n=11 nets=11 graphs=376 negative=56 worst share -1.250e-01 JAI?W`PIWN_ (4,4,1,1,1) c=-6 al=5
+n=11 nets=12 graphs=1308 negative=261 worst share -1.774e-01 JGC[CCBWGx_ (6,5) c=-1056 al=4
+n=11 nets=13 graphs=200 negative=47 worst share -5.882e-02 J?CW{@@GW~_ (8,3) c=-432 al=4
+ (3,3,3,1,1):1 (3,3,3,2):34 (4,3,2,2):4 (4,3,3,1):47 (4,4,1,1,1):35 (4,4,2,1):14 (4,4,3):627 (5,3,2,1):4 (5,3,3):890 (5,4,1,1):415 (5,4,2):65 (5,5,1):504 (6,3,1,1):2 (6,3,2):77 (6,4,1):138 (6,5):1005 (7,3,1):23 (7,4):533 (8,3):356

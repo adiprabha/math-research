@@ -1,0 +1,16 @@
+DONE n=18 lam=9,9 seed=14 restarts=203 proposals=2585376 evaluated=385881 negative=0 zero_hits=0 distinct_zero_graphs=0
+  0.004687 Q@qCKNGqm^p~qM[?X^s]xr~nN}w PCA c=12960 pos=5287680
+  0.004849 Q~@uvfr|Vf]~A?|DMeniz|~SGA? nonPCA c=12960 pos=5287680
+  0.005022 Qn^vwBy~ntyrtn|n_GEgm}mOH?_ nonPCA c=12960 pos=5287680
+  0.005208 Q~@uvfr|Vf]~A?|DMfniz|~SGA? nonPCA c=12960 pos=5287680
+  0.005233 Qn[NoJy}ntyBsf{n`gE_m}nsL?_ PCA c=93312 pos=22021632
+  0.005291 Qn^VwPy~ntyrtn|n`GCkm}mo@?_ PCA c=25920 pos=4898880
+  0.005378 QSI|xQ~J\~qtO?n~V~IACn~X?EO PCA c=93312 pos=24198912
+  0.005389 Q~t^_?@~F{_K~e~e}P^wvVESDcG PCA c=62208 pos=24012288
+  0.005409 Qn^VwBy~ntyrtn|n_GClm}mOH?_ nonPCA c=12960 pos=5287680
+  0.005515 Qku[~?_uS{RrvsvtcCE}}vvv\RW nonPCA c=25920 pos=4898880
+  0.005602 QSI|zQ~J\~qtO?n~V~IAcn~X?AO PCA c=124416 pos=22208256
+  0.005625 Qn[NoJy}ntyBsf{n`gF_m}nsL?_ nonPCA c=93312 pos=22021632
+  0.005672 QyV~xBm~n|_G~m?PZvOAIxwbfqG PCA c=93312 pos=22021632
+  0.005859 Qn^vwRy~ntyrtn|n_GEhm}mOH?_ nonPCA c=25920 pos=4898880
+  0.005984 Q_zJ][Ojr]|zrTrpeCF]yzvsj[w nonPCA c=25920 pos=4898880

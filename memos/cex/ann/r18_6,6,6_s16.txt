@@ -1,0 +1,5 @@
+DONE n=18 lam=6,6,6 seed=16 restarts=156 proposals=2374336 evaluated=366667 negative=0 zero_hits=0 distinct_zero_graphs=0
+  1.000000 QQalX?njiaKKWZjkIH`bLSQlOKg nonPCA c=898560 pos=898560
+  1.051778 QHPX{A@RBcEp_WkjoMSBDVC@KOG nonPCA c=38845440 pos=38845440
+  1.082601 QCdAILfGHOcFu?e?cRcoEHfHFs_ nonPCA c=39709440 pos=39709440
+  1.891304 Qu~WEwA?gD_V?nG@e?H?RGG[c@w nonPCA c=87194880 pos=87194880

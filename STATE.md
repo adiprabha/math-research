@@ -20,11 +20,14 @@ V = Vailaya, arXiv:2609.33124v3, Thm 21 "every proper circular arc graph is e-po
   caveats: prebuilt Mathlib trusted, comparator/nanoda not run).
 
 So every link of "FHM is true" is now either independently reviewed here or machine-checked, modulo the caveats on V.
-Exhaustive evidence: no counterexample on ≤ 13 vertices (reproduced here); none with α ≥ 3 on 14 (Astra, not reproduced).
+Exhaustive evidence: no counterexample on ≤ 14 vertices — two independent implementations (ours, memos/cex; Astra #5,
+  L307) agree on every class count; n ≤ 13 additionally by Astra #1's program (reproduced here).
+Outside referee (Astra #7, not blind) on the α ≤ 3 write-up: no break; two wording defects fixed (memos/astra/R7-referee/).
 
 ## Before any claim (none made so far)
  1. Priority re-check #2 (agent running, scratchpad/literature2/) — rule 5. THE remaining gate.
- 2. Counterexample engineer's report (scratchpad/cex/REPORT.md) — running.
+ 2. Counterexample engineer: STOPPED 02:36 (by owner/app) without a report; its finished runs are recorded in
+    memos/cex/README.md — own code, all connected CN-free α ≥ 3 graphs n ≤ 14 e-positive (18,387,659 at n = 14).
  3. Owner decides what to do with the result (nothing is to be submitted/posted by the director). Packet draft:
     memos/writeup/PACKET.md (statement-only part first). Novelty section to be completed from re-check #2.
  4. Optional hardening: run the repository's comparator (second kernel); clean numbered write-up of Theorem B;
@@ -40,12 +43,12 @@ claimed (Astra, five independent full drafts — all same α ≤ 3 construction,
   L300/L301 (#2 structural), L302/L303/L304 (#1 full; L304 = exhaustive n ≤ 13, reproduced by director 02:18),
   L305 (#4 bijective; scripts re-run, identical output), L306 (#3 symmetric functions; script not delivered),
   L307 (#5 counterexample: none found; census α ≥ 3 to n = 14; exact-zero family c_(p,q) = 0; two zero witnesses
-  confirmed by director).
+  confirmed by director), L308 (#7: proof of c_(n−2,2) ≥ 0 for claw-free graphs; + referee report on Theorem A).
 refuted: none filed as lemma (see "Falsified").
 
 ## Useful by-products recorded (all claimed)
-- c_(n−1,1) ≥ 0 for all graphs (L15a; Astra #3 eq. (8) with equality iff complete or cycle).
-- c_(n−2,2) ≥ 0 for all claw-free graphs (L15b; Astra #4 Prop 16, different injection).
+- c_(n−1,1) ≥ 0 for all graphs (L15a) is KNOWN — Kravitz arXiv:2606.10176 (all hooks). Do not claim.
+- c_(n−2,2) ≥ 0 for all claw-free graphs (L15b; Astra #4 Prop 16; Astra #7 L308 — three proofs, no reference found).
 - claw-free, α ≤ 3, nets allowed: c_(a,b,c) < 0 ⟹ b − c ≥ 3 and an induced net (L307 §2.5).
 - two-part inequality is tight: infinite CN-free α = 3 family with c_(p,q) = 0 (L307 App. A).
 - X_G of a CN-free α ≥ 4 graph is a convex combination of X of PCA graphs / α ≤ 3 graphs (L8, L306).

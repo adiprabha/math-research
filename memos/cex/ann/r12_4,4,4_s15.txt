@@ -1,0 +1,16 @@
+DONE n=12 lam=4,4,4 seed=15 restarts=1180 proposals=12287168 evaluated=2031509 negative=0 zero_hits=0 distinct_zero_graphs=0
+  1.000000 K\^Tw@h?WB_J nonPCA c=288 pos=288
+  1.050000 KPaIAeK[AEeB nonPCA c=3024 pos=3024
+  1.060000 KG`mSSo\?`aL nonPCA c=2544 pos=2544
+  1.084746 KgfH@CWp?rC[ nonPCA c=3072 pos=3072
+  1.090909 KQU`AEcOqobZ nonPCA c=1728 pos=1728
+  1.100000 KgCWx?jG]?wH nonPCA c=3168 pos=3168
+  1.173913 KCSdJQedAQQa nonPCA c=2592 pos=2592
+  1.200000 KTAoOTBQJ@hY nonPCA c=2592 pos=2592
+  1.214286 KCQPhTGtAPSW nonPCA c=3264 pos=3264
+  1.242424 KTUw?DBQAOo[ PCA c=3936 pos=3936
+  1.263158 KgaKZ``CO`eB nonPCA c=3456 pos=3456
+  1.272727 KQ`Gya_baaSC nonPCA c=4032 pos=4032
+  1.333333 KWyJcYT]_diT nonPCA c=192 pos=192
+  1.466667 KdO~aOsJ]QyO PCA c=264 pos=264
+  1.500000 KAGicE`JEcO[ nonPCA c=4320 pos=4320

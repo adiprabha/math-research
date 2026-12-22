@@ -1,0 +1,118 @@
+progress 0/10219
+DONE n=10 methods=AB step=1 graphs=10219 coeffs=185346 negative_graphs=0 mismatches=0
+alpha: 3:8709 4:1433 5:77
+min positive coeff 1 at I??guAdSo(3,3,2,1,1)
+per-lambda: min, argmin, #zero, #zero with cancellation
+(2,2,2,2,2) min=0 I??Gx`KgO zero=75 tight=0
+(3,2,2,2,1) min=0 I??Gx`KgO zero=58 tight=1
+(3,3,2,1,1) min=0 I??HbC[bG zero=38 tight=16
+(3,3,2,2) min=0 I??HbC[bG zero=1354 tight=11
+(3,3,3,1) min=0 I??HbC[bG zero=1269 tight=37
+(4,2,2,1,1) min=0 I??Gx`KgO zero=40 tight=32
+(4,2,2,2) min=0 I??Gx`KgO zero=1382 tight=125
+(4,3,1,1,1) min=0 I??MB?pFG zero=48 tight=48
+(4,3,2,1) min=0 I?ASZ@TIo zero=489 tight=21
+(4,3,3) min=0 I?CZBE[Jo zero=8726 tight=50
+(4,4,1,1) min=0 I??QKOoIG zero=728 tight=376
+(4,4,2) min=0 I?ASZ@TIo zero=7700 tight=50
+(5,2,1,1,1) min=0 I??Gx`KgO zero=45 tight=45
+(5,2,2,1) min=0 I??Gx`KgO zero=757 tight=444
+(5,3,1,1) min=0 I?Dcp{~Nw zero=391 tight=361
+(5,3,2) min=0 I?ASZ@TIo zero=5951 tight=273
+(5,4,1) min=0 I?Dcp{~Nw zero=2322 tight=7
+(5,5) min=0 I?Dcp{~Nw zero=2177 tight=4
+(6,1,1,1,1) min=0 I??Gx`KgO zero=62 tight=62
+(6,2,1,1) min=0 I?ASZ@TIo zero=257 tight=257
+(6,2,2) min=0 I??Gx`KgO zero=6273 tight=957
+(6,3,1) min=0 I@Kxx}~^o zero=348 tight=54
+(6,4) min=0 I@Kxx}~^o zero=258 tight=0
+(7,1,1,1) min=0 I??QKOoIG zero=587 tight=587
+(7,2,1) min=0 I?ASZ@TIo zero=82 tight=66
+(7,3) min=0 I@Kxx}~^w zero=13 tight=1
+(8,1,1) min=0 I@GOOH@__ zero=144 tight=144
+(8,2) min=0 I?ASZ@TIo zero=3 tight=3
+(9,1) min=0 IoCOOGaOO zero=1 tight=1
+(10) min=10 I@GOOH@__ zero=0 tight=0
+smallest nonzero c/positive-part (alpha=3)
+0.000010 IGC[CD`F_ (10) c=240
+0.000010 I`oo?CJ@w (10) c=240
+0.000016 I`?GZ_pBg (10) c=360
+0.000016 I`K?GMwPo (10) c=360
+0.000022 I@LAK?x`o (10) c=480
+0.000022 IGEBGoX`W (10) c=480
+0.000022 I`?GX_N{? (10) c=480
+0.000022 I`?GXb@N_ (10) c=480
+0.000022 I`?u?SJBW (10) c=480
+0.000022 I`K?M?FFg (10) c=480
+0.000024 IKW?GKNDw (10) c=480
+0.000024 I`[?GKFDw (10) c=480
+0.000024 I`[?GKF`w (10) c=480
+0.000032 IGaJ?cXDW (10) c=720
+0.000032 IJACGWJ]? (10) c=720
+0.000032 I`K?N?UBg (10) c=720
+0.000036 IK[?GKFcw (10) c=720
+0.000036 I`?GX_N{O (10) c=720
+0.000036 I`?G]?pNg (10) c=720
+0.000036 I`?J_WLKw (10) c=720
+0.000036 I`K?GKNpo (10) c=720
+0.000036 I`K?GLFMo (10) c=720
+0.000036 I`K?GLF}? (10) c=720
+0.000036 I`K?LpEPg (10) c=720
+0.000036 I`KAIKw@w (10) c=720
+0.000047 I@PH`eBbG (10) c=960
+0.000047 I@aIAC{Kw (10) c=960
+0.000047 IGC[CDb^? (10) c=960
+0.000047 I_CX@FBNO (10) c=960
+0.000047 I_CXEDbN? (10) c=960
+smallest nonzero share c_lam/sum_{len=2} c, alpha=3, all parts>=2
+0.00021785 I`LrY{~^w (5,5) c=30
+0.00025731 I`LRX|^^w (5,5) c=30
+0.00026738 I`XXz|~^w (6,4) c=48
+0.00028975 I`KyrlnVw (5,5) c=30
+0.00030355 I`THj[~^w (5,5) c=30
+0.00031423 IQSpY{~^w (5,5) c=30
+0.00031423 IgCZj[~^w (5,5) c=30
+0.00031696 IKDhz|~^w (6,4) c=48
+0.00038604 IPOqX|^^w (5,5) c=30
+0.00039815 IgCpW{~Nw (5,5) c=20
+0.00045479 IySpY{~^w (5,5) c=60
+0.00045771 ITXRY{~^w (5,5) c=60
+0.00046066 IKdXzln^w (5,5) c=60
+0.00050241 I`LrX|^Vw (5,5) c=60
+0.00050241 IhKWzln^w (5,5) c=60
+0.00050720 I`OHg{~Nw (5,5) c=20
+0.00051324 I`LrY{~Nw (5,5) c=60
+0.00051578 IxLQW{~^w (5,5) c=60
+0.00051953 IeKjI{~^w (5,5) c=60
+0.00052062 IKdrQ{~^w (5,5) c=60
+0.00052334 I`orY{~^w (5,5) c=60
+0.00052666 IElrZ|~^w (6,4) c=96
+0.00052875 IJiXz|~^w (6,4) c=96
+0.00053112 IElPZln^w (5,5) c=60
+0.00053972 IKcZj[~^w (5,5) c=60
+smallest nonzero share c_lam/sum_{len=3} c, alpha=3, all parts>=2
+0.00047348 IQG\Yw~Nw (5,3,2) c=4
+0.00059737 IPLQW{~Nw (5,3,2) c=8
+0.00059952 I@hP}Yz\w (5,3,2) c=4
+0.00063371 IaF`Ys~Nw (5,3,2) c=4
+0.00065617 IKD`W{~Nw (5,3,2) c=8
+0.00069444 IQS\H\^Nw (5,3,2) c=4
+0.00072939 I@hP|turW (4,4,2) c=4
+0.00085470 IPLQW{~Vw (5,3,2) c=8
+0.00086806 I@hTrjNrw (5,3,2) c=4
+0.00087719 IPOqW{~Vw (5,3,2) c=8
+0.00088183 I@dduXvrw (5,3,2) c=4
+0.00088183 I`O^eW~Nw (5,3,2) c=4
+0.00090090 IaCnHzZNw (5,3,2) c=4
+0.00090580 IaCmpzfNw (5,3,2) c=4
+0.00094162 IhBHo~NNw (5,3,2) c=4
+0.00096479 IPOxitNFw (5,3,2) c=8
+0.00098039 IR`LYw~Nw (5,3,2) c=4
+0.00098912 I@hRmW}mW (4,4,2) c=4
+0.00098912 I@hRmW}mW (5,3,2) c=4
+0.00099206 IQG\YynVw (5,3,2) c=4
+0.00099206 IQeirK~Nw (5,3,2) c=4
+0.00100100 IGqZSwv[w (4,4,2) c=4
+0.00100100 IGqZSwv[w (5,3,2) c=4
+0.00101010 Id?y]S~Nw (5,3,2) c=4
+0.00102881 IDPH\c~Nw (5,3,2) c=8

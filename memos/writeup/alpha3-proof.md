@@ -25,7 +25,9 @@ With m = min(b,d) and q_k r_k = s_3: K = s_3^m p_{b−d}(q) if b > d; K = s_3^m 
 Let N be a finite graph on a set C of "pieces" (N-adjacent = do not commute), each piece g with a weight x_g. Let J = Σ over N-stable subsets S ⊆ C of (−1)^{|S|} Π_{g∈S} x_g. A *heap* on C′ ⊆ C (each piece used once) is an acyclic orientation of N[C′]; edges point downward; sink = nothing below it; source = nothing above it. Sources pairwise commute. *Connected* = unique sink.
 Lemma 3 (Cartier–Foata; Viennot, Heaps of pieces I, 1986; Greene–Zaslavsky 1983). The coefficient of Π_{g∈C′} x_g in −log J equals t(C′) := number of acyclic orientations of N[C′] whose unique sink is a prescribed piece g_0 ∈ C′ (independent of g_0).
 [Proof sketch: −log J = Σ_P w(P)/|P| over pyramids P (Viennot); a multilinear pyramid on C′ is an acyclic orientation of N[C′] with a unique extremal piece; there are |C′|·t(C′) of them, and t(C′) = |[q]χ_{N[C′]}(q)| does not depend on the prescribed piece (Greene–Zaslavsky).]
-Consequence. If x_g = t^{w(g)}·(monomial), then b·[t^b](−log J) = Σ over C′ of total degree b of Σ_{g∈C′} w(g)·t(C′) = Σ over connected heaps H of degree b of w(sink H)·(monomial of H).
+Consequence (corrected 2026-12-22 after outside review). Suppose x_g = t^{w(g)}·a_g with w(g) a positive integer and a_g² = 0 (true for every weight used below: a_g is a squarefree monomial z^{supp g} in R). Then every non-multilinear monomial of −log J vanishes, and
+  b·[t^b](−log J) = Σ_{C′ ⊆ C, w(C′) = b} t(C′)·(Σ_{g∈C′} w(g))·Π_{g∈C′} a_g = Σ over connected heaps H of degree b of w(sink H)·Π_{g∈H} a_g.
+(Without a_g² = 0 this is false: one piece with x_g = t gives 2[t²](−log(1−t)) = 1 but there is no heap of degree 2. Distinct pieces with the same support stay distinct labels; their individual terms survive and their product is 0.)
 D-heaps. Pieces = vertices, x_v = t z_v, N = G. Then J = 1 − s_1 t + s_2 t² − s_3 t³ = Π(1 − r_i t), −log J = Σ_d p_d(r) t^d/d, so [z^S] p_d(r) = number of connected D-heaps on S (|S| = d) = number of acyclic orientations of G[S] with a unique sink. This proves Lemma 2(ii).
 Pair monoid. Pieces = pairs e = {u,v}, x_e = t z_u z_v. Two disjoint pairs e, f *commute* iff e ∪ f contains a triple. (Overlapping pairs: non-commuting; their product is 0 anyway.) i_k := Σ over k-sets of pairwise disjoint, pairwise commuting pairs of the product of z's. Note i_1 = s_2.
 
@@ -56,7 +58,7 @@ Proof. For v ∉ T let N(v) = set of B-neighbours of v in T; |N(v)| ∈ {1,2}. A
 
 Theorem 7. [z^V] E ≥ [z^V] K for all b, d ≥ 1 (G claw-free, net-free, α ≤ 3).
 Proof. *Targets*: pairs (M, D) with M a connected M-heap of degree b, D a connected D-heap on d vertices, supports disjoint with union V. By Prop 5 and §2, [z^V]E = Σ_targets w(sink M).
-*Starts*: an ordered list (T_1,…,T_m), m = min(b,d), of pairwise disjoint triples, and a *base* on the remaining vertices: a connected M-heap M_0 of degree b − d if b > d (D_0 = ∅); a connected D-heap D_0 if d > b (M_0 = ∅); nothing if b = d. Put ω(start) = w(sink M_0) if b > d, and 1 otherwise. Then [z^V]K = Σ_starts ω·c with c = 3 if b = d and c = 1 otherwise.
+Throughout the proof n = |V| = 2b + d (otherwise both sides are 0 by homogeneity: E and K have degree 2b + d in z). *Starts*: an ordered list (T_1,…,T_m), m = min(b,d), of pairwise disjoint triples, and a *base* covering exactly the remaining vertices: a connected M-heap M_0 of degree b − d if b > d (D_0 = ∅); a connected D-heap D_0 on exactly d − b vertices if d > b (M_0 = ∅); nothing if b = d. (Invariant used below: in every state reached, each nonempty heap has a unique sink.) Put ω(start) = w(sink M_0) if b > d, and 1 otherwise. Then [z^V]K = Σ_starts ω·c with c = 3 if b = d and c = 1 otherwise.
 *Insertion.* A state is a pair (M, D) of heaps (possibly empty) with disjoint supports. Given a state and a triple T disjoint from it, a *choice* is u ∈ T: put the vertex u on top of D (as a new source) and the pair e = T − u on top of M (as a new source). The choice is *valid* if both heaps are still connected, i.e. (D = ∅ or u is G-adjacent to a vertex of D) and (M = ∅ or e fails to commute with a piece of M). Old sinks stay sinks. A *path* from a start processes T_1,…,T_m in order by valid choices; it ends at a target, and w(sink M) of that target equals ω(start).
 *Peelable pairs.* In a state (M, D), a peelable pair is (e′, v′) with e′ a pair that is a source of M, v′ a source of D, and e′ ∪ {v′} a triple.
  (P1) For a given v′ there is at most one e′: two source pairs commute, so their union contains a triple, all of whose vertices are B-adjacent to v′: K4.
@@ -75,6 +77,17 @@ Proof. *Targets*: pairs (M, D) with M a connected M-heap of degree b, D a connec
    p = 3: v_1,v_2,v_3 form a triple, so every u ∈ T is G-adjacent to some v_i (else a stable 4-set); e_1,e_2,e_3 pairwise commute (sources), so by Lemma 4(c) T − u fails to commute with some e_i. Hence all three u are valid; each covers some P_i, so k(u) ≤ 3; the sum is ≥ 1.
 Conclusion. Let Φ = Σ over all (start, path) of ω(start)·weight(path). By (II), for each start Σ_paths weight ≥ c, so Φ ≥ Σ_starts ω c = [z^V]K. By (I), grouping paths by target, Φ ≤ Σ_targets w(sink M) = [z^V]E. ∎
 
+Convention: X_∅ = e_∅ = 1 (needed for λ = (1,1,1), (b,b,b) etc. in Lemma 2(i)).
+
 4. PROOF OF THEOREM A. By (*), Prop 5 and Theorem 7 all two-part coefficients are ≥ 0; c_(n) ≥ 0 by Lemma 2(ii); three-part coefficients by Lemma 2(i) and induction on n in the hereditary class; longer λ have c_λ = 0 by Lemma 1. ∎
 
 Where the hypotheses enter: α ≤ 3 everywhere (K4 arguments); claw-free in Lemma 4(a) (the claw has i_2 = 0 ≠ s_1 s_3 = 1, c_(2,2) = −2) and Lemma 6; net-free in Lemma 4(b),(c) (the net has Δ = −2, c_(3,3) = −6).
+
+
+REVISION NOTE (2026-12-22). Outside review by ChatGPT Astra Pro (chat #7; memos/astra/R7-referee/): no break found in
+Lemmas 1–4, Prop 5, Lemma 6, Theorem 7 (I), (II) or Theorem A; two defects of wording found and corrected above
+(the Consequence after Lemma 3; the size condition n = 2b + d and |D_0| = d − b in Theorem 7). Prior work to cite in a
+final version: Stanley 1998 (G-analogues: Prop 2.1, Cor 2.2(b)) for the formal-root substitution; Viennot 1986;
+Greene–Zaslavsky 1983; Gebhard–Sagan math/9907078; Bernardi–Nadeau arXiv:1904.01262; Josuat-Vergès arXiv:1203.3157
+(pair generators with square-zero variables — closest precedent for the pair heaps). The six-vertex table of Lemma 4(b)
+and the second tournament of Lemma 4(c) should be expanded for readers.

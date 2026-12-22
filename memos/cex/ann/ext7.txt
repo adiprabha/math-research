@@ -1,0 +1,48 @@
+zero-balanced base Mj\zw?@?WB_N^~N~?
+zero-balanced edit1 MJ\zw?@?WB_N^~N~?
+zero-balanced edit2 MJ\zy?@?WB_N^~N~?
+zero-balanced edit2 MJ\zx?@?WB_N^~N~?
+zero-balanced edit2 MJ\zw?@?WB_NV~N~?
+zero-balanced edit2 MJ\zw?@?WB_N^nN~?
+zero-balanced edit2 MJ\zw?@?WB_N^~^~?
+zero-balanced edit2 MJ\zw?@?WB_N^~F~?
+zero-balanced edit2 MJ\zw?@?WB_N^~N~_
+zero-balanced base Mj\w?CB?z~n~N{N{_
+zero-balanced edit1 MJ\w?CB?z~n~N{N{_
+zero-balanced edit2 MJ\y?CB?z~n~N{N{_
+zero-balanced edit2 MJ\x?CB?z~n~N{N{_
+zero-balanced edit2 MJ\w?CB?y~n~N{N{_
+zero-balanced edit2 MJ\w?CB?zzn~N{N{_
+zero-balanced edit2 MJ\w?CB?z~n~^{N{_
+zero-balanced edit2 MJ\w?CB?z~n~F{N{_
+zero-balanced edit2 MJ\w?CB?z~n~N}N{_
+zero-balanced edit2 Mj\w?CB?z~n~N|N}_
+zero-balanced edit1 MJ\w?CB?z~f}^~N~?
+zero-balanced base Mj[?GL~^z~fwNpNp_
+zero-balanced edit1 MJ[?GL~^z~fwNpNp_
+zero-balanced base Mj[?GL~^x}Fx^~N~?
+zero-balanced edit1 MJ[?GL~^x}Fx^~N~?
+zero-balanced edit1 MJ[?GL~Nr~f}^~N~?
+zero-balanced base Mj?Jz{{NJ~n~N{N{_
+zero-balanced edit1 MJ?Jz{{NJ~n~N{N{_
+zero-balanced edit1 MJ?Jz{{NJ~f}^~N~?
+zero-balanced edit1 MJ?Jxx~Nr~f}^~N~?
+zero-balanced edit1 MG[rxx~Nr~f}^~N~?
+DONE m=7
+base distinct=5 alpha3=5 neg=0 zero_balanced=5
+edit1 distinct=49 alpha3=49 neg=0 zero_balanced=10
+edit2 distinct=323 alpha3=320 neg=0 zero_balanced=79
+ext1 distinct=395 alpha3=395 neg=0 zero_balanced=0
+ext2 distinct=1238 alpha3=1236 neg=0 zero_balanced=0
+  0.002443 ext2 Oj\zw?@?WB_N^~N~?Nk?? (8,8) c=2304000
+  0.002481 ext2 Oj\zw?@?WB_N^~N~O?B}M (8,8) c=691200
+  0.003210 ext2 Oj\zw?@?WB_N^~N~O?@Fy (8,8) c=2304000
+  0.003417 ext2 Oj\w?CB?z~n~N{N{o??Fu (8,8) c=1198080
+  0.003610 ext2 Oj\w?CB?z~n~N{N{o?BxY (8,8) c=552960
+  0.003693 ext2 Oj\w?CB?z~n~N{N{o??fu (8,8) c=1105920
+  0.003723 ext2 Oj\zw?@?WB_N^~N~O?B}s (8,8) c=1152000
+  0.003741 ext1 Nj\zw?@?WB_N^~N~O?? (8,7) c=604800
+  0.004085 ext2 Oj\w?CB?z~n~N{N{o??nm (8,8) c=1013760
+  0.004348 ext2 Oj[?GL~^z~fwNpNpo?@]] (8,8) c=829440
+  0.004679 ext2 Oj\w?CB?z~n~N{N{o?@^u (8,8) c=921600
+  0.004891 ext2 Oj\w?CB?z~f}^~N~O?B}{ (8,8) c=253440

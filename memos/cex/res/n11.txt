@@ -1,0 +1,132 @@
+progress 0/53725
+DONE n=11 methods=AB step=1 graphs=53725 coeffs=1197080 negative_graphs=0 mismatches=0
+alpha: 3:45288 4:7703 5:724 6:10
+min positive coeff 1 at J??ASGWH@`_(3,2,2,2,1,1)
+per-lambda: min, argmin, #zero, #zero with cancellation
+(2,2,2,2,2,1) min=0 J??@I_KaHe? zero=9 tight=0
+(3,2,2,2,1,1) min=0 J??@I_KaHe? zero=6 tight=1
+(3,2,2,2,2) min=0 J??@I_KaHe? zero=711 tight=2
+(3,3,2,1,1,1) min=0 J??ASGWH@`_ zero=5 tight=5
+(3,3,2,2,1) min=0 J??CQGoEhJ? zero=529 tight=4
+(3,3,3,1,1) min=0 J??ASGWH@`_ zero=597 tight=156
+(3,3,3,2) min=0 J??G\@OKY\? zero=7906 tight=13
+(4,2,2,1,1,1) min=0 J??@I_KaHe? zero=7 tight=7
+(4,2,2,2,1) min=0 J??@I_KaHe? zero=589 tight=148
+(4,3,1,1,1,1) min=0 J??AGi_IGq_ zero=8 tight=8
+(4,3,2,1,1) min=0 J??HWz?gib? zero=172 tight=101
+(4,3,2,2) min=0 J??CQGoEhJ? zero=6804 tight=247
+(4,3,3,1) min=0 J??H`ckSsX? zero=5424 tight=199
+(4,4,1,1,1) min=0 J??ASGWH@`_ zero=492 tight=439
+(4,4,2,1) min=0 J??HWz?gib? zero=4206 tight=355
+(4,4,3) min=0 J?Aa`WlEwv_ zero=47345 tight=4
+(5,2,1,1,1,1) min=0 J??@I_KaHe? zero=8 tight=8
+(5,2,2,1,1) min=0 J??@I_KaHe? zero=379 tight=344
+(5,2,2,2) min=0 J??@I_KaHe? zero=7545 tight=1210
+(5,3,1,1,1) min=0 J??ASGWH@`_ zero=413 tight=413
+(5,3,2,1) min=0 J??HWz?gib? zero=1849 tight=470
+(5,3,3) min=0 J??H`ckSsX? zero=44437 tight=1727
+(5,4,1,1) min=0 J??OQECK@O_ zero=2214 tight=1479
+(5,4,2) min=0 J??HWz?gib? zero=34207 tight=85
+(5,5,1) min=0 J?CZBE[Nx~_ zero=24571 tight=15
+(6,1,1,1,1,1) min=0 J??@I_KaHe? zero=9 tight=9
+(6,2,1,1,1) min=0 J??GZAOKIM? zero=355 tight=355
+(6,2,2,1) min=0 J??@I_KaHe? zero=3233 tight=2177
+(6,3,1,1) min=0 J?CWz@`g[{? zero=1416 tight=1366
+(6,3,2) min=0 J??HWz?gib? zero=29676 tight=923
+(6,4,1) min=0 J?Dcp{~Nx~_ zero=5102 tight=59
+(6,5) min=0 J?Dcp{~Nx~_ zero=4514 tight=0
+(7,1,1,1,1) min=0 J??ASGWH@`_ zero=534 tight=534
+(7,2,1,1) min=0 J??HWz?gib? zero=954 tight=954
+(7,2,2) min=0 J??@I_KaHe? zero=30648 tight=2582
+(7,3,1) min=0 J@Kxx{~nz~? zero=569 tight=92
+(7,4) min=0 J@Kxx{~nz~? zero=408 tight=0
+(8,1,1,1) min=0 J??OQECK@O_ zero=2271 tight=2271
+(8,2,1) min=0 J??HWz?gib? zero=133 tight=112
+(8,3) min=0 J@Kxx{~nz~_ zero=17 tight=1
+(9,1,1) min=0 J?MCI@@D`B? zero=228 tight=228
+(9,2) min=0 J??HWz?gib? zero=2 tight=2
+(10,1) min=0 JoCOOGAGIA? zero=1 tight=1
+(11) min=11 J@GOOGAOKA? zero=0 tight=0
+smallest nonzero c/positive-part (alpha=3)
+0.000002 J`?G]?pKG[_ (11) c=792
+0.000002 JwCW?CBV@F? (11) c=792
+0.000003 JKdg?CB?wf_ (11) c=1056
+0.000003 J`oo?CBAwN_ (11) c=1056
+0.000005 J_CX@CbFME? (11) c=1584
+0.000005 J`?M@cKBHb_ (11) c=1584
+0.000005 J`K?M@w@oM_ (11) c=1584
+0.000005 J`KE?GD@xr? (11) c=1584
+0.000005 JwC?GKW@zp? (11) c=1584
+0.000005 JwCW?CB@~o? (11) c=1584
+0.000005 J`K?GKF]?^? (11) c=1584
+0.000005 J`K?GKF]CN? (11) c=1584
+0.000005 J`K?GKwPoN_ (11) c=1584
+0.000007 JK[?GMO@wN_ (11) c=2112
+0.000007 JQS?GKFm@N? (11) c=2112
+0.000007 J`K?GKFu@N? (11) c=2112
+0.000007 J`N??CB@wv_ (11) c=2112
+0.000007 J`NG?CB?xf_ (11) c=2112
+0.000007 J`oo?CJ@wN_ (11) c=2112
+0.000007 J_F@HCbEOp_ (11) c=2376
+0.000007 JwCW?FoAoM_ (11) c=2376
+0.000007 JwCW?wBOhD_ (11) c=2376
+0.000008 J`B@gOHAXf_ (11) c=2376
+0.000008 J`K?GKFMMM? (11) c=2376
+0.000008 J`K?GKF]EF? (11) c=2376
+0.000008 J`K?GN?@~p? (11) c=2376
+0.000008 J`N??CB@xv? (11) c=2376
+0.000011 JKW?GKFBwn_ (11) c=2640
+0.000011 J`[?GKF@wn_ (11) c=2640
+0.000011 J`[?GKF@{N_ (11) c=2640
+smallest nonzero share c_lam/sum_{len=2} c, alpha=3, all parts>=2
+0.00003943 J`LrY{~^z~_ (6,5) c=60
+0.00004552 J`LRX|^^z~_ (6,5) c=60
+0.00005252 J`THj[~^z~_ (6,5) c=60
+0.00005384 JKDax|n^z~_ (6,5) c=60
+0.00005384 JPLQX|^^z~_ (6,5) c=60
+0.00006392 JKD_z[~^z~_ (6,5) c=60
+0.00008335 JySpY{~^z~_ (6,5) c=120
+0.00008393 JIiZrk~^z~_ (6,5) c=120
+0.00008453 JKdXzln^z~_ (6,5) c=120
+0.00008802 J`KzrlnVz~_ (6,5) c=120
+0.00008940 J`LrX|^Vz~_ (6,5) c=120
+0.00008940 JhKWzln^z~_ (6,5) c=120
+0.00009091 J`LrY{~Nz~_ (6,5) c=120
+0.00009318 JxLQW{~^z~_ (6,5) c=120
+0.00009391 JeKjI{~^z~_ (6,5) c=120
+0.00009418 JKdrQ{~^z~_ (6,5) c=120
+0.00009466 J`orY{~^z~_ (6,5) c=120
+0.00009537 JElPZln^z~_ (6,5) c=120
+0.00009692 JKcZj[~^z~_ (6,5) c=120
+0.00009881 JqSpY{~^z~_ (6,5) c=120
+0.00009965 J`XXz|~^z~_ (7,4) c=192
+0.00010286 J`Wqy|nNz~_ (6,5) c=120
+0.00010286 JbGhyx^^z~_ (6,5) c=120
+0.00010500 JaKji{~Nz~_ (6,5) c=120
+0.00010540 JQSrY{~Nz~_ (6,5) c=120
+smallest nonzero share c_lam/sum_{len=3} c, alpha=3, all parts>=2
+0.00008903 JQG^d\]NY~_ (5,4,2) c=4
+0.00009921 JQG\\\]VX~_ (5,4,2) c=4
+0.00010774 J@NCzZF]\|_ (5,4,2) c=4
+0.00011133 JVhPO\VJy~_ (5,4,2) c=4
+0.00011208 JGpksttLzn_ (5,4,2) c=4
+0.00011322 JVTHG]rJy~_ (5,4,2) c=4
+0.00012355 JAoutYn\rn_ (5,4,2) c=4
+0.00012392 J_SvMs|NnN_ (5,4,2) c=4
+0.00012503 JL@JZ]]f^f_ (5,4,2) c=4
+0.00012588 JQCnax^jt^_ (5,4,2) c=4
+0.00012639 JQTXpknFx~_ (5,4,2) c=12
+0.00012781 JQG\\\]V^f_ (5,4,2) c=4
+0.00012903 JQG\Yw~Nx~_ (6,3,2) c=12
+0.00012960 J_hPx~hth~_ (5,4,2) c=4
+0.00013021 JQhPW}jTx~_ (5,4,2) c=4
+0.00013419 JQHYhsnFx~_ (5,4,2) c=12
+0.00013441 JaG^Uk|Nh~_ (5,4,2) c=4
+0.00013594 JMA[x\lY{~_ (5,4,2) c=4
+0.00013826 JVGgYtVJy~_ (5,4,2) c=8
+0.00013831 JhBMXwzFx~_ (5,4,2) c=4
+0.00014059 JDspISvRz^_ (5,4,2) c=8
+0.00014302 JPPHpk^Rx~_ (5,4,2) c=12
+0.00014302 JQGiqk^Jx~_ (5,4,2) c=12
+0.00014430 JQihYtVFy~_ (5,4,2) c=4
+0.00014510 JQShIsvFx~_ (5,4,2) c=12

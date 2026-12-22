@@ -1,0 +1,16 @@
+DONE n=16 lam=8,8 seed=12 restarts=743 proposals=10473568 evaluated=1604181 negative=0 zero_hits=0 distinct_zero_graphs=0
+  0.008048 OSQTlE]QDmUXdzgrU|{n^ PCA c=2304 pos=541440
+  0.008658 O|AvkzvA?O}{{htx]StnJ nonPCA c=2304 pos=541440
+  0.008791 OTQtgivQQOu{lxdxuosjM PCA c=6912 pos=2439936
+  0.009302 OSQTlE]QLmUXdzgrU|{n^ PCA c=4608 pos=495360
+  0.009317 OTQtgivQQOu{lxdx}osjM PCA c=20736 pos=2251008
+  0.009329 OTYtgivQAOu{lxdxvosjM PCA c=13824 pos=2225664
+  0.009368 O`KhvGnMe?FuJ|N|dmX~n nonPCA c=4608 pos=495360
+  0.009726 Oce]bC[vm|zvunfNCGEs} nonPCA c=4608 pos=495360
+  0.010025 OTQtiQUQQQuslhlhuwshM PCA c=46080 pos=10828800
+  0.010204 O|BvkevA?Q}{|h|x]ounI nonPCA c=2304 pos=541440
+  0.010309 ORil|}nN|~f^O?S?e^a_E PCA c=20736 pos=2011392
+  0.010390 OKYSkFuYCeQxdz@rq|{n^ nonPCA c=13824 pos=2225664
+  0.010731 OSQTlC]QLmUXdzgrU|{n^ PCA c=9216 pos=990720
+  0.011204 OJ\zzH|_CAno^XXWmkZ|L PCA c=4608 pos=1082880
+  0.011372 OgzmZ[OCN]\xrazraE@b` PCA c=92160 pos=9907200

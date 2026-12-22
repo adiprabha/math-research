@@ -1,0 +1,36 @@
+zero-balanced base Gj?Jxw
+zero-balanced edit1 GJ?Jxw
+zero-balanced edit2 GJOJxw
+zero-balanced edit2 GJGJxw
+zero-balanced edit2 GjCjxw
+zero-balanced edit2 GJ?Ixw
+zero-balanced edit2 GJ?Jhw
+zero-balanced edit2 GJ?Jzw
+zero-balanced edit2 GJ?Jww
+zero-balanced edit2 GJ?Jx{
+zero-balanced ext2 Ij?JxwN[o
+zero-balanced ext2 Ij?Jxw|^_
+zero-balanced ext2 Ij?Jxw~^o
+zero-balanced edit1 GG[rxw
+zero-balanced edit2 GI[rxw
+zero-balanced edit2 GH[rxw
+zero-balanced edit2 GGSrxw
+zero-balanced ext2 Ig[rxw~^o
+DONE m=4
+base distinct=1 alpha3=1 neg=0 zero_balanced=1
+edit1 distinct=7 alpha3=7 neg=0 zero_balanced=2
+edit2 distinct=34 alpha3=33 neg=0 zero_balanced=11
+ext1 distinct=37 alpha3=37 neg=0 zero_balanced=0
+ext2 distinct=360 alpha3=354 neg=0 zero_balanced=4
+  0.011364 ext2 Ij?Jxxr_? (5,5) c=60
+  0.011765 ext2 Ij?JxwN_? (5,5) c=120
+  0.012658 ext2 Ij?Jxy?_G (5,5) c=240
+  0.014286 ext2 Ij?Jxxu_? (5,5) c=80
+  0.014760 ext2 Ij?Jxw\_? (5,5) c=160
+  0.015625 ext2 Ig[rxxi_? (5,5) c=60
+  0.016129 ext2 Ig[rxwT_? (5,5) c=120
+  0.016892 ext2 Ig[rxxj_? (5,5) c=50
+  0.017241 ext2 Ig[rxy?_G (5,5) c=180
+  0.017422 ext2 Ig[rxwV_? (5,5) c=100
+  0.019231 ext2 Ig[rxxn_? (5,5) c=40
+  0.019802 ext2 Ig[rxw^_? (5,5) c=80

@@ -1,0 +1,2 @@
+#include "ecore.h"
+int main(int c,char**v){string s;while(cin>>s){u32 a[32];int n=ung6(s,a);vector<U> N,p;auto A=methodA(n,a,&p),B=methodB(n,a);Tab&t=tab(n);typeCounts(n,a,N);printf("%s same=%d N:",s.c_str(),A==B);for(size_t i=0;i<N.size();i++)if(N[i])printf(" %s:%lu",pstr(t.L[i]).c_str(),N[i]);printf("\n   c:");for(size_t i=0;i<A.size();i++)if(p[i])printf(" %s:%ld",pstr(t.L[i]).c_str(),A[i]);puts("");}}

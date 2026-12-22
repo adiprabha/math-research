@@ -1,0 +1,9 @@
+#include "ecore.h"
+static void show(const char*nm,const string&s,int n,u32*a){auto A=methodA(n,a),B=methodB(n,a);printf("%s %s A==B:%d :",nm,s.c_str(),A==B);Tab&t=tab(n);for(size_t i=0;i<A.size();i++)if(A[i])printf(" %lld*e%s",(long long)A[i],pstr(t.L[i]).c_str());puts("");}
+int main(){ auto mk=[&](const char*nm,int n,vector<pair<int,int>> E){u32 a[32]={0};for(auto&e:E){a[e.first]|=1u<<e.second;a[e.second]|=1u<<e.first;}show(nm,g6(n,a),n,a);};
+  mk("claw",4,{{0,1},{0,2},{0,3}});mk("net",6,{{0,1},{0,2},{1,2},{0,3},{1,4},{2,5}});for(int n=2;n<=7;n++){vector<pair<int,int>>E;for(int i=0;i<n;i++)for(int j=0;j<i;j++)E.push_back({j,i});mk("K",n,E);E.clear();for(int i=0;i+1<n;i++)E.push_back({i,i+1});mk("P",n,E);if(n>2){E.push_back({0,n-1});mk("C",n,E);}}
+  mk("P3+P3",6,{{0,1},{1,2},{3,4},{4,5}});mk("P3",3,{{0,1},{1,2}});mk("claw+K2",6,{{0,1},{0,2},{0,3},{4,5}});mk("hub7",7,{{0,1},{1,2},{2,3},{3,4},{4,0},{5,0},{5,1},{5,2},{5,3},{5,4},{6,0},{6,1}});
+  // geng stdin cross-check
+  string s;GA ga;long g=0,cc=0,g3=0,neg=0;FA fa;map<int,long> by;while(cin>>s){u32 a[32];int n=ung6(s,a);auto A=methodA(n,a),B=methodB(n,a);if(A!=B){printf("MISMATCH %s\n",s.c_str());return 1;}{vector<U> N;ga.counts(n,a,N);if(finishA(n,N)!=A){puts("GA");return 1;}}g++;by[n]++;cc+=A.size();for(I x:A)if(x<0){neg++;break;}
+    if(alphaOf(n,a)<=3){g3++;vector<U> N;vector<I> c,d;fa.counts(n,a,N);fin3(n,N,c);fastB(n,a,d);if(c!=d){printf("MISMATCH3 %s\n",s.c_str());return 1;}T3&t=t3(n);Tab&T=tab(n);size_t nz=0;for(I x:A)nz+=x!=0;size_t nz2=0;for(size_t l=0;l<c.size();l++){nz2+=c[l]!=0;if(A[T.id[t.lam[l]]]!=c[l]){printf("MISMATCHF %s\n",s.c_str());return 1;}}if(nz!=nz2){puts("LEN");return 1;}}}
+  for(auto&x:by)printf("n=%d graphs %ld\n",x.first,x.second);printf("all ok: graphs=%ld coeffs=%ld alpha<=3 fast-checked=%ld; graphs with negative coeff=%ld\n",g,cc,g3,neg);}

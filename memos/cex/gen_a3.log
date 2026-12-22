@@ -1,0 +1,13 @@
+n=2 count=0 alpha>=3: 0  t=0s
+n=3 count=0 alpha>=3: 0  t=0s
+n=4 count=0 alpha>=3: 0  t=0s
+n=5 count=2 alpha>=3: 2  t=0s
+n=6 count=14 alpha>=3: 14  t=0s
+n=7 count=80 alpha>=3: 80  t=0s
+n=8 count=405 alpha>=3: 405  t=0s
+n=9 count=2039 alpha>=3: 2039  t=0s
+n=10 count=10219 alpha>=3: 10219  t=0s
+n=11 count=53725 alpha>=3: 53725  t=2s
+n=12 count=308098 alpha>=3: 308098  t=14s
+n=13 count=2085204 alpha>=3: 2085204  t=102s
+n=14 count=18387659 alpha>=3: 18387659  t=1110s

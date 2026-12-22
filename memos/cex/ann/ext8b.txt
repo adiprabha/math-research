@@ -1,0 +1,69 @@
+zero-balanced base Oj\zz{??G@_F?N?Nn~x~}
+zero-balanced edit1 OJ\zz{??G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz|??G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz{_?G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nj~x~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nnzx~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~z~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~w~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~x~~
+zero-balanced base Oj\zw?@?WB_N^~^~f~`~x
+zero-balanced edit1 OJ\zw?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zy?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zx?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_NV~^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^n^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~n~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~b~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~f~p~x
+zero-balanced edit2 Oj\zw?@?WB_N^~^~f~h~|
+zero-balanced ext2 Qj\zw?@?WB_N^~^~f~`~x?^|}Bo
+zero-balanced edit1 OJ\zw?@?WB_N^~N~N~x~}
+zero-balanced ext2 Qj\zw?@?WB_N^~N~N~x~}N~\~}o
+zero-balanced ext2 Qj\zw?@?WB_N^~N~N~x~}^~{~~o
+zero-balanced base Oj\w?CB?z~n~^~N{F}H~b
+zero-balanced edit1 OJ\w?CB?z~n~^~N{F}H~b
+zero-balanced ext2 Qj\w?CB?z~n~^~N{F}H~bN~|~~o
+zero-balanced ext2 Qj\w?CB?z~n~^~N{F}H~b^~_~po
+zero-balanced base Oj\w?CB?z~n~N{N{n~x~}
+zero-balanced edit1 OJ\w?CB?z~n~N{N{n~x~}
+zero-balanced ext2 Qj\w?CB?z~n~N{N{n~x~}N~t~~_
+zero-balanced edit1 OJ\w?CB?z~f}^~N~N~x~}
+zero-balanced ext2 Qj\w?CB?z~f}^~N~N~x~}N||~zo
+zero-balanced base Oj[?GL~^z~fwNpNpn~x~}
+zero-balanced edit1 OJ[?GL~^z~fwNpNpn~x~}
+zero-balanced ext2 Qj[?GL~^z~fwNpNpn~x~}^~w~~O
+zero-balanced base Oj[?GL~^x}Fx^~^~f~`~x
+zero-balanced edit1 OJ[?GL~^x}Fx^~^~f~`~x
+zero-balanced edit1 OJ[?GL~^x}Fx^~N~N~x~}
+zero-balanced ext2 Qj[?GL~^x}Fx^~N~N~x~}N~|~~o
+zero-balanced ext2 Qj[?GL~^x}Fx^~N~N~x~}^{{~No
+zero-balanced edit1 OJ[?GL~Nr~f}^~N~N~x~}
+zero-balanced ext2 Qj[?GL~Nr~f}^~N~N~x~}N~|~~o
+zero-balanced ext2 Qj[?GL~Nr~f}^~N~N~x~}]N{F~o
+zero-balanced base Oj?Jz{{NJ~n~N{N{n~x~}
+zero-balanced edit1 OJ?Jz{{NJ~n~N{N{n~x~}
+zero-balanced edit1 OJ?Jz{{NJ~f}^~N~N~x~}
+zero-balanced ext2 Qj?Jz{{NJ~f}^~N~N~x~}^~{~~o
+zero-balanced edit1 OJ?Jxx~Nr~f}^~N~N~x~}
+zero-balanced edit1 OG[rxx~Nr~f}^~N~N~x~}
+zero-balanced ext2 Qg[rxx~Nr~f}^~N~N~x~}F~|n~o
+zero-balanced ext2 Qg[rxx~Nr~f}^~N~N~x~}^~{~~o
+DONE m=8
+base distinct=7 alpha3=7 neg=0 zero_balanced=7
+edit1 distinct=81 alpha3=81 neg=0 zero_balanced=14
+edit2 distinct=590 alpha3=587 neg=0 zero_balanced=131
+ext1 distinct=759 alpha3=759 neg=0 zero_balanced=0
+ext2 distinct=25820 alpha3=25803 neg=0 zero_balanced=15
+  0.000791 ext2 Qj[?GL~^z~fwNpNpn~x~}_?A??G (9,9) c=6998400
+  0.000892 ext2 Qj?Jz{{NJ~n~N{N{n~x~}_?A??G (9,9) c=1866240
+  0.001142 ext2 Qj\zz{??G@_F?N?Nn~x~}^oM??? (9,9) c=32659200
+  0.001309 ext2 Qj\zz{??G@_F?N?Nn~x~}_?@~@o (9,9) c=32659200
+  0.001318 ext2 Qj\zw?@?WB_N^~^~f~`~xo?A??G (9,9) c=62208000
+  0.001340 ext2 Qj\zz{??G@_F?N?Nn~x~}_??@~o (9,9) c=65318400
+  0.001506 ext2 Qj\w?CB?z~n~^~N{F}H~b_?B??G (9,9) c=44789760
+  0.001534 ext2 Qj\zz{??G@_F?N?Nn~x~}^o}??? (9,9) c=32659200
+  0.001570 ext2 Qj\zz{??G@_F?N?Nn~x~}?~}??? (9,9) c=65318400
+  0.001627 ext2 Qj\zz{??G@_F?N?Nn~x~}^oI??? (9,9) c=55987200
+  0.001665 ext2 Qj\zz{??G@_F?N?Nn~x~}_???~O (9,9) c=111974400
+  0.001678 ext2 Qj\w?CB?z~n~N{N{n~x~}_?B??G (9,9) c=17418240

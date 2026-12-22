@@ -1,0 +1,45 @@
+zero-balanced base Ij[?GL~No
+zero-balanced edit1 IJ[?GL~No
+zero-balanced edit2 IJ\?GL~No
+zero-balanced edit2 IJ[_GL~No
+zero-balanced edit2 IJ[?GL^No
+zero-balanced edit2 IJ[?GLzNo
+zero-balanced edit2 IJ[?GL~^o
+zero-balanced edit2 IJ[?GL~Fo
+zero-balanced edit2 IJ[?GL~Nw
+zero-balanced ext2 Kj[?GL~NoNnE
+zero-balanced ext2 Kj[?GL~Np}n{
+zero-balanced ext2 Kj[?GL~Np~n}
+zero-balanced base Ij?Jz{{NG
+zero-balanced edit1 IJ?Jz{{NG
+zero-balanced edit2 IJOJz{{NG
+zero-balanced edit2 IJGJz{{NG
+zero-balanced edit2 IjCjz{{NG
+zero-balanced edit2 IJ?Iz{{NG
+zero-balanced edit2 IJ?Jj{{NG
+zero-balanced ext2 Kj?Jz{{NH~n}
+zero-balanced edit1 IJ?Jxx~No
+zero-balanced edit2 IJOJxx~No
+zero-balanced edit2 IJGJxx~No
+zero-balanced edit2 IjCjxx~No
+zero-balanced ext2 Kj?Jxx~Np~n}
+zero-balanced edit1 IG[rxx~No
+zero-balanced ext2 Kg[rxx~Np~n}
+DONE m=5
+base distinct=2 alpha3=2 neg=0 zero_balanced=2
+edit1 distinct=15 alpha3=15 neg=0 zero_balanced=4
+edit2 distinct=79 alpha3=77 neg=0 zero_balanced=24
+ext1 distinct=92 alpha3=92 neg=0 zero_balanced=0
+ext2 distinct=1224 alpha3=1212 neg=0 zero_balanced=6
+  0.003822 ext2 Kj[?GL~Ns?O@ (6,6) c=2592
+  0.004785 ext2 Kj?Jz{{NK?O@ (6,6) c=2304
+  0.005291 ext2 Kj[?GL~Nrpo? (6,6) c=864
+  0.005464 ext2 Kj[?GL~NoNo? (6,6) c=1728
+  0.005637 ext2 Kj?Jxx~Ns?O@ (6,6) c=1440
+  0.006160 ext2 Kj[?GL~NrpO? (6,6) c=1296
+  0.006356 ext2 Kj[?GL~NoMo? (6,6) c=2592
+  0.006397 ext2 Kg[rxx~Ns?O@ (6,6) c=864
+  0.006711 ext2 Kj[?GL~Nrro? (6,6) c=864
+  0.006920 ext2 Kj[?GL~No^o? (6,6) c=1728
+  0.007371 ext2 Kj[?GL~NrrO? (6,6) c=1296
+  0.007595 ext2 Kj[?GL~No]o? (6,6) c=2592

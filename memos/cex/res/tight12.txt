@@ -1,0 +1,77 @@
+n=12 (4,4,4) tightzeros=98 (nonPCA 98)
+   0.00000 K?EbG?@OWrBM nonPCA al=5 c=0 pos=6624
+   0.00000 K@PG?Crb@eOZ nonPCA al=4 c=0 pos=3072
+   0.00000 K@PKW?@_XbEM nonPCA al=4 c=0 pos=4608
+   0.00000 K@_?IOuqPkGz nonPCA al=4 c=0 pos=1056
+   0.00000 K@_?IPHL`kG| nonPCA al=4 c=0 pos=1536
+   0.00000 K@pIW?@KXb?| nonPCA al=4 c=0 pos=1728
+n=12 (5,4,3) tightzeros=77 (nonPCA 48)
+   0.00000 K?D@KqXXbKf^ PCA al=4 c=0 pos=144
+   0.00000 K?E@HKfUAof^ PCA al=4 c=0 pos=432
+   0.00000 K?_Wz@`W[{E~ PCA al=4 c=0 pos=144
+   0.00000 K?_hX\OSI`e~ PCA al=4 c=0 pos=216
+   0.00000 K?_iadRjDWe~ PCA al=4 c=0 pos=72
+   0.00000 K@A?W\o[K]F^ PCA al=4 c=0 pos=288
+n=12 (5,5,2) tightzeros=84 (nonPCA 35)
+   0.00000 K??CSL_SHTAi PCA al=6 c=0 pos=204672
+   0.00000 K?AbGoXE[jh] PCA al=5 c=0 pos=5508
+   0.00000 K?C?G}WPd@KB PCA al=5 c=0 pos=153352
+   0.00000 K?C?IqEM@KwK PCA al=5 c=0 pos=153352
+   0.00000 K?rL\\[VHfe^ PCA al=4 c=0 pos=192
+   0.00000 K?rMX_pK[~l} PCA al=4 c=0 pos=288
+n=12 (6,3,3) tightzeros=10237 (nonPCA 4466)
+   0.00000 K??GW{oKI[SE PCA al=5 c=0 pos=84240
+   0.00000 K??GX_pS[[Hr PCA al=5 c=0 pos=27540
+   0.00000 K??GX_pWW{Pp PCA al=5 c=0 pos=35640
+   0.00000 K??GXaMWO{EJ PCA al=5 c=0 pos=63288
+   0.00000 K??GY_pK[[Dr PCA al=5 c=0 pos=27864
+   0.00000 K??GYaMKPadr PCA al=5 c=0 pos=42336
+n=12 (6,4,2) tightzeros=1017 (nonPCA 417)
+   0.00000 K??CSL_SHTAi PCA al=6 c=0 pos=686424
+   0.00000 K?C?G}WPd@KB PCA al=5 c=0 pos=511904
+   0.00000 K?C?IqEM@KwK PCA al=5 c=0 pos=511904
+   0.00000 K?CWz@`W[{C} PCA al=4 c=0 pos=22464
+   0.00000 K?CWz@`W[{D} PCA al=4 c=0 pos=15264
+   0.00000 K?CWz@`W[{F} PCA al=4 c=0 pos=8064
+n=12 (6,6) tightzeros=6 (nonPCA 6)
+   0.00000 KJ]?GKF@zvn} nonPCA al=3 c=0 pos=86400
+   0.00000 K`Kxzxz\z^j~ nonPCA al=3 c=0 pos=3600
+   0.00000 K`KzbdNRx~n} nonPCA al=3 c=0 pos=14400
+   0.00000 K`LAIK~Nz}Nx nonPCA al=3 c=0 pos=43200
+   0.00000 K`LAIK~Nz~Nz nonPCA al=3 c=0 pos=21600
+   0.00000 K`PHx{~^r|nn nonPCA al=3 c=0 pos=7200
+n=12 (7,3,2) tightzeros=2556 (nonPCA 584)
+   0.00000 K??CSL_SHTAi PCA al=6 c=0 pos=2132988
+   0.00000 K??GW{oKI[SE PCA al=5 c=0 pos=968400
+   0.00000 K??GX_pS[[Hr PCA al=5 c=0 pos=521844
+   0.00000 K??GX_pWW{Pp PCA al=5 c=0 pos=644472
+   0.00000 K??Gz@`c?{sM PCA al=5 c=0 pos=770152
+   0.00000 K??HPSSDJEQE PCA al=5 c=0 pos=1367408
+n=12 (7,5) tightzeros=0 (nonPCA 0)
+   0.00000 K@GOOG@?a?oC PCA al=6 c=58 pos=42069630
+   0.00000 K?CO?H@_`OCP PCA al=6 c=81 pos=35545428
+   0.00000 K??OGP@_`_D@ PCA al=6 c=81 pos=35542836
+   0.00000 K?GQKO??H@aF PCA al=5 c=68 pos=24506484
+   0.00000 K??GAECE@CEB PCA al=6 c=92 pos=30049738
+   0.00000 K??AKO_CHPAa PCA al=6 c=92 pos=30007596
+n=12 (8,2,2) tightzeros=6252 (nonPCA 1658)
+   0.00000 K???HHOAcOeK PCA al=6 c=0 pos=17023412
+   0.00000 K???HPOB`bOq PCA al=6 c=0 pos=10825024
+   0.00000 K???IM_D`PBB PCA al=6 c=0 pos=11376880
+   0.00000 K???I_g`_rCu PCA al=6 c=0 pos=9121200
+   0.00000 K???J?WBc`Cw PCA al=6 c=0 pos=13678896
+   0.00000 K???L@GD_\EI PCA al=6 c=0 pos=11376880
+n=12 (8,4) tightzeros=1 (nonPCA 0)
+   0.00000 KwCW?CB~FFb~ PCA al=3 c=0 pos=5059584
+   0.00000 K@GOOG@?a?oC PCA al=6 c=52 pos=124374936
+   0.00000 K?CO?H@_`OCP PCA al=6 c=72 pos=106797896
+   0.00000 K?CGG`?_PCCD PCA al=6 c=72 pos=106777896
+   0.00000 K??ACGoB?ocS PCA al=6 c=80 pos=91690264
+   0.00000 K@?AC?gD?R?q PCA al=5 c=80 pos=91651296
+n=12 (9,3) tightzeros=2 (nonPCA 0)
+   0.00000 K`?G?ForHf@z PCA al=4 c=0 pos=67307328
+   0.00000 KwCW?CB~FFB{ PCA al=3 c=0 pos=42033168
+   0.00000 K@GOOG@?a?oC PCA al=6 c=42 pos=373328016
+   0.00000 K?CGGC@S@@S@ PCA al=6 c=57 pos=329026971
+   0.00000 K?CGG`?_PCCD PCA al=6 c=57 pos=328871091
+   0.00000 K@??`?I@QPOa PCA al=6 c=60 pos=289728996

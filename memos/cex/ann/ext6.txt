@@ -1,0 +1,52 @@
+zero-balanced base Kj\w?CB?z~f}
+zero-balanced edit1 KJ\w?CB?z~f}
+zero-balanced edit2 KJ\y?CB?z~f}
+zero-balanced edit2 KJ\x?CB?z~f}
+zero-balanced edit2 KJ\w?CB?y~f}
+zero-balanced edit2 KJ\w?CB?zzf}
+zero-balanced edit2 KJ\w?CB?z~n}
+zero-balanced edit2 KJ\w?CB?z~b}
+zero-balanced edit2 KJ\w?CB?z~f~
+zero-balanced ext2 Mj\w?CB?z~f}?~^B?
+zero-balanced ext2 Mj\w?CB?z~f}N|^}?
+zero-balanced ext2 Mj\w?CB?z~f}N~^~?
+zero-balanced base Kj[?GL~^x}Fx
+zero-balanced edit1 KJ[?GL~^x}Fx
+zero-balanced edit2 KJ\?GL~^x}Fx
+zero-balanced edit2 KJ[_GL~^x}Fx
+zero-balanced edit2 KJ[?GL^^x}Fx
+zero-balanced edit2 KJ[?GLz^x}Fx
+zero-balanced edit2 KJ[?GL~^z}Fx
+zero-balanced edit2 KJ[?GL~^w}Fx
+zero-balanced edit2 KJ[?GL~^x~Fx
+zero-balanced edit2 Kj[?GL~^x}f|
+zero-balanced ext2 Mj[?GL~^x}FxNr^{?
+zero-balanced ext2 Mj[?GL~^x}FxN~^~?
+zero-balanced edit1 KJ[?GL~Nr~f}
+zero-balanced ext2 Mj[?GL~Nr~f}N~^~?
+zero-balanced base Kj?Jz{{NJ~f}
+zero-balanced edit1 KJ?Jz{{NJ~f}
+zero-balanced ext2 Mj?Jz{{NJ~f}N|^}?
+zero-balanced ext2 Mj?Jz{{NJ~f}N~^~?
+zero-balanced edit1 KJ?Jxx~Nr~f}
+zero-balanced ext2 Mj?Jxx~Nr~f}N~^~?
+zero-balanced edit1 KG[rxx~Nr~f}
+zero-balanced ext2 Mg[rxx~Nr~f}N~^~?
+DONE m=6
+base distinct=3 alpha3=3 neg=0 zero_balanced=3
+edit1 distinct=28 alpha3=28 neg=0 zero_balanced=6
+edit2 distinct=164 alpha3=162 neg=0 zero_balanced=45
+ext1 distinct=191 alpha3=191 neg=0 zero_balanced=0
+ext2 distinct=3721 alpha3=3703 neg=0 zero_balanced=10
+  0.001531 ext2 Mj\w?CB?z~f}_?_?_ (7,7) c=48384
+  0.002103 ext2 Mj[?GL~^x}Fx_?_?_ (7,7) c=36288
+  0.002354 ext2 Mj[?GL~Nr~f}_?_?_ (7,7) c=21168
+  0.002586 ext2 Mj?Jz{{NJ~f}_?_?_ (7,7) c=16128
+  0.002801 ext2 Mj?Jxx~Nr~f}_?_?_ (7,7) c=9072
+  0.002890 ext2 Mj\w?CB?z~f}^B_?? (7,7) c=20160
+  0.002976 ext2 Mj\w?CB?z~f}?~_?? (7,7) c=40320
+  0.003000 ext2 Mg[rxx~Nr~f}_?_?_ (7,7) c=5040
+  0.003497 ext2 Mj\w?CB?z~f}^F_?? (7,7) c=20160
+  0.003574 ext2 Mj\w?CB?z~f}_?o?_ (7,7) c=96768
+  0.003597 ext2 Mj\w?CB?z~f}@~_?? (7,7) c=40320
+  0.003690 ext2 Mj\w?CB?z~f}^A_?? (7,7) c=32256

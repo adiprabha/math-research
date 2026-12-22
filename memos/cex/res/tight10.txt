@@ -1,0 +1,49 @@
+n=10 (4,3,3) tightzeros=50 (nonPCA 42)
+   0.00000 I?_hY`PLw PCA al=4 c=0 pos=24
+   0.00000 I?_iaekLw PCA al=4 c=0 pos=12
+   0.00000 I@@?\`MMw PCA al=4 c=0 pos=24
+   0.00000 I@A?W\oMw PCA al=4 c=0 pos=48
+   0.00000 I@OG\`ELw nonPCA al=4 c=0 pos=48
+   0.00000 I@rH?crRw nonPCA al=4 c=0 pos=12
+n=10 (4,4,2) tightzeros=50 (nonPCA 30)
+   0.00000 I?ASZ@TIo PCA al=5 c=0 pos=960
+   0.00000 I?C\BE]VO PCA al=4 c=0 pos=144
+   0.00000 I?FBKwyMw PCA al=4 c=0 pos=48
+   0.00000 I?VH`czho PCA al=4 c=0 pos=48
+   0.00000 I?qipgrLw PCA al=4 c=0 pos=24
+   0.00000 I?rH`e^Zo PCA al=4 c=0 pos=24
+n=10 (5,3,2) tightzeros=273 (nonPCA 87)
+   0.00000 I?ASZ@TIo PCA al=5 c=0 pos=3280
+   0.00000 I?CZBE[Jo PCA al=4 c=0 pos=896
+   0.00000 I?CZBE[No PCA al=4 c=0 pos=480
+   0.00000 I?DbHKXeG PCA al=4 c=0 pos=1312
+   0.00000 I?DbKqXN_ PCA al=4 c=0 pos=544
+   0.00000 I?DbKqXNg PCA al=4 c=0 pos=320
+n=10 (5,5) tightzeros=4 (nonPCA 4)
+   0.00000 IJ_GW\v^o nonPCA al=3 c=0 pos=2880
+   0.00000 I`KzbdNRw nonPCA al=3 c=0 pos=1920
+   0.00000 I`KzrlnVw nonPCA al=3 c=0 pos=480
+   0.00000 I`PHx|}^W nonPCA al=3 c=0 pos=960
+   0.00014 I??QKOoIG PCA al=5 c=15 pos=108260
+   0.00014 I@GOOH@__ PCA al=5 c=20 pos=140090
+n=10 (6,2,2) tightzeros=957 (nonPCA 254)
+   0.00000 I??Gx`KgO PCA al=5 c=0 pos=32520
+   0.00000 I??HbC[bG PCA al=5 c=0 pos=21760
+   0.00000 I??KZ?[KW PCA al=5 c=0 pos=24624
+   0.00000 I??K`dKJW PCA al=5 c=0 pos=17024
+   0.00000 I??LA_[Wo PCA al=5 c=0 pos=32224
+   0.00000 I??LA_mFO PCA al=5 c=0 pos=24624
+n=10 (6,4) tightzeros=0 (nonPCA 0)
+   0.00010 I@GOOH@__ PCA al=5 c=38 pos=392248
+   0.00016 I??QKOoIG PCA al=5 c=52 pos=315836
+   0.00016 I?CQCGgGg PCA al=5 c=52 pos=315744
+   0.00019 I?YO?CbCw PCA al=5 c=36 pos=193332
+   0.00022 I?@K?oaKW PCA al=5 c=56 pos=254992
+   0.00022 I?YP?_B?w PCA al=5 c=56 pos=253872
+n=10 (7,3) tightzeros=1 (nonPCA 0)
+   0.00000 I`?G^bNNo PCA al=3 c=0 pos=122400
+   0.00003 I@GOOH@__ PCA al=5 c=32 pos=1208922
+   0.00004 I?CGI_agG PCA al=5 c=43 pos=1011528
+   0.00004 I?CQCGgGg PCA al=5 c=43 pos=1010064
+   0.00005 I@?@OhI`O PCA al=5 c=44 pos=845906
+   0.00005 I?@@_WXg_ PCA al=5 c=44 pos=844248

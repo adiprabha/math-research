@@ -1,0 +1,56 @@
+n=11 (4,4,3) tightzeros=4 (nonPCA 4)
+   0.00000 JKCW?C^BrE_ nonPCA al=4 c=0 pos=432
+   0.00000 JKCWz?LAwN_ nonPCA al=4 c=0 pos=216
+   0.00000 JPCY?CBFW^? nonPCA al=4 c=0 pos=648
+   0.00000 JPOGW[UDWf_ nonPCA al=4 c=0 pos=324
+   0.00230 J?@C@OWHOd? PCA al=5 c=28 pos=12194
+   0.00251 J?CGaAAH@A_ PCA al=5 c=46 pos=18312
+n=11 (5,3,3) tightzeros=1727 (nonPCA 744)
+   0.00000 J??H`ckSsX? PCA al=5 c=0 pos=4176
+   0.00000 J??HcdKKpX_ PCA al=5 c=0 pos=2976
+   0.00000 J??hWoXhab? PCA al=5 c=0 pos=2736
+   0.00000 J?@I[_pKX[? PCA al=5 c=0 pos=2736
+   0.00000 J?@I[_pKX[_ PCA al=5 c=0 pos=1920
+   0.00000 J?@bKOXEXl_ PCA al=5 c=0 pos=1104
+n=11 (5,4,2) tightzeros=85 (nonPCA 40)
+   0.00000 J??HWz?gib? PCA al=5 c=0 pos=18192
+   0.00000 J?E[z@`WX~_ PCA al=4 c=0 pos=144
+   0.00000 J?iiafNNp}_ PCA al=4 c=0 pos=48
+   0.00000 J?ilY`PSX~_ PCA al=4 c=0 pos=72
+   0.00000 J?rH`crjy~? PCA al=4 c=0 pos=72
+   0.00000 J@?LaW}NP~_ nonPCA al=4 c=0 pos=216
+n=11 (6,3,2) tightzeros=923 (nonPCA 229)
+   0.00000 J??HWz?gib? PCA al=5 c=0 pos=70352
+   0.00000 J??H`ckSsX? PCA al=5 c=0 pos=54864
+   0.00000 J??hWoXhab? PCA al=5 c=0 pos=39888
+   0.00000 J?@I[_pKX[? PCA al=5 c=0 pos=38592
+   0.00000 J?APkkgQIP_ PCA al=5 c=0 pos=37944
+   0.00000 J?ASiPHL`R_ PCA al=5 c=0 pos=28896
+n=11 (6,5) tightzeros=0 (nonPCA 0)
+   0.00002 J??OQECK@O_ PCA al=5 c=38 pos=1726608
+   0.00002 J@GOOGAOKA? PCA al=6 c=49 pos=2130338
+   0.00004 J?C?QECK@G_ PCA al=6 c=68 pos=1726548
+   0.00005 J@@K_?@GWR_ PCA al=5 c=54 pos=1075140
+   0.00005 J??ASGWH@`_ PCA al=6 c=76 pos=1400894
+   0.00005 Jh???CWBGM? PCA al=5 c=76 pos=1400760
+n=11 (7,2,2) tightzeros=2582 (nonPCA 668)
+   0.00000 J??@I_KaHe? PCA al=6 c=0 pos=762876
+   0.00000 J??CQGoEhJ? PCA al=6 c=0 pos=613918
+   0.00000 J??GZAOKIM? PCA al=5 c=0 pos=559960
+   0.00000 J??G\@OKY\? PCA al=5 c=0 pos=320244
+   0.00000 J??G`F?FBB? PCA al=5 c=0 pos=735748
+   0.00000 J??H?dPb@[? PCA al=5 c=0 pos=575624
+n=11 (7,4) tightzeros=0 (nonPCA 0)
+   0.00001 J@GOOGAOKA? PCA al=6 c=45 pos=7042515
+   0.00001 J?C?QECK@G_ PCA al=6 c=62 pos=5870396
+   0.00001 J?CGaAAH@A_ PCA al=5 c=62 pos=5868196
+   0.00001 J??ASGWH@`_ PCA al=6 c=68 pos=4909634
+   0.00001 J?@C@OWHOd? PCA al=5 c=68 pos=4895576
+   0.00001 J?@CP?WCXI? PCA al=5 c=68 pos=4884636
+n=11 (8,3) tightzeros=1 (nonPCA 0)
+   0.00000 J`K?GK~}EM_ PCA al=3 c=0 pos=2168640
+   0.00000 J@GOOGAOKA? PCA al=6 c=37 pos=20742681
+   0.00000 J?CGGDOGT?_ PCA al=6 c=50 pos=17872532
+   0.00000 J?CGaAAH@A_ PCA al=5 c=50 pos=17857296
+   0.00000 J@G??gIPSD? PCA al=6 c=52 pos=15387214
+   0.00000 J??Q@GIELA? PCA al=5 c=52 pos=15372470

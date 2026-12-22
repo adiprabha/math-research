@@ -1,0 +1,111 @@
+progress 0/2039
+DONE n=9 methods=AB step=1 graphs=2039 coeffs=28824 negative_graphs=0 mismatches=0
+alpha: 3:1797 4:236 5:6
+min positive coeff 1 at H?@Gt?r(3,2,2,1,1)
+per-lambda: min, argmin, #zero, #zero with cancellation
+(2,2,2,2,1) min=0 H??pShI zero=5 tight=0
+(3,2,2,1,1) min=0 H??pShI zero=3 tight=1
+(3,2,2,2) min=0 H??pShI zero=221 tight=1
+(3,3,1,1,1) min=0 H?@Gt?r zero=4 tight=4
+(3,3,2,1) min=0 H?C\BD[ zero=141 tight=4
+(3,3,3) min=0 H?C\BD[ zero=1894 tight=11
+(4,2,1,1,1) min=0 H??pShI zero=4 tight=4
+(4,2,2,1) min=0 H??pShI zero=134 tight=57
+(4,3,1,1) min=0 H?@SP_h zero=94 tight=78
+(4,3,2) min=0 H?Dcp{~ zero=1344 tight=12
+(4,4,1) min=0 H?Dcp{~ zero=956 tight=9
+(5,1,1,1,1) min=0 H??pShI zero=5 tight=5
+(5,2,1,1) min=0 H?C\BD[ zero=57 tight=57
+(5,2,2) min=0 H??pShI zero=1424 tight=261
+(5,3,1) min=0 H@Kx||} zero=206 tight=38
+(5,4) min=0 H@Kx||} zero=152 tight=0
+(6,1,1,1) min=0 H?@SP_h zero=126 tight=126
+(6,2,1) min=0 H?EYtHb zero=53 tight=41
+(6,3) min=0 H@Kx||~ zero=10 tight=1
+(7,1,1) min=0 H@GOQIA zero=86 tight=86
+(7,2) min=0 H?EYtHb zero=2 tight=2
+(8,1) min=0 HoCOPHA zero=1 tight=1
+(9) min=9 H@GOQIA zero=0 tight=0
+smallest nonzero c/positive-part (alpha=3)
+0.000038 H`B@_WJ (9) c=72
+0.000063 HQ?GZ_] (9) c=108
+0.000063 H`?GZaM (9) c=108
+0.000063 H`K?IKN (9) c=108
+0.000084 HG_OjQM (9) c=144
+0.000084 H`?GXfK (9) c=144
+0.000124 HGC[SLo (9) c=216
+0.000138 H@LAKMw (9) c=216
+0.000138 HGC[?~a (9) c=216
+0.000138 HGEF?w\ (9) c=216
+0.000138 HJA?W\w (9) c=216
+0.000138 HK?GW|e (9) c=216
+0.000138 HK?GZa] (9) c=216
+0.000138 HK@_osN (9) c=216
+0.000138 H`?GZ_} (9) c=216
+0.000138 H`?H_^L (9) c=216
+0.000138 H`K?IK^ (9) c=216
+0.000138 Hb?H_[N (9) c=216
+0.000155 HQ?GX[^ (9) c=216
+0.000155 HR?GW\N (9) c=216
+0.000182 HCdAHof (9) c=288
+0.000182 HGEBOyT (9) c=288
+0.000182 HGECG|w (9) c=288
+0.000182 H`?MPgN (9) c=288
+0.000202 H`B@_WJ (8,1) c=88
+0.000205 H`?sQSN (9) c=324
+0.000205 H`KAGkN (9) c=324
+0.000205 H`KCIK{ (9) c=324
+0.000205 HhK?GkN (9) c=324
+0.000207 HCd@Igi (9) c=360
+smallest nonzero share c_lam/sum_{len=2} c, alpha=3, all parts>=2
+0.00087489 H`XXz|~ (5,4) c=16
+0.00107181 HKDhz|~ (5,4) c=16
+0.00151057 H`LrY|~ (5,4) c=24
+0.00168350 HElrZ|~ (5,4) c=32
+0.00168350 HJiXz|~ (5,4) c=32
+0.00188590 HKYXz|~ (5,4) c=32
+0.00188590 HhFHz|~ (5,4) c=32
+0.00192678 HIiXz|~ (5,4) c=32
+0.00201410 HqHXz|~ (5,4) c=32
+0.00205444 H`XXx|~ (5,4) c=32
+0.00207039 H@prr|~ (5,4) c=32
+0.00207039 HQSxz\~ (5,4) c=32
+0.00237248 HJ`ix{~ (5,4) c=32
+0.00247831 HDYzz~^ (5,4) c=48
+0.00252048 H`Oxy|~ (5,4) c=32
+0.00257400 HDYz}~^ (5,4) c=48
+0.00264550 H@NAz|~ (5,4) c=32
+0.00264550 HGEZr|~ (5,4) c=32
+0.00264550 HPOxy|~ (5,4) c=32
+0.00271370 HHqZz}~ (5,4) c=48
+0.00277008 HPpZz}~ (5,4) c=48
+0.00297030 HHdzz|~ (6,3) c=72
+0.00298507 H`DHx{~ (5,4) c=24
+0.00306373 HPTJh|~ (5,4) c=40
+0.00307828 HDlr\|~ (5,4) c=56
+smallest nonzero share c_lam/sum_{len=3} c, alpha=3, all parts>=2
+0.00217865 H@jHqlv (4,3,2) c=2
+0.00246914 HQG\Yw~ (4,3,2) c=2
+0.00282486 HQSpW{~ (4,3,2) c=4
+0.00308642 HPOqW{~ (4,3,2) c=4
+0.00323625 H@dbmYz (4,3,2) c=2
+0.00326797 HQG\Yzr (4,3,2) c=2
+0.00354610 HMAXZU^ (4,3,2) c=2
+0.00366300 HhBHo{~ (4,3,2) c=2
+0.00383142 HQgig|^ (4,3,2) c=2
+0.00401606 H@opl\] (4,3,2) c=4
+0.00438596 HPLQW|^ (4,3,2) c=4
+0.00438596 HPOqW|^ (4,3,2) c=4
+0.00456621 H@O|eT| (4,3,2) c=4
+0.00456621 H@`LrjN (4,3,2) c=4
+0.00456621 HDJQY[z (4,3,2) c=4
+0.00462963 HG_[zjj (4,3,2) c=4
+0.00497512 HPC^A\^ (4,3,2) c=4
+0.00497512 HR?LYx^ (4,3,2) c=4
+0.00520833 H@hPx{~ (5,2,2) c=12
+0.00529101 HDPH\c~ (4,3,2) c=4
+0.00529101 HK?[zXn (4,3,2) c=4
+0.00529101 HKcWzKn (4,3,2) c=4
+0.00555556 H_GX}g~ (4,3,2) c=4
+0.00574713 HR`LYw~ (4,3,2) c=2
+0.00584795 HQeirK~ (4,3,2) c=2

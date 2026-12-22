@@ -99,3 +99,12 @@
     bases n = 8–10 (1,350 runs) exact. Wording corrections C1–C4 applied (Theorem B needs "connected").
     L13 → verified as a conditional statement; L6 → verified for (a),(b) only. Nothing announced; priority
     re-check #2 still running.
+  - 02:36 UTC counterexample engineer stopped by the owner/app before reporting; director stopped its three leftover
+    processes (n = 15 run incomplete) and recorded its finished logs in memos/cex/: own generator and evaluator, all
+    connected CN-free α ≥ 3 graphs n ≤ 14 (18,387,659 at n = 14; 567,959,700 coefficients) — no negative; class counts
+    equal Astra #5's.
+  - 02:36 UTC owner delivered Astra #7 (outside referee of memos/writeup/alpha3-proof.md, not blind): no break; two
+    wording defects (Consequence after Lemma 3 false as written; Theorem 7 needs n = 2b + d, |D_0| = d − b) — both
+    confirmed against our text and corrected. Literature from Astra: L15(a) is known (Kravitz arXiv:2606.10176, checked
+    on arXiv); FHM and Theorem A not found resolved as of 21 Dec 2026. Filed L308 (claimed): Astra's proof of
+    c_(n−2,2) ≥ 0 for claw-free graphs; its --side check re-run (rc 0).

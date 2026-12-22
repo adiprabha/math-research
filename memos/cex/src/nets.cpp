@@ -1,0 +1,7 @@
+// nets lev.bin n : claw-free graphs with alpha>=3; correlate number of induced nets with negativity
+#include "ecore.h"
+static long countNets(int n,const u32*a){long c=0;for(int x=0;x<n;x++)for(int y=x+1;y<n;y++)if(a[x]>>y&1)for(int z=y+1;z<n;z++)if((a[x]>>z&1)&&(a[y]>>z&1)){u32 X=a[x]&~a[y]&~a[z],Y=a[y]&~a[x]&~a[z],Z=a[z]&~a[x]&~a[y];for(u32 p=X;p;p&=p-1)for(u32 q=Y&~a[__builtin_ctz(p)];q;q&=q-1)c+=__builtin_popcount(Z&~a[__builtin_ctz(p)]&~a[__builtin_ctz(q)]);}return c;}
+int main(int c,char**v){int n=atoi(v[2]);FILE*f=fopen(v[1],"rb");K k;map<long,array<long,2>> H;map<long,pair<double,string>> worst;FA fa;GA ga;vector<U> N;vector<I> x;T3&t=t3(n);map<P,long> hist;while(fread(&k,16,1,f)==1){u32 a[32];unpack(n,k,a);int al=alphaOf(n,a);if(al<3)continue;long nt=countNets(n,a);const vector<P>*L=&t.lam;if(al==3){fa.counts(n,a,N);fin3(n,N,x);}else{ga.counts(n,a,N);x=finishA(n,N);L=&tab(n).L;}
+ map<int,double> S;for(size_t i=0;i<x.size();i++)S[(*L)[i].size()]+=x[i];double w=1;string d;bool neg=false;for(size_t i=0;i<x.size();i++)if(x[i]<0){neg=true;hist[(*L)[i]]++;double r=x[i]/S[(*L)[i].size()];if(r<w)w=r,d=g6(n,a)+" "+pstr((*L)[i])+" c="+to_string(x[i])+" al="+to_string(al);}
+ auto&h=H[nt];h[0]++;h[1]+=neg;if(neg){auto&b=worst[nt];if(b.second.empty()||w<b.first)b={w,d};}}
+ int z=0;for(auto&h:H)if(z++<14)printf("n=%d nets=%ld graphs=%ld negative=%ld worst share %.3e %s\n",n,h.first,h.second[0],h.second[1],worst[h.first].first,worst[h.first].second.c_str());for(auto&h:hist)printf(" %s:%ld",pstr(h.first).c_str(),h.second);puts("");}

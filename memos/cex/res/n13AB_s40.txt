@@ -1,0 +1,170 @@
+progress 0/52131
+DONE n=13 methods=AB step=40 graphs=52131 coeffs=1549151 negative_graphs=0 mismatches=0
+alpha: 3:46451 4:4762 5:864 6:53 7:1
+min positive coeff 1 at L????SEWC_DIDI(3,3,2,2,1,1,1)
+per-lambda: min, argmin, #zero, #zero with cancellation
+(2,2,2,2,2,2,1) min=0 L????SEWC_DIDI zero=1 tight=0
+(3,2,2,2,2,1,1) min=0 L????SEWC_DIDI zero=1 tight=0
+(3,2,2,2,2,2) min=0 L????SEWC_DIDI zero=53 tight=0
+(3,3,2,2,1,1,1) min=1 L????SEWC_DIDI zero=0 tight=0
+(3,3,2,2,2,1) min=0 L????SEWC_DIDI zero=46 tight=1
+(3,3,3,1,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(3,3,3,2,1,1) min=0 L??DA_G@Gi`eIh zero=41 tight=6
+(3,3,3,2,2) min=0 L????SEWC_DIDI zero=884 tight=4
+(3,3,3,3,1) min=0 L??DA_G@Gi`eIh zero=871 tight=8
+(4,2,2,2,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(4,2,2,2,2,1) min=0 L????SEWC_DIDI zero=52 tight=8
+(4,3,2,1,1,1,1) min=6 L????SEWC_DIDI zero=0 tight=0
+(4,3,2,2,1,1) min=0 L??GAYAK@YaUCl zero=27 tight=6
+(4,3,2,2,2) min=0 L????SEWC_DIDI zero=853 tight=23
+(4,3,3,1,1,1) min=0 L??ACGOG_W@DKK zero=40 tight=26
+(4,3,3,2,1) min=0 L??GAYAK@YaUCl zero=584 tight=0
+(4,3,3,3) min=0 L??GAYAK@YaUCl zero=5288 tight=25
+(4,4,1,1,1,1,1) min=9 L????SEWC_DIDI zero=0 tight=0
+(4,4,2,1,1,1) min=0 L?@Gt???G@cNCn zero=30 tight=20
+(4,4,2,2,1) min=0 L??GAYAK@YaUCl zero=642 tight=169
+(4,4,3,1,1) min=0 L?@Gt???G@cNCn zero=509 tight=127
+(4,4,3,2) min=0 L??LDDOSGwDxFM zero=4716 tight=6
+(4,4,4,1) min=0 L?@Gt???G@cNCn zero=4596 tight=3
+(5,2,2,1,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(5,2,2,2,1,1) min=0 L????SEWC_DIDI zero=40 tight=23
+(5,2,2,2,2) min=0 L????SEWC_DIDI zero=896 tight=74
+(5,3,1,1,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(5,3,2,1,1,1) min=0 L???aAAI?g@`GS zero=23 tight=23
+(5,3,2,2,1) min=0 L??GAYAK@YaUCl zero=454 tight=135
+(5,3,3,1,1) min=0 L??GAYAK@YaUCl zero=456 tight=315
+(5,3,3,2) min=0 L??GAYAK@YaUCl zero=4457 tight=328
+(5,4,1,1,1,1) min=0 L???aAAI?g@`GS zero=37 tight=37
+(5,4,2,1,1) min=0 L?BDIhTI`SbNE^ zero=188 tight=131
+(5,4,2,2) min=0 L??GY`PgD?boWM zero=4096 tight=450
+(5,4,3,1) min=0 L?C?KpEMPqcuHj zero=2451 tight=32
+(5,4,4) min=0 L?C?KpEMPqcuHj zero=48342 tight=12
+(5,5,1,1,1) min=0 L???aAAI?g@`GS zero=458 tight=404
+(5,5,2,1) min=0 L?C?H?`O[oOoP` zero=2181 tight=130
+(5,5,3) min=0 L?CWw}_WJ@kFVv zero=47128 tight=11
+(6,2,1,1,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(6,2,2,1,1,1) min=0 L????SEWC_DIDI zero=34 tight=34
+(6,2,2,2,1) min=0 L????SEWC_DIDI zero=703 tight=393
+(6,3,1,1,1,1) min=0 L???aAAI?g@`GS zero=41 tight=41
+(6,3,2,1,1) min=0 L??GY`PgD?boWM zero=150 tight=142
+(6,3,2,2) min=0 L????SEWC_DIDI zero=3819 tight=445
+(6,3,3,1) min=0 L??GAYAK@YaUCl zero=2640 tight=841
+(6,4,1,1,1) min=0 L?ARCQHQYReoL` zero=387 tight=384
+(6,4,2,1) min=0 L?CWw}_WJ@kFVv zero=797 tight=157
+(6,4,3) min=0 L?CWw}_WJ@kFVv zero=44060 tight=217
+(6,5,1,1) min=0 L?C?H?`O[oOoP` zero=995 tight=518
+(6,5,2) min=0 L?Dcp{~Nx~f~N~ zero=39247 tight=1
+(6,6,1) min=0 L?Dcp{~Nx~f~N~ zero=24677 tight=1
+(7,1,1,1,1,1,1) min=0 L????SEWC_DIDI zero=1 tight=1
+(7,2,1,1,1,1) min=0 L???aAAI?g@`GS zero=35 tight=35
+(7,2,2,1,1) min=0 L????SEWC_DIDI zero=355 tight=350
+(7,2,2,2) min=0 L????SEWC_DIDI zero=4476 tight=1119
+(7,3,1,1,1) min=0 L??GY`PgD?boWM zero=361 tight=361
+(7,3,2,1) min=0 L??Id@AGWwB`W[ zero=576 tight=231
+(7,3,3) min=0 L??GAYAK@YaUCl zero=44108 tight=970
+(7,4,1,1) min=0 L?Dcp{~Nx~f~N~ zero=566 tight=491
+(7,4,2) min=0 L?Dcp{~Nx~f~N~ zero=35786 tight=49
+(7,5,1) min=0 L?Dcp{~Nx~f~N~ zero=4784 tight=1
+(7,6) min=0 L?Dcp{~Nx~f~N~ zero=4002 tight=0
+(8,1,1,1,1,1) min=0 L???aAAI?g@`GS zero=44 tight=44
+(8,2,1,1,1) min=0 L??GY`PgD?boWM zero=292 tight=292
+(8,2,2,1) min=0 L????SEWC_DIDI zero=867 tight=555
+(8,3,1,1) min=0 L?C]AC_GKwCMO{ zero=427 tight=420
+(8,3,2) min=0 L??K?dPSXWD`gb zero=35229 tight=151
+(8,4,1) min=0 L?Dcp{~Nx~f~N~ zero=538 tight=4
+(8,5) min=0 L?Dcp{~Nx~f~N~ zero=442 tight=0
+(9,1,1,1,1) min=0 L???aAAI?g@`GS zero=491 tight=491
+(9,2,1,1) min=0 L?C?H?`O[oOoP` zero=263 tight=263
+(9,2,2) min=0 L????SEWC_DIDI zero=35340 tight=331
+(9,3,1) min=0 L@Kxx{~n|~n~^~ zero=32 tight=5
+(9,4) min=0 L@Kxx{~n|~n~^~ zero=25 tight=0
+(10,1,1,1) min=0 L?C?H?`O[oOoP` zero=678 tight=678
+(10,2,1) min=0 L@Kxx{~n|~n~^~ zero=11 tight=9
+(10,3) min=0 L@Kxx{~n|~n~^~ zero=2 tight=0
+(11,1,1) min=0 LGEFFFbF?wbbFF zero=16 tight=16
+(11,2) min=72 L`??OG?MEG?K?h zero=0 tight=0
+(12,1) min=68 L@?GaECG?O?B?F zero=0 tight=0
+(13) min=52 L???aAAI?g@`GS zero=0 tight=0
+smallest nonzero c/positive-part (alpha=3)
+0.000001 L`N@w?@?WB_No^ (13) c=37440
+0.000001 LJaGBgA?gD`VbM (13) c=78624
+0.000001 L`Kw?CB?wFn_o} (13) c=74880
+0.000001 L`Kxw?@?YBgN?~ (13) c=74880
+0.000001 LJABgOHAWRoh`L (13) c=89856
+0.000001 LeKzW?@?WB_N_^ (13) c=93600
+0.000001 LK?Kcd_WGw@xBN (13) c=112320
+0.000002 LJaJ_?@?wR_nB^ (13) c=131040
+0.000002 LwCWw?@?WFcNF^ (13) c=131040
+0.000002 L_C]@CbWWwB`G^ (13) c=149760
+0.000002 LwCW?Cb?wFbbFr (13) c=149760
+0.000002 LwCWF_A?gT_vFN (13) c=157248
+0.000002 LKdw?CB?wF_^XN (13) c=149760
+0.000002 L`K?GKwMIMGx@~ (13) c=149760
+0.000002 L`K}??@?WF_^N^ (13) c=149760
+0.000002 LwCW?CB?wFn_F~ (13) c=149760
+0.000003 LwF_GCB?wqBFA~ (13) c=168480
+0.000003 LeGhW?@?Wb_~B~ (13) c=168480
+0.000003 LTpJw?@?WB_n@^ (13) c=187200
+0.000003 L`?pmB@B?S`NA^ (13) c=202176
+0.000003 L@`AILFM@ofBbw (13) c=179712
+0.000003 L`?GW^?oH`mFNo (13) c=202176
+0.000003 LwC?GoE}?r?|@z (13) c=202176
+0.000003 L`N@w?@?WB_No^ (12,1) c=48960
+0.000003 LR\w?CB?wF_^O~ (13) c=168480
+0.000003 Lw?GfCQCgX`fFN (13) c=202176
+0.000003 L`KwE?B?wF_von (13) c=205920
+0.000003 LwCWwC@?XBbuB] (13) c=224640
+0.000003 L`?GW[oKHbxoB{ (13) c=224640
+0.000003 L`oo?CB?wV_~~? (13) c=224640
+smallest nonzero share c_lam/sum_{len=2} c, alpha=3, all parts>=2
+0.00000343 L`KzrlnVx~f~^~ (7,6) c=576
+0.00000385 LwTXpk^Zx~n~^~ (7,6) c=576
+0.00000436 LgCww|vZzvn~^~ (7,6) c=576
+0.00000477 LhCWzTf^X~n~^~ (7,6) c=576
+0.00000477 Lj?hW{^^Zvn~^~ (7,6) c=576
+0.00000494 LQHQxxnVx~f~^~ (7,6) c=576
+0.00000560 LQSqp[nLy~n~^~ (7,6) c=576
+0.00000596 L|CZRLNNy~n~^~ (7,6) c=864
+0.00000596 L}CZRK^Nz^n~^~ (7,6) c=864
+0.00000631 LEtr\u|\z^n~^~ (7,6) c=1152
+0.00000660 LPLAI[}Vx~n~^~ (7,6) c=576
+0.00000675 LDmzrlnnz~n~v~ (7,6) c=1440
+0.00000677 LKYX~hzZ{~n~^~ (7,6) c=1152
+0.00000678 LTTY\uvNz^n~^~ (7,6) c=1152
+0.00000684 LgzPh~]]x~n~^~ (7,6) c=1152
+0.00000685 Lkd_o|vZx~n~^~ (7,6) c=864
+0.00000698 LpQq~W~]y~n~^~ (7,6) c=1152
+0.00000727 L`PHW{zLx~f~N~ (7,6) c=432
+0.00000728 LK\ksk~|r^n~^~ (7,6) c=1152
+0.00000731 LIdst\v^l^n~^~ (7,6) c=1152
+0.00000734 LVmjalNJy~n~^~ (7,6) c=1152
+0.00000736 L`orY{~^z~n~^~ (8,5) c=1440
+0.00000740 LLY[i\zN{~n~^~ (7,6) c=1152
+0.00000740 L[XZ\c^V|zn~^~ (7,6) c=1152
+0.00000742 LDYu]|}n}~n~^~ (7,6) c=1440
+smallest nonzero share c_lam/sum_{len=3} c, alpha=3, all parts>=2
+0.00000354 L@d`}ZL\jnv]m~ (6,5,2) c=12
+0.00000519 LAUe\NYNTNnN^^ (6,5,2) c=12
+0.00000528 LQSpYt\Lx^b~N~ (6,5,2) c=48
+0.00000548 LQU_yufJy~f~N~ (7,4,2) c=24
+0.00000575 LRQlk\ZVX~f~N~ (7,4,2) c=24
+0.00000595 L@hRmYxr\tmzr~ (6,5,2) c=12
+0.00000595 LVHO\Uj|Q|h~V~ (6,5,2) c=12
+0.00000607 LPPIXsvFx~f~N~ (7,4,2) c=72
+0.00000621 LQ|QgkfT|Zt^j~ (6,5,2) c=12
+0.00000656 L`DuVKyqxzfvN~ (6,5,2) c=12
+0.00000669 LhrH`sNrhnb~N~ (6,5,2) c=12
+0.00000677 LQYt\\]VYvq~N~ (6,5,2) c=12
+0.00000683 LPLIYK|Mw~i~V~ (6,5,2) c=48
+0.00000702 LYeyauJhjFb~F~ (6,4,3) c=12
+0.00000702 L_G]hw|N}n\Vy~ (6,5,2) c=24
+0.00000710 LeGYnrUJh]d~}^ (6,5,2) c=12
+0.00000712 LUPr\iXix^jvV~ (6,5,2) c=12
+0.00000714 L\cBJK]FW^k~F~ (6,4,3) c=24
+0.00000716 LfKiG\Nsx~f~N~ (7,4,2) c=24
+0.00000720 LM]DJMVfizd~Z~ (6,5,2) c=12
+0.00000730 LOlRKxVyanvNzn (6,5,2) c=12
+0.00000802 L@`M\pt\m]v\\~ (6,5,2) c=24
+0.00000806 LR`Y\Un\q~f~N~ (7,4,2) c=24
+0.00000806 L_Deus|NNMfvx~ (6,5,2) c=24
+0.00000813 L`oGY[V}@le~L~ (6,4,3) c=24

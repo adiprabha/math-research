@@ -1,0 +1,2 @@
+#include "ecore.h"
+int main(int c,char**v){int n=atoi(v[2]);FILE*f=fopen(v[1],"rb");K k;FA fa;T3&t=t3(n);vector<U> N;vector<I> x;int m=n/2,iM=-1,iT=-1;for(size_t i=0;i<t.mu.size();i++){if(t.mu[i][1]==m)iM=i;if(t.mu[i][2]==1&&t.mu[i][1]==m-2)iT=i;}while(fread(&k,16,1,f)==1){u32 a[32];unpack(n,k,a);int al=alphaOf(n,a);if(al!=3)continue;fa.counts(n,a,N);fin3(n,N,x);bool dis=false;for(size_t i=0;i<N.size();i++)if(N[i]&&t.mu[i][2]>1)dis=true;printf("%s %d %d %ld %lu %lu\n",g6(n,a).c_str(),al,dis,x[t.lidx[m][0]],N[iM],N[iT]);}}

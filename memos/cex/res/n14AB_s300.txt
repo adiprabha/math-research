@@ -1,0 +1,193 @@
+progress 0/61293
+DONE n=14 methods=AB step=300 graphs=61293 coeffs=1892166 negative_graphs=0 mismatches=0
+alpha: 3:57499 4:3056 5:678 6:58 7:2
+min positive coeff 2 at MCS_?CCQ_E_LHH?z_(4,3,3,3,1)
+per-lambda: min, argmin, #zero, #zero with cancellation
+(2,2,2,2,2,2,2) min=0 M????CFApOA_WAc@? zero=2 tight=0
+(3,2,2,2,2,2,1) min=0 M????CFApOA_WAc@? zero=2 tight=0
+(3,3,2,2,2,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=0
+(3,3,2,2,2,2) min=0 M????CFApOA_WAc@? zero=59 tight=0
+(3,3,3,2,1,1,1) min=8 M????CFApOA_WAc@? zero=0 tight=0
+(3,3,3,2,2,1) min=0 M???K`EI@OhBDoDw_ zero=47 tight=0
+(3,3,3,3,1,1) min=0 M???K`EI@OhBDoDw_ zero=51 tight=7
+(3,3,3,3,2) min=0 M???K`EI@OhBDoDw_ zero=717 tight=0
+(4,2,2,2,2,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=0
+(4,2,2,2,2,2) min=0 M????CFApOA_WAc@? zero=60 tight=1
+(4,3,2,2,1,1,1) min=0 M????CFApOA_WAc@? zero=1 tight=1
+(4,3,2,2,2,1) min=0 M????CFApOA_WAc@? zero=45 tight=5
+(4,3,3,1,1,1,1) min=0 M?@G?CG?gBs?K@Co_ zero=1 tight=1
+(4,3,3,2,1,1) min=0 M???K`EI@OhBDoDw_ zero=21 tight=5
+(4,3,3,2,2) min=0 M???K`EI@OhBDoDw_ zero=659 tight=11
+(4,3,3,3,1) min=0 M???K`EI@OhBDoDw_ zero=624 tight=11
+(4,4,2,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(4,4,2,2,1,1) min=0 M????CFApOA_WAc@? zero=35 tight=21
+(4,4,2,2,2) min=0 M????CFApOA_WAc@? zero=689 tight=63
+(4,4,3,1,1,1) min=0 M??L?ODR@_WQCYCY_ zero=35 tight=23
+(4,4,3,2,1) min=0 M??HPLbc?_aBBBFB_ zero=484 tight=4
+(4,4,3,3) min=0 M??HPLbc?_aBBBFB_ zero=3497 tight=5
+(4,4,4,1,1) min=0 M??GW_POD?KABc_Y? zero=528 tight=65
+(4,4,4,2) min=0 M??IH_pEDB@qBdK]? zero=3434 tight=6
+(5,2,2,2,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(5,2,2,2,2,1) min=0 M????CFApOA_WAc@? zero=57 tight=18
+(5,3,2,1,1,1,1) min=0 M????CFApOA_WAc@? zero=1 tight=1
+(5,3,2,2,1,1) min=0 M????CFApOA_WAc@? zero=21 tight=15
+(5,3,2,2,2) min=0 M????CFApOA_WAc@? zero=653 tight=57
+(5,3,3,1,1,1) min=0 M???K`EI@OhBDoDw_ zero=36 tight=33
+(5,3,3,2,1) min=0 M???K`EI@OhBDoDw_ zero=421 tight=78
+(5,3,3,3) min=0 M???K`EI@OhBDoDw_ zero=3459 tight=146
+(5,4,1,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(5,4,2,1,1,1) min=0 M????CFApOA_WAc@? zero=23 tight=22
+(5,4,2,2,1) min=0 M????CFApOA_WAc@? zero=376 tight=127
+(5,4,3,1,1) min=0 M?AShOhIXRioT`QN_ zero=249 tight=101
+(5,4,3,2) min=0 M?AShOhIXRioT`QN_ zero=2653 tight=12
+(5,4,4,1) min=0 M?AShOhIXRioT`QN_ zero=2422 tight=7
+(5,5,1,1,1,1) min=0 M????CFApOA_WAc@? zero=47 tight=46
+(5,5,2,1,1) min=0 M?C]??@?[{CMG\O\_ zero=225 tight=94
+(5,5,2,2) min=0 M????CFApOA_WAc@? zero=2868 tight=325
+(5,5,3,1) min=0 M?CWy{cGl@eFINNp_ zero=2067 tight=17
+(5,5,4) min=0 M?CWy{cGl@eFINNp_ zero=59289 tight=0
+(6,2,2,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(6,2,2,2,1,1) min=0 M????CFApOA_WAc@? zero=44 tight=39
+(6,2,2,2,2) min=0 M????CFApOA_WAc@? zero=699 tight=105
+(6,3,1,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(6,3,2,1,1,1) min=0 M???K`EI@OhBDoDw_ zero=21 tight=21
+(6,3,2,2,1) min=0 M???K`EI@OhBDoDw_ zero=325 tight=120
+(6,3,3,1,1) min=0 M???K`EI@OhBDoDw_ zero=350 tight=269
+(6,3,3,2) min=0 M???K`EI@OhBDoDw_ zero=2798 tight=353
+(6,4,1,1,1,1) min=0 M????CFApOA_WAc@? zero=44 tight=44
+(6,4,2,1,1) min=0 M?AShOhIXRioT`QN_ zero=98 tight=76
+(6,4,2,2) min=0 M????CFApOA_WAc@? zero=2428 tight=294
+(6,4,3,1) min=0 M?AShOhIXRioT`QN_ zero=1198 tight=105
+(6,4,4) min=0 M?AShOhIXRioT`QN_ zero=58213 tight=215
+(6,5,1,1,1) min=0 M?KCAD@CDC?a@D@H_ zero=266 tight=244
+(6,5,2,1) min=0 M?CWy{cGl@eFINNp_ zero=786 tight=79
+(6,5,3) min=0 M?CWy{cGl@eFINNp_ zero=56434 tight=2
+(6,6,1,1) min=0 M?DXDCbGw|bfM|N~_ zero=892 tight=221
+(6,6,2) min=0 M?DXDCbGw|bfM|N~_ zero=54736 tight=0
+(7,2,1,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(7,2,2,1,1,1) min=0 M????CFApOA_WAc@? zero=33 tight=33
+(7,2,2,2,1) min=0 M????CFApOA_WAc@? zero=488 tight=285
+(7,3,1,1,1,1) min=0 M???K`EI@OhBDoDw_ zero=40 tight=40
+(7,3,2,1,1) min=0 M??GW_POD?KABc_Y? zero=96 tight=92
+(7,3,2,2) min=0 M???K`EI@OhBDoDw_ zero=2356 tight=294
+(7,3,3,1) min=0 M??IH_pEDB@qBdK]? zero=1354 tight=466
+(7,4,1,1,1) min=0 M??GW_POD?KABc_Y? zero=239 tight=237
+(7,4,2,1) min=0 M?CWy{cGl@eFINNp_ zero=323 tight=91
+(7,4,3) min=0 M?AShOhIXRioT`QN_ zero=55308 tight=124
+(7,5,1,1) min=0 M@Kw?D{OqEgZnG_v? zero=390 tight=271
+(7,5,2) min=0 M@Kw?D{OqEgZnG_v? zero=50462 tight=10
+(7,6,1) min=0 M@K}ADJPzffm^~^~_ zero=12982 tight=0
+(7,7) min=0 M@K}ADJPzffm^~^~_ zero=10761 tight=0
+(8,1,1,1,1,1,1) min=0 M????CFApOA_WAc@? zero=2 tight=2
+(8,2,1,1,1,1) min=0 M????CFApOA_WAc@? zero=36 tight=36
+(8,2,2,1,1) min=0 M????CFApOA_WAc@? zero=194 tight=191
+(8,2,2,2) min=0 M????CFApOA_WAc@? zero=2723 tight=666
+(8,3,1,1,1) min=0 M??GW_POD?KABc_Y? zero=231 tight=231
+(8,3,2,1) min=0 M?CWy{cGl@eFINNp_ zero=242 tight=90
+(8,3,3) min=0 M??IH_pEDB@qBdK]? zero=55367 tight=378
+(8,4,1,1) min=0 M@Kw?D{OqEgZnG_v? zero=269 tight=259
+(8,4,2) min=0 M?C\@?`OYBrof`W]? zero=49186 tight=22
+(8,5,1) min=0 M@M|zpxp|~v~^~^~_ zero=1533 tight=0
+(8,6) min=0 M@M|zpxp|~v~^~^~_ zero=1203 tight=0
+(9,1,1,1,1,1) min=0 M????CFApOA_WAc@? zero=50 tight=50
+(9,2,1,1,1) min=0 M??GW_POD?KABc_Y? zero=163 tight=163
+(9,2,2,1) min=0 M????CFApOA_WAc@? zero=378 tight=232
+(9,3,1,1) min=0 M@Kw?D{OqEgZnG_v? zero=211 tight=211
+(9,3,2) min=0 M?CY??]GUCCIGT_R_ zero=49036 tight=46
+(9,4,1) min=0 M@rMZlvn|~v~^~^~_ zero=129 tight=1
+(9,5) min=0 MGDco{^Fw~j~N~^~_ zero=102 tight=0
+(10,1,1,1,1) min=0 M??GW_POD?KABc_Y? zero=303 tight=303
+(10,2,1,1) min=0 M@Kw?D{OqEgZnG_v? zero=129 tight=129
+(10,2,2) min=0 M????CFApOA_WAc@? zero=49081 tight=104
+(10,3,1) min=0 MPT^Z|~^z~v~n~n~_ zero=6 tight=2
+(10,4) min=0 MWCWw}^^z~n~^~^~_ zero=3 tight=0
+(11,1,1,1) min=0 M@Kw?D{OqEgZnG_v? zero=335 tight=335
+(11,2,1) min=0 M~{G?CF@wN_~@~@~_ zero=1 tight=1
+(11,3) min=304 M????CFApOA_WAc@? zero=0 tight=0
+(12,1,1) min=0 MoCWx{~Nx~f~V~V~_ zero=3 tight=3
+(12,2) min=160 M????CFApOA_WAc@? zero=0 tight=0
+(13,1) min=200 Mg?G??@K?o_o?`?W_ zero=0 tight=0
+(14) min=112 Mg?G??@K?o_o?`?W_ zero=0 tight=0
+smallest nonzero c/positive-part (alpha=3)
+0.000000 MwC^??@?Ww?]?^@^_ (14) c=241920
+0.000001 MwF_GCBE?F?^EVEN_ (14) c=943488
+0.000001 MwCWw?@?WB{GFmw^? (14) c=1161216
+0.000001 MJ]CKK??G@_f?~]N_ (14) c=1209600
+0.000001 M~?G?CK?oe`eA~@~_ (14) c=1179360
+0.000001 MwC^??@?Ww?]?^@^_ (13,1) c=357120
+0.000001 MwC^_?@?WB`N@^~_? (14) c=1451520
+0.000001 MwCW?Cb?wF_^FFFr_ (14) c=1370880
+0.000001 M~BwO?@AoT_N?|?z_ (14) c=1499904
+0.000001 M`K@psC@GHwF@}pN? (14) c=1548288
+0.000001 MwC^o?@?WB_N@^F^_ (14) c=1451520
+0.000001 Mww?_WD@WdAR@~@~_ (14) c=1572480
+0.000002 M~?GW?@?WBfoB}B~? (14) c=1838592
+0.000002 M~C?GOHBWV_{@l@r_ (14) c=1927296
+0.000002 Mw?G_cRCxW@rBZB^_ (14) c=1854720
+0.000002 M~?_gOEAOQ_{A^@n_ (14) c=2177280
+0.000002 MxKWw?@?WB_n?~Fm? (14) c=2177280
+0.000002 MJ[?KA@_Wk@p@~@~_ (14) c=2177280
+0.000002 M`K}?C@?WB_NonN^? (14) c=2177280
+0.000002 M`Kxw?@?WB_No^F~_ (14) c=1935360
+0.000002 MwCWACbGwwB`?~?~_ (14) c=2419200
+0.000002 M`Kw?F??wF_^@v~G? (14) c=2419200
+0.000002 M~?G?CB}?]@tBZ@z_ (14) c=2290176
+0.000002 M~?OGOH@_R`uA~@~_ (14) c=2322432
+0.000002 MwCX?CB?wFbkFVFN_ (14) c=2338560
+0.000002 M`ooOCB?wN_~L[@~_ (14) c=2177280
+0.000002 M`Kxw?@?YBgN~_o^? (14) c=2419200
+0.000002 MJ_?JdrbCO`p@fbF_ (14) c=2661120
+0.000003 Mw?GX_PCW[ANBnF~_ (14) c=2419200
+0.000003 MwCW?waAgF_^@nFr_ (14) c=2755200
+smallest nonzero share c_lam/sum_{len=2} c, alpha=3, all parts>=2
+0.00000064 MaKhZxZTx|m~N~^~_ (7,7) c=840
+0.00000068 MaGhx\\Tzvf~V~^~_ (7,7) c=840
+0.00000099 Mj?HW|}^X~n~^~^~_ (8,6) c=1728
+0.00000100 MPPYY[vNzvn~^~^~_ (8,6) c=1728
+0.00000138 M}CZRK^Jx~n~^~^~_ (8,6) c=2592
+0.00000141 MkDepw^Nz^n~^~^~_ (8,6) c=2592
+0.00000145 MbGhZw}Uynf~N~V~_ (7,7) c=1680
+0.00000160 MgCWxWzLw~d~J~N~_ (7,7) c=672
+0.00000166 MRLIiK|My^f~N~V~_ (7,7) c=1680
+0.00000166 MgCZoxfXxzn^N~^~_ (7,7) c=1680
+0.00000184 MaGXXSVDxzd~N~N~_ (7,7) c=672
+0.00000184 MElb]y~nz~Nz\~^~_ (7,7) c=4200
+0.00000187 M`OqXk|Uy^b~N~N~_ (7,7) c=1344
+0.00000187 M[c\||}^Znl~V~^~_ (7,7) c=4200
+0.00000191 MVTa\utJz|j~Z~^~_ (7,7) c=3360
+0.00000193 M`Lbhx^Vz^f~N~^~_ (8,6) c=3456
+0.00000195 MKe[zTfVx~nnZ~^~_ (7,7) c=3360
+0.00000196 MVTZX]zl|zj~Z~^~_ (7,7) c=4200
+0.00000197 MVhQX]~nz~NzV~^~_ (7,7) c=4200
+0.00000197 MPnJi}|zjvm~V~^~_ (7,7) c=4200
+0.00000202 M`oqY[vNzvn~^~^~_ (8,6) c=3456
+0.00000208 MTlJYlvN~zVzV~^~_ (7,7) c=4200
+0.00000208 MQMlZt\|nnj~^|^~_ (7,7) c=4200
+0.00000208 MQS|\Nz{zznzV~^~_ (7,7) c=4200
+0.00000209 MYElYt|||}j~^z^~_ (7,7) c=4200
+smallest nonzero share c_lam/sum_{len=3} c, alpha=3, all parts>=2
+0.00000052 MQhOg[j~AnI~i}i~_ (6,5,3) c=12
+0.00000068 MWEvAS\xqvJ^nMnN_ (6,5,3) c=12
+0.00000098 MQCl\\\{a|jnj~{~_ (7,5,2) c=24
+0.00000098 MQSpH\]Uw~d~V~N~_ (7,5,2) c=96
+0.00000100 MTPHh]rk}ph|RvvN_ (6,5,3) c=12
+0.00000104 MK]TIyudzVlzN~N~_ (7,5,2) c=24
+0.00000112 MJebIum\szp~]~N~_ (7,5,2) c=24
+0.00000113 MnK@X[Ntmjd~N~N~_ (7,5,2) c=24
+0.00000116 MJzLSMR^C^InK~[~_ (6,5,3) c=12
+0.00000119 Mb?NeW~Nm]xnN~N~_ (7,5,2) c=48
+0.00000120 M`JPhSzM}kxlq^F~_ (6,5,3) c=24
+0.00000121 M`OqXk|Uy^b~N~N~_ (7,5,2) c=96
+0.00000133 M@`JlvKrZlv\\~m~_ (7,5,2) c=48
+0.00000141 MboG^_vL}\xzN~N~_ (7,5,2) c=48
+0.00000152 M}DXUiigw^jxJnF~_ (6,5,3) c=12
+0.00000156 MQhOg[j~AnI~i}i~_ (7,4,3) c=36
+0.00000156 MTryQ[bCxdufQ~R~_ (6,5,3) c=24
+0.00000161 M`^@}Ipp[nlyMnM~_ (6,5,3) c=12
+0.00000161 MKcJJM]fW~k~f~Z~_ (7,5,2) c=48
+0.00000162 MGeJ_}^xFWmZ[|f^_ (6,5,3) c=24
+0.00000171 M`YUm^NlpzfvN~]~_ (7,5,2) c=24
+0.00000172 Mx?oW~i|UTBzFzF~_ (6,5,3) c=24
+0.00000177 M\WRQSTlI^A~B~B~_ (6,5,3) c=48
+0.00000185 M@eKZ_}prbmNNzrv? (6,5,3) c=48
+0.00000187 MeJh`[nIwvyZsnr^_ (6,5,3) c=24

@@ -1,0 +1,9 @@
+window edges 14-15 graphs=9 negative=0 cum=9 cumneg=0 cpu=1s alpha: 7:5 8:4
+window edges 16-17 graphs=217 negative=0 cum=226 cumneg=0 cpu=2s alpha: 6:10 7:188 8:19
+window edges 18-19 graphs=1823 negative=0 cum=2049 cumneg=0 cpu=7s alpha: 5:1 6:659 7:1151 8:12
+window edges 20-21 graphs=7822 negative=0 cum=9871 cumneg=0 cpu=26s alpha: 5:167 6:5553 7:2101 8:1
+window edges 22-23 graphs=22219 negative=0 cum=32090 cumneg=0 cpu=73s alpha: 5:2924 6:17731 7:1564
+window edges 24-25 graphs=48195 negative=0 cum=80285 cumneg=0 cpu=170s alpha: 4:27 5:17151 6:30474 7:543
+window edges 26-27 graphs=87067 negative=0 cum=167352 cumneg=0 cpu=321s alpha: 4:721 5:53279 6:32976 7:91
+window edges 28-29 graphs=137829 negative=0 cum=305181 cumneg=0 cpu=538s alpha: 4:5820 5:107719 6:24286 7:4
+window edges 30-31 graphs=198642 negative=0 cum=503823 cumneg=0 cpu=832s alpha: 4:25076 5:160393 6:13173

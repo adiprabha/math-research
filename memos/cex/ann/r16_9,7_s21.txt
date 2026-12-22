@@ -1,0 +1,16 @@
+DONE n=16 lam=9,7 seed=21 restarts=382 proposals=5257408 evaluated=864637 negative=0 zero_hits=0 distinct_zero_graphs=0
+  0.008333 OeIEknVt}ty~I?t|Y~hOC PCA c=60480 pos=7257600
+  0.008454 O}BflNv|}tYvA?||]~gOC PCA c=20160 pos=2419200
+  0.009115 OV?NfcK[qiiZ[v{v}Y^e~ PCA c=20160 pos=2419200
+  0.009511 O}BflNv|}pYvA?||]~gOC PCA c=30240 pos=3628800
+  0.009972 OuBflnv|ys}vA?|~]~gOC nonPCA c=20160 pos=2419200
+  0.010101 OeIEknVt}py~I?t|Y~hOC PCA c=120960 pos=14515200
+  0.010145 O}BfnNV|{pYvA?||]~gOC PCA c=40320 pos=4838400
+  0.010234 OeIEmkVtusy~I?t~Y~mNj nonPCA c=20160 pos=2419200
+  0.010568 OuBflNv|ys]}A?|n]}gOC PCA c=50400 pos=6048000
+  0.010671 OV?NfcK{qiiZ[v[v}YZe~ PCA c=30240 pos=3628800
+  0.010870 On~~w@u\gA?H~kGL^uV{d PCA c=60480 pos=7257600
+  0.011218 OuBflnv|yp}vA?||]~gOC nonPCA c=30240 pos=3628800
+  0.011364 OeIEknVtysy~I?t|Y~hOC PCA c=181440 pos=21772800
+  0.011667 O}Bvnnv|y}M~A?\z]~gOC nonPCA c=10080 pos=1209600
+  0.011905 Oev]}~^G@?zWnWfwcBE~M PCA c=120960 pos=14515200

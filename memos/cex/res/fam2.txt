@@ -1,0 +1,17 @@
+Clebsch10 induced            made=3000 CNfree_a3+=0 nonPCA=0 negative=0 min 2-part ratio 9 
+L(K8) induced                made=3000 CNfree_a3+=2975 nonPCA=2631 negative=0 min 2-part ratio 0.0003067 LpR?WapKTBhor_ (10,3)
+L(Petersen) induced          made=2805 CNfree_a3+=2805 nonPCA=0 negative=0 min 2-part ratio 9 
+L(random) induced            made=2211 CNfree_a3+=1890 nonPCA=1423 negative=0 min 2-part ratio 0 Gh}Erc (4,4)
+Paley13 induced              made=2208 CNfree_a3+=942 nonPCA=0 negative=0 min 2-part ratio 9 
+Paley17 induced              made=2935 CNfree_a3+=1546 nonPCA=1335 negative=0 min 2-part ratio 0.3659 Gkdm^_ (5,3)
+Paley29 induced              made=3000 CNfree_a3+=1483 nonPCA=640 negative=0 min 2-part ratio 0 GuC]a[ (4,4)
+Schlafli10 induced           made=2402 CNfree_a3+=2402 nonPCA=2402 negative=0 min 2-part ratio 0.1017 HjceLW] (5,4)
+Schlafli16 induced           made=3000 CNfree_a3+=2687 nonPCA=2593 negative=0 min 2-part ratio 0.003757 QmZgu}Nu|HQ^dzJzdVhc^|AdyOw (15,3)
+Shrikhande induced           made=2941 CNfree_a3+=2690 nonPCA=1479 negative=0 min 2-part ratio 0.002474 IrooOKDAg (7,3)
+circulant n<=20              made=3034 CNfree_a3+=116 nonPCA=0 negative=0 min 2-part ratio 9 
+co-L(K8) induced             made=2783 CNfree_a3+=519 nonPCA=519 negative=0 min 2-part ratio 0.1017 Hjok_}e (5,4)
+co-L(Petersen) induced       made=2911 CNfree_a3+=0 nonPCA=0 negative=0 min 2-part ratio 9 
+co-L(random) induced         made=980 CNfree_a3+=441 nonPCA=441 negative=0 min 2-part ratio 0.1017 HtWQxZD (5,4)
+coShrikhande induced         made=2905 CNfree_a3+=196 nonPCA=196 negative=0 min 2-part ratio 0.5238 FpjR_ (4,3)
+icosahedron induced          made=2967 CNfree_a3+=2967 nonPCA=1387 negative=0 min 2-part ratio 0.2353 GjFcUs (5,3)
+icosahedron-full             made=1 CNfree_a3+=0 nonPCA=0 negative=0 min 2-part ratio 9 

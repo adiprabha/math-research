@@ -1,0 +1,55 @@
+zero-balanced base Oj\zz{??G@_F?N?Nn~x~}
+zero-balanced edit1 OJ\zz{??G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz|??G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz{_?G@_F?N?Nn~x~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nj~x~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nnzx~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~z~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~w~}
+zero-balanced edit2 OJ\zz{??G@_F?N?Nn~x~~
+zero-balanced base Oj\zw?@?WB_N^~^~f~`~x
+zero-balanced edit1 OJ\zw?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zy?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zx?@?WB_N^~^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_NV~^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^n^~f~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~n~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~b~`~x
+zero-balanced edit2 OJ\zw?@?WB_N^~^~f~p~x
+zero-balanced edit2 Oj\zw?@?WB_N^~^~f~h~|
+zero-balanced edit1 OJ\zw?@?WB_N^~N~N~x~}
+zero-balanced base Oj\w?CB?z~n~^~N{F}H~b
+zero-balanced edit1 OJ\w?CB?z~n~^~N{F}H~b
+zero-balanced base Oj\w?CB?z~n~N{N{n~x~}
+zero-balanced edit1 OJ\w?CB?z~n~N{N{n~x~}
+zero-balanced edit1 OJ\w?CB?z~f}^~N~N~x~}
+zero-balanced base Oj[?GL~^z~fwNpNpn~x~}
+zero-balanced edit1 OJ[?GL~^z~fwNpNpn~x~}
+zero-balanced base Oj[?GL~^x}Fx^~^~f~`~x
+zero-balanced edit1 OJ[?GL~^x}Fx^~^~f~`~x
+zero-balanced edit1 OJ[?GL~^x}Fx^~N~N~x~}
+zero-balanced edit1 OJ[?GL~Nr~f}^~N~N~x~}
+zero-balanced base Oj?Jz{{NJ~n~N{N{n~x~}
+zero-balanced edit1 OJ?Jz{{NJ~n~N{N{n~x~}
+zero-balanced edit1 OJ?Jz{{NJ~f}^~N~N~x~}
+zero-balanced edit1 OJ?Jxx~Nr~f}^~N~N~x~}
+zero-balanced ext2 Qj?Jxx~Nr~f}^~N~N~x~}B~|r~o
+zero-balanced edit1 OG[rxx~Nr~f}^~N~N~x~}
+DONE m=8
+base distinct=7 alpha3=7 neg=0 zero_balanced=7
+edit1 distinct=81 alpha3=81 neg=0 zero_balanced=14
+edit2 distinct=590 alpha3=587 neg=0 zero_balanced=131
+ext1 distinct=759 alpha3=759 neg=0 zero_balanced=0
+ext2 distinct=4582 alpha3=4582 neg=0 zero_balanced=1
+  0.001534 ext2 Qj\zz{??G@_F?N?Nn~x~}_?@~Io (9,9) c=32659200
+  0.001570 ext2 Qj\zz{??G@_F?N?Nn~x~}_??I~o (9,9) c=65318400
+  0.001852 ext2 Qj\zz{??G@_F?N?Nn~x~}^p}??? (9,9) c=32659200
+  0.001862 ext2 Qj\zz{??G@_F?N?Nn~x~}_??@~O (9,9) c=111974400
+  0.001894 ext2 Qj\zz{??G@_F?N?Nn~x~}_??[~o (9,9) c=65318400
+  0.002279 ext2 Qj\zw?@?WB_N^~^~f~`~x_??`~o (9,9) c=34214400
+  0.002299 ext2 Qj\zw?@?WB_N^~^~f~`~x_?@}B_ (9,9) c=24883200
+  0.002389 ext2 Qj\zz{??G@_F?N?Nn~x~}_?@~s_ (9,9) c=55987200
+  0.002396 ext1 Pj\zz{??G@_F?N?Nn~x~}_?? (9,8) c=24883200
+  0.002465 ext2 Qj\zw?@?WB_N^~^~f~`~x_?@~BO (9,9) c=23328000
+  0.002518 ext2 Qj\zw?@?WB_N^~^~f~`~x_??`|o (9,9) c=46656000
+  0.002688 ext2 Qj\zw?@?WB_N^~^~f~`~x_?@}N_ (9,9) c=21772800
