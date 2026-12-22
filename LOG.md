@@ -50,3 +50,4 @@
     (9 vertices) and p=3 (12 vertices, 599,654 configurations). L14, L10, L11 → verified. L12 (other proof) stays claimed.
     Director hand re-derivation of Lemma 3 ⇒ Prop 5 and Theorem 7 agrees. No announcement: see STATE "Before any claim".
   - 02:11 UTC owner approved the Vailaya clone/build audit; agent launched (scratchpad/vailaya).
+  - 02:20 UTC clean numbered write-up of Theorem A with the L14 reviewer's corrections: memos/writeup/alpha3-proof.md; Astra prompt A7 (single message, full proof) and Codex request R6 on claude/collab-setup.
