@@ -2,6 +2,7 @@
 
 Round: 1 (in progress, started 2026-12-22 01:16 UTC). Research branch `claude/round-1`.
 Collaboration setup: branch `claude/collab-setup`, PR #1 to main (owner merges). Protocol: AGENTS.md there.
+Research PR: #2 (draft, claude/round-1 → main, opened 02:41 UTC 22 Dec 2026; do not merge).
 Standing instruction: at the start of each round (and when the owner says so) `git fetch origin 'refs/heads/codex/*:refs/remotes/origin/codex/*'`
 and read `exchange/TO_CLAUDE.md`. Astra has NO repo access: replies arrive by upload in the chat; the director files
 them under memos/astra/ and astra/responses/ (collab branch). Imports enter as `status: claimed`
