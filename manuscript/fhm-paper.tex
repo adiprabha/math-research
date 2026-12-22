@@ -47,7 +47,11 @@
 \hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs},pdfauthor={Adithya Prabha and Yash Pattekar}}
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
 \author{Adithya Prabha}
+\address[Adithya Prabha]{University of California, Berkeley}
+\email{adithya\_prabha@berkeley.edu}
 \author{Yash Pattekar}
+\address[Yash Pattekar]{University of California, Berkeley}
+\email{yashp@berkeley.edu}
 \date{22 December 2026}
 \subjclass[2020]{05E05, 05C15, 05C75, 68V20}
 \keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
@@ -142,7 +146,7 @@ nor claim to have verified its written proof.
 \subsection*{Formalization}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
-is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources at commit \texttt{a49f690} of the project repository, the Lean command
+is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources in the accompanying archive \textbf{[ZENODO DOI]} (Lean~4.34.0, Mathlib at commit \texttt{5ed2965} and the library \texttt{ProperCircularArc} at commit \texttt{9c0f9ab}; the full identifiers are in Section~\ref{L:sec:summary}), the Lean command
 \texttt{\#print axioms FHM.fhm} reports exactly the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (Section~\ref{L:sec:summary}). The formal
 proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's own Lean formalization, which our
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
@@ -2866,12 +2870,19 @@ statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was p
 
 \subsection{Checks, and differences from the text}\label{L:sec:summary}
 
-The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The checks described here refer to the Lean sources at commit
-\begin{center}\path{a49f69021dd3cbd0b444d3400643da72cf5abe94}\end{center}
-of the project repository (\textbf{[CODE AVAILABILITY LINK]}). For this commit the command
+The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The checks described here refer to the Lean sources in
+the accompanying archive \textbf{[ZENODO DOI]}, which are built with the following versions:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Lean toolchain & 4.34.0\\
+Mathlib, commit & \texttt{5ed2965256430c3649e86755f9576b54eca72435}\\
+\texttt{ProperCircularArc}, commit & \texttt{9c0f9ab3b479150f811577d9d851c03d122e938f}
+\end{tabular}
+\end{center}
+For these sources the command
 \texttt{\#print axioms FHM.fhm} printed
 \begin{center}\texttt{'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]}\end{center}
-in the build on the second machine; the builds on the first machine, made before that commit from the same \texttt{.lean} files, printed the same line. An export of
+in the build on the second machine; the builds on the first machine, made earlier from the same \texttt{.lean} files, printed the same line. An export of
 \texttt{FHM.fhm} with everything it depends on was accepted by nanoda, an independent implementation of Lean's kernel
 (31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. Appendix~\ref{L:sec:audit} describes these checks, their negative controls and their limits.
 
@@ -2931,7 +2942,7 @@ that this document states for the claw, the net, $P_7$ and $C_8$ were recomputed
 \end{itemize}
 
 \paragraph{Limits.}
-All checks listed here, except the audit of the statement, whose circumstances are not documented, were made on one day (22~December 2026), on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, in the build audit. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
+All checks listed here, except the audit of the statement, which was carried out separately, were made on one day (22~December 2026), on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, in the build audit. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
 it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
 occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
 \emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
@@ -3013,9 +3024,8 @@ reached by the removal process. The formal proof has no removal process and no s
 The proofs in this paper, the Lean formalization and the computations were produced by AI systems, Anthropic's Claude and
 OpenAI's ChatGPT, working at the direction of the authors, who chose the problem and supervised the work. The initial plan
 for Part~B was also proposed by these systems. The written proofs were reviewed by further instances of the same systems,
-and the main theorem was checked by the Lean kernel as described in Section~\ref{L:sec:lean}.
-\textbf{[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]} The written proofs have not been refereed. The authors take
-responsibility for the contents of the paper.
+and the main theorem was checked by the Lean kernel as described in Section~\ref{L:sec:lean}. The written proofs have not
+been refereed. The authors take responsibility for the contents of the paper.
 
 \begin{thebibliography}{99}\small
 \bibitem{BCC26} M.~Bayer, B.~A.~Castellano and K.~Celano, \emph{Some positive Schur coefficients of claw-free graphs},

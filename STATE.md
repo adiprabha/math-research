@@ -4,19 +4,28 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 19:49 UTC (director). **Paper version 3 is finished** (AI use discussed in one final section only).
+Last rewritten: 2026-12-22 20:05 UTC (director). **Paper version 4 is finished** (owner's final edits on top of version 3).
 Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
-`manuscript/fhm-paper.pdf` (paper version 3, 61 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change lists
-`manuscript/CHANGES-paper-v3.md`, `CHANGES-paper-v2.md`) · `PROVENANCE.md` (old Section 20 + Appendix B and every
-removed sentence) · `manuscript/verification-report.pdf` (17 pp.).
+`manuscript/fhm-paper.pdf` (paper version 4, 61 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change lists
+`manuscript/CHANGES-paper-v4.md`, `-v3.md`, `-v2.md`) · `PROVENANCE.md` · `manuscript/verification-report.pdf` (17 pp.).
+
+## Paper version 4 (LOG entry of 22 Dec, 20:05 UTC)
+
+- Changes: `manuscript/CHANGES-paper-v4.md` (five items; seven changed places). Author addresses are set in
+  `manuscript/assemble-paper.sh`. The only placeholder left in the PDF is **[ZENODO DOI]** (Section 1 "Formalization" and
+  Section 19.3); the owner fills it in.
+- The paper refers to "the accompanying archive" for the Lean sources. Its checks were made on `lean/` at commit
+  `a49f69021dd3cbd0b444d3400643da72cf5abe94` (identical to head). ANOTHER SESSION is building the code bundle: do not
+  touch `lean/`, do not create `release/`. The archive must contain these sources unchanged, with Lean 4.34.0, Mathlib
+  `5ed2965256430c3649e86755f9576b54eca72435`, ProperCircularArc `9c0f9ab3b479150f811577d9d851c03d122e938f`.
+- Not reviewed by a fresh context (editorial edits only); checks: line diff and program comparisons, see the change list.
 
 ## Paper version 3 (LOG entry of 22 Dec, 19:49 UTC)
 
 - The paper no longer has Section 20 or Appendix B; structure: 1-5, Part A (6-11), Part B (12-18), 19 The Lean
   formalization, Appendix A, unnumbered "Use of AI systems" (`manuscript/paper/ai-use.tex`, the owner's text — do not
   reword), References. Removed LaTeX: `manuscript/paper/removed-v3/`.
-- Two placeholders are in the PDF for the owner to fill: **[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]** (final
-  section) and **[CODE AVAILABILITY LINK]** (Section 19.3). Acknowledgements still a `%%%` comment.
+- (Version 3 had two placeholders; version 4 has only **[ZENODO DOI]**, see above.) Acknowledgements still a `%%%` comment.
 - Rules for this paper from now on: no AI/process wording outside the final section; the word "refereed" only there;
   no statement that a human read or checked anything unless the owner supplies it; keep every technical limit in
   Section 19 / Appendix A and every credit to prior work.

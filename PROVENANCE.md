@@ -199,4 +199,7 @@ the example of the net).
 
 Also: the word "refereed" was replaced by "verified" in two sentences about Vailaya's preprint (Sections 1 and 19.4), and
 the sentence "The repository is private at the time of writing, so a reader cannot at present consult these files"
-(Appendix B, in Part 2 above) is represented in the paper by the placeholder "[CODE AVAILABILITY LINK]" in Section 19.3.
+(Appendix B, in Part 2 above) was represented in paper version 3 by the placeholder "[CODE AVAILABILITY LINK]" in Section 19.3; in version 4 the paper refers
+instead to "the accompanying archive [ZENODO DOI]". The checks described in the paper were made on the Lean sources of
+commit `a49f69021dd3cbd0b444d3400643da72cf5abe94` of this repository, which version 4 no longer names. The bold placeholder
+"[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]" of version 3 was deleted in version 4 on the owner's instruction.

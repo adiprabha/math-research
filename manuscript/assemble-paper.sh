@@ -38,7 +38,11 @@ preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
 \hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs},pdfauthor={Adithya Prabha and Yash Pattekar}}
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
 \author{Adithya Prabha}
+\address[Adithya Prabha]{University of California, Berkeley}
+\email{adithya\_prabha@berkeley.edu}
 \author{Yash Pattekar}
+\address[Yash Pattekar]{University of California, Berkeley}
+\email{yashp@berkeley.edu}
 \date{22 December 2026}
 \subjclass[2020]{05E05, 05C15, 05C75, 68V20}
 \keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
