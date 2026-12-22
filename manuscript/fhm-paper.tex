@@ -48,9 +48,6 @@
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
 \author{Adithya Prabha}
 \author{Yash Pattekar}
-\thanks{The written proofs, the Lean code of this project and the project's own reviews of both were produced by AI systems.
-As far as the project records show, no human has read or checked the written proofs or the Lean development;
-see Section~\ref{H:sec:produced}.}
 \date{22 December 2026}
 \subjclass[2020]{05E05, 05C15, 05C75, 68V20}
 \keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
@@ -90,7 +87,7 @@ graph with no induced claw and no induced net again has neither, so Conjecture~2
 The other direction holds because the claw and the net are not $e$-positive.
 
 \begin{figure}[ht]
-\centering
+\centering\vspace{-3pt}
 \begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt,dot/.style={circle,fill,inner sep=1.5pt}]
   \node[dot] (o) at (0,0) {};
   \foreach \a in {90,210,330} \draw (o) -- (\a:1.05) node[dot] {};
@@ -140,9 +137,9 @@ The hypothesis on proper circular arc graphs is a theorem of Vailaya \cite[Lemma
 there proves $e$-positivity for a proper circular arc graph presented as a trace of a natural unit interval graph, and Lemma~6
 shows that every proper circular arc graph has such a presentation. Thus the conjecture of Foley, Ho\`ang and Merkel is proved,
 given Vailaya's theorem. His paper is a preprint. We use its result as an external input, marked \EXT{V}, and neither reprove it
-nor claim to have refereed its written proof.
+nor claim to have verified its written proof.
 
-\subsection*{What has been checked, and how}
+\subsection*{Formalization}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
 is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources at commit \texttt{a49f690} of the project repository, the Lean command
@@ -151,10 +148,6 @@ proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's 
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
 written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its
 definitions and its limits.
-
-The written proofs in this paper, the Lean development and the project's own reviews of both were produced by AI systems. As far as the records of the project
-show, no human has read or checked the written proofs or the Lean development. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
-should take the written proofs as not yet refereed.
 
 \subsection*{Method}
 
@@ -187,9 +180,10 @@ close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states 
 Section~\ref{R:sec:related} reviews the background and related work. Section~\ref{O:sec:overview} gives an overview of the proof.
 Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the two external results used and
 the definitions. Part~A proves Theorem~A, and Part~B proves Theorem~B and the main theorem. Section~\ref{L:sec:lean} describes the Lean
-formalization, and Section~\ref{H:sec:produced} describes how this work was produced. Two appendices give the details of the formal verification and a record of the process.
+formalization, and Appendix~\ref{L:sec:appendix} gives the details of the formal verification.
 
 \setcounter{tocdepth}{1}
+\enlargethispage{2\baselineskip}
 \tableofcontents
 
 \section{Background and related work}\label{R:sec:related}
@@ -273,11 +267,6 @@ The preprint states that its change-of-basis theorem, $e$-positivity results and
 repository. In the formal statement the theorem on proper circular arc graphs has no hypothesis on a presentation as a trace, so it
 corresponds to Lemma~6 and Theorem~21 together. This is the statement that we use, with the definition of
 proper circular arc graphs given there (Definition~\ref{F:def:pca} and Remark~\ref{F:rem:formal}).
-
-The acknowledgements of the preprint contain the following statement on the use of AI systems: ``During the preparation of this manuscript, the author used Claude Opus 5.0, Opus~5.5,
-and GPT-6-Sol for exploratory discussion, computationally checking conjectures, and improving prose. All arguments presented above were
-independently verified by the author who assumes full responsibility for the mathematics in the paper.'' The corresponding
-statement for the present paper is in Section~\ref{H:sec:produced}.
 
 \subsection{The structure of claw-free, net-free graphs}
 
@@ -400,13 +389,13 @@ Theorem~\ref{F:thm:A} need no hypothesis on the graph.
 We are not aware of a published proof of Theorem~\ref{F:thm:A}, or of a published derivation of the conjecture of Foley, Ho\`ang and Merkel, or of its part with independence number at least $4$, from the
 $e$-positivity of proper circular arc graphs. In the sources we consulted we did not find heaps whose pieces are
 non-adjacent pairs with the commutation rule of Part~A, or the weighted insertion of Section~\ref{A:sec:insertion}, or the equivalence of Theorem~\ref{B:thm:structure} in the form
-stated. The averaging identity, the general strategy of Part~B, the homomorphism behind Part~A and the theorem on proper circular arc graphs are due to others, as described above. The plan of Part~B, including the use of Vailaya's theorem, was moreover contained in notes of unknown authorship that were given to the project at its start (Section~\ref{H:sec:produced}).
+stated. The averaging identity, the general strategy of Part~B, the homomorphism behind Part~A and the theorem on proper circular arc graphs are due to others, as described above.
 
-These statements are limited by the search on which they rest. The project's own searches on 22~December 2026 used arXiv only. A priority search dated 22~December 2026, supplied by the owner of the project and of unknown authorship, found no complete proof, no disproof and no substantive announcement of a solution of the
+These statements are limited by the search on which they rest. Our own searches on 22~December 2026 used arXiv only. A separate priority search dated 22~December 2026 found no complete proof, no disproof and no substantive announcement of a solution of the
 conjecture. The claims of that search that could be checked against arXiv and journal pages were confirmed, with minor
 corrections. That search did not list the closest earlier structure theory, described above under quasi-line graphs, which was found only when it was checked. Citation indexes, MathOverflow and several other sites could not be reached for the check, and the search itself could not read the
 lists of citing papers in Google Scholar. The following works were not seen in the original and are cited through other sources: Stanley's paper of 1998 and his \emph{Enumerative Combinatorics}, the paper of Stanley and Stembridge, Macdonald's
-book, and the papers of Viennot, of Greene and Zaslavsky, and of Chudnovsky and Seymour. An earlier result under a different terminology may have been
+book, and the papers of Viennot, of Greene and Zaslavsky, and of Chudnovsky and Seymour. The journal versions of \cite{Hikita25} and \cite{Hwang24} were not seen either; their data are taken from the bibliography of \cite{Vailaya26}. \cite{Stanley95} is cited only for Theorem~2.5, Conjecture~5.1 and the example of the net; the rest of that article was not consulted. An earlier result under a different terminology may have been
 missed.
 
 \section{Overview of the proof}\label{O:sec:overview}
@@ -762,7 +751,7 @@ The graph with no vertices is a proper circular arc graph.
 \end{definition}
 
 \begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
-Vailaya's preprint \cite{Vailaya26} is accompanied by a formalisation in Lean~4
+Vailaya's preprint \cite{Vailaya26} is accompanied by a formalization in Lean~4
 (\texttt{github.com/goombamaui/ProperCircularArcGraphs}, commit \texttt{9c0f9ab}; the statement referred to here is
 the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}; in the file \texttt{comparator/Solution.lean} it is derived from the library theorem \path{ProperCircularArc.pca_graph_epositive_infinite}). Its statement that every proper circular arc graph is $e$-positive uses the
 definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
@@ -2237,8 +2226,7 @@ Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)
 not dominating, then $G$ has a crossing homogeneous pair of cliques.
 \end{lemma}
 \begin{proof}
-\Step{1} \emph{Start.} Let $c_1c_2c_3c_4$ be a non-dominating induced $C_4$. By Lemma~\ref{B:lem:C4} it is of type~I
-, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
+\Step{1} \emph{Start.} Let $c_1c_2c_3c_4$ be a non-dominating induced $C_4$. By Lemma~\ref{B:lem:C4} it is of type~I, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
 the sequence $c_1c_2c_3c_4$ by its cyclic shift $c_jc_{j+1}c_{j+2}c_{j+3}$, which is again an induced $C_4$ with the
 same vertex set, we may assume $j=1$: $x$ is adjacent to $c_1,c_2$ and not to $c_3,c_4$. Put $A_0=\{c_1,c_2\}$, $B_0=\{c_3,c_4\}$.
 
@@ -2750,7 +2738,7 @@ Assume that every proper circular arc graph is $e$-positive \EXT{V}. Then every 
 Since $\alpha(G_i)\le3$ or $\alpha(G_i)\ge4$ for every $i$, the proof is complete.
 \end{proof}
 
-\part*{Formalization and provenance}
+\part*{Formalization}
 
 \section{The Lean formalization}\label{L:sec:lean}
 
@@ -2880,13 +2868,12 @@ statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was p
 
 The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The checks described here refer to the Lean sources at commit
 \begin{center}\path{a49f69021dd3cbd0b444d3400643da72cf5abe94}\end{center}
-of the project repository. For this commit the command
+of the project repository (\textbf{[CODE AVAILABILITY LINK]}). For this commit the command
 \texttt{\#print axioms FHM.fhm} printed
 \begin{center}\texttt{'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]}\end{center}
 in the build on the second machine; the builds on the first machine, made before that commit from the same \texttt{.lean} files, printed the same line. An export of
 \texttt{FHM.fhm} with everything it depends on was accepted by nanoda, an independent implementation of Lean's kernel
-(31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. All of these checks were made by automated
-agents. Appendix~\ref{L:sec:audit} describes them, their negative controls and their limits.
+(31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. Appendix~\ref{L:sec:audit} describes these checks, their negative controls and their limits.
 
 The formal proof is not a line-by-line formalization of Parts~A and~B. It proves Theorems~A and~B and the main theorem with
 the same strategy, but a number of steps are carried out differently, and some statements of the text have no formal
@@ -2904,107 +2891,9 @@ programs that run them.
 
 The formal proof does not certify each sentence of Parts~A and~B, by Appendix~\ref{L:sec:departures}. The
 two results also differ in their hypotheses. In the text, Theorems~\ref{F:thm:B} and~\ref{F:thm:main} are conditional on
-\EXT{V}, which rests on a preprint whose written proof we have not refereed. In Lean the corresponding conditional statement is
+\EXT{V}, which rests on a preprint whose written proof we have not verified. In Lean the corresponding conditional statement is
 \texttt{FHM.conditionalMain}, and \texttt{FHM.fhm} has no such hypothesis; its proof depends instead on the
 imported formal proof of Vailaya's theorem, which is not our work.
-
-\section{How this work was produced}\label{H:sec:produced}
-
-The proofs, the project's own reviews of them, the computations and the formalization in this work were produced by large language model
-systems. This section says who did what, separates the kinds of checking that were done, and lists what has not been
-checked. Figures come from the project's log and reports.
-
-\subsection*{Division of labour}
-A human owner chose the problem, set the rules and the phases of the work, and supplied documents from outside the
-repository. One of these was a starting archive of notes, which the archive itself described as unverified. It already contained the averaging identity for
-homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}), the reduction to two-part coefficients when the independence
-number is at most three, and a plan for independence number at least four: remove crossings of homogeneous pairs by averaging, rebuild the averaged graphs from fewer vertices by twins, show that the remaining graphs are proper circular arc graphs, and apply Vailaya's theorem. It sketched the step from a crossing to a homogeneous pair, suggested acyclic orientations with one sink and heaps for the two-part coefficients, and pointed to the papers of Guay-Paquet, of Crew, Haithcock, Reynes and Spirkl, and of Nobili and Sassano. So the plan of Part~B was given at the start. The project treated these notes as hypotheses; according to its records, the structural argument sketched there for the proper circular arc step was replaced by a different one (the proof of Theorem~\ref{B:thm:structure}). The project records do not say who or what wrote that archive.
-
-The records name two AI systems that contributed results; they do not say who or what produced the starting archive and the outside documents. (A third, ``Codex'', was assigned a role in the collaboration rules; the records contain no result from it.)
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Anthropic's Claude models, running as coding agents, did the work in the repository: the proofs given in this
-paper, the text, the programs, the internal reviews and our part of the Lean development. One agent acted as director and
-started the others.
-\item ``ChatGPT Astra Pro'', operated by the owner, supplied five drafts, each proposing a full proof conditional on the
-theorem on proper circular arc graphs, and one report on our proof of Theorem~\ref{F:thm:A}. The drafts are kept as
-separate, unverified claims, and no proof in this paper depends on them. Their overall architecture is similar to ours.
-The project records do not contain the prompts that produced the five drafts, so we cannot say how independent the drafts
-are of the starting archive.
-\end{itemize}
-
-\textbf{The agents that wrote the proofs and the agents that made the project's own reviews were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
-are not independent in the sense in which a human referee is independent.
-
-\subsection*{What was checked, and how}
-\emph{Machine-checked.} The statement that every finite graph with no induced claw and no induced net is $e$-positive is
-accepted by the Lean kernel and by a second kernel, nanoda (31{,}931 declarations, no errors). The proof has no
-\texttt{sorry} and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It includes the
-theorem on proper circular arc graphs through Vailaya's own formalization, which is not our work. The build was repeated once from a fresh checkout on a machine hosted by GitHub, after a first attempt had ended without a result, probably for lack of memory, in the re-checking step (Appendix~\ref{L:sec:audit}). The Lean proofs depart from
-the written proofs in several places, so they certify the theorems and not each sentence of Parts~A and~B.
-
-\emph{Computational checks.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
-support the general statements but do not prove them. Each list of graphs contains one graph from each isomorphism class. Within the
-stated bounds the coverage is complete unless a reduction is named. ``No output saved'' means that the figures come from the report of the agent that ran the program; the program is in the repository.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \emph{Theorem~\ref{F:thm:A}.} All coefficients were computed directly for all claw-free, net-free graphs with independence number at most~3, connected or not, on at most 10 vertices (28{,}885 graphs).
-\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}). Every pair $(b,d)$, every start, path and target for all graphs of the same class on at most 9 vertices (5{,}546 graphs). No state on a path in this range has three peelable pairs. Beyond it there are only partial checks, among them: every move of every path, with the local sums but without the comparison with the targets, on all 23{,}339 graphs with 10 vertices, where again no state has three peelable pairs; a search of all graphs of the class with 9 to 12 vertices, which found no good state with three peelable pairs (1{,}645{,}267 graphs at 12 vertices; fewer than 9 vertices cannot carry three peelable pairs); an enumeration of 92{,}199 labelled local configurations on 12 vertices (three peelable pairs and one further triple, not a whole state) for the local-sum lemma, complete for the model used by the program, which was not reviewed; a sample of 40 graphs on 13 vertices (637 moves that produce a state with three peelable pairs); and the computations of one reviewer on 2{,}809 graphs with 13 vertices, 27 graphs with 16 vertices and smaller samples at other sizes up to 20 vertices, for which no output was saved.
-\item \emph{Structural statements of Part~B} (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}), for connected claw-free, net-free graphs with independence number at least~4.
-From 7 to 11 vertices: all 10{,}226 graphs, complete. At 12 vertices (44{,}704 graphs): one starting point of the cyclic numbering only. At 13 and 14 vertices (227{,}839 and 1{,}141{,}044 graphs): complete, with all starting points. At 15 vertices (5{,}693{,}496 graphs): one starting point only, and the implication (a)$\Rightarrow$(c) of Theorem~\ref{B:thm:structure} was not tested, so that (a)$\Rightarrow$(b) was not tested directly either; (c)$\Rightarrow$(a) and (b)$\Leftrightarrow$(c) were. At 16 vertices: a sample of 252{,}807 graphs, not uniform, with the same two reductions as at 15 vertices.
-The program for 13 vertices and more is the earlier program with tests added, so an error of interpretation in it would carry over. The lists for 14 and 15 vertices rest on a lemma (a graph of the class with at least 11 vertices has a vertex whose deletion leaves a graph of the class) that is proved in the project's records and was not reviewed separately.
-\item \emph{The lemma on blow-ups of proper circular arc graphs} (Lemma~\ref{B:lem:pca-blow}). A sample of 1{,}500 random arc models with rational end points. No output saved.
-\item \emph{Part~(e) of Lemma~\ref{B:lem:reduction}.} All graphs with at most 7 vertices and all their crossings, with multiplicity~$1$ and with three random multiplicity vectors each; graphs of the class with 8 to 11 vertices that are not proper circular arc graphs: with multiplicity~$1$, all crossings for 8 and 9 vertices and one random crossing for 10 and 11; with random multiplicities of total at most~13, one random crossing each. A sample in the multiplicities and in the crossings. No output saved.
-\item \emph{The recursion in the proof of Theorem~\ref{B:thm:B}.} All 2{,}949 graphs of the class with 8 to 11 vertices that are not proper circular arc graphs, with multiplicity~$1$ and with random multiplicities of total at most~13, and with a random crossing at each step; the largest depth reached was~3. A sample in the multiplicities and in the crossings. No output saved, except for a separate run of a reviewer for 8 to 10 vertices.
-\item \emph{The averaging identity} (Theorem~\ref{B:thm:avg}). All graphs with at most 7 vertices and all homogeneous pairs of cliques $(A,B)$ in them with $|A|\le|B|$, empty sides included (75{,}581 instances). At 8 vertices only the pairs with $|A|\ge2$ (25{,}553 instances). No output saved.
-\item \emph{The conjecture itself.} No negative coefficient for any connected claw-free, net-free graph with independence
-number at least~3 and at most 14 vertices (18{,}387{,}659 graphs on 14 vertices), by one method. A second method was applied to all graphs with at most 12 vertices, to every 40th graph with 13 vertices and to every 300th graph with 14 vertices, and agreed. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, and its program was not reviewed.
-\end{itemize}
-
-\emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
-the manuscript. The proof text went through three versions, in which every use of a hypothesis was marked by a tag; the proofs printed here are those of version~3 without the tags, with twelve citations reworded and with four later clarifications, one of them in the statement of Lemma~\ref{A:lem:paths} (Appendix~\ref{H:sec:appendix}). Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
-insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
-steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
-
-A further review in a fresh context (about 19 minutes) covered nine passages of version~3, without being told that they had been changed. It found no
-mathematical error and noted four places where a justification was incomplete. The sentences then added, and the new remarks on earlier work, were not reviewed again.
-
-\emph{Unchecked.} The records contain no blind review of the complete text of version~2 or version~3. The changes from
-version~1 to version~2 were compared mechanically and concern hypothesis tags, tables, citations and wording. The passages of this paper that were changed after an outside review, four of them in the proof text, were read by AI agents only (Appendix~\ref{H:sec:appendix}). The
-remaining gaps are listed at the end of this section.
-
-\subsection*{What has not been checked by a human}
-As far as the project records show, no human has read or checked the written proofs or the Lean
-development. Four outside documents, namely a referee report on version~2 with a test archive, a priority search, an audit of the Lean statement and a review of an earlier version of this paper, were supplied by the owner, and the records do not say who or what produced them.
-They are therefore not counted here as human checks. The referee report found no fatal gap and requested corrections. Its
-12 test programs were re-run and gave identical output; what these programs cover was not reviewed.
-
-The following points are also open.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \emph{The external theorem.} Vailaya's preprint \cite{Vailaya26} has not been refereed by this project and, as far as
-we know, has not yet been published in a journal.
-\item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
-publisher sites could not be reached from the project's environment. The originals of the following works were not seen
-and are known to us only through other sources: \cite{Stanley98}, \cite{StanleyEC2}, \cite{StanleyStembridge93}, \cite{Macdonald95},
-\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. Of \cite{Stanley95} only the following places were read, on 22~December 2026, in the scanned copy on its author's web page: Theorem~2.5 on p.~171, Conjecture~5.1 on p.~186, and the example of the net on p.~187 with Fig.~5 on p.~188. The journal versions of \cite{Hikita25} and \cite{Hwang24} were not seen: their data are taken from the bibliography of \cite{Vailaya26}, and the two DOIs were only checked to lead to the journals named. An earlier resolution of the conjecture may have been missed.
-\end{itemize}
-
-A reader who wants to test the result should begin with the following items.
-\begin{enumerate}[itemsep=1pt,topsep=2pt]
-\item \emph{The definitions behind the Lean statement.} No kernel can check that the formal statement is the conjecture.
-The definitions to read are those of the claw, the net, induced containment, the chromatic symmetric function as a sum
-over proper colourings, and $e$-positivity. They are in \path{lean/TheoremA/TheoremA/Statement.lean}; a textbook form
-is derived in \path{experiments/lean-full/audit/FinalStatement.lean}.
-\item \emph{The external theorem}, on which the written proof of the main theorem depends.
-\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular the steps that involve three peelable pairs. Two cases must be distinguished. A move of a path first produces a state with three peelable pairs
-at 13 vertices, with $(b,d)=(4,5)$. A move is first made from such a state at 16 vertices, with $(b,d)=(5,6)$; this is the case $p=3$ in Step~7 of the proof of Lemma~\ref{A:lem:localsum}. Both thresholds follow from a count of the pieces of a good state $(M,D)$ with three peelable pairs $(e_i,v_i)$ (the heap $M$ has at least four pieces, since the three pairwise commuting pairs $e_i$ alone would be three lowest pieces, so it uses at least eight vertices; the heap $D$ has at least five vertices, since the three pairwise non-adjacent vertices $v_i$ alone would be three lowest pieces, and with only one further vertex this vertex would be adjacent to all three $v_i$ and so the centre of a claw; and a further move needs a triple of three more vertices), and each is attained by an explicit graph; an AI agent checked the count and the two graphs. Both are beyond the range of the complete computation for the insertion, which ends at 9 vertices. The project's records
-describe this as the part of Theorem~\ref{F:thm:A} least covered by computation.
-\item \emph{Step~2 of Lemma~\ref{B:lem:compare}}, which the outside referee report names as the step it trusts least,
-although it found no error there.
-\end{enumerate}
-
-A record of the process, with the timeline, the rules for reviews, the errors found along the way and the contents of the repository, is given in Appendix~\ref{H:sec:appendix}.
-
-%%% Acknowledgements left blank for the author:
-%%% \section*{Acknowledgements}
 
 \appendix
 
@@ -3015,8 +2904,7 @@ This appendix supplements Section~\ref{L:sec:lean}.
 \subsection{How it was checked}\label{L:sec:audit}
 
 \begin{itemize}[itemsep=2pt,topsep=3pt]
-\item \emph{Builds.} \texttt{lean/FHM} was built from a clean copy of the sources twice, once by the agent directing the
-work and once by a separate auditing agent (8{,}965 build jobs each). The auditor also built \texttt{lean/FHM/final}
+\item \emph{Builds.} \texttt{lean/FHM} was built from a clean copy of the sources twice, the second time in a separate audit of the development, called the build audit below (8{,}965 build jobs each). The build audit also built \texttt{lean/FHM/final}
 (9{,}003 jobs), with the third-party library compiled from a fresh clone at the pinned commit. The SHA-256 sums of the 55
 source and configuration files that were audited equal those of the committed files. A search of the sources found no
 \texttt{sorry}, no added axiom, no \texttt{native\_decide} and no other device that bypasses the kernel.
@@ -3032,18 +2920,18 @@ on 77 files: the 76 modules that contain declarations (18 of \texttt{lean/Theore
 and nanoda refuses the export. With the edge $25$ deleted from \texttt{net}, the proof no longer compiles (two auxiliary lemmas about the net fail first and had to be adapted before the failure of the proof itself was seen), and the modified statement is proved false (\texttt{weak\_net\_false}): the net itself is claw-free, does not contain the modified graph as an induced subgraph, and is not $e$-positive. The modified hypothesis is not a weakening of the original one. The net and the modified graph are non-isomorphic graphs on six vertices, so neither contains the other as an induced subgraph, and the two hypotheses are incomparable. If either hypothesis of \texttt{fhm} is dropped, the resulting statement is refuted in Lean
 (\texttt{hyps\_used}), because the claw and the net are proved not to be \texttt{EPositive}. A further control, in which the injectivity condition was removed from \texttt{HasInduced}, was void: its log shows only syntax errors, so it tested nothing.
 \item \emph{A limit of the axiom list.} A false proof of \texttt{False} was stored with the kernel check switched off. The
-command \texttt{\#print axioms} then reports no axioms at all, according to the audit report (this output was not logged), while nanoda rejects the export (logged). So the output of
+command \texttt{\#print axioms} then reports no axioms at all, according to the report of the build audit (this output was not logged), while nanoda rejects the export (logged). So the output of
 \texttt{\#print axioms} alone is not sufficient evidence, and the result of the second kernel is the one to rely on.
-\item \emph{An outside audit of the statement.} A separate document supplied by the project owner examines the definitions
+\item \emph{An audit of the statement.} A separate document examines the definitions
 and the statement, not the proof. It finds the unfolded statement to be the full conjecture and gives the verdict
 ``faithful with caveats''. The main caveat was that it had not been given the files defining \texttt{IsExpansion} and the
 two test graphs \texttt{C8} and \texttt{P7}. These were then located and inspected: \texttt{IsExpansion} is as described
 in Section~\ref{L:sec:statement}, and \texttt{C8} and \texttt{P7} are proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$. The $e$-expansions
-that the document states for the claw, the net, $P_7$ and $C_8$ were recomputed exactly by a different method and agree.
+that this document states for the claw, the net, $P_7$ and $C_8$ were recomputed exactly by a different method and agree.
 \end{itemize}
 
 \paragraph{Limits.}
-All checks listed here, except the outside audit, whose origin is not on record, were made on one day (22~December 2026) by automated agents, on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, by the auditing agent. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
+All checks listed here, except the audit of the statement, whose circumstances are not documented, were made on one day (22~December 2026), on one machine apart from the build described in the next paragraph. The run of nanoda on \texttt{FHM.fhm} was made once, in the build audit. The later statements about \texttt{IsExpansion}, \texttt{C8} and \texttt{P7} were checked by Lean's own kernel only. Mathlib and the packages
 it depends on were used in compiled form and not recompiled, with one exception: ten Mathlib modules that define notions
 occurring in the statement were compiled again from source, and the results were identical byte for byte. The Mathlib
 \emph{proofs} on which \texttt{fhm} depends were re-checked by nanoda. The authenticity of the Lean, nanoda and exporter
@@ -3056,10 +2944,10 @@ hosted by GitHub. It installs the pinned toolchain, fetches Mathlib and the thir
 the three standard ones, and runs \texttt{leanchecker} on every module of the four code bases that contains declarations.
 It was run twice on 22~December 2026. In the first run the three builds and the axiom check succeeded, and the run then
 ended with a failure: the machine was shut down while \texttt{leanchecker} was processing the root file \texttt{TheoremA}, which contains only two import lines; this is inferred: the workflow builds a sorted list in which that file comes first, and the log reports no module before the shutdown.
-According to the project's log, the same call exhausts the memory of our own machine; that output was not saved. The list of that run had 79 files: the 76 modules with declarations and the three import-only root files \texttt{TheoremA}, \texttt{FHM} and \texttt{ProperCircularArc}. The workflow was changed to check that these three files contain only imports and to
+The same call also exhausted the memory of our own machine; that output was not saved. The list of that run had 79 files: the 76 modules with declarations and the three import-only root files \texttt{TheoremA}, \texttt{FHM} and \texttt{ProperCircularArc}. The workflow was changed to check that these three files contain only imports and to
 pass the remaining 76 modules to \texttt{leanchecker}. These are the same 76 modules as in the replay on the first machine, which in addition covered the root file of the third-party library. The second run succeeded in all steps: three builds
-(8{,}943, 8{,}965 and 9{,}003 jobs), the expected axiom list, and 76 modules accepted by \texttt{leanchecker}. This run did not use nanoda,
-and it was started and read by the same automated agents.
+(8{,}943, 8{,}965 and 9{,}003 jobs), the expected axiom list, and 76 modules accepted by \texttt{leanchecker}. This run did not use nanoda.
+It was not started or evaluated by a second party, so it is a build on a second machine and not an independent check.
 
 \subsection{Where the formal proof departs from the text}\label{L:sec:departures}
 
@@ -3106,7 +2994,7 @@ uniform replacement\\\addlinespace
 \end{longtable}
 }
 
-In two places an earlier draft of the text contained a faulty sentence, which an outside report pointed out (Appendix~\ref{H:sec:appendix}). The formal proof was written before the correction, and neither sentence has a counterpart in it.
+In two places an earlier draft of the text contained a faulty sentence, which has been corrected. The formal proof was written before the correction, and neither sentence has a counterpart in it.
 \begin{itemize}[itemsep=1pt,topsep=3pt]
 \item \emph{Lemma~\ref{B:lem:reduction}, Step~5.} The earlier draft said that the collapsing map $\theta$ sends walks to walks.
 The formal proof uses the same map (\texttt{coll}) but not that sentence: \texttt{coll\_adj} states that adjacent vertices
@@ -3117,87 +3005,17 @@ reached by the removal process. The formal proof has no removal process and no s
 \texttt{step\_ineq} concerns a single insertion.
 \end{itemize}
 
-\section{Record of the process}\label{H:sec:appendix}
+%%% Acknowledgements left blank for the author:
+%%% \section*{Acknowledgements}
 
-This appendix supplements Section~\ref{H:sec:produced}. Dates and figures come from the project's log and reports. All times are UTC.
+\section*{Use of AI systems}\label{U:sec:ai}
 
-\subsection*{Timeline}
-The project files were created on 21 December 2026 (local time of the owner), and the work started on 22 December 2026 at
-01:16. Apart from the starting archive and
-five outside drafts, dated 21~December, everything described here was done on that one day.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \emph{Round 1} (01:16 to about 02:40). First proofs of Theorems~\ref{F:thm:A} and~\ref{F:thm:B}, first reviews, and
-two literature searches.
-\item \emph{Hardening phase} (from 04:48). The proof text was assembled at 04:58 (version~1) and went through seven checks,
-completed by 06:30; version~2 dates from 05:33. Theorem~\ref{F:thm:A} was formalized in Lean by 05:41. Theorem~\ref{F:thm:B}
-and the full statement followed between 06:12 and 06:36 and were audited by 07:10. The computations for Part~B
-were extended until 08:05.
-\item \emph{Outside documents} (from 16:15). A referee report on version~2 with a test archive, a priority search and an
-audit of the Lean statement were filed and checked. Version~3 of the proof text, which corrects the defects reported by
-the referee, was completed at about 17:00. A review of an earlier version of this paper was filed at 18:43; the paper was revised after it.
-\end{itemize}
-The interval from the start of the work to version~3 is about sixteen hours. It contains two periods without logged work, from about 02:40 to 04:48 and from about 08:07 to 16:14, so the logged work amounts to about six hours. This is short for a proof of this
-length, and the reader should take it into account.
-
-\subsection*{Rules for reviews, and a calibration}
-The following rules were meant to limit self-confirmation.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item A statement counts as ``verified'' only after a separate agent, which has not seen the proof being written, has tried
-to break it and failed. A refutation needs an explicit counterexample or a named gap in a named step.
-\item Agreement between agents is not verification, and confidence votes are not used.
-\item Reviewers start with a fresh context and are not shown earlier verdicts. In round~1 they wrote down what a proof would
-have to establish before opening it.
-\item The log is append-only and records failed approaches.
-\end{itemize}
-
-The reviewing procedure was calibrated once. Eight copies of the manuscript, each with one planted error, and two unmodified
-copies were given to ten fresh reviewers in two rounds. All eight errors were found. In the
-unmodified copies no error in a proof was reported; one reviewer noted an incomplete table entry. This is weak evidence. The unmodified copies contained the two faulty sentences that the outside report later identified (see below), and neither of their reviewers reported them; a separate review of Part~B had also passed the step containing the first of them. Six of the ten reviews ran no computation. The planted errors were local slips, each review took between 1.5 and 4 minutes,
-and in the first round the instructions contained a checklist naming the kinds of slip that had been planted.
-
-\subsection*{Errors found along the way}
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \emph{A gap in the reduction (round 1).} The first version used one smaller graph for all multiplicities. A reviewer
-found an explicit counterexample to that step. The corrected version uses one of two smaller graphs, depending on which
-side of the pair is smaller.
-\item \emph{A gap in the blow-up argument.} An internal note argued that blow-ups of proper circular arc graphs are again
-of this kind by copying an arc and shifting it. This fails for arcs of length zero and for arcs that meet in one point.
-Lemma~\ref{B:lem:pca-blow} contains the repaired proof.
-\item \emph{False intermediate statements.} Two claims in the internal write-up of Theorem~\ref{F:thm:A} were false as
-written: a counting formula, and a remark following a lemma on heaps. Neither was needed in that form, and both were corrected.
-\item \emph{Abandoned approaches.} These include the claim that every connected graph in the class with independence number
-at least~4 is a proper circular arc graph (false, with an 8-vertex example), a rooted cut inequality, a monotonicity
-statement for two-part coefficients, and an insertion with unit weights.
-\item \emph{Version 1 to version 2.} The text claimed that every use of a hypothesis was marked, which was false. The initial of a cited
-author and the number of a cited conjecture were wrong. Three sentences in Part~B were imprecise.
-\item \emph{Version 2 to version 3.} The outside referee report identified two faulty sentences. In
-Lemma~\ref{B:lem:reduction}, Step~5, the image of a walk under the collapsing map was called a walk, although two consecutive vertices of the walk may have the same image; each run of consecutive equal images is now collapsed to one term. In Lemma~\ref{A:lem:in}, Step~1, an unused remark was inaccurate. An internal reviewer had already reported
-the second sentence, and it had been left in place. The internal reviews had not reported the first.
-\item \emph{Version 3 to this paper.} In versions 1 to 3 each use of a hypothesis was marked by a tag in the text, and
-tables collected the tags. For this paper a program removed the tags, the tables and the passages explaining them. It
-turned each attribution of the form ``(via Lemma~X: tags)'' into ``(by Lemma~X)'', or removed it where the same sentence
-already cited Lemma~X. An AI proofreader compared the result with version~3 by program and found no other difference in
-Section~\ref{F:sec:defs} and Parts~A and~B at that time. It reported two places where one part of a cited lemma was no longer named, and
-several attributions that read badly. These were then reworded by hand: twelve citations, two theorem headings and two
-section titles. The rewordings were checked only by comparing the files line by line. Section~\ref{F:sec:statements} was
-shortened, and the proofreader found its three theorems identical to those of version~3. Sections~\ref{L:sec:lean}
-and~\ref{H:sec:produced} were divided between the main text and these appendices; the summary in
-Section~\ref{L:sec:summary} is new and was not reviewed. Version~3, with all tags, is kept in the repository as
-\texttt{manuscript/fhm-proof.pdf}.
-\item \emph{Revision of this paper after an outside review.} A review of an earlier version of this paper led to changes in the opening, in Sections~\ref{O:sec:overview} and~\ref{H:sec:produced} and in these appendices, and to four clarifications in the proof text that change no argument: a remark after Definition~\ref{A:def:heap} that ``connected'' means exactly one sink; the statement of Lemma~\ref{A:lem:paths}, which now names the case of initial segments of paths that its proof already covered, with the two places that cite it; ``at least two'' for ``two'' in item~(1) for the net in Section~\ref{A:sec:hyp}; and a new name for a vertex in Step~3 of the proof of Lemma~\ref{B:lem:interval}. A program confirmed that Section~\ref{F:sec:defs} and Parts~A and~B differ from the previous version of the paper at these four places only. Three AI agents that had not seen the earlier checks then read the changed passages, one for the mathematics, one against the project's records and one for the typesetting. They reported no error in a proof or statement. They reported one sentence of Section~\ref{O:sec:overview} that had become wrong by the revision, a wrong justification of the thresholds in item~(3) of the list in Section~\ref{H:sec:produced}, and several descriptions of computations that claimed more than the programs do; these were corrected. One more agent checked the corrections; it confirmed the mathematical ones and found four further inaccuracies in descriptions of records, which were corrected and not checked again. Last, Stanley's article of 1995, which had been cited through other papers, was obtained; its Theorem~2.5 and its example of the net were read and are now cited directly, in Sections~\ref{P:sec:intro}, \ref{R:sec:related} and~\ref{F:sec:statements} and in Example~\ref{B:ex:net}. No human has read the revised passages.
-\item \emph{Process slips.} Several log entries carried estimated times, up to about 12 minutes ahead of the clock, and were
-corrected by later entries. Up to 14 agents ran at once, more than planned. Each of the four agents that proved the
-components of Theorem~\ref{F:thm:B} in Lean finished within about five minutes. The evidence for those proofs is their
-acceptance by the kernels, not the agents' reports.
-\end{itemize}
-
-\subsection*{Reproducibility}
-\begin{sloppypar}
-The repository contains the log (\texttt{LOG.md}), the statements and their reviews (\texttt{lemmas/}, \texttt{reviews/}),
-the programs and their outputs (\texttt{experiments/}), the Lean sources (\texttt{lean/TheoremA/}, \texttt{lean/FHM/},
-\texttt{lean/FHM/final/}) and a verification report with the commands to repeat each check
-(\path{manuscript/verification-report.pdf}). The repository is private at the time of writing, so a reader cannot at present consult these files.
-\end{sloppypar}
+The proofs in this paper, the Lean formalization and the computations were produced by AI systems, Anthropic's Claude and
+OpenAI's ChatGPT, working at the direction of the authors, who chose the problem and supervised the work. The initial plan
+for Part~B was also proposed by these systems. The written proofs were reviewed by further instances of the same systems,
+and the main theorem was checked by the Lean kernel as described in Section~\ref{L:sec:lean}.
+\textbf{[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]} The written proofs have not been refereed. The authors take
+responsibility for the contents of the paper.
 
 \begin{thebibliography}{99}\small
 \bibitem{BCC26} M.~Bayer, B.~A.~Castellano and K.~Celano, \emph{Some positive Schur coefficients of claw-free graphs},

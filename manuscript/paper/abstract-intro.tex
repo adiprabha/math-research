@@ -30,7 +30,7 @@ graph with no induced claw and no induced net again has neither, so Conjecture~2
 The other direction holds because the claw and the net are not $e$-positive.
 
 \begin{figure}[ht]
-\centering
+\centering\vspace{-3pt}
 \begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt,dot/.style={circle,fill,inner sep=1.5pt}]
   \node[dot] (o) at (0,0) {};
   \foreach \a in {90,210,330} \draw (o) -- (\a:1.05) node[dot] {};
@@ -80,9 +80,9 @@ The hypothesis on proper circular arc graphs is a theorem of Vailaya \cite[Lemma
 there proves $e$-positivity for a proper circular arc graph presented as a trace of a natural unit interval graph, and Lemma~6
 shows that every proper circular arc graph has such a presentation. Thus the conjecture of Foley, Ho\`ang and Merkel is proved,
 given Vailaya's theorem. His paper is a preprint. We use its result as an external input, marked \EXT{V}, and neither reprove it
-nor claim to have refereed its written proof.
+nor claim to have verified its written proof.
 
-\subsection*{What has been checked, and how}
+\subsection*{Formalization}
 
 The full statement has been formalized. The Lean~4 theorem \texttt{FHM.fhm} says that for every finite simple graph, if it
 is claw-free and net-free, then it is $e$-positive. It has been checked by the Lean kernel. For the sources at commit \texttt{a49f690} of the project repository, the Lean command
@@ -91,10 +91,6 @@ proof of the theorem on proper circular arc graphs is not ours. It is Vailaya's 
 development imports at a pinned commit. The formal statement therefore carries no hypothesis on proper circular arc graphs, whereas the
 written proof in this paper is conditional on Vailaya's preprint. Section~\ref{L:sec:lean} describes the formalization, its
 definitions and its limits.
-
-The written proofs in this paper, the Lean development and the project's own reviews of both were produced by AI systems. As far as the records of the project
-show, no human has read or checked the written proofs or the Lean development. Section~\ref{H:sec:produced} describes how the work was produced and which checks were made. A reader
-should take the written proofs as not yet refereed.
 
 \subsection*{Method}
 
@@ -127,7 +123,7 @@ close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states 
 Section~\ref{R:sec:related} reviews the background and related work. Section~\ref{O:sec:overview} gives an overview of the proof.
 Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the two external results used and
 the definitions. Part~A proves Theorem~A, and Part~B proves Theorem~B and the main theorem. Section~\ref{L:sec:lean} describes the Lean
-formalization, and Section~\ref{H:sec:produced} describes how this work was produced. Two appendices give the details of the formal verification and a record of the process.
+formalization, and Appendix~\ref{L:sec:appendix} gives the details of the formal verification.
 
 % NOTE TO DIRECTOR: labels defined elsewhere: O:sec:overview (guessed name), L:sec:lean, H:sec:produced, R:sec:related.
 %

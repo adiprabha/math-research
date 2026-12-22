@@ -128,13 +128,12 @@ statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was p
 
 The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The checks described here refer to the Lean sources at commit
 \begin{center}\path{a49f69021dd3cbd0b444d3400643da72cf5abe94}\end{center}
-of the project repository. For this commit the command
+of the project repository (\textbf{[CODE AVAILABILITY LINK]}). For this commit the command
 \texttt{\#print axioms FHM.fhm} printed
 \begin{center}\texttt{'FHM.fhm' depends on axioms: [propext, Classical.choice, Quot.sound]}\end{center}
 in the build on the second machine; the builds on the first machine, made before that commit from the same \texttt{.lean} files, printed the same line. An export of
 \texttt{FHM.fhm} with everything it depends on was accepted by nanoda, an independent implementation of Lean's kernel
-(31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. All of these checks were made by automated
-agents. Appendix~\ref{L:sec:audit} describes them, their negative controls and their limits.
+(31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. Appendix~\ref{L:sec:audit} describes these checks, their negative controls and their limits.
 
 The formal proof is not a line-by-line formalization of Parts~A and~B. It proves Theorems~A and~B and the main theorem with
 the same strategy, but a number of steps are carried out differently, and some statements of the text have no formal
@@ -152,7 +151,7 @@ programs that run them.
 
 The formal proof does not certify each sentence of Parts~A and~B, by Appendix~\ref{L:sec:departures}. The
 two results also differ in their hypotheses. In the text, Theorems~\ref{F:thm:B} and~\ref{F:thm:main} are conditional on
-\EXT{V}, which rests on a preprint whose written proof we have not refereed. In Lean the corresponding conditional statement is
+\EXT{V}, which rests on a preprint whose written proof we have not verified. In Lean the corresponding conditional statement is
 \texttt{FHM.conditionalMain}, and \texttt{FHM.fhm} has no such hypothesis; its proof depends instead on the
 imported formal proof of Vailaya's theorem, which is not our work.
 

@@ -39,9 +39,6 @@ preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
 \title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
 \author{Adithya Prabha}
 \author{Yash Pattekar}
-\thanks{The written proofs, the Lean code of this project and the project's own reviews of both were produced by AI systems.
-As far as the project records show, no human has read or checked the written proofs or the Lean development;
-see Section~\ref{H:sec:produced}.}
 \date{22 December 2026}
 \subjclass[2020]{05E05, 05C15, 05C75, 68V20}
 \keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
@@ -53,20 +50,21 @@ intro = ai.split('%%% INTRODUCTION')[1]
 front = rd('front.tex')
 defs = front[front.index('\\section{Definitions}'):]
 assert '%%BEGIN-PROOF-ONLY' not in defs
-defs = PE.apply(defs, PE.EDITS_DEFS)
+defs = PE.apply(defs, PE.EDITS_DEFS + PE.EDITS_DEFS_V3)
 def part(p, edits):
     return PE.apply(untag(rd(p)), edits)
 doc = [preamble,
        '\\begin{abstract}\n' + abstract + '\n\\end{abstract}\n\\maketitle\n',
-       intro, '\\setcounter{tocdepth}{1}\n\\tableofcontents\n', rd('paper/related.tex'), rd('paper/overview.tex'), rd('paper/statements.tex'), defs,
+       intro, '\\setcounter{tocdepth}{1}\n\\enlargethispage{2\\baselineskip}\n\\tableofcontents\n', rd('paper/related.tex'), rd('paper/overview.tex'), rd('paper/statements.tex'), defs,
        '\\part*{Part A. Independence number at most three}\n',
        part('part-A.tex', PE.EDITS_A + PE.EDITS_A_V2),
        '\\part*{Part B. Independence number at least four, and the main theorem}\n',
-       PE.rename_vertex_t(part('part-B.tex', PE.EDITS_B + PE.EDITS_B_V2)),
-       '\\part*{Formalization and provenance}\n',
-       rd('paper/lean.tex'), rd('paper/produced.tex'),
+       PE.rename_vertex_t(part('part-B.tex', PE.EDITS_B + PE.EDITS_B_V2 + PE.EDITS_B_V3)),
+       '\\part*{Formalization}\n',
+       rd('paper/lean.tex'),
+       '\\appendix\n', rd('paper/lean-details.tex'),
        '%%% Acknowledgements left blank for the author:\n%%% \\section*{Acknowledgements}\n',
-       '\\appendix\n', rd('paper/lean-details.tex'), rd('paper/produced-details.tex'),
+       rd('paper/ai-use.tex'),
        rd('paper/refs.tex'), '\\end{document}\n']
 text = '\n\n'.join(doc)
 # drop comment lines (working notes); lines beginning with %%% are placeholders for the author and stay

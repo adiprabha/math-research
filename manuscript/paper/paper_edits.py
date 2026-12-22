@@ -78,6 +78,14 @@ EDITS_B_V2 = [
   r"(\cite[Theorem~2.5]{Stanley95}; it is"),
 ]
 
+# paper version 3, item 8: one spelling in the Definitions section, one stray space left by the removal of a tag
+EDITS_DEFS_V3 = [
+ (r"is accompanied by a formalisation in Lean~4", r"is accompanied by a formalization in Lean~4"),
+]
+EDITS_B_V3 = [
+ ("it is of type~I\n, so there are", "it is of type~I, so there are"),
+]
+
 def rename_vertex_t(s):
     a = s.index(r"Write $v=v_i$, $y=v_j$, $t$ also for the vertex $v_t$.")
     b = s.index(r"Since the classes with odd index are the $V_a$ and those with even index are the $W_{a,a+1}$, (3a) and (3b) cover all cases.")

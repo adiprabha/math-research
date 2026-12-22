@@ -4,13 +4,30 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 19:27 UTC (director). **Paper version 2 is finished** (outside review of the paper,
-`reviews/outside/FHM-paper-review.md`; owner's instructions Parts 1, 2, 3, 5, 6 — the message contained no Part 4).
+Last rewritten: 2026-12-22 19:49 UTC (director). **Paper version 3 is finished** (AI use discussed in one final section only).
 Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
-`manuscript/fhm-paper.pdf` (paper version 2, 66 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change list
-`manuscript/CHANGES-paper-v2.md`) · `manuscript/verification-report.pdf` (17 pp.).
+`manuscript/fhm-paper.pdf` (paper version 3, 61 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change lists
+`manuscript/CHANGES-paper-v3.md`, `CHANGES-paper-v2.md`) · `PROVENANCE.md` (old Section 20 + Appendix B and every
+removed sentence) · `manuscript/verification-report.pdf` (17 pp.).
 
-## Paper version 2 (LOG entries of 22 Dec from 19:04 UTC)
+## Paper version 3 (LOG entry of 22 Dec, 19:49 UTC)
+
+- The paper no longer has Section 20 or Appendix B; structure: 1-5, Part A (6-11), Part B (12-18), 19 The Lean
+  formalization, Appendix A, unnumbered "Use of AI systems" (`manuscript/paper/ai-use.tex`, the owner's text — do not
+  reword), References. Removed LaTeX: `manuscript/paper/removed-v3/`.
+- Two placeholders are in the PDF for the owner to fill: **[AUTHORS: STATE WHAT YOU HAVE READ AND CHECKED]** (final
+  section) and **[CODE AVAILABILITY LINK]** (Section 19.3). Acknowledgements still a `%%%` comment.
+- Rules for this paper from now on: no AI/process wording outside the final section; the word "refereed" only there;
+  no statement that a human read or checked anything unless the owner supplies it; keep every technical limit in
+  Section 19 / Appendix A and every credit to prior work.
+- Checks to rerun after any edit: `sh manuscript/assemble-paper.sh` (0 overfull);
+  `git show 1f4c26d:manuscript/fhm-paper.tex > OLD; python3 manuscript/paper/check_proof_part_v3.py OLD manuscript/fhm-paper.tex`;
+  the keyword search (result of this version: `reviews/paper-v3/keyword-search.txt`).
+- Open for the owner: the two placeholders; the final section says the plan of Part B was proposed by the AI systems,
+  while PROVENANCE.md (from the records) says the origin of `kit/` is not on record — the owner knows which is right;
+  Part 4 of the earlier instruction never arrived.
+
+## Paper version 2 (LOG entries of 22 Dec from 19:04 UTC; superseded in layout by version 3 above)
 
 - What changed: `manuscript/CHANGES-paper-v2.md` (every item, applied or not, with the source it was checked against).
   Authors on the title page: Adithya Prabha and Yash Pattekar (owner's instruction); first-page footnote discloses AI
