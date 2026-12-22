@@ -23,7 +23,8 @@ X_G = Σ_k P(k) X_{G_k}, where G_k is G with the A–B edges replaced by: k fixe
 other p − k anticomplete to B, and P(k) is the probability that a uniform random injection A → B has exactly k
 edges of G among its p pairs. (P ≥ 0, Σ P = 1.)
 
-Theorem B3 (reduction). Let G be connected CN-free with a crossing homogeneous pair (A,B). Then X_G is a convex
+Theorem B3 (reduction). Let G be connected CN-free with a crossing homogeneous pair (A,B). Then X_G, and X of every
+clique blow-up of G, is a convex
 combination of X_H over CN-free graphs H that are clique blow-ups (vertices replaced by possibly empty cliques of
 true twins) of an induced subgraph of G on fewer vertices than G.
 
@@ -51,8 +52,8 @@ A, B1–B3, V (induction measure, disconnected graphs, blow-ups, graphs with α 
 | 8 | Theorem B2 | memos/structural/MEMO.md §4 (Theorem 5) | L5 | reviews/L5.md — no break |
 | 9 | Theorem B1 | memos/structural/MEMO.md §§1–3 | L7 | reviews/L7.md — no break |
 | 10 | Theorem B3 and "V ⇒ α ≥ 4 case" | memos/structural/MEMO.md Cor. 6; lemmas/L8.md rev. 2 | L8 | reviews/L8.md — gap found in rev. 1, fixed; rev. 2 no break |
-| 11 | Main statement | lemmas/L13.md | L13 | CLAIMED — blind review running |
-| 12 | V | Vailaya's paper; author's Lean repo | external | literature/vailaya-audit/AUDIT.md (hand audit, no gap); Lean build: see LOG |
+| 11 | Main statement | lemmas/L13.md (revision after review) | L13 | reviews/L13.md — no break |
+| 12 | V | Vailaya's paper; author's Lean repo | external | literature/vailaya-audit/AUDIT.md (hand audit, no gap); Lean build here: final theorem compiles, standard axioms only (lean-build/README.md) |
 
 ## Part 3 — dependency table
 

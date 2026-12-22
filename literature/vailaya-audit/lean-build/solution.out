@@ -1,0 +1,20 @@
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:122:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:122:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:123:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:123:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:145:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:147:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:149:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:149:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:159:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:161:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:163:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:166:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:166:62: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:167:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/tmp/claude-0/s/469761105518/scratchpad/vailaya_build/SolutionAudit.lean:167:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'Comparator.pca_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Comparator.pca_epositive : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  Comparator.IsPCA G →
+    ∃ P,
+      (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧ ∀ (N : ℕ), (aeval fun j => esymm (Fin N) ℚ (j + 1)) P = Comparator.chromSym N G

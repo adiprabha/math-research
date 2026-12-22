@@ -1,0 +1,15 @@
+claw {(2, 1, 1): 1, (2, 2): -2, (3, 1): 5, (4,): 4} net e33 -6 K4 {(4,): 24}
+5 alpha=3 2 (PCA,has crossing pair): {(True, False): 2}
+6 alpha=3 14 (PCA,has crossing pair): {(True, False): 13, (False, True): 1}
+7 alpha>=4 3 (PCA,has crossing pair): {(True, False): 3}
+7 alpha=3 77 (PCA,has crossing pair): {(True, False): 62, (False, True): 12, (False, False): 3}
+8 alpha>=4 34 (PCA,has crossing pair): {(True, False): 31, (False, True): 3}
+8 alpha=3 371 (PCA,has crossing pair): {(True, False): 261, (False, True): 82, (False, False): 28}
+9 alpha>=4 242 (PCA,has crossing pair): {(True, False): 203, (False, True): 39}
+9 alpha=3 1797 (PCA,has crossing pair): {(True, False): 1059, (False, True): 505, (False, False): 233}
+10 alpha>=4 1510 (PCA,has crossing pair): {(True, False): 1158, (False, True): 352}
+all CN-free 4<=n<=8: 1620 negative 0
+conn alpha>=4 n=9,10: 1752 negative 0
+8 nonPCA alpha>=4 bases 3 cumulative runs 21 {'nonPCA steps': 21, 'zero mult': 44, 'output disconnected': 25, 'output same order as G': 13, 'terminal': 47, 'output alpha<4': 33, 'swapped': 6}
+9 nonPCA alpha>=4 bases 39 cumulative runs 294 {'nonPCA steps': 308, 'zero mult': 613, 'output disconnected': 363, 'output same order as G': 222, 'terminal': 650, 'output alpha<4': 385, 'swapped': 116}
+10 nonPCA alpha>=4 bases 352 cumulative runs 1350 {'nonPCA steps': 1463, 'zero mult': 2852, 'output disconnected': 1432, 'output same order as G': 1405, 'terminal': 3100, 'output alpha<4': 1501, 'swapped': 558}

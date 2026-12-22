@@ -91,3 +91,11 @@
   - 02:22 UTC referee_alpha3 (blind, own code) returned: no break in L10, L11, L12 or the theorem; four corrections
     to the write-up (memo §4 "explicit formula" false as a plain count — block-topped pairs count 3). L12 → verified.
     Owner: Astra usage fell from 59% to 44% for six prompts — conserve; no further Astra prompts planned.
+  - 02:27 UTC Lean build of Vailaya's formalization finished (commit 9c0f9ab, Lean 4.34.0, prebuilt Mathlib):
+    build rc 0; `Comparator.pca_epositive` depends only on propext, Classical.choice, Quot.sound; 67/67 audit lines
+    standard. Not done: compiling Mathlib, comparator/nanoda run, leanchecker replay (olean path not found).
+  - 02:28 UTC blind referee on the assembly returned (reviews/L13.md): no break in L13, L8 rev.2, L5, L6(a),(b); L7
+    statement exhaustively confirmed n ≤ 10 with own PCA recognition; reduction run literally on all 394 non-PCA
+    bases n = 8–10 (1,350 runs) exact. Wording corrections C1–C4 applied (Theorem B needs "connected").
+    L13 → verified as a conditional statement; L6 → verified for (a),(b) only. Nothing announced; priority
+    re-check #2 still running.

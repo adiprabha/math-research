@@ -1,0 +1,183 @@
+=== 2026-12-22T02:23:19Z start
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+9c0f9ab3b479150f811577d9d851c03d122e938f
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Already decompressed 8908 file(s)
+=== 2026-12-22T02:24:15Z cache get rc=0
+-rw------- 1 root root 787496 Dec 22 02:23 .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean
+✔ [1851/1887] Built ProperCircularArc.Laurent (3.5s)
+✔ [1852/1887] Built ProperCircularArc.Coefficients (5.3s)
+✔ [1853/1887] Built ProperCircularArc.PowerSum (5.9s)
+⚠ [1854/1887] Built ProperCircularArc.Block (7.6s)
+⚠ [1855/1887] Built ProperCircularArc.ScalarIdentities (10s)
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [1856/1887] Built ProperCircularArc.Color (17s)
+✔ [1857/1887] Built ProperCircularArc.Specialize (3.4s)
+⚠ [1858/1887] Built ProperCircularArc.Tableau (5.6s)
+warning: ProperCircularArc/Tableau.lean:257:29: Variable name `i` is not explicitly referenced.
+⚠ [1859/1887] Built ProperCircularArc.Rank (6.3s)
+warning: ProperCircularArc/Rank.lean:342:40: this tactic is never executed
+⚠ [1860/1887] Built ProperCircularArc.TableauIdentities (10s)
+⚠ [1861/1887] Built ProperCircularArc.Construction (5.0s)
+warning: ProperCircularArc/Construction.lean:121:5: Variable name `hv` is not explicitly referenced.
+✔ [1862/1887] Built ProperCircularArc.Span (3.8s)
+⚠ [1863/1887] Built ProperCircularArc.Admissible (5.6s)
+✔ [1864/1887] Built ProperCircularArc.Intertwine (5.4s)
+⚠ [1865/1887] Built ProperCircularArc.FiniteColor (6.7s)
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+⚠ [1866/1887] Built ProperCircularArc.FiniteU (4.8s)
+warning: ProperCircularArc/FiniteU.lean:60:4: Try this: 
+  haveI̵
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+⚠ [1867/1887] Built ProperCircularArc.Invertible (5.5s)
+⚠ [1868/1887] Built ProperCircularArc.Trace (2.0s)
+warning: ProperCircularArc/Trace.lean:68:4: Try this: 
+  haveI̵
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+⚠ [1869/1887] Built ProperCircularArc.Positivity (4.7s)
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {a a' : α} {b : M} [inst_1 : Decidable (a = a')],
+    (fun₀ | a => b) a' = if a = a' then b else 0
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {a a' : M} {b : R} [inst_1 : Decidable (a = a')],
+    (single a b).coeff a' = if a = a' then b else 0
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : R[M]), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+✔ [1870/1887] Built ProperCircularArc.TraceEpos (4.2s)
+⚠ [1871/1887] Built ProperCircularArc.Graphs (10s)
+warning: ProperCircularArc/Graphs.lean:169:18: Variable name `r` is not explicitly referenced.
+warning: ProperCircularArc/Graphs.lean:169:20: Variable name `s` is not explicitly referenced.
+⚠ [1872/1887] Built ProperCircularArc.TraceGraph (3.5s)
+warning: ProperCircularArc/TraceGraph.lean:65:15: Variable name `p` is not explicitly referenced.
+warning: ProperCircularArc/TraceGraph.lean:65:17: Variable name `q` is not explicitly referenced.
+warning: ProperCircularArc/TraceGraph.lean:66:19: Variable name `p` is not explicitly referenced.
+✔ [1873/1887] Built ProperCircularArc.MainWord (2.6s)
+⚠ [1874/1887] Built ProperCircularArc.NUIG (4.8s)
+warning: ProperCircularArc/NUIG.lean:422:12: this tactic is never executed
+⚠ [1875/1887] Built ProperCircularArc.PCATrace (2.1s)
+warning: ProperCircularArc/PCATrace.lean:30:15: Variable name `p` is not explicitly referenced.
+warning: ProperCircularArc/PCATrace.lean:30:17: Variable name `q` is not explicitly referenced.
+warning: ProperCircularArc/PCATrace.lean:31:19: Variable name `p` is not explicitly referenced.
+⚠ [1876/1887] Built ProperCircularArc.Arcs (4.2s)
+warning: ProperCircularArc/Arcs.lean:49:15: Variable name `u` is not explicitly referenced.
+warning: ProperCircularArc/Arcs.lean:49:17: Variable name `v` is not explicitly referenced.
+warning: ProperCircularArc/Arcs.lean:50:19: Variable name `u` is not explicitly referenced.
+warning: ProperCircularArc/Arcs.lean:224:15: Variable name `u` is not explicitly referenced.
+warning: ProperCircularArc/Arcs.lean:224:17: Variable name `v` is not explicitly referenced.
+warning: ProperCircularArc/Arcs.lean:225:19: Variable name `u` is not explicitly referenced.
+⚠ [1877/1887] Built ProperCircularArc.Hikita (3.0s)
+⚠ [1878/1887] Built ProperCircularArc.Tableaux (3.1s)
+✔ [1879/1887] Built ProperCircularArc.Infinite (8.2s)
+✔ [1880/1887] Built ProperCircularArc.Probability (8.9s)
+✔ [1881/1887] Built ProperCircularArc.Gluing (9.1s)
+✔ [1882/1887] Built ProperCircularArc.DeletionContraction (9.5s)
+⚠ [1883/1887] Built ProperCircularArc.ExamplesMatrices (41s)
+warning: ProperCircularArc/ExamplesMatrices.lean:98:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+⚠ [1884/1887] Built ProperCircularArc.ExamplesCertificates (50s)
+warning: ProperCircularArc/ExamplesCertificates.lean:70:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:114:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:136:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:147:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:161:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:218:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:240:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:251:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:265:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:344:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:366:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:377:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:391:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:492:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:514:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:525:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:539:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:618:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:632:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:678:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:689:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:703:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:771:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:782:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:796:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:864:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:878:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:935:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:949:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1006:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1020:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1036:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1106:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1155:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1226:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1286:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1335:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1384:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1470:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1560:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1582:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1593:12: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1607:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1678:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1749:14: this tactic is never executed
+warning: ProperCircularArc/ExamplesCertificates.lean:1765:14: this tactic is never executed
+✔ [1885/1887] Built ProperCircularArc.Examples (6.8s)
+✔ [1886/1887] Built ProperCircularArc (1.7s)
+Build completed successfully (1887 jobs).
+=== 2026-12-22T02:27:13Z lake build ProperCircularArc rc=0
+=== 2026-12-22T02:27:13Z axiom audit (repo's Verification.lean)
+=== 2026-12-22T02:27:16Z Verification.lean rc=0
+      1 'ProperCircularArc.word_of_nuig' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.weightedCSF_delete_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.weight_pr_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.weight_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.tableau_nuig' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.stable_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.specializeSymm_jointly_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.span_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_graph_epositive_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_graph_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_formula_tableaux' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_formula'' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.pca_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.nuig_epositive_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.nuig_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.main_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.isBuild_of_hwt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 'ProperCircularArc.hikita_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== 2026-12-22T02:27:16Z final theorem (comparator/Solution.lean + director's #print axioms)
+=== 2026-12-22T02:27:23Z SolutionAudit rc=0
+'Comparator.pca_epositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Comparator.pca_epositive : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  Comparator.IsPCA G →
+    ∃ P,
+      (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧ ∀ (N : ℕ), (aeval fun j => esymm (Fin N) ℚ (j + 1)) P = Comparator.chromSym N G
+=== 2026-12-22T02:27:23Z challenge file (statement with sorry) elaborates
+=== 2026-12-22T02:27:29Z Challenge rc=0
+comparator/Challenge.lean:135:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:143:8: warning: declaration uses `sorry`
+comparator/Challenge.lean:154:8: warning: declaration uses `sorry`
+=== 2026-12-22T02:27:29Z done
+driver exit 0

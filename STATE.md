@@ -7,35 +7,35 @@ and read `exchange/TO_CLAUDE.md`. Astra has NO repo access: replies arrive by up
 them under memos/astra/ and astra/responses/ (collab branch). Imports enter as `status: claimed`
 (Codex → L200+, Astra → L300+), author line names the source; CLAUDE.md rule 2 before `verified`.
 
-## Position at 02:20 UTC 22 Dec 2026 — NOTHING ANNOUNCED
-THEOREM A (verified, rule 2): every claw-free, net-free graph with independence number ≤ 3 is e-positive.
-  Proof: memos/indep/MEMO.md (L14; uses L10, L11). Review: reviews/L14.md, no break. Clean write-up:
+## Position at 02:30 UTC 22 Dec 2026 — NOTHING ANNOUNCED
+THEOREM A (verified twice, rule 2): every claw-free, net-free graph with independence number ≤ 3 is e-positive.
+  Proofs: L14 (memos/indep; reviews/L14.md) and L12 (memos/cert + errata; reviews/L12.md). Clean write-up:
   memos/writeup/alpha3-proof.md.
-THEOREM B (verified, CONDITIONAL): if every proper circular arc graph is e-positive, then every claw-free, net-free
-  graph with α ≥ 4 is e-positive (L5, L7, L8 rev.2; reviews/L7.md, reviews/L8.md).
-ASSEMBLY (L13, claimed): A + B + multiplicativity ⇒ the FHM conjecture holds IF every proper circular arc graph is
-  e-positive. That statement is Vailaya, arXiv:2609.33124v3, Thm 21 (unrefereed preprint, 26 Oct 2026).
-  Our audit (literature/vailaya-audit/AUDIT.md): hand check of every step, no gap; exact check of all PCA graphs
-  n ≤ 10; Lean sources read but NOT built (proxy refuses cache.mathlib.org).
+THEOREM B (verified, CONDITIONAL on V): every CONNECTED claw-free, net-free graph with α ≥ 4, and every clique blow-up
+  of one, is e-positive (L5, L6(a),(b), L7, L8 rev.2).
+ASSEMBLY L13 (verified as a conditional statement, reviews/L13.md): V ⇒ the Foley–Hoàng–Merkel conjecture.
+V = Vailaya, arXiv:2609.33124v3, Thm 21 "every proper circular arc graph is e-positive": unrefereed preprint;
+  hand audit by us, no gap (literature/vailaya-audit/AUDIT.md); its Lean formalization BUILT HERE 02:27 UTC — final
+  theorem depends only on propext, Classical.choice, Quot.sound (literature/vailaya-audit/lean-build/README.md;
+  caveats: prebuilt Mathlib trusted, comparator/nanoda not run).
 
-So: FHM is reduced to one external preprint. No counterexample exists on ≤ 13 vertices (exhaustive, reproduced here)
-and none with α ≥ 3 on 14 vertices (Astra's run, not reproduced).
+So every link of "FHM is true" is now either independently reviewed here or machine-checked, modulo the caveats on V.
+Exhaustive evidence: no counterexample on ≤ 13 vertices (reproduced here); none with α ≥ 3 on 14 (Astra, not reproduced).
 
 ## Before any claim (none made so far)
- 1. Priority re-check #2 (agent running, scratchpad/literature2/) — rule 5.
- 2. DONE 02:22: referee_alpha3 found no break in the Hall-injection proof ⇒ L12 verified (Theorem A now has two
-    independently reviewed proofs).
- 3. Statement-level blind review of L13 (assembly) — launched 02:24 (scratchpad/referee_l13/REVIEW.md).
- 4. Vailaya's Lean proof: owner allowed cache.mathlib.org at 02:21; build running in background
-    (scratchpad/vailaya_build/drive.log; driver drive.sh). Owner wants Astra usage conserved: no new Astra prompts.
- 5. Statement-only referee packet, numbered proof, novelty comparison, dependency table, reproduction instructions.
- 6. Counterexample engineer's report (scratchpad/cex/REPORT.md) — running.
- Not needed for A or B but still `claimed`: L1–L4, L9, L15, L16, L6(c).
+ 1. Priority re-check #2 (agent running, scratchpad/literature2/) — rule 5. THE remaining gate.
+ 2. Counterexample engineer's report (scratchpad/cex/REPORT.md) — running.
+ 3. Owner decides what to do with the result (nothing is to be submitted/posted by the director). Packet draft:
+    memos/writeup/PACKET.md (statement-only part first). Novelty section to be completed from re-check #2.
+ 4. Optional hardening: run the repository's comparator (second kernel); clean numbered write-up of Theorem B;
+    outside (non-Claude) referee of memos/writeup/alpha3-proof.md — Astra A7 if the owner sends reply #7.
+ Not needed for the result but still `claimed`: L1–L4, L6(c), L9, L15, L16.
 
 ## Lemma status
-verified: L5 (averaging), L7 (structure α ≥ 4), L8 rev.2 (reduction; (b) conditional), L10, L11 (each reviewed twice),
+verified: L5 (averaging), L6(a),(b), L7 (structure α ≥ 4), L8 rev.2 (reduction; (b) conditional), L10, L11,
+  L13 (assembly; conditional on external V),
   L12 (Theorem A, Hall-injection proof; reviews/L12.md), L14 (Theorem A, weighted-insertion proof).
-claimed (ours): L1, L2, L3, L4, L6, L9, L13, L15, L16.
+claimed (ours): L1, L2, L3, L4, L6(c), L9, L15, L16.
 claimed (Astra, five independent full drafts — all same α ≤ 3 construction, four different α ≥ 4 routes):
   L300/L301 (#2 structural), L302/L303/L304 (#1 full; L304 = exhaustive n ≤ 13, reproduced by director 02:18),
   L305 (#4 bijective; scripts re-run, identical output), L306 (#3 symmetric functions; script not delivered),
@@ -56,12 +56,10 @@ literature/R1-priority-check.md. Astra #1 and #5 (full web access) also report i
 Not searchable from here: citation indexes, MathOverflow, Google Scholar. Check #2 running.
 
 ## Queued work (in order)
-a. Process referee_alpha3, literature2, cex reports when they return (write reviews/L12.md; copy reports).
-b. Launch blind statement-level referee for L13 (give only statements of A, B, Vailaya's theorem and definitions).
-c. Blind referee for Astra's α ≥ 4 routes (L300, L303, L305, L306 §6, L307 §3–5) — optional corroboration; and check
-   Cao–Yuan–Wang Cor. 9 against the source if any of those is to be relied on (ours, L7, does not need it).
-d. Referee packet + final write-up; reviews of L1–L4, L9, L15, L16 if they are to be cited.
-e. Open PR for claude/round-1 at session end (do not merge).
+a. Process literature2 (priority re-check #2) and cex reports when they return; complete PACKET.md Part 4.
+b. Final session report to the owner; open PR for claude/round-1 (do not merge).
+c. Optional: blind referee for Astra's α ≥ 4 routes (L300, L303, L305, L306 §6, L307 §3–5); reviews of L1–L4, L9,
+   L15, L16; comparator run; write-up of Theorem B.
 
 ## Falsified along the way (do not retry)
 - "connected CN-free α ≥ 4 ⇒ PCA": false (8 vertices: 04 14 05 25 16 36 07 27 47).
