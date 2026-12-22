@@ -89,3 +89,15 @@ Saved as primary records because a reviewer found only LOG sentences for them: `
 Not changed although reported: the spelling "formalisation" in Section 5 and "specialisations", "realised" in Part A
 (inside the range that may differ only at the listed items); the sentences about "the owner" and about documents "of
 unknown authorship" (facts needed from the authors).
+
+### After the fourth checker (corrections to the corrections; not checked again)
+
+| where | correction |
+|---|---|
+| Appendix A.1 | the CI log does not show the module list: "this is inferred: the workflow builds a sorted list in which that file comes first, and the log reports no module before the shutdown" |
+| §19.1, Appendix A.1 | the library's root file imports 33 modules directly and 2 indirectly: "imports them, directly or indirectly"; "which contains only imports" |
+| §20 weighted insertion | the saved search covers 9 to 12 vertices; fewer than 9 cannot carry three peelable pairs |
+| §20 reader's list (3) | justification of the thresholds written out with (M,D), (e_i,v_i) and the place where claw-freeness is used |
+| §20 | "the agents that made the project's own reviews"; first CI attempt "ended without a result, probably for lack of memory" |
+
+Commits: `f5d6e18` (Parts 1–3), `f98769f` (Part 6), and the commit that adds this table.
