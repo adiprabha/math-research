@@ -1,6 +1,6 @@
 # State
 
-**No error in the mathematics or in the formalization has been found (phase 2 and Stage 1).** Nothing announced,
+**No error in the mathematics or in the formalization has been found (phase 2 and Stage 1).** CI (item D): first run FAILED at 17:31 UTC for a resource reason (leanchecker out of memory on an import-only root file; all builds and the axiom check had passed); workflow fixed, second run https://github.com/adiprabha/math-research/actions/runs/51125069747 started 17:36 UTC — RESULT PENDING. Nothing announced,
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, the affected
 lemmas are downgraded, and Stage 2 is not started / its drafts are discarded.)
 
@@ -21,7 +21,7 @@ Stage 1 item has passed.
 | 5. Lemma 12.5 Step 2, one more blind review | DONE: no error (`reviews/check7-lemma12.5-step2.md`) |
 | B. Statement audit | DONE, `reviews/outside/statement-audit-check.md`: every finding confirmed; IsExpansion / C8 / P7 located (experiments/lean-full/audit/Bridge5.lean l.18, DefTests.lean l.75–76) and mean what was assumed |
 | C. Priority search | DONE, `literature/R3-outside-search-check.md`, `literature/R3-verified-citations.md`: no priority-relevant claim wrong; Brandstädt–Dragan 2003 and Nobili–Sassano read; relation to Theorem B stated; closest earlier work found (below) |
-| D. CI workflow | `.github/workflows/lean.yml` pushed 16:46 UTC. **First run IN PROGRESS** at 16:58 UTC: https://github.com/adiprabha/math-research/actions/runs/51113947974 (steps 1–5 passed: pins, elan, dependencies at pinned commits; building lean/TheoremA). RESULT NOT YET KNOWN — check with `gh api repos/adiprabha/math-research/actions/runs/51113947974` |
+| D. CI workflow | `.github/workflows/lean.yml`. Run 1 (https://github.com/adiprabha/math-research/actions/runs/51113947974): builds of all three projects and the axiom check PASSED; then the runner was shut down in the leanchecker step (out of memory on the import-only root file `TheoremA`; reproduced locally; LOG). Workflow fixed (a49f690). **Run 2 IN PROGRESS** since 17:36 UTC: https://github.com/adiprabha/math-research/actions/runs/51125069747 — check with `gh api repos/adiprabha/math-research/actions/runs/51125069747` |
 | 6. LOG + verification report | LOG done; report §11 drafted (`manuscript/vr-stage1.tex`; the macro `\CIresult` in it must be filled with the CI result, then rebuild `verification-report.pdf`: pdflatex twice in manuscript/, remove aux/log/out, check 0 overfull) |
 
 **Findings that change what may be claimed (not errors in proofs):**
