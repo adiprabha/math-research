@@ -33,7 +33,7 @@ Section and lemma numbers are those of the new PDF.
 | 12 | §1 "What has been checked"; §19.3 | "contains no unproved assumption" replaced by the literal axiom report and the commit (`a49f690…`) | `experiments/ci/run-51125069747-job.log` l.1185, 1189; `git diff a49f690 HEAD -- lean` empty |
 | 13 | Appendix A.1 "Replay" and "A build on a second machine" | 77 = 76 modules with declarations (18+22+35+1) + the import-only root of the third-party library; CI: 79 listed, three import-only roots excluded, the same 76 replayed; which files are in neither count | `reviews/paper-v2/records-facts.md` §A |
 | 14 | §20 | heading "Computational checks"; one entry per claim with class, bounds, numbers of graphs and every reduced-coverage case (12 and 15 vertices: one starting point; 15: (a)⇒(c) untested; second census method every 40th at 13 and every 300th at 14; averaging at 8 vertices partial; samples; runs with no saved output; unreviewed lemma behind the 14/15 lists) | `reviews/paper-v2/records-facts.md` §C |
-| 15 | §1; §20; references | Stanley 1995 could NOT be read (math.mit.edu refused by the environment's proxy; ScienceDirect refused the request), so it is still cited secondhand; the net example is now also sourced to [HHT17, proof of Lemma 3.1], which quotes Stanley's expansion; §20 says what was tried. Journal data added to [Hikita25], [Hwang24] (DOIs resolve to the journals; journal versions not seen, said in §20). Other reference points of the review checked: no change needed for [FHM19], [Vailaya26], [GP13], [CHRS22], [BCC26] | `reviews/paper-v2/item15-references.md` |
+| 15 | §1; §2.1; §4; Example 17.x (net-freeness); §20; references | Stanley 1995: first unreachable (math.mit.edu refused by the environment's proxy); after the owner allowed the host it was read (scan, as images): Theorem 2.5 (p. 171) and the net example (p. 187, Fig. 5 on p. 188, all six coefficients) are as cited, so both are now cited directly and Stanley 1995 is off the "not seen" lists; record in `literature/src/paper-v2/stanley95/README.md`; confirmed by a fresh checker, who also recomputed the net. Journal data added to [Hikita25], [Hwang24] (DOIs resolve to the journals; journal versions not seen, said in §20). Other reference points of the review checked: no change needed for [FHM19], [Vailaya26], [GP13], [CHRS22], [BCC26] | `reviews/paper-v2/item15-references.md` |
 | 16 | §20 | "Three AI systems" → two that contributed; Codex mentioned in one clause as assigned a role, no result on record | `reviews/paper-v2/records-facts.md` §D |
 
 ## Part 3 — opening and disclosure
@@ -50,7 +50,6 @@ Section and lemma numbers are those of the new PDF.
 - The review's proposed title, the merging and shortening of its section 5, the reformulation of Part B, the
   shorter proofs of Lemma 8.6, Proposition 15.1 and Example 17.3, the two further diagrams and the new worked example
   (its section 6): deferred by instruction (Part 5); recorded in STATE.md as work for a journal version.
-- Direct citation of Stanley 1995: not possible, see item 15.
 - Roles of the two authors, source of the starting archive, human reading, public release (review section 4):
   need facts or actions from the authors.
 
@@ -101,3 +100,12 @@ unknown authorship" (facts needed from the authors).
 | §20 | "the agents that made the project's own reviews"; first CI attempt "ended without a result, probably for lack of memory" |
 
 Commits: `f5d6e18` (Parts 1–3), `f98769f` (Part 6), and the commit that adds this table.
+
+### Stanley 1995 (item 15), done last
+
+The host was allowed by the owner at the end of the work. Four citations changed ("as quoted in" removed in §4 and in
+the example on net-freeness in Part B; the net expansion in §1 and the sentence in §2.1 now cite Stanley's p. 187 and
+Fig. 5), and the two lists of works not seen. The Part B citation is the only further difference in Section 5 and Parts
+A, B; the mechanical check lists it as item 15 (19 changed lines in all, 0 unlisted). A fresh checker compared every
+citation of the article with the scan: all correct. Its three optional suggestions (a locator for the conjecture; two
+further places where Stanley could be cited) were not taken, except that §20 now also names Conjecture 5.1, p. 186.

@@ -14,6 +14,7 @@ ITEMS = [
      r'^\\Step\{2\} The support of \$s_m\$ is \$V\$', r'whose Step 1 applies to initial segments of paths',
      r'^\\Step\{3\} By Lemma~\\ref\{A:lem:paths\}, every path ends at a target']),
  ('item 7  "at least two of the y_i"', [r'Each of these complements contains two of the \$y_i\$']),
+ ('item 15 Stanley 1995 cited directly (one citation in an example of Part B)', [r'recall the expansion in power sums \(\\cite\[Theorem~2.5\]\{Stanley95\}, as quoted in']),
  ('item 8  vertex v_t renamed w in Step 3 of the interval lemma', None),
 ]
 sm = difflib.SequenceMatcher(None, a, b, autojunk=False)

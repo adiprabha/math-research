@@ -4,7 +4,7 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 19:20 UTC (director). **Paper version 2 is finished** (outside review of the paper,
+Last rewritten: 2026-12-22 19:27 UTC (director). **Paper version 2 is finished** (outside review of the paper,
 `reviews/outside/FHM-paper-review.md`; owner's instructions Parts 1, 2, 3, 5, 6 — the message contained no Part 4).
 Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., unchanged) ·
 `manuscript/fhm-paper.pdf` (paper version 2, 66 pp.; `fhm-paper.tex`; `fhm-paper-arxiv.tar.gz`; change list
@@ -21,15 +21,15 @@ Deliverables: `manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp.
 - Checks: `reviews/paper-v2/` — item11-thresholds.md (13 and 16 vertices: proved + computed), records-facts.md,
   item15-references.md, part6-review-mathematics.md / -records.md / -layout.md (fresh contexts). Mechanical check:
   `git show 4e2b121:manuscript/fhm-paper.tex > OLD; python3 manuscript/paper/check_proof_part.py OLD manuscript/fhm-paper.tex`
-  must print "unlisted differences: 0". The last four corrections (after the fourth checker) were not re-checked.
+  must print "unlisted differences: 0" (listed: items 5, 6, 7, 8 and one citation of item 15). The last four corrections (after the fourth checker) were not re-checked.
 - OPEN, needs the owner:
   1. Item 18: who or what produced `kit/` and the four outside documents; what human review took place; the role of
      each author. The paper still says "a human owner", "the records do not say who or what produced them", "of unknown
      authorship" (Sections 2.7 and 20). Nothing may be invented here.
   2. The owner's message had no Part 4; the final message was to report its outcome.
-  3. Item 15: Stanley 1995 could not be read (math.mit.edu and www.ams.org are not allowed by this environment;
-     ScienceDirect refuses automated requests). It is cited secondhand via [DFvW20, Lemma 2.3] and [HHT17]. Either allow
-     the host or put the PDF in `literature/src/`; then check Theorem 2.5 and the net example and cite directly.
+  3. (DONE) Item 15: the owner allowed math.mit.edu; Stanley 1995 was read (Theorem 2.5; net example p. 187, Fig. 5)
+     and is cited directly; `literature/src/paper-v2/stanley95/README.md`. www.ams.org is still not allowed: the
+     journal versions of Hikita and Hwang were not seen.
   4. Still open from before: acknowledgements, availability statement, release of the repository (owner's decision).
 - Not changed on purpose: spellings "formalisation" (Section 5), "specialisations", "realised" (Part A), because that
   range may differ from the previous version only at the listed items.

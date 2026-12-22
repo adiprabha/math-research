@@ -190,3 +190,10 @@ The sentences at lines 168, 342-350 and 535-538 agree with these. The three quot
 `bcc-v1.pdf`, stamped "arXiv:2612.27462v1 [math.CO] 16 Dec 2026", p. 1 (abstract): "It remains open whether graphs that are
 claw-free and net-free are e-positive (and hence Schur-positive), as conjectured by Foley-Hoang-Merkel (2018)." The paper's
 quotation is exact. The introduction (p. 1) cites the conjecture as "[8, Conjecture 4.2]", the numbering of the preprint.
+
+## Addendum (director, later on 22 December 2026): Stanley 1995 obtained
+
+After the owner allowed the host math.mit.edu, the article was downloaded and read as page images. Theorem 2.5 and the
+example of the net are as cited; see `literature/src/paper-v2/stanley95/README.md`. The statements above that the
+article was not obtained describe the situation before this. A fresh checker compared every citation of the article in
+the paper with the scan and found all correct.

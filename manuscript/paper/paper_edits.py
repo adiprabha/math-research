@@ -72,6 +72,12 @@ EDITS_A_V2 = [
 # ---- paper version 2, item 8: in Step 3 of the proof of the interval lemma the letter t stood both for
 # an index and for the vertex v_t; the vertex is now called w.  Only the letter changes.
 import re as _re
+# paper version 2, item 15: Stanley's article was read (22 Dec 2026); cite it directly
+EDITS_B_V2 = [
+ (r"(\cite[Theorem~2.5]{Stanley95}, as quoted in \cite[Lemma~2.3]{DFvW20}; it is",
+  r"(\cite[Theorem~2.5]{Stanley95}; it is"),
+]
+
 def rename_vertex_t(s):
     a = s.index(r"Write $v=v_i$, $y=v_j$, $t$ also for the vertex $v_t$.")
     b = s.index(r"Since the classes with odd index are the $V_a$ and those with even index are the $W_{a,a+1}$, (3a) and (3b) cover all cases.")
