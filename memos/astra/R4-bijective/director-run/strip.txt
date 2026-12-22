@@ -1,0 +1,6 @@
+Atlas through 7 {'graphs': 256, 'maximum sets': 1150, 'linear': 3}
+four-sun alpha 4 {'graphs': 1, 'maximum sets': 1, 'cyclic': 1}
+expanded C8 alpha 4 {'graphs': 1, 'maximum sets': 10, 'cyclic': 10, 'central rectangles': 10}
+path 10 alpha 5 {'graphs': 1, 'maximum sets': 6, 'linear': 6}
+cycle 11 alpha 5 {'graphs': 1, 'maximum sets': 11, 'cyclic': 11}
+square of C13 alpha 4 {'graphs': 1, 'maximum sets': 13, 'cyclic': 13}

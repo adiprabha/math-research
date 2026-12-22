@@ -1,0 +1,13 @@
+Clique table passed. Columns below are positive, negative, coefficient,
+and number of negative objects carrying a six-vertex surplus sink.
+P6 (5, 1) (4, 0, 4, 0)
+P6 (4, 2) (16, 6, 10, 0)
+P6 (3, 3) (6, 0, 6, 0)
+C6 (5, 1) (0, 0, 0, 0)
+C6 (4, 2) (24, 6, 18, 0)
+C6 (3, 3) (12, 0, 12, 0)
+C6 with three twins (8, 1) (1680, 240, 1440, 0)
+C6 with three twins (7, 2) (0, 0, 0, 0)
+C6 with three twins (6, 3) (648, 72, 576, 0)
+C6 with three twins (5, 4) (960, 96, 864, 48)
+Passed all 997 two-part checks on 347 atlas graphs of orders 2–7.

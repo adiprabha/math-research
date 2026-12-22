@@ -1,0 +1,7 @@
+Prescribed-sink splits: 260 graphs 152234 {'direct': 139454, 'leaf': 867, 'fork': 11913}
+Trace and signed counts agree on P_n and C_n for n=4,...,10.
+(10,) complete 1440 empty 40 mean 740
+(8, 2) complete 864 empty 24 mean 444
+(6, 4) complete 1008 empty 152 mean 580
+(5, 5) complete 480 empty 80 mean 280
+(4, 3, 2, 1) complete 0 empty 48 mean 24

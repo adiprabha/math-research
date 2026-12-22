@@ -1,0 +1,65 @@
+=== 2026-12-22T02:04:10Z start
+caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b  lean.tar.zst
+=== 2026-12-22T02:04:42Z toolchain
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+=== 2026-12-22T02:04:51Z mathlib-source
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+✔ [5/43] Built Cache.Cli (833ms)
+✔ [6/43] Built Cache.Lean (1.2s)
+✔ [7/43] Built Cache.Cli:c.o (662ms)
+✔ [8/43] Built Cache.Env (1.2s)
+✔ [9/43] Built Cache.Lean:c.o (639ms)
+✔ [10/43] Built Cache.Env:c.o (660ms)
+✔ [11/43] Built Cache.Infra (1.3s)
+✔ [12/43] Built Batteries.Tactic.OpenPrivate (3.1s)
+✔ [13/43] Built Cache.Infra:c.o (722ms)
+✔ [14/43] Built Cache.IO (4.1s)
+✔ [15/43] Built Batteries.Tactic.OpenPrivate:c.o (4.5s)
+✔ [16/43] Built Cache.Hashing (2.2s)
+✔ [17/43] Built Cache.Hashing:c.o (1.0s)
+✔ [18/43] Built Cache.IO:c.o (6.1s)
+✔ [19/43] Built Cache.Requests (5.3s)
+✔ [20/43] Built Cache.Marker (1.6s)
+✔ [21/43] Built Cache.Marker:c.o (675ms)
+✔ [22/43] Built Cache.Upload.Dest (2.4s)
+✔ [23/43] Built Cache.Query (3.1s)
+✔ [24/43] Built Cache.Upload.Dest:c.o (781ms)
+✔ [25/43] Built Cache.Query:c.o (1.7s)
+✔ [26/43] Built Cache.Upload.Rclone (3.1s)
+✔ [27/43] Built Cache.Upload.Curl (3.0s)
+✔ [28/43] Built Cache.Upload.Rclone:c.o (963ms)
+✔ [29/43] Built Cache.Upload.Curl:c.o (863ms)
+✔ [30/43] Built Cache.Warning (3.1s)
+✔ [31/43] Built Cache.Upload.Azure (2.6s)
+✔ [32/43] Built Cache.Warning:c.o (1.5s)
+✔ [33/43] Built Cache.Upload.Azure:c.o (709ms)
+✔ [34/43] Built Cache.Upload.S3 (3.2s)
+✔ [35/43] Built Cache.Requests:c.o (12s)
+✔ [36/43] Built Cache.Upload.S3:c.o (1.2s)
+✔ [37/43] Built Cache.Upload.Defs (1.6s)
+✔ [38/43] Built Cache.Upload.Defs:c.o (207ms)
+✔ [39/43] Built Cache.Upload (829ms)
+✔ [40/43] Built Cache.Upload:c.o (295ms)
+✔ [41/43] Built Cache.Main (1.7s)
+✔ [42/43] Built Cache.Main:c.o (1.4s)
+✔ [43/43] Built cache:exe (1.3s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+=== 2026-12-22T02:06:23Z stopped by auditor: cache.mathlib.org refused (403) by proxy

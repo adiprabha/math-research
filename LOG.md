@@ -76,3 +76,13 @@
     averaging example exactly with experiments/csf_baseline.py.
     Failed route recorded from that draft: local (even fractional) correspondence unique-sink orientations → ordered
     (2,4) splits preserving triangle invariants fails on the diamond with two leaves (edges 01 14 15 23 24 25 45).
+  - 02:17 UTC Vailaya audit agent returned (literature/vailaya-audit/): hand check of all steps used for "PCA ⇒
+    e-positive", no gap; own exact check of all 14,394 PCA classes n ≤ 10; Lean sources read, build FAILED
+    (proxy refuses cache.mathlib.org; Mathlib not compiled from source) — so the formal proof is NOT machine-checked by us.
+  - 02:16–02:19 UTC owner delivered Astra #3 (symmetric functions; L306), re-sent "astra 4" with the bijective prompt
+    and scripts (identical PDF ⇒ L305 is chat #4; attribution corrected), and Astra #5 (counterexample prompt; L307:
+    no counterexample, full draft, census α ≥ 3 to n = 14, exact-zero family). All filed `claimed`.
+    Director checks: #4's four scripts re-run, outputs identical; #5's two zero witnesses confirmed with own code;
+    #3's three-sun expansion confirmed.
+  - 02:18:45 UTC director's re-run of Astra #1's verify13 finished: all 24,638,648 connected CN-free graphs n ≤ 13
+    pass (same code as Astra's; reproduction).

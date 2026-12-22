@@ -1,0 +1,19 @@
+Lemma pca exact check n 1 models 1 k dist {0: 1}
+Lemma pca exact check n 2 models 4 k dist {0: 2, 1: 2}
+Lemma pca exact check n 3 models 18 k dist {0: 5, 1: 8, 2: 5}
+Lemma pca exact check n 4 models 82 k dist {0: 14, 1: 27, 2: 27, 3: 14}
+Lemma pca exact check n 5 models 370 k dist {0: 42, 1: 89, 2: 108, 3: 89, 4: 42}
+Lemma pca exact check n 6 models 1648 k dist {0: 132, 1: 296, 2: 396, 3: 396, 4: 296, 5: 132}
+Lemma pca exact check n 7 models 7252 k dist {0: 429, 1: 1000, 2: 1417, 3: 1560, 4: 1417, 5: 1000, 6: 429}
+Lemma pca exact check n 8 models 31582 k dist {0: 1430, 1: 3431, 2: 5055, 3: 5875, 4: 5875, 5: 5055, 6: 3431, 7: 1430}
+Lemma pca exact check n 9 models 20000 k dist {0: 720, 1: 1737, 2: 2595, 3: 3256, 4: 3438, 5: 3163, 6: 2615, 7: 1750, 8: 726}
+tr M^(N) == X_Gamma: n 1 models 1 (f,N) pairs 1 3s
+tr M^(N) == X_Gamma: n 2 models 4 (f,N) pairs 8 3s
+tr M^(N) == X_Gamma: n 3 models 18 (f,N) pairs 54 3s
+tr M^(N) == X_Gamma: n 4 models 82 (f,N) pairs 246 3s
+tr M^(N) == X_Gamma: n 5 models 370 (f,N) pairs 1110 6s
+tr M^(N) == X_Gamma: n 6 models 40 (f,N) pairs 40 9s
+ex pca via tableau trace N=6 2 {(0, 0, 0, 2, 0, 0, 0): Fraction(12, 1), (0, 0, 1, 0, 1, 0, 0): Fraction(20, 1), (0, 0, 0, 0, 0, 0, 1): Fraction(84, 1), (0, 1, 0, 0, 0, 1, 0): Fraction(16, 1)}
+ex stanstem via k=0 word N=7 {(0, 1, 0, 2, 0, 0, 0, 0): Fraction(8, 1), (0, 0, 0, 1, 1, 0, 0, 0): Fraction(88, 1), (0, 0, 1, 0, 0, 1, 0, 0): Fraction(24, 1), (0, 1, 0, 0, 0, 0, 1, 0): Fraction(40, 1), (0, 0, 0, 0, 0, 0, 0, 1): Fraction(56, 1)}
+Prop identities instances ok 4228
+U_k built at x=(2,3,5,7,11), N=5; verified {('D', 1): 6, ('vanish', 1): 1, ('M', 1): 1, ('D', 2): 30, ('S', 2): 30, ('vanish', 2): 10, ('M', 2): 5, ('D', 3): 120, ('S', 3): 240, ('vanish', 3): 60, ('M', 3): 20, ('D', 4): 360, ('S', 4): 1080, ('vanish', 4): 240, ('M', 4): 60}

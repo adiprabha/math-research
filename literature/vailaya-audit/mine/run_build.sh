@@ -1,0 +1,1 @@
+timeout -k 15 1200 taskset -c 0,1 bash /tmp/claude-0/s/469761105518/scratchpad/vailaya/mine/build.sh > /tmp/claude-0/s/469761105518/scratchpad/vailaya/mine/build.log 2>&1; echo "=== $(date -u +%FT%TZ) driver exit $?" >> /tmp/claude-0/s/469761105518/scratchpad/vailaya/mine/build.log
