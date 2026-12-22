@@ -63,3 +63,10 @@
     Astra's draft states its literature check found no later resolution (scope not itemised).
     Director re-ran fhm_check.py for n ≤ 9 (python3 -I, 20 s): all assertions pass; census equals ours
     (connected CN-free 1,1,2,5,14,49,184,811,3932; α≥4: 3,34,242; with non-dominating C4: 3,39).
+  - 02:13 UTC owner delivered Astra reply #1 (full-conjecture prompt): 12-page draft "Elementary positivity for
+    claw-free, net-free graphs" + FHM-checks1.zip (memos/astra/R1-full/). Again a FULL proposed proof conditional on
+    Vailaya (and on Cao–Yuan–Wang Cor. 9) with the same architecture: L302 (α ≤ 3; same sink-end injection as L12/L301),
+    L303 (α ≥ 4 dichotomy + averaging, induction on (|V|, twin classes)), L304 (exact check: all 24,638,648 connected
+    CN-free graphs n ≤ 13 e-positive). All filed `claimed`. Astra's stated literature scope: both versions of FHM,
+    recent arXiv, full-text searches, two MathDB entries (no posted solution on 21 Dec 2026).
+    Director re-ran local_checks.py (2.5 s): output identical. verify13/run.sh started in background 02:17.
