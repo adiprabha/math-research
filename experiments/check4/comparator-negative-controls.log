@@ -1,0 +1,10 @@
+control 1: Challenge.lean with 'l v < 1' changed to 'l v <= 1'
+Build completed successfully (8962 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Comparator.pca_epositive, Comparator.nuig_epositive, Comparator.pca_formula, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.lan
+uncaught exception: Const does not match between challenge and target 'Comparator.IsPCA'
+exit 1
+control 2: original Challenge.lean, Classical.choice removed from permitted_axioms
+Build completed successfully (8962 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, Comparator.pca_epositive, Comparator.nuig_epositive, Comparator.pca_formula, propext, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xo
+uncaught exception: Illegal axiom detected: 'Classical.choice'
+exit 1

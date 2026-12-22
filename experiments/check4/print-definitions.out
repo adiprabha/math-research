@@ -1,0 +1,78 @@
+/tmp/claude-0/s/469761105518/scratchpad/h/check4/t/Print.lean:135:8: warning: declaration uses `sorry`
+/tmp/claude-0/s/469761105518/scratchpad/h/check4/t/Print.lean:143:8: warning: declaration uses `sorry`
+/tmp/claude-0/s/469761105518/scratchpad/h/check4/t/Print.lean:154:8: warning: declaration uses `sorry`
+@Comparator.pca_epositive.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] [inst_1 : DecidableEq.{u_1 + 1} V]
+  (G : SimpleGraph.{u_1} V),
+  Comparator.IsPCA.{u_1} G →
+    ∃ P,
+      (∀ (d : Finsupp.{0, 0} ℕ ℕ), LE.le.{0} 0 ((AddMonoidAlgebra.coeff.{0, 0} P) d)) ∧
+        ∀ (N : ℕ),
+          Eq.{1} ((aeval.{0, 0, 0} fun j => esymm.{0, 0} (Fin N) ℚ (HAdd.hAdd.{0, 0, 0} j 1)) P)
+            (Comparator.chromSym.{u_1} N G)
+theorem Comparator.pca_epositive.{u_1} : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  Comparator.IsPCA G →
+    ∃ P,
+      (∀ (d : ℕ →₀ ℕ), 0 ≤ P.coeff d) ∧
+        ∀ (N : ℕ), (aeval fun j => esymm (Fin N) ℚ (j + 1)) P = Comparator.chromSym N G :=
+fun {V} [Fintype V] [DecidableEq V] G hG => sorry
+def Comparator.chromSym.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (N : ℕ) → SimpleGraph V → MvPolynomial (Fin N) ℚ :=
+fun {V} [Fintype V] [DecidableEq V] N G => ∑ κ, if ∀ (u v : V), G.Adj u v → κ u ≠ κ v then ∏ v, X (κ v) else 0
+def Comparator.arcLift : ℝ → ℝ → Set ℝ :=
+fun s ℓ => {x | ∃ m, s + ↑m ≤ x ∧ x ≤ s + ℓ + ↑m}
+def Comparator.IsPCA.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G =>
+  ∃ s ℓ,
+    (∀ (v : V), 0 ≤ ℓ v ∧ ℓ v < 1) ∧
+      (∀ (u v : V), u ≠ v → ¬Comparator.arcLift (s u) (ℓ u) ⊆ Comparator.arcLift (s v) (ℓ v)) ∧
+        ∀ (u v : V), G.Adj u v ↔ u ≠ v ∧ (Comparator.arcLift (s u) (ℓ u) ∩ Comparator.arcLift (s v) (ℓ v)).Nonempty
+structure SimpleGraph.{u} (V : Type u) : Type u
+number of parameters: 1
+fields:
+  SimpleGraph.Adj : V → V → Prop
+  SimpleGraph.symm : Std.Symm self.Adj := by
+    aesop_graph
+  SimpleGraph.loopless : Std.Irrefl self.Adj := by
+    aesop_graph
+constructor:
+  SimpleGraph.mk.{u} {V : Type u} (Adj : V → V → Prop) (symm : Std.Symm Adj := by aesop_graph)
+    (loopless : Std.Irrefl Adj := by aesop_graph) : SimpleGraph V
+@[reducible] def MvPolynomial.{u_1, u_2} : Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1) :=
+fun σ R [CommSemiring R] => AddMonoidAlgebra R (σ →₀ ℕ)
+structure AddMonoidAlgebra.{u_8, u_9} (R : Type u_8) (M : Type u_9) [Semiring R] : Type (max u_8 u_9)
+number of parameters: 3
+fields:
+  AddMonoidAlgebra.coeff : M →₀ R
+constructor:
+  AddMonoidAlgebra.ofCoeff.{u_8, u_9} {R : Type u_8} {M : Type u_9} [Semiring R] (coeff : M →₀ R) : AddMonoidAlgebra R M
+@coeff_mul : ∀ {R : Type u_1} {σ : Type u_2} [inst : CommSemiring R] [inst_1 : DecidableEq σ] (p q : MvPolynomial σ R)
+  (n : σ →₀ ℕ), (p * q).coeff n = ∑ x ∈ HasAntidiagonal.antidiagonal n, p.coeff x.1 * q.coeff x.2
+def MvPolynomial.X.{u, u_1} : {R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → σ → MvPolynomial σ R :=
+fun {R} {σ} [CommSemiring R] n => (monomial fun₀ | n => 1) 1
+def MvPolynomial.aeval.{u, v, u_1} : {R : Type u} →
+  {S₁ : Type v} →
+    {σ : Type u_1} →
+      [inst : CommSemiring R] →
+        [inst_1 : CommSemiring S₁] → [inst_2 : Algebra R S₁] → (σ → S₁) → MvPolynomial σ R →ₐ[R] S₁ :=
+fun {R} {S₁} {σ} [CommSemiring R] [CommSemiring S₁] [Algebra R S₁] f =>
+  let __src := eval₂Hom (algebraMap R S₁) f;
+  { toRingHom := __src, commutes' := ⋯ }
+def MvPolynomial.eval₂Hom.{u, v, u_1} : {R : Type u} →
+  {S₁ : Type v} →
+    {σ : Type u_1} →
+      [inst : CommSemiring R] → [inst_1 : CommSemiring S₁] → (R →+* S₁) → (σ → S₁) → MvPolynomial σ R →+* S₁ :=
+fun {R} {S₁} {σ} [CommSemiring R] [CommSemiring S₁] f g =>
+  { toFun := eval₂ f g, map_one' := ⋯, map_mul' := ⋯, map_zero' := ⋯, map_add' := ⋯ }
+def MvPolynomial.eval₂.{u, v, u_1} : {R : Type u} →
+  {S₁ : Type v} →
+    {σ : Type u_1} →
+      [inst : CommSemiring R] → [inst_1 : CommSemiring S₁] → (R →+* S₁) → (σ → S₁) → MvPolynomial σ R → S₁ :=
+fun {R} {S₁} {σ} [CommSemiring R] [CommSemiring S₁] f g p => p.coeff.sum fun s a => f a * s.prod fun n e => g n ^ e
+def MvPolynomial.esymm.{u_5, u_6} : (σ : Type u_5) →
+  (R : Type u_6) → [inst : CommSemiring R] → [Fintype σ] → ℕ → MvPolynomial σ R :=
+fun σ R [CommSemiring R] [Fintype σ] n => ∑ t ∈ powersetCard n univ, ∏ i ∈ t, X i
+def Finset.powersetCard.{u_1} : {α : Type u_1} → ℕ → Finset α → Finset (Finset α) :=
+fun {α} n s => { val := Multiset.pmap mk (Multiset.powersetCard n s.val) ⋯, nodup := ⋯ }
+protected def Set.Nonempty.{u} : {α : Type u} → Set α → Prop :=
+fun {α} s => ∃ x, x ∈ s

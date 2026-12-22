@@ -10,3 +10,6 @@ nanoda Fidelity rc=0
 /home/user/math-research/experiments/check4/Bridge.lean:23:15: warning: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
 'Check4.coeffs_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 lean Bridge rc=0
+lean4export Bridge rc=0 bytes=151863867
+Checked 25780 declarations with no errors
+nanoda Bridge rc=0

@@ -40,7 +40,9 @@ def search(order,fixed,C,commpairs,leafok):
       if leafok(val): return
       # some constraint is violated
       for nm,(m,L) in allc.items():
-        if all(val[e]==w for e,w in L): used.append(nm); return
+        if all(val[e]==w for e,w in L):
+          if nm not in used: used.append(nm)
+          return
       raise SystemExit(("LEAF",val))
     for v in (1,0):
       val[order[i]]=v
@@ -223,7 +225,8 @@ def f3(m,X):
 def g3(t0,X): return "psi3 "+" ".join(X(*e) for t in spl(t0) for e in combinations(t,2))
 def rsum(L): return "("+" + (".join(L)+" + 0"+")"*len(L)
 def concl(X): return "Nat.ble "+rsum([f"({f3(m,X)}).toNat" for m in M])+"\n    (2 * "+rsum([f"({g3(t,X)}).toNat" for t in SP])+")"
-pos,cb=build("chk6",6,order6,set(),[],leaf6,concl(x))
+out.append("def leaf6 ("+" ".join(x(*e) for e in order6)+" : Bool) : Bool :=\n  "+concl(x)+"\n")
+pos,cb=build("chk6",6,order6,set(),[],leaf6,"leaf6 "+" ".join(x(*e) for e in order6))
 vs=" ".join(f"v{i}" for i in range(6))
 V=lambda a,b:f"(β v{a} v{b})"
 Vs=lambda a,b:V(*E(a,b))
@@ -233,6 +236,7 @@ theorem count6 {{V : Type*}} {{β : V → V → Bool}} (hs : ∀ a b, β a b = �
     (hC : HC β) (hS : HS β) ({vs} : V) :
     {concl(V).replace("Nat.ble ","").replace(chr(10)+"    (2 *",chr(10)+"    ≤ (2 *")} := by
 {inst("chk6",order6,set(),pos,cb,None)}
+  unfold leaf6 at h
   replace h := Nat.le_of_ble_eq_true h
 {chr(10).join(f"  have f{i}{j} := hs v{j} v{i}" for i,j in order6)}
   simp only [{", ".join(f"f{i}{j}" for i,j in order6)}]
@@ -300,5 +304,28 @@ theorem count4' {{V : Type*}} {{β : V → V → Bool}} (hs : ∀ a b, β a b = 
   count4 hs hK hC (f 0) (f 1) (f 2) (f 3)
 """)
 split("Finite4")
+out.append(HEAD)
+# Lemma 6 -------------------------------------------------------------
+def l6(nm,n,doc):
+  fixed={(0,1),(0,2),(1,2),(3,4)}|({(3,5),(4,5)} if n==6 else set())
+  order=[e for e in [(i,j) for j in range(n) for i in range(j)] if e not in fixed]
+  def rest(u): return tuple(t for t in range(3) if t!=u)
+  def good(u,v): return not commv(rest(u),(3,4),v) and (n==5 or not v[(u,5)])
+  def final(X): return " || ".join("("+"!commB "+" ".join(X(*e) for e in comm(rest(u),(3,4)))+(f" && !{X(u,5)}" if n==6 else "")+")" for u in range(3))
+  pos,cb=build(nm,n,order,fixed,[],lambda v: any(good(u,v) for u in range(3)),final(x))
+  vs=" ".join(f"v{i}" for i in range(n))
+  body="\n".join(l if "impB_elim" not in l else l.replace("impB_elim h (","impB_elim h (by simpa only ["+", ".join("e%d%d"%e for e in sorted(fixed))+"] using ",1) for l in inst(nm,order,fixed,pos,cb,None).split("\n"))
+  E=" ".join("(e%d%d : β v%d v%d = true)"%(e+e) for e in sorted(fixed))
+  out.append(f"""/-- {doc} -/
+theorem {nm}_thm {{V : Type*}} {{β : V → V → Bool}} (hs : ∀ a b, β a b = β b a) (hK : HK β)
+    (hC : HC β) ({vs} : V)
+    {E} :
+    ({final(V)}) = true := by
+{body}
+  exact h
+""")
+l6("lem6i",5,"Lemma 6(i), pointwise: `v0 v1 v2` a triple, `v3 v4` a pair.")
+l6("lem6ii",6,"Lemma 6(ii), pointwise: `v0 v1 v2` and `v3 v4 v5` triples.")
+split("Finite5")
 import os
 for n,t in files: open(os.path.join(sys.argv[1],n+".lean"),"w").write(t)

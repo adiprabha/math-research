@@ -1,6 +1,4 @@
-import TheoremA.Finite4
-import TheoremA.Finite6
-import TheoremA.Finite8
+import TheoremA.FinBase
 import TheoremA.Statement
 import TheoremA.Heap
 import TheoremA.SqFree
@@ -51,14 +49,14 @@ theorem HC_of (h : ClawFree G) : HC (bb G) := by
   simp only [clawB, Bool.not_eq_true, Bool.or_eq_false_iff, Bool.not_eq_false',
     Bool.and_eq_true] at hcon
   obtain ⟨⟨h1, h2, h3⟩, h4, h5, h6⟩ := hcon
-  have hv : ∀ x y z, bb G x y = true → bb G v x = false → bb G v y = false → G.Adj v x := by
-    intro x y z hxy hx hy
+  have hv : ∀ x y, bb G x y = true → bb G v x = false → bb G v y = false → G.Adj v x := by
+    intro x y hxy hx hy
     rcases bb_false.1 hx with rfl | h
     · rw [hxy] at hy; exact absurd hy (by simp)
     · exact h
-  have a1 := hv a b c h1 h4 h5
-  have a2 := hv b a c (by rw [bb_symm]; exact h1) h5 h4
-  have a3 := hv c a b (by rw [bb_symm]; exact h2) h6 h4
+  have a1 := hv a b h1 h4 h5
+  have a2 := hv b a (by rw [bb_symm]; exact h1) h5 h4
+  have a3 := hv c a (by rw [bb_symm]; exact h2) h6 h4
   rw [bb_iff] at h1 h2 h3
   have b1 := a1.ne
   have b2 := a2.ne
@@ -73,8 +71,9 @@ theorem HC_of (h : ClawFree G) : HC (bb G) := by
 theorem HS_of (h : NetFree G) : HS (bb G) := by
   intro x1 x2 x3 a b c
   by_contra hcon
-  simp only [sunB, Bool.not_eq_true, Bool.or_eq_false_iff, Bool.not_eq_false',
-    Bool.and_eq_true, Bool.not_eq_true'] at hcon
+  rw [Bool.not_eq_true] at hcon
+  unfold sunB at hcon
+  simp only [Bool.not_eq_false', Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff] at hcon
   obtain ⟨h12, h13, h23, a2, a3, b1, b3, c1, c2, a1, b2, c3, ab, ac, bc⟩ := hcon
   have key : ∀ u v w, bb G u v = false → bb G u w = true → bb G v w = false → G.Adj u v := by
     intro u v w h1 h2 h3
@@ -168,7 +167,7 @@ theorem sum_cons {n : ℕ} (F : (Fin (n + 1) → α) → R) :
   rfl
 
 theorem sum_nil (F : (Fin 0 → α) → R) : ∑ f, F f = F ![] := by
-  rw [Fintype.sum_unique]; congr 1; exact Subsingleton.elim _ _
+  rw [Fintype.sum_unique]; exact congrArg F (Subsingleton.elim _ _)
 
 end sums
 
@@ -233,6 +232,7 @@ theorem hasTri_iff {a b c d : V} (h1 : bb G a b = true) (h2 : bb G c d = true) :
     have t2 := bb_symm (G := G) p r
     have t3 := bb_symm (G := G) q r
     rw [s1] at t1; rw [s2] at t2; rw [s3] at t3
+    replace t1 := t1.symm; replace t2 := t2.symm; replace t3 := t3.symm
     unfold commB
     clear hT hc
     rcases hp with (rfl | rfl) | (rfl | rfl) <;> rcases hq with (rfl | rfl) | (rfl | rfl) <;>
@@ -242,7 +242,7 @@ theorem hasTri_iff {a b c d : V} (h1 : bb G a b = true) (h2 : bb G c d = true) :
           first
           | exact absurd rfl hpr
           | exact absurd rfl hqr
-          | simp_all)
+          | simp [s1, s2, s3, t1, t2, t3])
   · intro h
     simp only [commB, Bool.or_eq_true, Bool.and_eq_true] at h
     rcases h with ⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4⟩
@@ -290,7 +290,7 @@ theorem pair_sum (F : Finset V → R) :
       simp at this
     · intro h i j hij
       fin_cases i <;> fin_cases j <;> simp_all
-  rw [him, hinj]
+  rw [him, if_congr hinj rfl rfl]
   by_cases hab : a = b
   · subst hab; simp [bb_irrefl, ind_false]
   · rw [if_pos hab, stable_pair hab]
@@ -326,7 +326,7 @@ theorem triple_sum (F : Finset V → R) (s : R)
       · have := @h 1 2 (by simpa using e); simp at this
     · rintro ⟨h1, h2, h3⟩ i j hij
       fin_cases i <;> fin_cases j <;> simp_all
-  rw [him, hinj]
+  rw [him, if_congr hinj rfl rfl]
   by_cases hab : a = b
   · subst hab; simp [bb_irrefl, ind_false]
   by_cases hac : a = c
