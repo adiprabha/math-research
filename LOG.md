@@ -161,3 +161,4 @@
     example (not in a proof); Lean statement had no source reference; additivity of the formal logarithm was used
     silently (now proved in A:lem:Dheaps Step 2). NOT verifiable here: Macdonald's numbering (2.4) (book unreachable;
     statement confirmed via arXiv:1505.06940v1 Cor. 1.23), journal version of Foley–Hoàng–Merkel.
+  - correction (written 05:13 UTC): the check-6 entry above is stamped 05:17; it was written at 05:12 UTC (clock not read before writing).
