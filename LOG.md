@@ -51,3 +51,15 @@
     Director hand re-derivation of Lemma 3 ⇒ Prop 5 and Theorem 7 agrees. No announcement: see STATE "Before any claim".
   - 02:11 UTC owner approved the Vailaya clone/build audit; agent launched (scratchpad/vailaya).
   - 02:20 UTC clean numbered write-up of Theorem A with the L14 reviewer's corrections: memos/writeup/alpha3-proof.md; Astra prompt A7 (single message, full proof) and Codex request R6 on claude/collab-setup.
+  - TIME CORRECTION (02:12 UTC, from `date -u` and git commit times): the labels "02:04", "02:05–02:10", "02:11",
+    "02:20" in the entries above were the director's estimates and run up to ~12 min ahead. True times: algebraic memo
+    filed 01:58; Vailaya statement pass ~01:59–02:00; L14 review filed 02:04; Vailaya audit agent launched ~02:02;
+    clean write-up + Astra A7 committed 02:08.
+  - 02:09 UTC owner delivered Astra reply #2 (structural prompt): 13-page draft "On the Foley–Hoàng–Merkel conjecture"
+    + fhm_check.py (memos/astra/R2-structural/). It proposes a FULL proof conditional on Vailaya with the same
+    architecture as ours: α ≥ 4 via disjoint proper homogeneous pairs of cliques + averaging to proper Helly
+    circular-arc graphs (filed L300, claimed); α ≤ 3 via orientations on stable pairs with weight-3 corrections on
+    P6/C6 six-sets and a Hall-matching sink insertion (filed L301, claimed) — the same construction as L12.
+    Astra's draft states its literature check found no later resolution (scope not itemised).
+    Director re-ran fhm_check.py for n ≤ 9 (python3 -I, 20 s): all assertions pass; census equals ours
+    (connected CN-free 1,1,2,5,14,49,184,811,3932; α≥4: 3,34,242; with non-dominating C4: 3,39).
