@@ -21,3 +21,8 @@
   - 01:40 UTC owner addendum: collaborators Codex + Astra Pro. Branch claude/collab-setup (from main) with AGENTS.md,
     exchange/, astra/, codex/, kit/; PR https://github.com/adiprabha/math-research/pull/1 (owner merges).
     Standing instruction: at the start of each round fetch codex/* and read exchange/TO_CLAUDE.md.
+  - 01:43 UTC certificate worker memo (memos/cert/MEMO.md): CLAIMS a full proof that every CN-free graph with α ≤ 3 is
+    e-positive (L10–L12): linked-pair lemmas on 4/6/8 vertices + heaps of pairs and "blocks" give c_(b,b) ≥ 0;
+    Hall-matching injections give c_(b+c,b) ≥ 0. Director independently re-checked the three local lemmas on all
+    9/71/939 CN-free α≤3 graphs with 4/6/8 vertices (experiments/check_gamma.py): pass. With L8 this would give FHM
+    conditional on Vailaya (L13). NOTHING VERIFIED YET: referees being launched; priority re-check required first.

@@ -1,0 +1,5 @@
+n=4: all 11 graphs from geng; {'CN-free alpha<=3': 9}; all assertions passed; (Gamma_3, e3^2) profile: {}
+n=6: all 156 graphs from geng; {'CN-free alpha<=3': 71}; all assertions passed; (Gamma_3, e3^2) profile: {(8, 8): 1, (4, 4): 2, (1, 2): 1, (0, 2): 1}
+n=8: all 12346 graphs from geng; {'CN-free alpha<=3': 939}; all assertions passed; (Gamma_3, e3^2) profile: {}
+control claw: Gamma_2 0 vs e1e3 1
+control net: Gamma_3 2 vs e3^2 0
