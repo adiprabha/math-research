@@ -1,0 +1,2 @@
+LK6 n 15 edges 60 alpha 3 #stable sets 75 U(G) 11040053760
+tested two-part coefficients over all induced subgraphs: 114688 negative: 0 zero: 5224 worst: None

@@ -1,0 +1,2314 @@
+\documentclass[12pt]{amsart}
+ %\usepackage[]{biblatex}
+% \addbibresource{refs.bib} 
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames,table,xcdraw]{xcolor}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathrsfs}
+\usepackage[shortlabels]{enumitem}
+\usepackage{stmaryrd}
+\usepackage{shuffle}
+\usepackage{multicol} %multiple columns
+\usepackage{mathtools}
+\usepackage{commath}%for \abs
+\usepackage{ytableau}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listofitems}
+\usepackage{comment}
+
+
+
+\renewcommand{\subset}{\subseteq}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Kappa}{\mathcal{K}}
+
+\newcommand{\defterm}[1]{\textbf{#1}}
+
+\newcommand{\partn}{\vdash}
+\newcommand{\qand}{\quad \text{and}\quad}
+\newcommand{\vect}{\vec}
+\newcommand{\lp}{\left(}
+\newcommand{\rp}{\right)}
+\newcommand{\lb}{\left[}
+\newcommand{\rb}{\right]}
+\newcommand{\lc}{\left\{}
+\newcommand{\rc}{\right\}}
+\newcommand{\lab}{\left|}
+\newcommand{\rab}{\right|}
+\newcommand{\normal}{\mathrel{\unlhd}}
+\newcommand{\ori}{\overline{\mathbf{o}}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\type}{type}
+\DeclareMathOperator{\sort}{sort}
+\DeclareMathOperator{\Ht}{ht}
+\DeclareMathOperator{\Wt}{wt}
+\DeclareMathOperator{\CG}{CG}
+\newcommand{\ra}{\rightarrow}
+\renewcommand{\Re}{\mathbb{R}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\sB}{\mathcal{B}}
+\newcommand{\sM}{\mathcal{M}}
+\newcommand{\sF}{\mathcal{F}}
+\renewcommand{\S}{\mathfrak{S}}
+\renewcommand{\phi}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\inc}{Inc}
+\DeclareMathOperator{\des}{des}
+\DeclareMathOperator{\asc}{asc}
+\DeclareMathOperator{\DES}{DES}
+\DeclareMathOperator{\fix}{fix} %fixed points for involutions
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\GSRH}{GSRH}
+\DeclareMathOperator{\THC}{THC}
+\DeclareMathOperator{\LTHC}{LTHC}
+\DeclareMathOperator{\colorSRTpairs}{CS}
+\DeclareMathOperator{\Tp}{Tp}
+\renewcommand{\Bar}{\overline{}}
+\DeclareMathOperator{\FT}{FT}
+\newcommand{\F}{\mathcal{F}}
+\DeclareMathOperator{\tr}{trace}
+\DeclareMathOperator{\perm}{\sigma}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\mb}{\mathsf{mb}}
+\newcommand{\cs}{\mathsf{cs}}
+\newcommand{\sink}{\mathsf{sink}}
+\newcommand{\MOE}{\mathsf{MOE}}
+\newcommand{\Odd}{\mathsf{Odd}}
+\newcommand{\Even}{\mathsf{Even}}
+\newcommand{\tw}{\mathsf{tw}}
+
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{idea}[theorem]{Idea}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{strat}[theorem]{Strategy}
+\newtheorem{alg}[theorem]{Algorithm}
+
+
+
+\newcommand{\KC}[1]{\textcolor{violet}{[Kyle: #1]}}
+\newcommand{\RH}[1]{\textcolor{red}{#1}}
+
+\usepackage{todonotes}
+\newcommand{\kyle}[1]{\todo[size=\tiny,color=violet!30]{#1 \\ \hfill --- Kyle}}
+\newcommand{\Kyle}[1]{\todo[size=\tiny,inline,color=violet!30]{#1 \\ \hfill --- Kyle}}
+\newcommand{\aram}[1]{\todo[size=\tiny,inline,color=magenta!30]{#1 \\ \hfill --- aram}}
+\newcommand{\ba}[1]{\todo[size=\tiny,color=cyan!30]{#1 \\ \hfill --- Beth Anne}}
+\newcommand{\BA}[1]{\textcolor{cyan}{[Beth Anne: #1]}}
+\newcommand{\MB}[1]{\textcolor[rgb]{.0,.0,1.0}{(Marge: #1)}}
+% \newcommand{\Marge}[1]{\todo[size=\tiny,inline,color=magenta!30]{#1 \\ \hfill --- Marge}
+
+ \usepackage{tikz}
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{decorations.markings,arrows.meta}
+
+
+%%%%%%%%% THC FIGURE PARAMATERS %%%%%%%%
+
+\def\defthccolor{black}
+\begin{document}
+\title{Some positive Schur coefficients of claw-free graphs}
+\author[M.~Bayer]{Margaret Bayer}\address[M.~Bayer]{Department of Mathematics, University of Kansas, KS}
+\email{\textcolor{blue}{\url{bayer@ku.edu}}}
+\author[B. A. ~Castellano]{Beth Anne Castellano}\address[B. A.~Castellano]{Department of Mathematics, Dartmouth College, NH}
+\email{\textcolor{blue}{\url{elizabeth.a.castellano.gr@dartmouth.edu}}}
+\author[K.~Celano]{Kyle Celano}\address[K.~Celano]{Department of Mathematics, Wake Forest University, NC}
+\email{\textcolor{blue}{\url{celanok@wfu.edu}}}
+\begin{abstract}
+
+    A central problem in algebraic combinatorics is to identify graphs whose 
+chromatic symmetric functions have nonnegative expansions in the Schur and
+elementary bases.  In particular, a long-standing conjecture was that
+claw-free graphs are Schur-positive.  Several authors (Matherne--Morales,
+Prajapati, and Wang--Zhang--Zhao) found counterexamples to this conjecture in 2026.  It
+remains open whether graphs that are claw-free and net-free are
+$e$-positive (and hence Schur-positive), as conjectured by Foley--Ho\`ang--Merkel (2018).  In this paper, we make progress on this question by proving that the
+coefficient of $s_\lambda$ for $\lambda=(\lambda_1,\lambda_2,1,\ldots,1)$
+is nonnegative for claw-free graphs. Our approach combines the Chung--Graham descent statistic with the Allen--Mason tunnel hook coverings to form \textit{$G$-labeled tunnel hook coverings}. These provide a signed expression for the Schur expansion for all graphs. From this, we exhibit a sign-reversing involution whose fixed points provide a positive combinatorial interpretation for these Schur coefficients of claw-free graphs.
+\end{abstract}
+\maketitle
+\section{Introduction} 
+Since its introduction in 1995 by Richard Stanley \cite{stanley_1995}, the chromatic symmetric function of a graph has been an important staple of algebraic combinatorics research. One central problem is to classify for which graphs the chromatic symmetric function expands positively in Schur and elementary bases. Such an expansion implies that the chromatic symmetric function corresponds to a symmetric group class function exhibiting nice representation theoretic properties, e.g., being a character of a representation. 
+
+In 2024, Hikita announced a proof that any incomparability graph of a $(\mathbf{3}+\mathbf{1})$-free poset has an $e$-positive chromatic symmetric function \cite{hikita_proof_2024}, following the 1993 conjecture of Stanley and Stembridge \cite{stanstem} and decades of progress by other mathematicians. See also \mbox{OpenAI's} recently announced proof of the Shareshian--Wachs conjecture \cite{OPAI}, which implies the Stanley--Stembridge conjecture. 
+
+In this paper, we are interested in a superclass of incomparability graphs of $(\mathbf{3}+\mathbf{1})$-free posets, namely claw-free and net-free graphs. These are graphs that  contain neither the claw (Figure~\ref{fig:claw}) nor the net (Figure~\ref{fig:net}) as induced subgraphs. In 1998, Stanley and Gasharov conjectured that all claw-free (but not necessarily net-free) graphs are Schur-positive \cite[Conjecture 1.4]{stanley_graph_1998}. However, in 2026 a counterexample to this conjecture was found by  Matherne--Morales \cite{matherne_chromatic_2026} and Prajapati \cite{prajapati_counterexample_2026}, simultaneously and independently. In addition, Wang--Zhang--Zhao \cite{wang_two_2026} extended the Matherne--Morales--Prajapati counterexample to an infinite family of counterexamples. In 2018, Foley, Ho\`{a}ng, and Merkel conjectured that graphs that are both claw-free and net-free are $e$-positive \cite[Conjecture 4.2]{foley2018classes}, which is stronger than being Schur-positive. The main motivation for this conjecture was that the net is the smallest non-$e$-positive but still claw-free graph, as shown in Stanley's original paper \cite{stanley_1995}. Hence, it seems that the net-free condition is essential to ensure representation-theoretic niceness of the chromatic symmetric function.
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{.4\textwidth}
+    \centering
+        \begin{tikzpicture}[scale=1]
+        \tikzset{every node/.style={draw,circle,inner sep=2pt,fill=black}}
+        \node (1) at (0,0) {};
+        \node (2) at ({cos(pi/4 r)},{sin(pi/4 r)}) {};
+        \node (3) at ({cos(3*pi/4 r)},{sin(3*(pi/4 r)}) {};
+         \node (4) at ({cos(3*pi/2 r)},{sin(3*pi/2 r)}) {};
+        \draw (1)--(2);
+        \draw (1)--(3);
+        \draw (1)--(4);
+    \end{tikzpicture}
+    \caption{The claw}\label{fig:claw}
+    \end{subfigure}
+       \begin{subfigure}[b]{.4\textwidth}
+    \centering
+        \begin{tikzpicture}[scale=1]
+        \tikzset{every node/.style={draw,circle,inner sep=2pt,fill=black}}
+        % \node (1) at (0,0) {1};
+        \node (2) at ({(.5)*cos(pi/4 r)},{(.5)*sin(pi/4 r)}) {};
+        \node (3) at ({(.5)*cos(3*pi/4 r)},{(.5)*sin(3*(pi/4 r)}) {};
+         \node (4) at ({(.5)*cos(3*pi/2 r)},{(.5)*sin(3*pi/2 r)}) {};
+          \node (2a) at ({(1.5)*cos(pi/4 r)},{(1.5)*sin(pi/4 r)}) {};
+        \node (3a) at ({(1.5)*cos(3*pi/4 r)},{(1.5)*sin(3*(pi/4 r)}) {};
+         \node (4a) at ({(1.5)*cos(3*pi/2 r)},{(1.5)*sin(3*pi/2 r)}) {};
+        \draw (2)--(2a);
+        \draw (3)--(3a);
+        \draw (4)--(4a);
+        \draw (2)--(3)--(4)--(2);
+    \end{tikzpicture}
+    \caption{The net}\label{fig:net}
+    \end{subfigure}
+    \caption{The claw and net graphs.}
+    \label{fig:claw_net}
+\end{figure}
+
+In this paper, we provide evidence for the Foley--Ho\`ang--Merkel conjecture by showing the positivity of certain Schur coefficients of claw-free graphs. We moreover provide a combinatorial interpretation. The precise statement is below, and the definitions of the terms can be found throughout the document. 
+
+\begin{theorem}\label{main thm}
+       Fix $\lambda_1\geq \lambda_2$. Let  $G$ be a claw-free graph on  $|V(G)|\geq \lambda_1+\lambda_2$  vertices and set $k=|V(G)|-\lambda_1-\lambda_2$. The coefficient of $s_{(\lambda_1,\lambda_2,1^k)}$ in $X_G$ is the number of $G$-labeled tunnel hook coverings $(S,T)$ with the identity permutation such that \begin{itemize}
+           \item[(i)] $(S,T)$ is $\sigma$-lattice,
+           \item[(ii)] there are no $\CG$-descents starting below $\h_2$, and
+           \item[(iii)] $s(\h_2^+)$ is contained in $\h_2$. 
+       \end{itemize}
+\end{theorem}
+ The Schur functions $s_{(\lambda_1,\lambda_2,1^{k})}$ are of a different form than the Schur functions with negative coefficients found by Matherne--Morales, Prajapati, and Wang--Zhang--Zhao, whose indexing partitions $\lambda$ have at least four parts greater than 1. Furthermore, these partitions are generalizations of \textit{hook shapes}. Kaliszewski \cite{Kal2015} showed that the coefficients of Schur functions indexed by hook shapes are nonnegative for all graphs. We construct a bijection between our combinatorial interpretation and the one found by Kaliszewski (Proposition~\ref{prop:Kalbij}). 
+
+ Our method for proving \Cref{main thm} is to first produce a signed expression for the Schur coefficients in terms of \textit{$G$-labeled tunnel hook coverings} (\Cref{thm:signed-schur-expression}). These take a tunnel hook covering of Allen and Mason \cite{allen2023combinatorialinterpretationnoncommutativeinverse} and label it with the vertices of the graph in a way that is compatible with the descent statistic of Chung and Graham \cite{C-G}. This statistic has been used by others to study the chromatic symmetric function of non-incomparability graphs \cite{BBC25,chow_1999,Ellzey_2017}. These $G$-labeled tunnel hook coverings are similar to the \textit{special rim hook $G$-tabloids} of Shelburne--van Willigenburg, who used them to show the Schur-positivity of generalized nets \cite{SvW2025}. 
+
+ From our signed expression using $G$-labeled tunnel hook coverings, we prove Schur-positivity by exhibiting a sign reversing involution\footnote{As a somewhat standard abuse of terminology, ``sign-reversing involution'' in this paper refers to an involution that is sign-reversing on its non-fixed points.} whose fixed points are precisely the ones described in Theorem \ref{main thm}. This involution is actually the culmination of three successive involutions: the first is a modification of classical involutions on non-ballot words (Definition \ref{alg:bipartite-map}); the second is an intrinsic operation for tunnel hook coverings (Definition \ref{def:beta_map}); and the third is a toggling map (Definition \ref{def:gamma_map}).
+
+ The rest of this paper is organized as follows: Section \ref{sec:prelim} sets some basic notation for symmetric functions, tunnel hook coverings, graphs, and the chromatic symmetric function. Section \ref{sec:cg-descents} introduces the descent statistic of Chung--Graham and shows how to construct a permutation that is compatible with the statistic from a coloring. Section \ref{sec:glthc} introduces $G$-labeled tunnel hook coverings and produces our signed expression for the Schur expansion of the chromatic symmetric function of any graph. Section \ref{sec:mb-hook} describes a useful involution on any $G$-labeled tunnel hook covering and shows how to rederive the hook coefficients. Section \ref{sec:involutions} constructs the three sign reversing involutions to prove our main theorem. We close in \Cref{sec:conclusion} with a discussion of future generalizations of our work.
+\section{Preliminaries}\label{sec:prelim}
+We set some notation for symmetric functions, tunnel hook coverings, graphs, and chromatic symmetric functions.
+
+\subsection{Symmetric functions}
+The ring of symmetric functions over $\C$, denoted $\Lambda$, is the ring of bounded degree formal power series $f(\mathbf{x})$ in the infinite sequence of variables $\mathbf{x}=(x_1,x_2,\dots)$ that are invariant under permutations of variables. Equivalently, it is the algebra $\Lambda=\C[h_1,h_2,\dots]$ generated by the \textbf{complete homogeneous symmetric functions} $h_k=\sum_{i_1\leq i_2\leq \cdots\leq  i_k}x_{i_1}\cdots x_{i_k}.$ The bases of the degree $d$ component $\Lambda_d$ are indexed by (integer) partitions of $d$. Let $\lambda=(\lambda_1,\lambda_2,\dots,\lambda_\ell)\vdash d$, meaning $\lambda$ is a partition of $d$ and each entry is positive. The \textbf{monomial symmetric function} of shape $\lambda$ is
+\[m_\lambda=\sum_{\alpha} {x^{\alpha}},\]
+where the sum is over all distinct rearrangements $\alpha=(\alpha_1,\alpha_2,\dots)$ of $(\lambda_1,\lambda_2,\dots,\lambda_\ell,0,0,\dots)$, and $x^{\alpha}=\prod_{i\geq 1}x_i^{\alpha_i}.$ Define the \textbf{elementary symmetric function} $e_\lambda$ by setting
+\[e_k=\sum_{1\leq i_1<i_2<\cdots<i_k} x_{i_1}\cdots x_{i_k}\]
+and then defining $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots e_{\lambda_\ell}$. The \textbf{Schur function} of shape $\lambda $ can be defined via the Jacobi--Trudi determinant:
+\[s_\lambda=\det(h_{\lambda_i-i+j})_{i,j=1}^{\ell}.\]
+The sets $\{m_\lambda:\lambda\vdash d\}, \{e_\lambda:\lambda \vdash d\}$, $\{h_\lambda:\lambda \vdash d\}$ and $\{s_\lambda:\lambda\vdash d\}$ form bases of $\Lambda_d$. Given a basis $\{b_\lambda:\lambda\vdash d\}$ for $\Lambda_d$, we say that a symmetric function $f\in \Lambda_d$ is \textbf{$b$-positive} provided $f=\sum_{\lambda\vdash d} c_\lambda b_\lambda$ implies $c_\lambda\geq 0$. We typically write ``Schur-positive'' instead of ``$s$-positive.'' It is well-known that each $h_\lambda$ and $e_\lambda$ is Schur-positive. In particular, if $\lambda'$ denotes the conjugate partition of $\lambda$, then 
+\[h_\mu=\sum_{\lambda\vdash n} K_{\lambda,\mu} s_{\lambda},\qquad e_\mu=\sum_{\lambda\vdash n} K_{\lambda,\mu} s_{\lambda'},\]
+where $K_{\lambda,\mu}$ is the number of \textit{semistandard Young tableaux} of shape $\lambda$ and content $\mu$, which we will not define here (see \cite[Chapter 7]{stanley_1999} for more details). This matrix $(K_{\lambda,\mu})_{\lambda,\mu\vdash d}$ also gives an $m$-positive expansion of the Schur functions:
+\[s_\lambda= \sum_{\mu\vdash d}K_{\lambda,\mu}m_{\mu}.\]
+
+We describe a combinatorial interpretation for the inverse matrix $(K^{-1}_{\mu,\lambda})_{\lambda,\mu\vdash d}$ that is due to Allen and Mason \cite{allen2023combinatorialinterpretationnoncommutativeinverse}. 
+\begin{definition}
+    The \textbf{diagram} of a partition $\lambda=(\lambda_1,\dots,\lambda_\ell)$ is the set
+    \[D_\lambda=\{(x,y): x\in[\ell], y\in [\lambda_x]\}.\] 
+    We call the elements of $D_\lambda$ \textbf{cells} and draw the diagram as a collection of boxes in \textit{English notation}, meaning that the cells with $x$-coordinate $1$ form the top row of the diagram. The \textbf{outer rim} of the diagram is the set of cells at the ends of rows, i.e., \[R_\lambda=\{(x,y)\in D_\lambda:  \text{$(x,y+1)\not\in D_\lambda$}\}=\{(x,\lambda_x): x\in [\ell]\}.\]
+
+    A \textbf{filling} of (the diagram of) $\lambda$ is a function $S:D_\lambda\to \Z_{>0}$. As an abuse of notation, we say the cells of $S$ are $D_\lambda$. In addition to fillings of the diagrams, we also consider special set partitions of the diagrams.
+\end{definition}
+\begin{definition}
+    Let $\lambda$ be an integer partition. A \textbf{tunnel hook covering} of shape $\lambda$ is a set partition of the cells of the diagram of $\lambda$ by lattice paths called \textbf{tunnel hooks} that start on the outer rim and take only left and down steps.  In particular, a tunnel hook covering has at most one tunnel hook starting in each row. We denote a tunnel hook by $T=(\tau_1,\tau_2,\dots,\tau_{\ell(\lambda)})$ where we set 
+    \[\tau_i=\begin{cases}
+        \text{$\tau$}&\text{if the tunnel hook  $\tau$ starts in row $i$}\\
+        \emptyset&\text{if there is no tunnel hook starting in row $i$}
+    \end{cases}\]
+    for each $i\in [\ell(\lambda)].$ 
+    The \textbf{content} of $T$, denoted $\Delta(T)$, is defined as the vector
+    \[\Delta(T)=(|\tau_1|,|\tau_2|,\dots,|\tau_\ell|).\]
+    Note that if $\lambda\vdash n$, then $\Delta(T)$ is a weak composition of $n$. Let $THC_{\alpha,\lambda}$ be the set of tunnel hook coverings of shape $\lambda$ and content $\alpha$. Finally, the \textbf{sign} of a tunnel hook covering $T$ is $\sgn(T)=(-1)^k$ where $k$ is the total number of times a row is crossed by a tunnel hook in the diagram of $T$.
+     \end{definition}
+     \begin{example}
+Figure~\ref{fig:THC-Example} depicts a tunnel hook covering $T$ of shape $\lambda=(5,4,2,2)$  and $\Delta(T)=(7,4,0,2)$ (since no tunnel hook starts in row $3$). Its sign is $\sgn(T)=(-1)^{3}=-1.$
+\end{example}
+
+     Tunnel hook coverings are in bijection with the special rim hook tableaux of E\u{g}ecio\u{g}lu and Remmel \cite{egecioglu_remmel_1990}. However, tunnel hook coverings have a canonically associated permutation that is easier to describe.
+
+    \begin{definition}
+     Let $T=(\tau_1,\tau_2,\dots,\tau_\ell)$ be a tunnel hook covering of shape $\lambda$. The \textbf{$j$-th diagonal} is the set 
+     $\mathcal{L}_{j}=\{(j+y-1,y)\mid y\in \Z\}$. For $i\in [\ell]$, if $\tau_i=\emptyset$, we say that $\tau_i$ starts in row $i$ and ends on diagonal $i-\lambda_i$ (as though it occupied the cell $(i,\lambda_i+1)$). The \textbf{permutation} of $T$, denoted $\perm(T)$, is defined by setting
+     \[\perm(T)_i=j\quad \text{if $\tau_i$ ends on diagonal $j$}\]
+     for each $i\in [\ell]$.
+ \end{definition}
+
+ \begin{prop}[{\cite{allen2023combinatorialinterpretationnoncommutativeinverse}}]\label{prop:THC-to-Permutation}
+     For $T$ a tunnel hook covering of length $\ell$, its permutation $\perm(T)$ is a permutation of $[\ell]$ such that $\sgn(T)=\sgn(\perm(T)).$ Moreover, if $\perm(T)=\perm(T')$ for some tunnel hook covering $T'$ of the same shape as $T$, then $T=T'$.
+ \end{prop}
+
+  \begin{example}
+     The permutation of the tunnel hook $T=(\tau_1,\tau_2,\tau_3,\tau_4)$ in Figure~\ref{fig:THC-Example} is $\sigma(T)=3214$ (one-line notation). In more detail: \begin{enumerate}
+         \item $\tau_1$ ends in cell $(3,1)$ which is in the third diagonal $\mathcal{L}_3$, so $\sigma(T)_1=3$,
+         \item $\tau_2$ ends in cell $(2,2)\in \mathcal{L}_1$ so $\sigma(T)_2=2$
+         \item $\tau_3=\emptyset$, so we say that $\tau_3$ ends on diagonal $3-\lambda_3=1$, so $\sigma(T)_3=1$
+         \item $\tau_4$ ends in cell $(4,1)\in \mathcal{L}_4$, so $\sigma(T)_4=4$.
+     \end{enumerate}
+     Note that $\sgn(\sigma(T))=(-1)^{3}=\sgn(T)$, as predicted by Proposition~\ref{prop:THC-to-Permutation}.
+ \end{example}
+
+ \begin{figure}
+\centering
+        \begin{tikzpicture}[yscale=-1,scale=.5]
+
+% L is your composition/partition
+\def\L{{5,4,2,2}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+\tikzset{every node/.style={inner sep=-4pt}}
+\node (1i) at (5,1) {};
+\node (1t) at (1,3) {};
+\node (2i) at (4,2) {};
+\node (2t) at (2,2) {};
+\node (3i) at (2,3) {};
+\node (3t) at (1,4) {};
+\node (4i) at (3-.25,4) {};
+\node (4t) at (3+.25,4) {};
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (1i)--(1,1)--(1t);
+\draw (2i)--(2t)--(2,3);
+\draw (2,4)--(3t);
+% \draw (4i)--(4t);
+\end{scope}
+\end{tikzpicture}
+
+        \caption{A tunnel hook covering} \label{fig:THC-Example}
+\end{figure}
+
+In particular, the proposition says that a tunnel hook covering is uniquely determined by a choice of partition and permutation. This allows for simpler descriptions of involutions. 
+\begin{remark}
+    For $T$ a tunnel hook covering, $\perm(T)$ is the identity if and only if each tunnel hook of $T$ occupies a single row. 
+\end{remark}
+
+
+ For a weak composition $\alpha$, let $\sort(\alpha)$ be the partition obtained by rearranging the parts of $\alpha$ in weakly decreasing order and then removing any trailing 0's. Let $\alpha\in WComp(n,\ell)$ denote that $\alpha$ is a weak composition of size $n$ and length $\ell$.
+\begin{theorem}[\cite{allen2023combinatorialinterpretationnoncommutativeinverse}]
+        For all partitions $\lambda,\mu\vdash n$, if $\mu$ has length $\ell$, then
+        \[K^{-1}_{\mu,\lambda}=\sum_{\substack{\alpha\in WComp(n,\ell)\\\sort(\alpha)=\mu}}\,\sum_{T\in \THC_{\alpha,\lambda}}\sgn(T).\]
+    \end{theorem}
+
+
+\subsection{Graphs and chromatic symmetric functions}
+We use standard notation for graph theory as found in \cite{West96}. Any graph $G=(V,E)$ is assumed to be simple and its vertex set $V=V(G)$ is some subset of positive integers. Two graphs that are important to us are the \textbf{claw} and \textbf{net}, as seen in Figures~\ref{fig:claw} and ~\ref{fig:net}, respectively. Given a graph $G$ and a graph $H$, we say that $G$ is \textbf{$H$-free} provided $G$ has no induced subgraph isomorphic to $H$. An \textbf{orientation} of $G$ is a choice of direction $i\to j$ or $j\to i$ for each edge $\{i,j\}\in E(G).$ An orientation is \textbf{acyclic} provided it has no directed cycles. A \textbf{sink} of an orientation is a vertex that has no outgoing edges. In particular, isolated vertices are sinks. We let $\mathcal{A}(G)$ denote the set of acyclic orientations of $G$.
+
+A \textbf{proper coloring} of a graph $G$ is a function $\kappa:V(G)\to \Z_{>0}$ such that $\kappa(v)\neq \kappa(u)$ whenever $\{v,u\}\in E(G)$. Let $PC(G)$ denote the set of proper colorings of $G$. Stanley \cite{stanley_1995} defines the \textbf{chromatic symmetric function} as
+\[X_G(\mathbf{x})=\sum_{\kappa\in PC(G)}\,\prod_{v\in V(G)}x_{\kappa(v)}.\]
+See Figure~\ref{fig:colored graph} for a proper coloring of a claw-free  and net-free graph.
+\begin{figure}
+    \centering
+\begin{tikzpicture}[
+  main/.style={draw, circle, inner sep=2pt},
+  midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position 0.6 with {\arrow[scale=1.2]{latex}}
+    }
+  }
+]
+
+
+  \foreach \x/\y in {11/yellow,8/yellow,5/yellow,2/yellow,10/red!50,6/red!50,9/ForestGreen!50,3/ForestGreen!50,7/cyan!40,4/cyan!40,1/cyan!40,12/violet!40}
+  {\node[main,fill=\y] (\x) at ({90 - (\x-1)*360/12}:2.2cm) {\x};
+  }
+
+
+  \begin{scope}
+    \foreach \x/\y in {
+      1/2, 3/2, 4/3, 4/5, 6/5, 7/6, 7/8, 9/8, 9/10, 10/11, 12/11, 12/1} {\draw[midarrow] (\x) -- (\y);}
+      \foreach \x/\y in { 1/3,  3/5, 4/6,  7/9, 9/11, 12/2, 6/8}
+      \draw[midarrow,bend right] (\x) to (\y);
+      \foreach \x/\y in { 4/2, 10/8, 7/5, 1/11,12/10}
+      \draw[midarrow,bend left] (\x) to (\y);
+  \end{scope}
+  \foreach \x/\y in {2/1,5/1,8/1,3/3,6/2,10/2,1/4,9/3,4/4,7/4,12/5,11/1}
+  {\node at ({90 - (\x-1)*360/12}:2.75cm) {\y};}
+  \end{tikzpicture}
+    \caption{A claw-free, net-free graph with a proper coloring $\kappa$ and an acyclic orientation. The images of $\kappa$ are indicated next to the vertices.}
+    \label{fig:colored graph}
+\end{figure}
+
+
+\begin{conjecture}[\cite{foley2018classes}]\label{conj:claw-net-free-e-pos}
+    Let $G$ be a claw-free and net-free graph. Then $X_G(\mathbf{x})$ is $e$-positive. Moreover, if $H$ is any induced subgraph of $G$, then $X_H(\mathbf{x})$ is $e$-positive.
+\end{conjecture}
+
+Since the elementary symmetric functions are Schur-positive, a weaker conjecture is the following.
+
+
+\begin{conjecture}\label{conj:claw-net-free-s-pos}
+    Let $G$ be a claw-free and net-free graph. Then $X_G(\mathbf{x})$ is Schur-positive. Moreover, if $H$ is any induced subgraph of $G$, then $X_H(\mathbf{x})$ is Schur-positive.
+\end{conjecture}
+
+As mentioned in the introduction, if the net-free condition is dropped, then the statement becomes false.
+\begin{theorem}[\cite{matherne_chromatic_2026,prajapati_counterexample_2026}]
+    There is a claw-free graph such that $X_G(\mathbf{x})$ is not $s$-positive and thus not $e$-positive.
+\end{theorem}
+In particular, the graphs constructed in \cite{matherne_chromatic_2026,prajapati_counterexample_2026} have 12 vertices and a negative $s_{3333}$ coefficient. Our work is for all claw-free graphs, but not that coefficient. Hence, we are providing supporting evidence for Conjectures \ref{conj:claw-net-free-e-pos} and \ref{conj:claw-net-free-s-pos}. 
+
+\section{CG-descents}\label{sec:cg-descents}
+We now turn our attention to a descent statistic first introduced by Chung and Graham \cite{C-G}, which we call \textit{CG-descents}. These were used by Chow \cite{chow_1999} and Ellzey \cite{Ellzey_2017} to determine $F$-expansions of the chromatic symmetric function and chromatic quasisymmetric functions, respectively. More recently, Beck--Braun--Cornejo \cite{BBC25} used CG-descents to obtain generating functions for specializations of the chromatic symmetric function. 
+
+\begin{definition}
+    Let $G$ be a graph with vertex set $[n]$. Let $\pi\in \S_n$. Define the \textbf{rank} $\rk(\pi;i)$ of $i\in [n]$ in $\pi$ (with respect to $G$) to be the length of the longest subsequence $\pi_{i_1}\cdots \pi_{i_s}$ of $\pi$ such that 
+    \begin{itemize}
+        \item $1\leq i_1<\cdots<i_s=i$, and
+        \item $\{\pi_{i_j},\pi_{i_{j+1}}\}\in E(G)$ for all $j\in [s-1]$.
+    \end{itemize}
+    We say that $i\in [n-1]$ is a \textbf{$CG$-descent} of $\pi$ (with respect to $G$) provided either
+    \begin{itemize}
+        \item $\rk(\pi;i)>\rk(\pi;i+1)$, or
+        \item $\rk(\pi;i)=\rk(\pi;i+1)$ and $\pi_i>\pi_{i+1}$.
+    \end{itemize}
+\end{definition}
+       Note that if $i<j$ and $\{\pi_i,\pi_j\}\in E$, then $\rk(\pi;i)< \rk(\pi;j)$. Let $\CG_G(\pi)$ denote the set of $\CG$-descents of $\pi$ (with respect to $G$). 
+    \begin{example}
+        Let $G=P_n$ be the standard labeled path $1-2-\cdots-n$. For $\pi\in \S_n$ and $i\in[n-1]$, we can see that $\rk(\pi;i)$ is the length of the longest subsequence of $\pi_1\cdots \pi_i$ of consecutive numbers ending at $\pi_i$. Let $\pi=513967284$. Then the ranks of $\pi$ are
+       \[\begin{array}{c|ccccccccc}
+              \pi&5&1&3&9&6&7&2&8&4  \\\hline
+             \rk(\pi;i)&1&1&1&1&2&3&2&4&2\\\hline 
+             CG\text{-descent?}&\checkmark&\times&\times&\times&\times&\checkmark&\times&\checkmark
+        \end{array}\]
+        Hence, $CG_{P_9}(\pi)=\{1,6,8\}$. 
+    \end{example}
+
+        The rank function can be computed in another way that simplifies some arguments.  This viewpoint is implicit in \cite{BBC25,chow_1999}.
+        \begin{definition}
+            Let $G$ be a graph on vertex set $[n]$. For a permutation $\pi\in \S_n$, the  \textbf{acyclic orientation induced} by $\pi$, denoted $\mathfrak{o}_\pi$, is obtained by orienting all edges $\{\pi_i,\pi_j\}\in E(G)$ as $\pi_j\to \pi_i$ if $i<j.$
+        \end{definition}
+        
+        For an acyclic orientation $\mathfrak{o}$ of a graph $G$ and  and subset $K\subset V(G)$, let $\mathfrak{o}[K]$ denote the acyclic orientation induced on the subgraph induced by $K$.
+       
+        \begin{definition}\label{def: sink sets}
+            For an acyclic orientation $\mathfrak{o}$ of a graph $G$, define $\sink(\mathfrak{o})$ to be the set of sinks of $\mathfrak{o}$. Then the \textbf{$i$-th sink set} is defined recursively as 
+            \[\sink_i(\mathfrak{o})=\begin{cases}
+    \sink(\mathfrak{o})&i=1\\
+    \sink\lp \mathfrak{o}[V(G)\setminus (\sink_1(\mathfrak{o})\cup \sink_2(\mathfrak{o})\cup \cdots \cup \sink_{i-1}(\mathfrak{o}))]\rp&i>1.
+\end{cases}\]
+        \end{definition} Note that $\sink_i(\mathfrak{o})$ is an independent set.
+     The following lemma shows that a $CG$-descent is a position $i$ such that $\pi_i$ is either in a higher indexed sink set than $\pi_{i+1}$ or in the same sink set and $\pi_i>\pi_{i+1}.$ See Figure~\ref{fig:CG-descents-example} for an example computation.
+        \begin{lemma}\label{lem:rank-sink-rank}
+            For graph $G$ on $[n]$ and a permutation $\pi\in \S_n$, the following are equivalent for each $i\in [n]$:
+            \begin{enumerate}
+                \item $\rk(\pi;i)=k$
+                \item $\pi_i\in \sink_k(\mathfrak{o}_\pi).$
+            \end{enumerate}
+        \end{lemma}
+        \begin{proof}
+            Suppose $\rk(\pi;i)=k$ and $\pi_i\in \sink_{k'}(\mathfrak{o}_\pi)$. Then the longest subsequence $\pi_{i_1}\cdots \pi_{i_s}$ such that 
+    \begin{itemize}
+        \item $1\leq i_1<\cdots<i_s=i$ and
+        \item $\{\pi_{i_j},\pi_{i_{j+1}}\}\in E(G)$ for all $j\in [s-1]$
+    \end{itemize}
+    has $s=k$. Hence, in $\mathfrak{o}_\pi$, %we have
+    \[\pi_{i_1}\leftarrow \pi_{i_2}\leftarrow \cdots\leftarrow \pi_{i_k}=\pi_i\]
+       
+       Thus, $k\leq k'$. On the other hand, since $\pi_i\in \sink_{k'}(\mathfrak{o}_\pi)$, we know that 
+       \begin{itemize}
+           \item $\pi_i\in V(G)\setminus (\sink_1(\mathfrak{o})\cup  \cdots \cup \sink_{k'-1}(\mathfrak{o}))\subset V(G)\setminus (\sink_1(\mathfrak{o})\cup  \cdots \cup \sink_{k'-2}(\mathfrak{o}))$
+           \item  $\pi_i\not\in \sink \lp \mathfrak{o}[V(G)\setminus (\sink_1(\mathfrak{o})\cup  \cdots \cup \sink_{k'-2}(\mathfrak{o}))]\rp$
+       \end{itemize}
+       
+       Thus, there is a vertex $\pi_{j_{k'-1}}\in \sink_{k'-1}(\mathfrak{o})$ such that $j_{k'-1}<i$ and $\{\pi_{j_{k'-1}},\pi_{i}\}\in E(G).$ Repeating this argument, we arrive at a subsequence $\pi_{j_1}\cdots \pi_{j_{k'-1}}\pi_{j_{k'}}$ of $\pi$ such that 
+    \begin{itemize}
+        \item $1\leq j_1<\cdots<j_{k'}=i$, and
+        \item $\{\pi_{j_t},\pi_{j_{t+1}}\}\in E(G)$ for all $t\in [k'-1]$.
+    \end{itemize}
+    Therefore, $k\geq k'$, as desired.
+ \end{proof}
+
+
+ 
+  \begin{figure}
+      \centering
+      
+    \begin{tikzpicture}[
+  main/.style={draw, circle, inner sep =2pt, font=\small},
+  midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position 0.5 with {\arrow[scale=1.2]{latex}}
+    }
+  }
+]
+\begin{scope}[shift={(0,0)}]
+
+  \foreach \i in {1,...,7}{
+    \node[main] (\i) at ({90 - (\i-1)*360/7}:1.5cm) {\i};
+  }
+
+  % Edges with midpoint arrows
+  \draw[midarrow] (7) -- (1);
+  \draw[midarrow] (7) -- (2);
+  \draw[midarrow] (7) -- (6);
+  \draw[midarrow] (7) -- (5);
+  
+  \draw[midarrow] (1) -- (2);
+  \draw[midarrow] (3) -- (1);
+  \draw[midarrow] (1) -- (6);
+
+  \draw[midarrow] (4) -- (2);
+  \draw[midarrow] (4) -- (3);
+  \draw[midarrow] (4) -- (5);
+  \draw[midarrow] (4) -- (6);
+
+  \draw[midarrow] (3) -- (2);
+  \draw[midarrow] (3) -- (5);
+
+  \draw[midarrow] (5) -- (6);
+  \node[draw,very thick, inner sep=10pt] at (2) {~};
+  \node[draw,very thick, inner sep=10pt] at (6) {~};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+
+  \foreach \i in {1,3,4,5,7}{
+    \node[main] (\i) at ({90 - (\i-1)*360/7}:1.5cm) {\i};
+  }
+
+  % Edges with midpoint arrows
+  \draw[midarrow] (7) -- (1);
+
+
+  \draw[midarrow] (7) -- (5);
+  
+
+  \draw[midarrow] (3) -- (1);
+
+
+
+  \draw[midarrow] (4) -- (3);
+  \draw[midarrow] (4) -- (5);
+
+
+
+  \draw[midarrow] (3) -- (5);
+
+ \node[draw,very thick, inner sep=10pt] at (5) {~};
+ \node[draw,very thick, inner sep=10pt] at (1) {~};
+\end{scope}
+
+\begin{scope}[shift={(8,0)}]
+
+  \foreach \i in {3,4,7}{
+    \node[main] (\i) at ({90 - (\i-1)*360/7}:1.5cm) {\i};
+  }
+
+
+  \draw[midarrow] (4) -- (3);
+  \node[draw,very thick, inner sep=10pt] at (3) {~};
+ \node[draw,very thick, inner sep=10pt] at (7) {~};
+
+\end{scope}
+\draw[gray,thin] (2,2)--(2,-2);
+\draw[gray,thin] (6,2)--(6,-2);
+\end{tikzpicture}
+
+    \bigskip
+
+\[\begin{array}{c|ccccccc}
+    \pi&6&2&5&1&3&4&7\\\hline
+    \rk(\pi,i)&1&1&2&2&3&4&3\\\hline
+    \text{$CG$-descent?}&\checkmark&\times&\checkmark&\times&\times&\checkmark&\\\hline
+\end{array}\]
+      \caption{Computing CG-descents via acyclic orientations. The first, second, and third sink sets are boxed in the three directed graphs, respectively.}
+      \label{fig:CG-descents-example}
+  \end{figure}
+
+
+Here is an important connection between $\CG$-descents and independent sets. The first part seems to have been first observed by Steingr\'imsson \cite[Lemma 4]{Stein01}.
+\begin{lemma}\label{lemma:indep-CG-rearrangement}
+    Let $G$ be a graph with vertex set $[n]$ and let $\pi\in \S_n$.  
+    \begin{enumerate}
+        \item  If $\{i,i+1,\dots,i+k\}\subset \CG_G(\pi)$, then $\{\pi_i,\dots,\pi_{i+k+1}\}$ is an independent set of $G$.
+        \item Assume $\{i,i+1,\dots,i+k\}\subset \CG_G(\pi)$.  If $\rho$ is obtained by rearranging $\pi_i,\dots,\pi_{i+k+1}$ non-trivially, then $\{i,i+1,\dots,i+k\}\not\subset \CG_G(\rho)$. In other words, for some $j\in \{i,\dots,i+k\}$, $j$ is not a $CG$-descent of $\rho$.
+        \item Assume $\{\pi_i,\dots,\pi_{i+k+1}\}$ is an independent set and  $\{i,i+1,\dots,i+k\}\cap\CG_G(\pi)=\emptyset$.  If $\rho$ is obtained by rearranging $\pi_i,\dots,\pi_{i+k+1}$ non-trivially, then $\{i,i+1,\dots,i+k\}\cap \CG_G(\rho)\neq \emptyset $.
+    \end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+(1) The hypothesis implies that 
+\begin{enumerate}[(a)]
+\item $\rk(\pi;i)\geq \rk(\pi;i+1)\geq  \cdots\geq \rk(\pi;i+k+1)$, and
+\item for all $j\in \{0,1,\dots,k\}$, if 
+$\rk(\pi;i+j)=\rk(\pi;i+j+1)$ then
+$\pi_{i+j}>\pi_{i+j+1}$.
+%$\pi_{i+j}=\pi_{i+j+1}$, then $\rk(\pi;i)>\rk(\pi;i+j+1).$
+\end{enumerate}
+
+Since the ranks are weakly decreasing, it follows that $\{\pi_i,\dots,\pi_{i+k+1}\}$ is an independent set. 
+
+(2) By (1), the collection $\{\pi_i,\dots,\pi_{i+k+1}\}$ is an independent set. It follows that $\mathfrak{o}_\pi=\mathfrak{o}_\rho$. Thus, $\rk(\pi;i+j)=\rk(\rho;i+j')$ whenever $\pi_{i+j}=\rho_{i+j'}$. It is clear that $\rho$ cannot satisfy both (a) and (b), and so must be missing a CG-descent.
+
+
+(3) This is analogous to (2) in that the hypothesis implies that
+\begin{enumerate}[(a)]
+\item $\rk(\pi;i)\leq  \rk(\pi;i+1)\leq   \cdots\leq  \rk(\pi;i+k+1)$, and
+\item for all $j\in \{0,1,\dots,k\}$, if 
+$\rk(\pi;i+j)=\rk(\pi;i+j+1)$ then
+$\pi_{i+j}<\pi_{i+j+1}$.
+\end{enumerate}
+So the rearrangement must introduce a new CG-descent, and the claim follows.
+\end{proof}
+
+We will use this lemma to canonically construct permutations out of certain collections of independent sets. 
+\begin{definition}
+    A \textbf{weak ordered set partition of length $\ell$} of a set $V$ is a sequence $\mathcal{V}=(V_1,\dots,V_\ell)$ of mutually disjoint and possibly empty subsets such that $\bigcup_{i=1}^{\ell} V_i=V$.
+\end{definition} 
+ 
+\begin{definition}
+   Let $\mathcal{V}=(V_1,\dots,V_\ell)$ be a weak ordered set partition of the vertex set $V$ of a graph $G=(V,E)$ into independent sets. The \textbf{rank} of an element $v\in V$ in $\mathcal{V}$ (with respect to $G$) is 
+   \[\rk(\mathcal{V},v):=\rk(\pi;i),\]
+   where $\pi$ is the word obtained by writing the elements of $V_1$ in any order, followed by the elements of $V_2$ in any order, and so forth, and $i$ is the position of $v$ in $\pi$.
+\end{definition} 
+For a weak ordered set partition $\mathcal{V}=(V_1,\dots,V_\ell)$ into independent sets, let $\mathfrak{o}_{\mathcal{V}}$ be the acyclic orientation obtained by directing $u\to v$ for each $\{u,v\}\in E$ provided $v\in V_i$ and $u\in V_j$ for some $i<j$. Then for any choice of $\pi$ in the above definition, $\mathfrak{o}_\pi=\mathfrak{o}_{\mathcal{V}}$. Hence, by \Cref{lem:rank-sink-rank}, this notion of rank is well-defined. The next result gives us different ways of ordering the elements of $V$ with respect to $\mathcal{V}$ that we will use throughout the paper. This (and \Cref{lem: word of coloring}) was essentially shown by Steingr\'imsson in the proof of Theorem 6 of \cite{Stein01}, but we provide a proof for completeness.
+
+\begin{prop}\label{prop:uniqueness-of-word-from-indepedent-set}
+    Let $G$ be a graph on $[n]$. Suppose $\mathcal{V}=(V_1,V_2,\dots,V_\ell)$ is a weak ordered set partition of $V(G)$ such that each $V_i$ is an independent set, and let $W\subset [\ell]$. Then there is a unique permutation $\pi$ of the form $\pi=u^{(1)}\cdots u^{(\ell)}$ where for each $i$, $u^{(i)}$ is a permutation of $V_i$ such that:
+
+    \begin{enumerate}
+    \item[(1)] \text{If $i\in W$, then for all $j\in [n-1]$, if $\pi_j$ and $\pi_{j+1}$ are both in $V_i$, then $j\in \CG_G(\pi)$.}
+    \item[(2)] \text{If $i\not\in W$, then for all $j\in [n-1]$, if $\pi_j$ and $\pi_{j+1}$ are both in $V_i$, then $j\not \in \CG_G(\pi).$}
+    \end{enumerate}
+\end{prop}
+
+\begin{proof} 
+We first show existence and then uniqueness. Construct $u^{(i)}$ recursively as follows.
+\begin{itemize}
+    \item Let $u^{(1)}$ be the vertices of $V_1$ in decreasing or increasing order, depending on whether $1 \in W$ or $1 \notin W$.
+    \item Let $i\geq 2$. Suppose $V_i$ has $k$ vertices. Then by Lemma ~\ref{lemma:indep-CG-rearrangement}, set $u^{(i)}=v_1\cdots v_k$ to be the unique permutation of $V_i$ such that if $i\in W$, then 
+    \begin{enumerate}[(a)]
+        \item $\rk(\mathcal{V},v_1)\geq\rk(\mathcal{V},v_2)\geq \cdots \geq \rk(\mathcal{V},v_k)$, and
+        \item if $\rk(\mathcal{V},v_j)=\rk(\mathcal{V},v_{j+1}),$ then $v_{j}>v_{j+1}.$
+    \end{enumerate}
+    If $i\not\in W$, then 
+     \begin{enumerate}[(a)]
+        \item[(a')] $\rk(\mathcal{V},v_1)\leq\rk(\mathcal{V},v_2)\leq \cdots \leq \rk(\mathcal{V},v_k)$, and
+        \item[(b')] if $\rk(\mathcal{V},v_j)=\rk(\mathcal{V},v_{j+1}),$ then $v_{j}<v_{j+1}.$
+    \end{enumerate}
+\end{itemize} 
+Thus $\pi=u^{(1)} \cdots u^{(\ell)}$ satisfies all of the CG-descent conditions by construction.
+To show that this permutation is unique with respect to $W$,  assume $\pi' \neq \pi$ and $\pi'=x^{(1)}\cdots x^{(\ell)}$ for some  permutations $x^{(1)},\dots,x^{(\ell)}$ of $V_1, \dots, V_\ell$ such that $j$ is the smallest index with $x^{(j)}\neq u^{(j)}.$ Suppose $j\in W$. Then by  Lemma~\ref{lemma:indep-CG-rearrangement}, if $i=|V_1|+\cdots+|V_{j-1}|+1$ and $k=|V_j|-1$, there must be some $p\in \{i,\dots,i+k-1\}$ such that $p\not\in \CG_G(\pi')$. Hence, $\pi'$ does not satisfy the $CG$-descent condition. When $j\not\in W$, the proof is analogous, as there is a unique way to order the vertices of $V_j$ such that there are no CG-descents.
+ \end{proof}
+
+
+a weak ordered set partition of the vertex set of a graph as in Proposition~\ref{prop:uniqueness-of-word-from-indepedent-set} arises naturally from a proper graph coloring. This allows us to canonically associate a permutation to a proper coloring.
+
+\begin{definition}
+    The \textbf{word} of a proper coloring $\kappa$ of a graph $G$ on vertex set $[n]$ is obtained by arranging the vertices of $G$ into a permutation $\pi$ such that:
+    \begin{enumerate}
+        \item if $i<j$, then $\kappa(\pi_i)\leq \kappa(\pi_j)$, and
+        \item if $\kappa(\pi_i)=\kappa(\pi_{i+1})$, then $i\in \CG_G(\pi)$.
+    \end{enumerate}
+    \end{definition}
+    \begin{cor}\label{lem: word of coloring}
+        For all colorings $\kappa$ of a graph $G$ on the vertex set $[n]$, the word of $\kappa$ exists and is unique. 
+    \end{cor}
+    \begin{proof}
+        If $\kappa:V(G)\to \Z_{>0}$ is a proper coloring, then the image of $\kappa$ lies in some $[\ell]$. Let $V_i=\kappa^{-1}(i)$ for $i\in [\ell]$. We can see that $(V_1,\dots,V_\ell)$ satisfies the hypothesis of Proposition \ref{prop:uniqueness-of-word-from-indepedent-set}, so let $\pi=u^{(1)}\cdots u^{(\ell)}$ be the word constructed by the corollary when we set $W = [\ell]$. Observe that 
+        \begin{enumerate}
+        \item If $i\leq j$ and $\pi_i\in V_{i'}$ and $\pi_{j}\in V_{j'}$, then $i'=\kappa(\pi_i) \leq \kappa(\pi_j)=j'$.
+            \item For each $j$, $\kappa(\pi_j)=\kappa(\pi_{j+1})$ if and only if $w_j$ and $w_{j+1}$ are in the same $V_i$, and so $j\in \CG_G(\pi).$
+        \end{enumerate}
+        Thus, $\pi$ is the word of $\kappa$. Uniqueness then follows by observing that any word $\pi'$ satisfying (1) must be of the form $\pi'=x^{(1)}\cdots x^{(\ell)}$ for some permutations $x^{(1)},\dots,x^{(\ell)}$ of $V_1,\dots,V_{\ell}$. Hence, to satisfy (2), it must be that $x^{(i)}=u^{(i)}$ for all $i$ by Proposition~\ref{prop:uniqueness-of-word-from-indepedent-set}.
+    \end{proof}
+  
+\begin{example}
+    Let $G$ be the graph in Figure~\ref{fig:colored graph} with the coloring $\kappa:[12]\to [5]$ (with $\kappa(v)$ written next to each vertex, i.e., $\kappa(1)=4$, $\kappa(2)=1$, etc.). We can use the recursive procedure in \Cref{prop:uniqueness-of-word-from-indepedent-set} to construct the word of the coloring. The resulting sets $V_i$ and permutations $u^{(i)}$ are given in the following table.
+
+\begin{center}
+\begin{tabular}{|c||c|c|c|c|c|}
+\hline
+$i$ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+$V_i = \kappa^{-1}(i)$ &
+$\{2,5,8,11\}$ & $\{6,10\}$ & $\{3,9\}$ & $\{1,4,7\}$ & $\{12\}$ \\
+\hline
+$u^{(i)}$ &
+$11\ 8\ 5\ 2$ &
+$10\ 6$ &
+$9\ 3$ &
+$7\ 4\ 1$ &
+$12$ \\
+\hline
+\end{tabular}
+\end{center}
+
+    So the word of this coloring is
+    \[\pi=11\ 8\ 5\ 2\ 10\ 6\ 9\ 3\ 7\ 4\ 1\ 12.\]
+
+\end{example}
+
+ 
+
+\section{G-labeled tunnel hook coverings}\label{sec:glthc}
+With these notions, we introduce a new interpretation for the Schur coefficients in chromatic symmetric functions called ``$G$-labeled tunnel hook coverings'', which, roughly speaking, are constructed by covering a partition diagram with tunnel hooks and then filling the cells of the diagram with the vertices of $G$ in a compatible way. This is similar in spirit but functionally different from Shelburne and van Willigenburg's interpretation using ``special rim hook $G$-tabloids" in \cite{SvW2025}. 
+
+
+\begin{definition}
+    A \textbf{labeled tunnel hook covering} of shape $\lambda \vdash n$ is a pair $(S,T)$ where $S$ is a filling of $\lambda$ with the numbers $1,2,\dots,n$ with each appearing exactly once, and $T$ is a tunnel hook covering of $\lambda$. If $T=(\tau_1,\tau_2,\dots,\tau_\ell)$, then the \textbf{tunnel word} $\tw(S,T)$ of $(S,T)$ is obtained by reading the entries of $S$ in the cells starting with $\tau_1$, from its start (NE) to its end (SW) (moving left and down), then $\tau_2$ from start to end, and so on.
+\end{definition}
+
+If $\pi$ is a permutation of $n$ and $T$ is a tunnel hook covering, then the labeled tunnel hook covering \textbf{induced} by $\pi$ on $T$ is the unique filling $S$ of $\lambda$ such that $\pi=\tw(S,T)$.
+
+As an abuse of notation, we may say that $\pi_i$ is a \textit{cell} of $T$ if $\pi=\tw(S,T)$. 
+
+\begin{example}\label{ex:LTHCs}
+   Figure~\ref{fig:LTHC} depicts two labeled tunnel hook coverings of shape $\lambda=(5,4,2,2)$. The tunnel word of labeled tunnel hook covering $(S,T)$ in (A) is \[\tw(S,T)=9\ 6\ 4\ 3\ 1\ 2\ 5\ 13\ 12\ 7\ 8\ 11\ 10\]
+   The tunnel word of labeled tunnel hook covering $(S',T')$ in (B) is \[\tw(S',T')=13\ 11\ 9\ 7\ 5\ 3\ 1\ 8\ 6\ 2\ 12\ 10\ 4\]
+   \end{example}
+\begin{figure}
+\begin{center}
+\begin{subfigure}[b]{.4\textwidth}
+\centering
+        \begin{tikzpicture}[yscale=-1,scale=.6]
+
+% L is your composition/partition
+\def\L{{5,4,2,2}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{1,3,4,6,9\\2,7,12,13\\5,8\\10,11}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+\tikzset{every node/.style={inner sep=-4pt}}
+\node (1i) at (5,1) {};
+\node (1t) at (1,3) {};
+\node (2i) at (4,2) {};
+\node (2t) at (2,2) {};
+\node (3i) at (2,3) {};
+\node (3t) at (1,4) {};
+\node (4i) at (3-.25,4) {};
+\node (4t) at (3+.25,4) {};
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 9pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (1i)--(1,1)--(1t);
+\draw (2i)--(2t);
+\draw (3i)--(2,4)--(3t);
+\end{scope}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{.4\textwidth}
+\centering
+        \begin{tikzpicture}[yscale=-1,scale=.6]
+
+% L is your composition/partition
+\def\L{{5,4,2,2}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{5,7,9,11,13\\3,2,6,8\\1,12\\4,10}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+\tikzset{every node/.style={inner sep=-4pt}}
+\node (1i) at (5,1) {};
+\node (1t) at (1,3) {};
+\node (2i) at (4,2) {};
+\node (2t) at (2,2) {};
+\node (3i) at (2,3) {};
+\node (3t) at (1,4) {};
+\node (4i) at (3-.25,4) {};
+\node (4t) at (3+.25,4) {};
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 9pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (1i)--(1,1)--(1t);
+\draw (2i)--(2t);
+\draw (3i)--(2,4)--(3t);
+\end{scope}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}
+
+\end{center}
+\caption{Two labeled tunnel hook coverings. Only (B) is a $P_{13}$-labeled tunnel hook covering.}\label{fig:LTHC}
+\end{figure}
+
+\begin{definition}
+    Let $G$ be a graph on vertex set $[n]$. A \textbf{$G$-labeled tunnel hook covering} is a labeled tunnel hook covering $(S,T)$ with tunnel word $\pi=\tw(S,T)$ such that for all $i\in [n-1]$, if $\pi_i$ and $\pi_{i+1}$ are covered by the same tunnel hook, then $i\in \CG_G(\pi)$. The set of $G$-labeled tunnel hook coverings is denoted $\LTHC_G$. The set of $G$-labeled tunnel hook coverings of shape $\lambda$ is denoted $\LTHC_G(\lambda)$.
+\end{definition}
+We usually denote $(S,T)\in \LTHC_G(\lambda)$ by the vector $(\h_1,\h_2,\dots,\h_{\ell(\lambda)})$ where ${\h_i:\tau_i\to V(G)}$ is the labeling of the cells of $\tau_i$ for each $i$ if $T=(\tau_1,\tau_2,\dots,\tau_\ell).$ We often identify the function $\h_i$ with its image in $V(G)$. 
+
+\begin{example}
+Let $P_{13}$ denote the path $1-2-3-\cdots-13$.
+The labeled tunnel hook covering $(S,T)$ from \Cref{ex:LTHCs} is not a $P_{13}$-labeled tunnel hook covering since $\tw(S,T)_3=4$ and $\tw(S,T)_4=3$ are covered by $\tau_1$ but $3\not\in \CG_G(\tw(S,T))$.
+    \[\begin{array}{c|ccccccccccccc}
+         \tw(S,T)&9& 6& 4& 3&1& 2& 5& 13& 12& 7& 8& 11& 10  \\\hline
+         \rk& 1& 1& 1& 2& 1& 3& 2& 1& 2&  2& 3& 3& 4\\\hline
+         \text{$CG$-descent?}&\checkmark&\checkmark&\times&\checkmark&\times&\checkmark&\checkmark&\times&\checkmark&\times&\times&\times
+    \end{array}\]
+But the other, $(S',T')$, is a $P_{13}$-labeled tunnel hook covering.
+        \[\begin{array}{c|ccccccccccccc}
+         \tw(S',T')&13& 11& 9& 7& 5& 3& 1& 8& 6& 2& 12& 10& 4  \\\hline
+         \rk& 1  & 1 & 1& 1& 1& 1& 1& 2& 2& 2& 2&  2& 2     \\\hline
+         \text{$CG$-descent?}&\checkmark&\checkmark&\checkmark&\checkmark&\checkmark&\checkmark&\times&\checkmark&\checkmark&\times&\checkmark&\checkmark
+    \end{array}\]
+\end{example}
+While a complicated object in its own right, the following application of Proposition~\ref{prop:uniqueness-of-word-from-indepedent-set} will allow us to uniquely construct a $G$-labeled tunnel hook covering by simply specifying which vertices lie in which tunnel hooks. Later on, \Cref{cor:uniqueness-of-lthc-from-indep-sets} will be used to exchange elements between two $G$-labeled tunnel hooks.
+
+\begin{cor}\label{cor:uniqueness-of-lthc-from-indep-sets}
+    Let $G$ be a graph. Let $T=(\tau_1,\tau_2,\dots,\tau_\ell)$ be a tunnel hook covering of $G$ of shape $\lambda$. Suppose there exists a weak ordered set partition $\mathcal{V}=(V_1,V_2,\dots,V_\ell)$ of $V(G)$ such that for each $i \in [\ell]$, $V_i$ is an independent set of $G$ and  $|V_i|=\Delta(T)_i$. Then there exists a unique $G$-labeled tunnel hook covering $(S,T)=(\h_1,\h_2,\dots,\h_\ell)$ such that the elements of $\h_i$ are precisely the elements of $V_i$ for all $i\in [\ell].$
+\end{cor}
+\begin{proof} Recall that we think of the tunnel hook $\tau_i$ as starting in the cell $(i,\lambda_i)$, where the shape of $T$ is $\lambda=(\lambda_1,\dots,\lambda_\ell)\vdash n$, and then taking a combination of left and down steps. We can see that $\mathcal{V}$ satisfies the hypothesis of \Cref{prop:uniqueness-of-word-from-indepedent-set}, so let $\pi=u^{(1)}\cdots u^{(\ell)}$ be the permutation constructed in the corollary when $W=[\ell]$. Then define $S$ to be the unique filling of shape $\lambda$ that gives $\tw(S,T)=\pi$. If $\pi_j$ and $\pi_{j+1}$ are covered by the same tunnel hook, then since $\ell(u^{(i)})=|V_i|=\Delta(T)_i$ for all $i$, it must be that $\pi_j$ and $\pi_{j+1}$ lie in the same $V_i$. By the $CG$-descent property of $\pi$, $j\in \CG_G(\pi)$. Thus, $(S,T)$ is a $G$-labeled tunnel hook covering. Uniqueness likewise follows from uniqueness in \Cref{prop:uniqueness-of-word-from-indepedent-set}.
+ \end{proof}
+
+
+ Using this machinery, we can prove our signed expression for the Schur coefficients. This is analogous to \cite[Theorem 3.1]{WANG2020621} and \cite[Corollary 3.1]{SvW2025}.
+
+
+\begin{theorem}\label{thm:signed-schur-expression}
+    For all graphs $G$, if $X_G=\sum_{\lambda} c_\lambda s_\lambda$, then
+    \[c_\lambda=\sum_{(S,T)\in \LTHC_G(\lambda)} \sgn(T).\]
+\end{theorem}
+
+\begin{proof}
+    Recall that $m_\mu=\sum_{\lambda\vdash n}K_{\mu,\lambda}^{-1}s_\lambda$ for any partition $\mu\vdash n$.
+    For a weak composition $\alpha$, let $PC_G(\alpha)$ be the set of proper colorings $\kappa$ such that $|\kappa^{-1}(i)|=\alpha_i$ for all $i\in [\ell(\alpha)]$. By relabeling colors, we can see that \[|PC_G(\alpha)|=|PC_G(\sort(\alpha))|.\] Then, %we have 
+    \begin{align*}
+        X_G&=\sum_{\mu\vdash n}|PC_G(\mu)|m_\mu\\
+        &=\sum_{\mu\vdash n}|PC_G(\mu)|\sum_{\lambda\vdash n} K^{-1}_{\mu,\lambda} s_{\lambda}\\
+        &=\sum_{\lambda\vdash n}s_{\lambda}\sum_{\mu\vdash n}|PC_G(\mu)| K^{-1}_{\mu,\lambda} \\
+        &=\sum_{\lambda\vdash n}s_{\lambda}\sum_{\mu\vdash n}|PC_G(\mu)| \sum_{\substack{\alpha\in WComp(n,\ell)\\\sort(\alpha)=\mu}}\sum_{T\in \THC_{\alpha,\lambda}}\sgn(T)\\
+        &=\sum_{\lambda\vdash n}s_{\lambda}\sum_{\alpha\in WComp(n,\ell)}|PC_G(\alpha)|\sum_{T\in \THC_{\alpha,\lambda}}\sgn(T)\\
+        &=\sum_{\lambda\vdash n}s_{\lambda}\sum_{(\kappa,T)\in A_{\lambda}}\sgn(T),
+    \end{align*}
+    where $A_\lambda$ is the set of pairs $(\kappa,T)$ consisting of a proper coloring $\kappa$ of $G$ and a tunnel hook covering $T=(\tau_1, \dots, \tau_\ell)$ of shape $\lambda$ such that $|\kappa^{-1}(i)|=\Delta(T)_i$ for all $i$. Now fix $\lambda\vdash n$. Define $f:A_\lambda\to \LTHC_{G}(\lambda)$ by setting $f(\kappa,T)=(S,T)$ if $(S,T)$ is the labeled tunnel hook covering induced by the word $\pi$ of $\kappa$ on $T$. See Figure \ref{fig:Coloring-to-THC} for an example of this correspondence. Since $|\kappa^{-1}(i)|$ is the size of the tunnel hook $\tau_i$ starting in row $i$ for each $i$, we have that 
+    \[\pi_{i_{\alpha_1+\cdots+\alpha_{i-1}+1}}, \pi_{i_{\alpha_1+\cdots+\alpha_{i-1}+2}}, \dots, \pi_{i_{\alpha_1+\cdots+\alpha_{i-1}+\alpha_i}}\]
+    are precisely the elements of $\h_i$ and form the set $\kappa^{-1}(i)$. Hence, by construction of $\pi$, there are $\CG$-descents in positions \[i_{\alpha_1+\cdots+\alpha_{i-1}+1}, i_{\alpha_1+\cdots+\alpha_{i-1}+2}, \dots, i_{\alpha_1+\cdots+\alpha_{i-1}+\alpha_i-1}\] for each $i$.
+    Therefore, $(S,T)$ is a $G$-labeled tunnel hook covering. On the other hand, given $(S,T)\in \LTHC_G(\lambda)$, we can obtain a proper coloring $\kappa$ by assigning $\kappa(v)=i$ if $v$ appears in $\h_i$ in $(S,T)$. Moreover, the word of $\kappa$ is precisely $\tw(S,T)$, so the map $f$ is invertible. Therefore, we have shown
+    \[\sum_{(\kappa,T)\in A_{\lambda}}\sgn(T)=\sum_{(S,T)\in \LTHC_G(\lambda)}\sgn(T)\]
+    as desired.
+\end{proof}
+
+
+\begin{figure}
+    \centering
+    
+
+\begin{tikzpicture}[
+  main/.style={draw, circle, inner sep=2pt},
+  midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position 0.6 with {\arrow[scale=1.2]{latex}}
+    }
+  }
+]
+
+  % 1. Create 11 vertices in a circle
+  % \foreach \i in {1,...,12}{
+  %   \node[main] (\i) at ({90 - (\i-1)*360/12}:2.2cm) {\i};
+  % }
+  \foreach \x/\y in {11/yellow,8/yellow,5/yellow,2/yellow,10/red!50,6/red!50,9/ForestGreen!50,3/ForestGreen!50,7/cyan!40,4/cyan!40,1/cyan!40,12/violet!40}
+  {\node[main,fill=\y] (\x) at ({90 - (\x-1)*360/12}:2.2cm) {\x};
+  }
+
+  % 2. Manually defined orientation for a "scrambled" acyclic look
+  % Rule: Higher priority (P) receives the arrow.
+  % P(1)=1, P(2)=10, P(3)=2, P(4)=9, P(5)=3, P(6)=8, P(7)=4, P(8)=7, P(9)=5, P(10)=6, P(11)=0
+  \begin{scope}
+    \foreach \x/\y in {
+      1/2, 3/2, 4/3, 4/5, 6/5, 7/6, 7/8, 9/8, 9/10, 10/11, 12/11, 12/1} {\draw (\x) -- (\y);}
+      \foreach \x/\y in { 1/3,  3/5, 4/6,  7/9, 9/11, 12/2, 6/8}
+      \draw[bend right] (\x) to (\y);
+      \foreach \x/\y in { 4/2, 10/8, 7/5, 1/11,12/10}
+      \draw[bend left] (\x) to (\y);
+  \end{scope}
+  \foreach \x/\y in {2/1,5/1,8/1,3/3,6/2,10/2,1/4,9/3,4/4,7/4,12/5,11/1}
+  {\node at ({90 - (\x-1)*360/12}:2.75cm) {\y};}
+  \node at (6.5,0) {$\qquad \xrightarrow{\qquad} \qquad \qquad$ };
+ \node at (8, 0) 
+ {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+% L is your composition/partition
+\def\L{{3,3,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{5,8,11\\2,6,10\\9\\3\\7\\4\\1\\12}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.5,rounded corners}}
+\draw[color=yellow] (3,1)--(1,1)--(1,2);
+\draw[color=red] (2,2)--(3,2);
+\draw[color=ForestGreen] (1,3)--(1,4);
+\draw[color=cyan] (1,5)--(1,7);
+\draw[color=violet!60] (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+
+ \node at (5, 0) 
+ {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+% L is your composition/partition
+\def\L{{3,3,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1)--(1,2);
+\draw (2,2)--(3,2);
+\draw (1,3)--(1,4);
+\draw (1,5)--(1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+
+
+\node at (5,-3.5) {$\tw(S,T)=\underbrace{11\ 8\ 5\ 2}_{\kappa(v)=1} \underbrace{10\ 6}_{\kappa(v)=2} \underbrace{9\ 3}_{\kappa(v)=3} \underbrace{7\ 4\ 1}_{\kappa(v)=4} \underbrace{12}_{\kappa(v)=5}$};
+
+\end{tikzpicture}
+    \caption{A proper coloring of a graph $G$ (same as in Figure \ref{fig:colored graph}) and a tunnel hook covering of the same type map to a $G$-labeled tunnel hook covering.}
+    \label{fig:Coloring-to-THC}
+\end{figure}
+
+\section{A merge/break involution and positivity of hook coefficients}\label{sec:mb-hook}
+To show Schur-positivity using Theorem~\ref{thm:signed-schur-expression}, we must exhibit a sign-reversing involution on $\LTHC_G(\lambda)$ whose fixed points have positive sign. In this section, we describe one such involution and use it to reprove Schur-positivity of hook coefficients. Later on, this involution will play a key role in the proof of our main theorem (see \Cref{def:beta_map}).
+
+\subsection{Merge/break involution}
+ 
+We define the permutation of a labeled tunnel hook covering $(S,T)$ to be the permutation of $T$.  Moreover, as an abuse of notation, we say that a cell $(x,y)$ of a $G$-labeled tunnel hook covering $(S,T)$ is a CG-descent if $\tw(S,T)_i=S(x,y)$ and $i\in \CG_G(\tw(S,T))$ for some $i\in [n-1].$
+
+
+\begin{definition}[The ``break a leg" (merge/break) map] 
+    Let $\lambda=(\rho,1^j)$ where $\rho$ is a partition of length $k$. For $k\leq m<\ell(\lambda)$, define the \textbf{merge/break map} $\mb_m:\LTHC_G(\lambda)\to \LTHC_G(\lambda)$ as follows.  Let $(S,T)\in \LTHC_G(\lambda)$ have tunnel word $\pi$ and permutation $\sigma$. 
+    
+    \begin{enumerate}
+        \item If $(m,1)$ is not a $CG$-descent or is a $CG$-descent but is in $\h_q$ for some $q<k$, then $\mb_m(S,T)=(S,T)$. 
+        \item Suppose $(m,1)$ is a $CG$-descent and that $(m,1)$ is in $\h_q$ for some $q\geq k$. Then define $T'$ to be the unique tunnel hook covering of shape $\lambda$ and  permutation $\sigma \cdot (q,m+1).$ Set $\mb_m(S,T)=(S,T')$.
+    \end{enumerate}
+    Intuitively, if $(m,1)$ and $(m+1,1)$ are in the same tunnel hook $\h_q$ with $q \geq k$, then this map \textit{breaks} $\h_q$ into two tunnel hooks. Specifically, $\h_q$ is replaced by a tunnel hook $\h_q'$ starting in row $q$ and ending in cell $(m,1)$, and $\h_{m+1}$ (which is empty since there are no cells to the right of $(m+1,1)$) is replaced by $\h_{m+1}':=\h_q\setminus \h'_q.$ Likewise,  if $(m,1)$ and $(m+1,1)$ are in different tunnel hooks, then the map \textit{merges} these two tunnel hooks, meaning $\h_q$ is replaced by $\h_q' := \h_q \cup \h_{m+1}$ and $\h_{m+1}$ becomes $\h_{m+1}' := \emptyset$. See Figure \ref{fig:merge/break ex} for an example of two tunnel hook coverings that are paired under a merge/break map.
+\end{definition}
+
+\begin{lemma}\label{lemma:mb-is-involution}
+     Let $\lambda=(\rho,1^j)$ where $\rho$ is a partition of length $k$ and $j\ge 1$. For $k\leq m<\ell(\lambda)$, the map $\mb_m:\LTHC_G(\lambda)\to \LTHC_G(\lambda)$ is a sign-reversing involution. Moreover, if $\mb_m(S,T)=(S,T')$, then
+     \[\CG_G(\tw(S,T))=\CG_G(\tw(S,T')).\]
+\end{lemma}
+\begin{proof}
+    Consider $(S,T)$ satisfying case (2) of the merge/break map definition and let $\h_q$ be the tunnel hook covering the cell $(m,1)$. Since $q\geq k$, the tunnel hook $\h_q$ occupies all of row $q$ and the single cells in rows $q+1,\dots,\sigma(q)$. Hence, there are no tunnel hooks starting in rows $q+1,\dots,\sigma(q)$. Thus,  if $\pi_i=S(m,1)$, then $\pi_{i+1}=S(m+1,1)$. Since $(m,1)\in \h_q$, we know that $\sigma(q)\geq m\geq q$. Hence, we can see that $S(m+1,1)\in \h_q$ if and only if $\sigma(q)>m$. Thus, $S(m+1,1)\in \h_q$ if and only if $S(m+1,1)$ is not in the $q$-th tunnel hook of $(S,T')$.
+    
+    
+
+    
+    In $(S,T')$, we still have empty tunnel hooks starting in rows $q+1,\dots,m$ since $\sigma(q)\geq m$. Hence, if $u$ is the tunnel word of $(S,T')$, then $u=\pi$. Thus, $(S,T')\in \LTHC_G(\lambda)$. Since $(m,1)$ is still a CG-descent of $(S,T')$ that appears in a tunnel hook starting in row $k$ or below, $\mb_m(S,T')=(S,T)$. As the map changes the permutation of the labeled tunnel hook covering by multiplication by the same transposition, it is sign-reversing.
+\end{proof}
+
+\begin{figure}
+\centering
+    %Use a big tikzpicture and then put the 2 tableaux, array, and LRarrow inside of it as nodes. See Fig 5. ---Kyle
+    
+    \begin{tikzpicture}[yscale=-1,scale=.5]
+
+% L is your composition/partition
+\def\L{{3,3,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{5,8,11\\2,6,10\\9\\3\\7\\4\\1\\12}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1)--(1,2);
+\draw (2,2)--(3,2);
+\draw (1,3)--(1,4);
+\draw (1,5)--(1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+
+\node (T2) at (14,4.5){\begin{tikzpicture}[yscale=-1,scale=.5]
+% L is your composition/partition
+\def\L{{3,3,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{5,8,11\\2,6,10\\9\\3\\7\\4\\1\\12}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1)--(1,2);
+\draw (2,2)--(3,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1+.1,4)--(1-.1,4);
+\draw (1,5)--(1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+ \end{tikzpicture}};
+ \draw[Latex-Latex] (4,4.5) --node[above]{$\mb_3$} (T2);
+ \end{tikzpicture}
+\vspace{2mm}
+  \[\begin{array}{c|ccccccccccccc}
+         \tw(S,T)& 11& 8& 5& 2& 10& 6& 9& 3& 7& 4& 1& 12  \\
+         \rk&    1  & 1 & 1& 1& 2& 2& 3& 2& 4& 3& 3& 4
+    \end{array}\]
+    \caption{Application of $\mb_3$ to $G$-labeled tunnel hook coverings, where $G$ is the graph from Figure \ref{fig:Coloring-to-THC}. Note that the tunnel word is unchanged.}
+    \label{fig:merge/break ex} 
+\end{figure}
+
+\subsection{Hook coefficients}
+As a proof of concept, we show that the Schur coefficient of a hook shape $(k,1^{n-k})$ is the number of elements in the intersection of the set of fixed points of the collection of the merge/break maps $\{\mb_m\}_{m=1}^{n-k}$. Our method gives a new combinatorial interpretation of the coefficients that is different from the one found by Kaliszewski \cite{Kal2015}. Finally, we exhibit a bijection between these two interpretations.
+
+\begin{theorem}
+    For any graph $G$ on $[n]$, the coefficient $c_{k,1^{n-k}}$ of $s_{(k,1^{n-k})}$ in $X_G$ is the number of permutations $\pi \in S_n$ such that $\CG_G(\pi)=[k-1]$. In particular, $c_{1^n}$ is the number of $\pi \in S_n$ with no $\CG$-descents.
+\end{theorem}
+Note that the latter statement can be read from \cite[Corollary 1]{chow_1999}.
+
+
+\begin{proof}
+    Let $\lambda=(k,1^{n-k})$ and consider $(S,T)=(\h_1,\dots,\h_{n-k+1})\in \LTHC_G(\lambda)$. Since $\h_1$ always occupies at least $k$ cells, we know that
+   $[k-1]\subset CG_G(\tw(S,T)).$
+    Let\[\LTHC_G(\lambda)^*=\{(S,T)\in \LTHC_G(\lambda)\mid [k-1]\subsetneq CG_G(\tw(S,T))\}.\]
+    We define a map $\phi:\LTHC_G(\lambda)\to \LTHC_G(\lambda)$ by
+    \[\phi(S,T)=\begin{cases}
+    (S,T)&(S,T)\not\in \LTHC_G(\lambda)^*\\
+        \mb_m(S,T)& \text{if $(S,T)\in \LTHC_G(\lambda)^*$}\\ &\text{   and $k+m-1=\min\{CG_G(\tw(S,T))\setminus [k-1]\}$.}
+    \end{cases}\]
+    By \Cref{lemma:mb-is-involution}, $\phi(S,T)$ has the same $\CG$-descents as $(S,T)$. Hence, 
+    \[\min\{CG_G(\tw(S,T))\setminus [k-1]\}=\min\{CG_G(\tw(\phi(S,T)))\setminus [k-1]\}\]
+    for $(S,T)\in \LTHC_G(\lambda)^*.$
+    Thus, $\phi$ is a sign-reversing involution. 
+    Let
+    \[\widetilde{\LTHC_G(\lambda)}:=\LTHC_G(\lambda)\setminus \LTHC_G(\lambda)^*=\{(S,T)\in \LTHC_G(\lambda)\mid [k-1]= CG_G(\tw(S,T))\}.\]
+    Note that this is the set of fixed points of $\phi$. If $(S,T)\in \widetilde{\LTHC_G(\lambda)}$, then all tunnel hooks of $(S,T)$ occupy a single row; if not, then we would have a tunnel hook spanning two different rows and thus a $CG$-descent in a position later than $k-1$. Hence, $T$ must be the tunnel hook with the identity permutation, so $\sgn(T)=1$.  Thus, we have shown that
+    \[\sum_{(S,T)\in \LTHC_G(\lambda)}\sgn(T)=\sum_{(S,T)\in \widetilde{\LTHC_G(\lambda)}}\sgn(T)=|\widetilde{\LTHC_G(\lambda)}|.\]
+   Finally, since a permutation $\pi$ and a tunnel hook covering $T$ together uniquely determine a labeled tunnel hook covering $(S,T)$ with $\pi=\tw(S,T)$, this means that $\widetilde{\LTHC_G(\lambda)}$ is in bijection with the set of permutations $\pi \in S_n$ such that $\CG_G(\pi)=[k-1].$
+\end{proof}
+
+We show that our formula agrees with that of \cite{Kal2015}, which we recall below for convenience.
+
+\begin{theorem}[{\cite[Theorem 1.1]{Kal2015}}] Let $G$ be a graph with $n$ vertices. If $a_j$ denotes the number of acyclic orientations of $G$ with exactly $j$ sinks, then
+\[[s_{k,1^{n-k}}]X_G=\sum_{j=k}^n\binom{j-1}{k-1}a_j.\]
+\end{theorem}
+
+\begin{prop}\label{prop:Kalbij}
+    For any graph $G$ with $n$ vertices, %we have 
+    
+    \[\#\{ \pi \in S_n:\ CG_G(\pi)=[k-1]\}=\sum_{j=k}^n\binom{j-1}{k-1}a_j.\]
+\end{prop}
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[yscale=-1,scale=0.65]
+
+% L is your composition/partition
+\def\L{{5,1,1,1,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+
+
+\node at (1,1) {$v$};
+\node at (1-.1,4+3+3+1) {$\vdots$};
+\node at (3.5,0) {$\overbrace{\hspace{2.6cm}}^{{\displaystyle J}}$};
+\node at (-2.5,3) {$\sink(\mathfrak{o})\setminus (J\cup \{v\})\left\{\rule{0pt}{.95cm}\right.$};
+\node at (-1.1,6) {$\sink_2(\mathfrak{o})\left\{\rule{0pt}{.95cm}\right.$};
+\node at (-1.1,9) {$\sink_3(\mathfrak{o})\left\{\rule{0pt}{.95cm}\right.$};
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 10pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (5,1)--(1,1);
+\draw (1+.1,2)--(1-.1,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1+.1,4)--(1-.1,4);
+
+\draw (1+.1,2+3)--(1-.1,2+3);
+\draw (1+.1,3+3)--(1-.1,3+3);
+\draw (1+.1,4+3)--(1-.1,4+3);
+
+\draw (1+.1,2+3+3)--(1-.1,2+3+3);
+\draw (1+.1,3+3+3)--(1-.1,3+3+3);
+\draw (1+.1,4+3+3)--(1-.1,4+3+3);
+\end{scope}
+ \end{tikzpicture}
+\end{center}
+\caption{Sketch of the map $\varphi$ described in the proof of Proposition \ref{prop:Kalbij}.}
+\label{fig:hook-shape-proof}
+\end{figure}
+
+\begin{center}
+\begin{figure}
+\centering
+
+    \begin{tikzpicture}
+     % \node (set) at (3.5,0)  {$+\ \{5,9\}$};
+    \node (G) at (0,0) {
+   
+    \begin{tikzpicture}[yscale=-1,scale=1.5]
+     \tikzset{every node/.style={draw,circle,inner sep=2pt,font=\tiny}}
+    \tikzset{midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position 0.6 with {\arrow[scale=1.2]{latex}}
+    }
+  }}  
+        \node (1) at (2,2){ 1};
+        \node (2) at (1,2){ 2};
+        \node (3) at (2,1){ 3};
+        \node (4) at (3,2){ 4};
+        \node (5) at (3,1){ 5};
+        \node (7) at (0,1){ 7};
+        \node (9) at (1,3){ 9};
+        \node (8) at (2,3){ 8};
+        \node (6) at (1,1){ 6};
+        \node (10) at (3,3) {\tiny 10};
+        \node[rectangle,inner sep=1.2em] at (5) {~};
+        % \node[rectangle,inner sep=1.2em] at (1) {~};
+        % \node[rectangle,inner sep=1.2em] at (6) {~};
+        \node[rectangle,inner sep=1.2em] at (9) {~};
+        \tikzset{every node/.style={draw=none, label distance=-2mm,font=\tiny}}
+         \node[label=above right: {{1}}] at (2,2){ 1};
+        \node[label=above right: {{2}}] at (1,2){ 2};
+        \node[label=above right: {{2}}] at (2,1){ 3};
+        \node[label=above right: {{2}}] at (3,2){ 4};
+        \node[label=above right: {{1}}] at (3,1){ 5};
+        \node[label=above right: {{2}}] at (0,1){ 7};
+        \node[label=above right: {{1}}] at (1,3){ 9};
+        \node[label=above right: {{2}}] at (2,3){ 8};
+        \node[label=above right: {{1}}] at (1,1){ 6};
+         \node[label=above right: {{3}}] at (3,3){ 10};
+         % \tikzset{every path/.style={-latex,very thick}}
+        % \tikzset{every path/.style={color=blue,very thick}}
+        \draw[midarrow] (7) to (6);
+        \draw[midarrow] (3) to (6);
+        \draw[midarrow] (2) to (6);
+        \draw[midarrow] (2) to (1);
+        \draw[midarrow] (4) to (1);
+        \draw[midarrow] (4) to (5);
+        \draw[midarrow] (3) to (5);
+        \draw[midarrow] (3) to (1);
+        \draw[midarrow] (8) to (1);
+        \draw[midarrow] (8) to (9);
+        \draw[midarrow] (2) to (9);
+        \draw[midarrow] (10) to (4);
+        % \draw[midarrow] (10) to (8);
+\end{tikzpicture}};
+        
+\node (T) at (6,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+\tikzset{every node/.style={font=\normalsize}}
+% L is your composition/partition
+\def\L{{3,1,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+% Draws diagram. 
+% Commment out <<\node at (\i,\y) {(\i,\y)};>> if you don't want the coordinates.
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+         %\node at (\i,\y) {(\i,\y)};
+        }
+}
+% Draws tableau. 
+\setsepchar{\\/,/ }
+\readlist\LS{1,5,9\\6\\2\\3\\4\\7\\8\\10 }
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        % \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+        \node at (\i,\y) {\LS[\y,\i]};
+        }
+}
+% Define initial and terminal nodes of tunnel hooks. 
+% % Draw hooks. You have to manually find the points.
+\begin{scope}[on background layer]
+% \draw[fill=red,opacity=.5] (4-.5,2-.5) rectangle (4+.5,2+.5);
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1);
+\draw (1+.1,2)--(1-.1,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1+.1,4)--(1-.1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+ \end{tikzpicture}}; 
+ \draw[Latex-Latex] (G)--node[above] {$\varphi$} (T);
+ \end{tikzpicture}
+\caption{An acyclic orientation of a graph $G$ with two sinks selected and the corresponding $G$-labeled tunnel hook covering of shape $(3,1^7)$ under $\varphi$.}
+    \label{fig:Kalizewski-bijection}
+\end{figure}
+\end{center}
+While this is certainly true by comparing coefficients, we provide a combinatorial proof.
+
+\begin{proof}
+ Let $\mathcal{A}_j$ be the set of acyclic orientations of $G$ with exactly $j$ sinks. 
+ We describe a bijection
+\[\bigsqcup_{j=1}^n \binom{[j-1]}{k-1} \times \mathcal{A}_j\to \{(S,T)\in \LTHC_G(k,1^{n-k}) : \CG_G(\tw(S,T))=[k-1]\}.\]
+Given $J\in \binom{[j-1]}{k-1}$ and $\mathfrak{o}\in \mathcal{A}_j$, we describe a weak ordered set partition $\mathcal{V}=(V_1,V_2,\dots)$ as follows. First, suppose the maximum sink rank of a vertex in $\mathfrak{o}$ is $m$ and order $\sink(\mathfrak{o})=\{v<y_1<y_2<\cdots<y_{j-1}\}$. Then set 
+\begin{itemize}
+    \item $V_1=\{v\}\cup \{y_i  : i\in J\}$,
+    \item $V_2= \{y_i : i\not\in J\}$, and
+    \item for $3\leq i\leq m+1$, let $V_i=\sink_{i-1}(\mathfrak{o}).$ 
+\end{itemize}
+Next, let $W=\{1\}$ and set $\pi$ to be the permutation obtained from \Cref{prop:uniqueness-of-word-from-indepedent-set}. Let $T$ be the tunnel hook covering of shape $(k,1^{n-k})$ whose permutation is the identity. Finally, set $\phi(J,\mathfrak{o})=(S,T)$ to be the $G$-labeled tunnel hook covering of shape $(k,1^{n-k})$ induced by $\pi$ (see Figure \ref{fig:hook-shape-proof} for a rough sketch). If \[N_i=|\sink_1(\mathfrak{o})|+\cdots+|\sink_i(\mathfrak{o})|,\] then \Cref{prop:uniqueness-of-word-from-indepedent-set} ensures that the $CG$-descent set of $(S,T)$ is a subset of $[k-1]\cup \{N_1,\dots,N_m\}$. Since $\rk(\pi;N_i)=i$ and $\rk(\pi;N_i+1)=i+1$ for each $i\leq m-1$, we can conclude that $N_i\not\in \CG_G(\pi)$ for each $i$. It follows that $\CG_G(\pi)=[k-1].$
+
+We show that $\phi$ is a bijection by constructing its inverse. Indeed, given $(S,T)\in \LTHC_G(\lambda)$ with $\CG_G(\tw(S,T))=[k-1]$, if $\pi=\tw(S,T)$, then the orientation $\mathfrak{o}_\pi$ satisfies
+\[\sink_i(\mathfrak{o}_\pi)=\{p\in [n]: \rk(\pi;p) = i\}\]
+ by Lemma~\ref{lem:rank-sink-rank}. Since $\CG_G(\pi)=[k-1]$, we know \[1=\rk(\pi;1)=\cdots=\rk(\pi;{k}) \leq \rk(\pi;{k+1})\leq \cdots \leq \rk(\pi;n).\] This means that the rank 1 elements appear in rows $1$ through $|\sink(\mathfrak{o}_\pi)|-k+1$, and then the rank 2 elements appear, and so forth. Suppose  $|\sink(\mathfrak{o}_\pi)|=j$  and order $\sink(\mathfrak{o_\pi})=\{v<y_1<\cdots<y_{j-1}\}$. We claim that $v$ is in cell $(1,1)$ of $(S,T)$. Since $CG_G(\pi)=[k-1]$, the entry in cell $(1,1)$ must be smaller than all other entries in row 1 and all entries of $\sink(\mathfrak{o_\pi})$ below it, i.e., must be the smallest element of $\sink(\mathfrak{o_\pi})$.
+ Now we set $J=\{i\in [j-1]: y_i\in \h_1\}$ and finally set $\psi(S,T)=(J,\mathfrak{o}_\pi)$. It is straightforward to check that $\psi$ is the inverse of $\phi$.
+ %and vice versa. 
+\end{proof}
+
+\section{A positive combinatorial interpretation for $c_{(\lambda_1, \lambda_2, 1^k)}$}\label{sec:involutions}
+
+Throughout this section, we assume $\lambda=(\lambda_1,\lambda_2,1^k)$. 
+The proof of our main result combines three sign-reversing involutions. In particular, we identify disjoint subsets $A,B,C$ of $\LTHC_G(\lambda)$ such that 
+ \[\{(S,T)\in \LTHC_G(\lambda):\sgn(T)=-1\}\subset A\sqcup B\sqcup C\]
+ and we define sign-reversing involutions $\alpha:A\to A$, $\beta:B\to B$, and $\gamma:C\to C$. The first is a modification of the classical involution whose fixed points are ballot words (as found in, for example, \cite[Section 1.6]{stanley2015catalan}).
+
+\begin{definition}
+     Let $\sigma\in \S_n$ and $w=w_1\cdots w_t\in \{1,2\}^t.$  We say that $w$ is \textbf{$\sigma$-lattice} provided for each $j\in [t]$, the following holds 
+    \begin{equation}\label{eq:i-lattice-condition}
+    \begin{cases}
+     \text{$m_2(w_1\cdots w_j)\leq m_1(w_1\cdots w_j)+(\sigma_2-\sigma_1-1)$}&\text{if $\sigma_1<\sigma_2$},\\
+         \text{$m_1(w_1\cdots w_j)\leq m_2(w_1\cdots w_j)+(\sigma_1-\sigma_2-1)$}&\text{if $\sigma_1>\sigma_2$},
+    \end{cases}
+   \end{equation}
+    where $m_i(u)$ is the number of times $i$ occurs in a word $u$. Also, the empty word is $\sigma$-lattice.
+\end{definition}
+If $\sigma_1=1$ and $\sigma_2=2$, then $w$ is $\sigma$-lattice if and only if it is lattice (or ballot) in the classical sense. When $\sigma_1<\sigma_2$, the $\sigma$-lattice condition provides a ``buffer'' that allows up to $\sigma_2-\sigma_1-1$ more 2's than 1's in a prefix before $w$ is declared to be non-lattice. When $\sigma_1>\sigma_2$, the roles of $1$'s and $2$'s are swapped. Furthermore, since the tunnel hook coverings we consider all have shapes of the form $\lambda=(\lambda_1,\lambda_2,1^k)$, %we have that
+ $\sigma_1<\sigma_2$ if and only if $\sigma_1=1$, and $\sigma_{1}>\sigma_2$ if and only if $\sigma_2=1$. The next definitions and algorithm show how we construct binary words from $G$-labeled tunnel hook coverings. 
+\begin{definition}
+    Let $H$ be a graph, and let $v$ be a vertex of $H$ lying in a connected component $Q$. We say that $v$ is a \textbf{minimal odd endpoint} provided:
+\begin{enumerate}
+    \item $Q$ is a path of odd order,\footnote{The \textit{order} of a path is the number of vertices. Throughout, we use ``odd path" to mean a path of odd order, and we do the same for even paths and cycles.}
+    \item $v$ is an endpoint of $Q$, and 
+    \item if $u$ is an endpoint of $Q$, then $v\leq u.$
+\end{enumerate}
+
+Let $\MOE(H)$ be the set of minimal odd endpoints of $H$. 
+\end{definition} 
+
+If $H$ is claw-free and bipartite, then $H$ is a disjoint union of paths and even cycles. Let $\Odd(H)$ be the subset of vertices of $H$ that occur in odd paths and set $\Even(H)=V(H)\setminus \Odd(H)$. When $H$ is claw-free bipartite, $\Even(H)$ is the subset of vertices that occur in even paths and cycles.
+
+
+\begin{definition}
+    Let $H$ be a claw-free bipartite graph on $n$ vertices with a fixed ordered bipartition $(A_1,A_2)$ of its vertices. If $\MOE(H)=\{v_1<\dots<v_t\}$, then the \textbf{odd endpoint encoding} of $(A_1,A_2)$ is the word $w=w_1\cdots w_t$ defined by setting $w_i=j$ if $v_i\in A_j$. If $\MOE(H)=\emptyset$ then the odd endpoint encoding is the empty word.
+\end{definition}
+
+Most often, $H=\h_1\cup \h_2$ and $(A_1,A_2)=(\h_1,\h_2)$.  Our first involution pairs up elements $(S,T)=(\h_1,\h_2,\dots)$ for which the odd endpoint encoding of $(\h_1,\h_2)$ is not lattice.
+
+\begin{alg}[Catalan swap map]\label{alg:bipartite-map}
+    Let $G$ be a claw-free graph and let $\lambda=(\lambda_1,\lambda_2,1^k)$. 
+    Let $(S,T)=(\h_1,\h_2,\dots, \h_\ell)\in \LTHC_G(\lambda)$ with permutation $\sigma$.
+    Let $H=\h_1\cup\h_2$ with ordered bipartition $(\h_1,\h_2)$.
+    Let $P_1,\dots,P_t$ be the odd paths of $H$ with minimal odd endpoints 
+    $u_1< \cdots < u_t$, and let $ w=w_1\cdots w_t$ be the odd endpoint 
+     encoding of $H$. 
+ Define $\cs(S,T)=(S',T')\in \LTHC_G(\lambda)$ as follows. 
+    \begin{enumerate}
+         \item If $w$ is $\sigma$-lattice, then set $(S',T')=(S,T)$.
+         \item If $w$ is not $\sigma$-lattice:
+         \begin{enumerate}
+             \item Let $j\in [t]$ be the first index such that 
+             
+            \[\begin{cases} m_2(w_1\cdots w_j)=m_1(w_1\cdots w_j)+(\sigma_2-\sigma_1)&\text{if $\sigma_1<\sigma_2$}\\
+            m_1(w_1\cdots w_j)=m_2(w_1\cdots w_j)+(\sigma_1-\sigma_2)&\text{if $\sigma_1>\sigma_2$}\\
+            \end{cases}\]
+             \item Form the word $w'=w_1'\cdots w_t'$ by modifying $w$ as follows: in $w_1\cdots w_{j}$, replace each occurrence of $1$ with $2$, and each $2$ with $1$.
+             \item Let $T'$ be the tunnel hook covering of shape $(\lambda_1,\lambda_2,1^k)$ with permutation $\sigma s_1$ (where $s_1=(12)$). Define a weak ordered set partition of $(V_1',V_2',\dots,V_\ell')$ of $V$ as follows:
+             \begin{itemize}
+                 \item For $i\geq 3,$ set $V_i'=\h_i$.
+                 \item For $i\in \{1,2\}$, if $v\in \Even(H)\cap \h_i$, then $v\in V_i'$.
+                 \item For each $j\in [t]$, \begin{itemize}
+                     \item If $w_j'=1$ and $v\in P_j$ is an even distance away from $u_j$, then $v\in V_1'$.
+                     \item If $w_j'=1$ and $v\in P_j$ is an odd distance away from $u_j$, then $v\in V_2'$.
+                     \item If $w_j'=2$ and $v\in P_j$ is an even distance away from $u_j$, then $v\in V_2'$.
+                     \item If $w_j'=2$ and $v\in P_j$ is an odd distance away from $u_j$, then $v\in V_1'$.
+                 \end{itemize}
+            Now let $(S',T')$ be the unique $G$-labeled tunnel hook covering formed from $(V_1',\dots,V_\ell')$  via \Cref{cor:uniqueness-of-lthc-from-indep-sets}.
+             \end{itemize}
+         \end{enumerate}
+    \end{enumerate}
+\end{alg}
+
+\begin{remark}  Step 2(c) says that we assign vertices of $G$ to each $\h_i'$ as follows. All vertices outside of the odd paths of $H$ stay in the same tunnel hook. For each odd path $P_j$ of $H$, its vertices alternate between $V_1'$ and $V_2'$ with endpoints in $V_1'$ if $w_j'=1$, and with endpoints in $V_2'$ if $w_j'=2$.
+\end{remark}
+
+For short, we say that $(S,T)=(\h_1,\h_2,\dots)\in \LTHC_G(\lambda)$ is $\sigma$-lattice provided the odd endpoint encoding of $(\h_1,\h_2)$ is $\sigma(T)$-lattice. We may also refer to the odd endpoint encoding of $(S,T)$ to mean the odd endpoint encoding of $(\h_1,\h_2)$. 
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1.4]
+    \tikzset{every node/.style={draw,circle,minimum size = .5cm,font=\small,inner sep=1pt}}
+    \node (1) at (0*360/8 : 1cm) {1};
+    \node (3) at (1*360/8 : 1cm) {3};
+    \node (8) at (2*360/8 : 1cm) {8};
+    \node (9) at (3*360/8 : 1cm) {9};
+    \node (4) at (4*360/8 : 1cm) {4};
+    \node (7) at (5*360/8 : 1cm) {7};
+    \node (10) at (6*360/8 : 1cm) {10};
+    \node (11) at (7*360/8 : 1cm) {11};
+    \node (5) at (.5*360/8 : 1.6cm) {5};
+    \node (6) at (2.5*360/8 : 1.6cm) {6};
+    \node (2) at (3.5*360/8 : 1.6cm) {2};
+    \draw (1)--(3)--(8)--(9)--(4)--(7)--(10)--(11)--(1);
+    \draw (1)--(5)--(3);
+    \draw (8)--(6)--(9)--(2)--(4);
+    \end{tikzpicture}
+    \caption{Running example graph}
+    \label{fig:running_example_graph}
+\end{figure}
+
+\begin{example}
+    Let $G$ be the graph in Figure~\ref{fig:running_example_graph}, which we will use as a running example throughout this section. 
+    Consider the leftmost $G$-labeled tunnel hook covering $(S,T)$ in Figure~\ref{fig:CS-swap-example}. To apply $\cs$, we first consider the induced subgraph $H=\h_1\cup \h_2$, which is highlighted on $G$. Note that this has three paths, and the two odd paths have minimal endpoints $2$ and $5$. Both minimal odd endpoints are in $\h_1$, the odd endpoint encoding is $w=11$. Since $\sigma(T)=21354$, %we have that 
+    $m_1(1)=1$ but $m_2(1)+(\sigma_1-\sigma_2-1)=0$. Hence, $(S,T)$ is not $\sigma(T)$-lattice and thus $j=1$ is the selected index. We replace $w_1=1$ with $2$ and so $w'=21$. This means we take the path $2-4-7$ and place $2,7$ in $\h_2'$, place $4$ in $\h_1'$, and keep the other vertices in their original tunnel hooks. This produces $\cs(S,T)$, which is the $G$-labeled tunnel hook covering on the right. 
+    \end{example}
+\begin{figure}
+\centering
+\begin{subfigure}[b]{.45\textwidth}
+\centering
+\begin{tikzpicture}
+
+\node (T1) at (0,0) {
+\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,4,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   
+
+\setsepchar{\\/,/ }
+\readlist\LS{5,6,7,11\\2,1,4,8\\10\\9\\3}   % 5 rows to match \L
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw[color=ForestGreen,opacity=.5] (4,1)--(1,1)--(1,2);
+\draw[color=ForestGreen,opacity=.5] (4,2)--(2,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1,4)--(1,5);
+
+\end{scope}
+\end{tikzpicture}};
+
+% \node[overlay] at (9,3) {$\xleftrightarrow{\qquad}$};  
+
+\node (T2) at (4,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,4,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   % <-- grid loop closed here
+
+\setsepchar{\\/,/ }
+\readlist\LS{4,5,6,11\\1,2,7,8\\10\\9\\3}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw[color=ForestGreen,opacity=.5]  (4,1)--(1,1);
+\draw[color=ForestGreen,opacity=.5] (4,2)--(1,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1,4)--(1,5);
+\end{scope}
+\end{tikzpicture}};
+\draw[Latex-Latex] (T1) --node[above]{$\cs$} (T2);
+\end{tikzpicture}
+\caption{The involution $\cs$.}
+\end{subfigure}
+\begin{subfigure}[b]{.3\textwidth}
+\centering
+        \begin{tikzpicture}[scale=1.4]
+    \tikzset{every node/.style={draw,circle,minimum size = .5cm,font=\small,inner sep=1pt}}
+    \tikzset{H/.style={fill=ForestGreen!50}}
+    \node[H] (1) at (0*360/8 : 1cm) {1};
+    \node (3) at (1*360/8 : 1cm) {3};
+    \node[H] (8) at (2*360/8 : 1cm) {8};
+    \node (9) at (3*360/8 : 1cm) {9};
+    \node[H] (4) at (4*360/8 : 1cm) {4};
+    \node[H] (7) at (5*360/8 : 1cm) {7};
+    \node (10) at (6*360/8 : 1cm) {10};
+    \node[H] (11) at (7*360/8 : 1cm) {11};
+    \node[H] (5) at (.5*360/8 : 1.6cm) {5};
+    \node[H] (6) at (2.5*360/8 : 1.6cm) {6};
+    \node[H] (2) at (3.5*360/8 : 1.6cm) {2};
+    \draw (1)--(3)--(8)--(9)--(4)--(7)--(10)--(11)--(1);
+    \draw (1)--(5)--(3);
+    \draw (8)--(6)--(9)--(2)--(4);
+    \tikzset{HE/.style={very thick, color=black,double=ForestGreen!50,
+  double distance=2.5pt}}
+    \draw[HE] (7)--(4)--(2);
+    \draw[HE] (11)--(1)--(5);
+    \draw[HE] (8)--(6);
+    \end{tikzpicture}
+    \caption{$H=\h_1\cup \h_2$ (green).}
+\end{subfigure}
+\caption{}\label{fig:CS-swap-example}
+\end{figure}
+
+\begin{lemma}\label{lem: A}
+For $\lambda=(\lambda_1,\lambda_2,1^k)$, let \[A=\{(S,T)\in \LTHC_G(\lambda): \text{$(S,T)$ is not $\sigma$-lattice}\}\] 
+ For each $(S,T)\in A$, %we have
+$\cs(S,T)\in A$.
+    The map $\cs|_A:A\to A$ is a sign-reversing involution. In particular,
+\[\sum_{(S,T)\in A}\sgn(T)=0.\]
+\end{lemma}
+\begin{proof}
+    The fact that this is sign-reversing is clear since $\sgn(\sigma s_1)=-\sgn(\sigma).$ We show that this map is a well-defined involution. Assume that $\sigma_1<\sigma_2$.
+    
+    Let $\rho=\sigma s_1$ and let $j$ be the selected index, i.e., the first that satisfies $m_2(w_1\cdots w_j)=m_1(w_1\cdots w_j)+(\sigma_2-\sigma_1)$. Note that $\rho_1=\sigma_2$ and $\rho_2=\sigma_1$. Then by construction, $m_1(w_1'\cdots w_j')=m_2(w_1'\cdots w_j')+(\rho_1-\rho_2)$, so $w'$ is not $\rho$-lattice. Further, for any $p<j$, %we have that 
+    $m_2(w_1\cdots w_p)<m_1(w_1\cdots w_p)+(\sigma_2-\sigma_1)$, and so $m_1(w_1'\cdots w_j')<m_2(w_1'\cdots w_j')+(\rho_1-\rho_2)$. Hence, we would select $j$ in the algorithm for $(S',T')$, provided, of course, that $(S',T')=(\h_1',\h_2',\dots)$ is an actual $G$-labeled tunnel hook covering such that the odd endpoint encoding of $(\h_1',\h_2')$ is $w'$. But assuming this is true, this selection of $j$ implies that $\cs(S',T')=(S,T).$
+
+    To see that $(S',T')$ is as desired: When we specify the tunnel hook in which an endpoint of each odd path lies, this determines the bipartition of all vertices in odd paths of $\h_1'\cup \h_2'$. Moreover, we know
+    that all vertices in even paths and cycles remain in their original tunnel hooks, so we have uniquely determined $\h_1'$ and $\h_2'$. We need to check now that the permutation of $T'$ is in fact $\rho$. For this, we need to show that $|\h_i'|=\lambda_i+\rho_i-i$ for each $i$. For $i>2$, this is immediate since $\rho_i=\sigma_i$. Let $|\Even(H)|=2s.$ For $i=1,2$, observe that
+    \begin{align}
+        |\h_i|&=|(\MOE(H)\cup \Even(H)\cup (\Odd(H)\setminus \MOE(H)))\cap \h_i|\\
+    &=m_i(w)+s+|(\Odd(H)\setminus \MOE(H))\cap \h_i|.\label{eq:h_i-to-MEO-E-OMEO}
+    \end{align}
+    Since removing the endpoint of an odd path yields an even path, %we have that
+    \[|(\Odd(H)\setminus \MOE(H))\cap \h_1|=|(\Odd(H)\setminus \MOE(H))\cap \h_2|.\]
+    Moreover, if this common number is $c$, then we also have that 
+     \[|(\Odd(H')\setminus \MOE(H'))\cap \h'_1|=|(\Odd(H')\setminus \MOE(H'))\cap \h'_2|=c.\]
+     Recall that we assumed  $\sigma_1<\sigma_2$. Then %we have that
+     \[m_1(w')=m_1(w)+(\sigma_2-\sigma_1),\]
+     because after we swap $1$'s and $2$'s in $w_1\cdots w_j$, there are exactly $\sigma_2-\sigma_1$ more $1$'s than $2$'s in $w_1' \cdots w_j'$. Since $|\h_i|=\lambda_i+\sigma_i-i=m_i(w)+s+c$, %we have that 
+     \begin{align*}|\h_1'|&=m_1(w')+s+c\\
+     &=m_1(w)+(\sigma_2-\sigma_1)+s+c\\
+     &=m_1(w)+(\sigma_2-(m_1(w)+s+c-\lambda_1+1))+s+c\\
+     &=\lambda_1+\sigma_2-1\\
+     &=\lambda_1+\rho_1-1
+     \end{align*}
+     as desired. A similar computation shows that $|\h_2'|=\lambda_1+\rho_2-2$. Thus, $(S',T')$ is the desired $G$-labeled tunnel hook covering. The proof for the case of $\sigma_1>\sigma_2$ is similar.      
+\end{proof}
+From \Cref{eq:h_i-to-MEO-E-OMEO}, we can  see how ``close" the permutation of a $\sigma$-lattice $(S,T)$ is to the identity permutation.
+
+\begin{lemma}\label{lem: sigma_1}
+    If $(S,T)$ is $\sigma$-lattice, then $\sigma_1=1.$
+\end{lemma}
+\begin{proof}
+Suppose $\sigma_1>1$. Then since $\lambda=(\lambda_1,\lambda_2,1^k)$, %we must have 
+$\sigma_2=1$ and, in particular, $\sigma_1>\sigma_2$. In the notation of the previous proof, %we have that
+    \[\lambda_1+\sigma_1-1=m_1(w)+s+c\]
+    \[\lambda_2+\sigma_2-2=m_2(w)+s+c\]
+    Subtracting these equations, %we have that
+    \[m_1(w)-m_2(w)=(\lambda_1-\lambda_2)+(\sigma_1-\sigma_2)+1\geq \sigma_1-\sigma_2+1> \sigma_1-\sigma_2-1\]
+    Hence, $(S,T)$ is not $\sigma$-lattice.
+\end{proof}
+Our first involution canceled out all $(S,T)$ with $\sigma_1 \neq 1$. If $\lambda=(\lambda_1,\lambda_2)$ (meaning $k=0$), it follows from \Cref{lem: sigma_1} that $\sigma$ is the identity permutation, so the coefficient of $s_{(\lambda_1,\lambda_2)}$ is counted by the $G$-labeled tunnel hook coverings in \Cref{main thm} (with conditions (ii) and (iii) being trivially satisfied as we will see). Thus, we assume that $k>0$ for the remainder of the section. 
+Our next involution cancels out all $(S,T)$ with  $\sigma_j\neq j$ for some $j>\sigma_2$.
+
+\begin{definition}\label{def:beta_map}
+    Let $\lambda=(\lambda_1,\lambda_2,1^k)$. Let $(S,T)=(\h_1,\h_2,\dots)\in \LTHC_G(\lambda)$. We say that a $CG$-descent $i$ of $(S,T)$ \textbf{starts below} $\h_2$ provided $i>|\h_1|+|\h_2|$, or equivalently $\tw(S,T)_i\in \h_j$ for some $j>2$. Let 
+\[B=\left\{(S,T)\in \LTHC_G(\lambda): \begin{array}{c}\text{$(S,T)$ is $\sigma$-lattice and} \\
+\text{has a CG-descent starting below $\h_2$. }\end{array}\right\}\]
+For $(S,T)\in B$, define 
+\[m=\min \lp (|\h_1|+|\h_2|,n)\cap CG_G(\tw(S,T))\rp \]
+Note that $m$ is well-defined by the assumptions on $B$. Let $u$ be the element in position $m$ of $\tw(S,T)$ and let $v$ be the element in position $m+1$ of $\tw(S,T)$. Note that both of these vertices are in the leg of the shape $\lambda$ and that $u$ is at the start of its tunnel hook. Suppose $u$ is in row $i$. Then define map $\beta$ on $B$ by setting $\beta(S,T)=\mb_i(S,T)=(S,T')$, where $T'$ has permutation $\sigma s_i=\sigma (i,i+1)$.
+\end{definition}
+
+The effect of $\mb_i$ is:
+\begin{enumerate}
+    \item If $u$ and $v$ are in same tunnel hook, the tunnel hook is split after $u$.
+    \item If $u$ and $v$ are in different tunnel hooks, the two tunnel hooks are merged.
+\end{enumerate}
+
+\begin{example}
+    Again let $G$ be the graph in Figure \ref{fig:running_example_graph}, and consider the leftmost $G$-labeled tunnel hook covering $(S,T)$ in Figure \ref{fig:beta-map-example}. The odd endpoint encoding of $(S,T)$ is $w=21$, and since the permutation $\sigma$ of $(S,T)$ is $\sigma=132465$, this means that $(S,T)$ is $\sigma$-lattice. We see that $(S,T)$ has at least one CG-descent starting below $\h_2$; vertex 10 in position 9 of $\tw(S,T)$ and row 4 of the tableau is the first such CG-descent. Thus, $\beta(S,T) = \mb_4(S,T) = (S,T')$, the $G$-labeled tunnel hook covering on the right of Figure \ref{fig:beta-map-example}. Notice that $(S,T')$ is $\sigma(T')$-lattice and has the same tunnel word as $(S,T)$.
+\end{example}
+
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+
+\node (T1) at (0,0) {
+\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,3,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   
+
+\setsepchar{\\/,/ }
+\readlist\LS{4,5,8,11\\2,6,7\\1\\10\\9\\3}   % 5 rows to match \L
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (4,1)--(1,1);
+\draw (3,2)--(1,2)--(1,3);
+\draw (1+.1,4)--(1-.1,4);
+\draw (1,5)--(1,6);
+\end{scope}
+\end{tikzpicture}};
+
+% \node[overlay] at (9,3) {$\xleftrightarrow{\qquad}$};  
+
+\node (T2) at (4,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,3,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   % <-- grid loop closed here
+
+\setsepchar{\\/,/ }
+\readlist\LS{4,5,8,11\\2,6,7\\1\\10\\9\\3}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (4,1)--(1,1);
+\draw (3,2)--(1,2)--(1,3);
+\draw (1,4)--(1,6);
+\end{scope}
+\end{tikzpicture}};
+\draw[Latex-Latex] (T1) --node[above]{$\beta$} (T2);
+\end{tikzpicture}
+\vspace{2mm}
+  \[\begin{array}{c|ccccccccccccc}
+         \tw(S,T)=\tw(S,T')& 11& 8& 5& 4& 7& 6& 2& 1& 10& 9& 3 \\
+         \rk&    1  & 1 & 1& 1& 2& 2& 2& 2& 3& 3& 3
+    \end{array}\]
+
+\caption{The involution $\beta$.}\label{fig:beta-map-example}
+\end{figure}
+
+
+\begin{lemma}\label{lem: B} For each $(S,T)\in B$, %we have
+$\beta(S,T)\in B$.
+    The map $\beta:B\to B$ is a sign-reversing involution. In particular,
+    \[\sum_{(S,T)\in B}\sgn(T)=0.\]
+\end{lemma}
+\begin{proof}
+    First note that as $\h_1'=\h_1$, $\h_2'=\h_2$, and $i > \sigma_2$, we have that $(S,T')$ is $\sigma s_i$-lattice. Then since $\tw(S,T)=\tw(S,T')$, $\CG_G(S,T)=\CG_G(S,T')$. Hence, $(S,T')\in B$ and it is clear that the same $m$ is selected. Since $\sigma s_i s_i = \sigma$, this is an involution that is moreover sign-reversing.
+\end{proof}
+We again record how close the permutations of the remaining $G$-labeled tunnel hook coverings are to the identity permutation.
+\begin{lemma}\label{lem: sigma_i below sigma_2}
+    If $(S,T)$ is $\sigma$-lattice and has no $CG$-descent starting below $\h_2$, then for all $i>\sigma_2$, $\sigma_i=i$.
+\end{lemma}
+\begin{proof}
+    If $\sigma_i>i>\sigma_2$, then $|\h_i|\geq2$ and hence $|\h_1|+|\h_2|+\cdots+|\h_{i-1}|+1$ is a $CG$-descent. 
+\end{proof}
+
+Under the assumptions of this lemma, our final involution allows us to cancel out all remaining $(S,T)$ with $\sigma_2>2$. This third and final sign-reversing involution is the most involved.
+
+\begin{definition}\label{def:gamma_map}
+Assume $(S,T)$ is $\sigma$-lattice and has no $CG$-descent starting below $\h_2$. Let $\h_2^+$ be the maximal union of the form \[\h_2\cup \h_3\cup \cdots \cup \h_j\]
+(for some $j\geq \sigma(2)$) that is an independent set. Notice that the graph induced by $\h_1 \cup \h_2^+$ is a claw-free, bipartite graph and therefore a collection of paths and even cycles.
+
+For each $v \in \h_2^+$, define $H_v$ to be the induced subgraph on $\h_1 \cup \h_2 \cup \{v\}$.
+We define an element $s(\h_2^+)\in \h_2^+$ according to the following three cases:
+
+\begin{enumerate}[(I)]
+    \item If there exists $v \in \h_2^+$ such that $v$ is the smallest endpoint of an \textit{odd} path in $H_v$, then define $s(\h_2^+)$ to be the smallest such $v$.
+    \item If not, then if there exists $v \in \h_2^+$ that is the endpoint of an \textit{even} path in $H_v$, then define $s(\h_2^+)$ to be the smallest such $v$.
+    \item Otherwise, define $s(\h_2^+)$ to be the smallest vertex in $\h_2^+$.
+\end{enumerate}\end{definition}
+Now let
+\[C=\left \{ (S,T)\in LTHC_G(\lambda): \begin{array}{c}
+     \text{$(S,T)$ is $\sigma$-lattice,}  \\
+     \text{$(S,T)$ has no CG-descent starting below $\h_2$, }\\
+     \text{and either $s(\h_2^+)\not\in \h_2$ or $\sigma(2)> 2$.}\\
+\end{array}\right\}\]
+
+
+We define a sign-reversing involution $\gamma:C \to C$ that, intuitively, toggles $s(\h_2^+)$ in and out of $\h_2$. Thus it is useful to partition $C$ into two sets of $G$-labeled tunnel hook coverings:
+\[C_1=\left \{ (S,T)\in LTHC_G(\lambda): \begin{array}{c}
+     \text{$(S,T)$ is $\sigma$-lattice,}  \\
+     \text{$(S,T)$ has no CG-descent starting below $\h_2$, }\\
+     \text{and $s(\h_2^+)\not\in \h_2$.}\\
+\end{array}\right\}\]
+
+\[C_2=\left \{ (S,T)\in LTHC_G(\lambda): \begin{array}{c}
+     \text{$(S,T)$ is $\sigma$-lattice,}  \\
+     \text{$(S,T)$ has no CG-descent starting below $\h_2$, }\\
+     \text{$s(\h_2^+)\in \h_2$, and $\sigma(2)> 2$.}\\
+\end{array}\right\}\]
+
+
+Note that when we toggle $s(\h_2^+)$ out, we need to place it in the correct position below the second tunnel hook so that it is contiguous with the rest of $\h_2^+$ but does not introduce any $\CG$-descents starting below the second tunnel hook. The following definition for $\gamma$ notates this formally.
+
+\begin{definition}\label{def-gamma}
+For $(S,T)\in C$, define $\gamma(S,T) = (S',T')$ as follows:
+\begin{enumerate}
+    \item $(S,T)\in C_1$: If $\h_i=\{s(\h_2^+)\}$, then define \[\gamma(S,T) = (S',T')=(\h_1,\h_2\cup \{s(\h_2^+)\},\emptyset,\h_3,\dots,\h_{i-1},\h_{i+1},\dots,\h_\ell),\]
+    where $\h_2\cup \{s(\h_2^+)\}$ is the unique filling with those vertices  that produces a $G$-labeled tunnel hook.  
+    \item $(S,T)\in C_2$:
+     Suppose $\h_2^+$ is comprised of $\h_2, \h_3, \dots,\h_{\sigma(2)},\dots,\h_p$ for some $p \geq \sigma(2)$. Note that $\h_3,\dots,\h_{\sigma(2)}$ are all empty. 
+
+     Let $\pi=\tw(S,T)$. Let $\pi'$ be the unique permutation of $V$ such that
+     \begin{itemize}
+         \item $\pi'_i=\pi_i$ for $i\not\in \{|\h_1|+1,\dots,|\h_{1}|+|\h_2^+|\}$ (hence, $\pi'_{|\h_1|+1}\cdots \pi'_{|\h_{1}|+|\h_2^+|} $ will be a permutation of $\h_2^+$),
+         \item $\{\pi'_{|\h_1|+1},\dots,\pi'_{|\h_1|+|\h_2|-1}\}=\h_2\setminus \{s(\h_2^+)\}$ and $|\h_1|+1,\dots,|\h_1|+|\h_2|-2\in \CG_G(\pi')$ (empty condition if $|\h_2|=2$), and
+         \item $\{\pi'_{|\h_1|+|\h_2|},\dots,\pi'_{|\h_1|+|\h_2^{+}|}\}=\h_2^{+}\setminus \h_2\cup \{s(\h_2^+)\}$ and $|\h_1|+|\h_2|,\dots,|\h_1|+|\h_2^{+}|-1\not\in \CG_G(\pi')$.
+            \end{itemize}
+
+  Now let $\h'_{\sigma(2)+j}=\{\pi'_{|\h_1|+|\h_2|+j}\}$ for each $j\in \{0,1,\dots,p-\sigma(2)\}$ and let $\h'_3=\cdots=\h'_{\sigma(2)-1}=\emptyset$. Note that $|\h_2|+(p-\sigma(2))=|\h_2^+|.$ Finally, we define
+     \[\gamma(S,T)=(S',T')=(\h_1,\h_2\setminus \{s(\h_2^+)\},\h_3',\dots,\h'_{p-1},\h'_{p},\h_{p+1},\dots,\h_\ell).\]
+
+\end{enumerate}
+\end{definition}
+
+
+In each case, the subsets of vertices that fill the tunnel hooks are independent sets, so \Cref{cor:uniqueness-of-lthc-from-indep-sets} guarantees that $\gamma(S,T)$ is a $G$-labeled tunnel hook covering. The following examples demonstrate the application of $\gamma$ to $G$-labeled tunnel hook coverings in three cases. 
+
+\begin{example}[Case I: $s(\h_2^+)$ is the smallest endpoint of an odd path in $H_{s(\h_2^+)}$]
+    Let $G$ be the graph from Figure \ref{fig:running_example_graph} and $(S,T)$ the $G$-labeled tunnel hook covering on the left of Figure \ref{fig:C-map-case1}. Its odd endpoint encoding is the empty word, so it is $\sigma(T)$-lattice, and it has no CG-descents starting below $\h_2$. Then $\h_2^+ = \h_2 \cup \{5,7\}$ and $s(\h_2^+)=5$, which is the smallest endpoint of an odd path in $H_5$. Since $(S,T) \in C_1$, the map $\gamma$ moves $5$ into $\h_2$ to give $\h_2'$. Notice that $(S',T')$, on the right, is contained in $C_2$ and has $s({h'}_2^+)=5$ as well.
+\end{example}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{.45\textwidth}
+\centering
+\begin{tikzpicture}
+
+\node (T1) at (0,0) {
+\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{3,2,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   
+
+\setsepchar{\\/,/ }
+\readlist\LS{3,4,10\\8,11\\2\\5\\7\\1\\9\\6}   % 5 rows to match \L
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw[color=ForestGreen,opacity=.5] (3,1)--(1,1);
+\draw[color=ForestGreen,opacity=.5] (2,2)--(1,2)--(1,3);
+\draw[color=cyan,opacity=.5] (1+.1,4)--(1-.1,4);
+\draw[color=cyan,opacity=.5] (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+
+% \node[overlay] at (9,3) {$\xleftrightarrow{\qquad}$};  
+
+\node (T2) at (4,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{3,2,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   % <-- grid loop closed here
+
+\setsepchar{\\/,/ }
+\readlist\LS{3,4,10\\8,11\\5\\2\\7\\1\\9\\6}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1);
+\draw (2,2)--(1,2)--(1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+\draw[Latex-Latex] (T1) --node[above]{$\gamma$} (T2);
+\end{tikzpicture}
+\caption{The involution $\gamma$.}
+\end{subfigure}
+\begin{subfigure}[b]{.4\textwidth}
+\centering
+        \begin{tikzpicture}[scale=1.4]
+    \tikzset{every node/.style={draw,circle,minimum size = .5cm,font=\small,inner sep=1pt}}
+    \tikzset{H/.style={fill=ForestGreen!50}}
+     \tikzset{H+/.style={fill=cyan!40}}
+    \node (1) at (0*360/8 : 1cm) {1};
+    \node[H] (3) at (1*360/8 : 1cm) {3};
+    \node[H] (8) at (2*360/8 : 1cm) {8};
+    \node (9) at (3*360/8 : 1cm) {9};
+    \node[H] (4) at (4*360/8 : 1cm) {4};
+    \node[H+] (7) at (5*360/8 : 1cm) {7};
+    \node[H] (10) at (6*360/8 : 1cm) {10};
+    \node[H] (11) at (7*360/8 : 1cm) {11};
+    \node[H+] (5) at (.5*360/8 : 1.6cm) {5};
+    \node (6) at (2.5*360/8 : 1.6cm) {6};
+    \node[H] (2) at (3.5*360/8 : 1.6cm) {2};
+    \draw (1)--(3)--(8)--(9)--(4)--(7)--(10)--(11)--(1);
+    \draw (1)--(5)--(3);
+    \draw (8)--(6)--(9)--(2)--(4);
+    \tikzset{HE/.style={very thick, color=black,double=ForestGreen!50,
+  double distance=2.5pt}}
+    \draw[HE] (4)--(2);
+    \draw[HE] (11)--(10);
+    \draw[HE] (8)--(3);
+    \end{tikzpicture}
+    \caption{$G$ with $H=\h_1\cup \h_2$ in green   and the vertices of $\h_2^+ \setminus \h_2$ in blue.}
+\end{subfigure}
+\caption{Case I}\label{fig:C-map-case1}
+\end{figure}
+
+
+\begin{example}[Case II: $s(\h_2^+)$ is the endpoint of an even path in $H_{s(\h_2^+)}$]
+  Let $G$ be the graph from Figure \ref{fig:running_example_graph} and $(S,T)$ the $G$-labeled tunnel hook covering on the left of Figure \ref{fig:C-map-case2}. Its odd endpoint encoding is the empty word, so it is $\sigma(T)$-lattice, and it has no CG-descents starting below $\h_2$. Then $\h_2^+ = \h_2 \cup \{7\}$. There is no $v$ such that $v$ is the smallest odd endpoint in $H_v$, so $s(\h_2^+)=3$, which is the endpoint of an even path in $H_3$. Since $(S,T) \in C_2$, the map $\gamma$ moves $3$ out of $\h_2$. Notice that $(S',T')$, on the right, is contained in $C_1$ and has $s({h'}_2^+)=3$ as well.
+\end{example}
+
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{.45\textwidth}
+\centering
+\begin{tikzpicture}
+
+\node (T1) at (0,0) {
+\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{3,2,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   
+
+\setsepchar{\\/,/ }
+\readlist\LS{4,8,10\\9,11\\3\\7\\1\\2\\6\\5}   % 5 rows to match \L
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw[color=ForestGreen,opacity=.5] (3,1)--(1,1);
+\draw[color=ForestGreen,opacity=.5] (2,2)--(1,2)--(1,3);
+\draw[color=cyan,opacity=.5] (1+.1,4)--(1-.1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+
+% \node[overlay] at (9,3) {$\xleftrightarrow{\qquad}$};  
+
+\node (T2) at (4,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{3,2,1,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   % <-- grid loop closed here
+
+\setsepchar{\\/,/ }
+\readlist\LS{4,8,10\\9,11\\3\\7\\1\\2\\6\\5}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (3,1)--(1,1);
+\draw (2,2)--(1,2);
+\draw (1+.1,3)--(1-.1,3);
+\draw (1+.1,4)--(1-.1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\draw (1+.1,8)--(1-.1,8);
+\end{scope}
+\end{tikzpicture}};
+\draw[Latex-Latex] (T1) --node[above]{$\gamma$} (T2);
+\end{tikzpicture}
+\caption{The involution $\gamma$.}
+\end{subfigure}
+\begin{subfigure}[b]{.4\textwidth}
+\centering
+        \begin{tikzpicture}[scale=1.4]
+    \tikzset{every node/.style={draw,circle,minimum size = .5cm,font=\small,inner sep=1pt}}
+    \tikzset{H/.style={fill=ForestGreen!50}}
+     \tikzset{H+/.style={fill=cyan!40}}
+    \node (1) at (0*360/8 : 1cm) {1};
+    \node[H] (3) at (1*360/8 : 1cm) {3};
+    \node[H] (8) at (2*360/8 : 1cm) {8};
+    \node[H] (9) at (3*360/8 : 1cm) {9};
+    \node[H] (4) at (4*360/8 : 1cm) {4};
+    \node[H+] (7) at (5*360/8 : 1cm) {7};
+    \node[H] (10) at (6*360/8 : 1cm) {10};
+    \node[H] (11) at (7*360/8 : 1cm) {11};
+    \node (5) at (.5*360/8 : 1.6cm) {5};
+    \node (6) at (2.5*360/8 : 1.6cm) {6};
+    \node (2) at (3.5*360/8 : 1.6cm) {2};
+    \draw (1)--(3)--(8)--(9)--(4)--(7)--(10)--(11)--(1);
+    \draw (1)--(5)--(3);
+    \draw (8)--(6)--(9)--(2)--(4);
+    \tikzset{HE/.style={very thick, color=black,double=ForestGreen!50,
+  double distance=2.5pt}}
+    \draw[HE] (4)--(9)--(8)--(3);
+    \draw[HE] (11)--(10);
+    \end{tikzpicture}
+    \caption{$G$ with $H=\h_1\cup \h_2$ in green and the vertices of $\h_2^+ \setminus \h_2$ in blue.}
+\end{subfigure}
+\caption{Case II}\label{fig:C-map-case2}
+\end{figure}
+
+
+\begin{example}[Case III: $s(\h_2^+)$ is NOT the endpoint of any path in $H_{s(\h_2^+)}$]
+  Let $G$ be the graph from Figure \ref{fig:running_example_graph} and $(S,T)$ the $G$-labeled tunnel hook covering on the left of Figure \ref{fig:C-map-case3}. Its odd endpoint encoding is $11$, so it is $\sigma(T)$-lattice, and it has no CG-descents starting below $\h_2$. Then $\h_2^+ = \h_2 \cup \{1,4\}$. There is no $v$ such that $v$ is an endpoint of a path in $H_v$, so we set $s(\h_2^+)=1$, the smallest element of $\h_2^+$. Since $(S,T) \in C_1$, the map $\gamma$ moves $1$ into $\h_2$ to give $\h_2'$. Notice that $(S',T')$, on the right, is contained in $C_2$ and has $s({h'}_2^+)=1$ as well.
+\end{example}
+
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{.45\textwidth}
+\centering
+\begin{tikzpicture}
+
+\node (T1) at (0,0) {
+\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,2,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   
+
+\setsepchar{\\/,/ }
+\readlist\LS{3,7,9,11\\8,10\\1\\4\\2\\5\\6}   
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw[color=ForestGreen,opacity=.5] (4,1)--(1,1);
+\draw[color=ForestGreen,opacity=.5] (2,2)--(1,2);
+\draw[color=cyan,opacity=.5] (1+.1,3)--(1-.1,3);
+\draw[color=cyan,opacity=.5] (1+.1,4)--(1-.1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\end{scope}
+\end{tikzpicture}};
+
+% \node[overlay] at (9,3) {$\xleftrightarrow{\qquad}$};  
+
+\node (T2) at (4,0) {\begin{tikzpicture}[yscale=-1,scale=.5]
+
+\def\L{{4,2,1,1,1,1,1}}
+\pgfmathsetmacro{\len}{dim(\L)}
+
+\foreach \y in {1,...,\len}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \draw (\i-.5,\y-.5) rectangle (\i+.5,\y+.5);
+    }
+}   % <-- grid loop closed here
+
+\setsepchar{\\/,/ }
+\readlist\LS{3,7,9,11\\8,10\\1\\4\\2\\5\\6}
+\pgfmathsetmacro{\lens}{\listlen\LS[]}
+\foreach \y in {1,...,\lens}{
+    \pgfmathsetmacro{\j}{\L[\y-1]}
+    \foreach \i in {1,...,\j}{
+        \node at (\i,\y) {\LS[\y,\i]};
+    }
+}
+
+\begin{scope}[on background layer]
+\tikzset{every path/.style={line width = 7pt,color=\defthccolor,line cap=round,opacity=.25,rounded corners}}
+\draw (4,1)--(1,1);
+\draw (2,2)--(1,2)--(1,3);
+\draw (1+.1,4)--(1-.1,4);
+\draw (1+.1,5)--(1-.1,5);
+\draw (1+.1,6)--(1-.1,6);
+\draw (1+.1,7)--(1-.1,7);
+\end{scope}
+\end{tikzpicture}};
+\draw[Latex-Latex] (T1) --node[above]{$\gamma$} (T2);
+\end{tikzpicture}
+\caption{The involution $\gamma$.}
+\end{subfigure}
+\begin{subfigure}[b]{.4\textwidth}
+\centering
+        \begin{tikzpicture}[scale=1.4]
+    \tikzset{every node/.style={draw,circle,minimum size = .5cm,font=\small,inner sep=1pt}}
+    \tikzset{H/.style={fill=ForestGreen!50}}
+     \tikzset{H+/.style={fill=cyan!40}}
+    \node[H+] (1) at (0*360/8 : 1cm) {1};
+    \node[H] (3) at (1*360/8 : 1cm) {3};
+    \node[H] (8) at (2*360/8 : 1cm) {8};
+    \node[H] (9) at (3*360/8 : 1cm) {9};
+    \node[H+] (4) at (4*360/8 : 1cm) {4};
+    \node[H] (7) at (5*360/8 : 1cm) {7};
+    \node[H] (10) at (6*360/8 : 1cm) {10};
+    \node[H] (11) at (7*360/8 : 1cm) {11};
+    \node (5) at (.5*360/8 : 1.6cm) {5};
+    \node (6) at (2.5*360/8 : 1.6cm) {6};
+    \node (2) at (3.5*360/8 : 1.6cm) {2};
+    \draw (1)--(3)--(8)--(9)--(4)--(7)--(10)--(11)--(1);
+    \draw (1)--(5)--(3);
+    \draw (8)--(6)--(9)--(2)--(4);
+    \tikzset{HE/.style={very thick, color=black,double=ForestGreen!50,
+  double distance=2.5pt}}
+    \draw[HE] (9)--(8)--(3);
+    \draw[HE] (11)--(10)--(7);
+    \end{tikzpicture}
+    \caption{$G$ with $H=\h_1\cup \h_2$ in green and the vertices of $\h_2^+ \setminus \h_2$ in blue.}
+\end{subfigure}
+\caption{Case III}\label{fig:C-map-case3}
+\end{figure}
+
+\begin{theorem}\label{lem: C}
+For each $(S,T)\in C$, %we have
+$\gamma(S,T)\in C$.
+    The map $\gamma:C \to C$ is a sign-reversing involution. In particular,
+    \[\sum_{(S,T)\in C}\sgn(T)=0.\]
+\end{theorem}
+
+\begin{proof}
+Suppose $(S,T)\in C$ and let $\gamma(S,T)=(S',T')$.
+Let $\sigma$ be the permutation of $(S,T)$ and $\rho$ the permutation of $(S',T')$.
+The fillings and subgraphs for $(S,T)$ are denoted $\h_i$, $\h_2^+$, and
+$H_v = \h_1\cup\h_2\cup \{v\}$ and those for $(S',T')$
+are denoted $\h'_i$, ${\h'_2}^+$,  and $H_v' = \h_1\cup\h'_2\cup \{v\}$. Write $w=\tw(S,T)$ and $w'=\tw(S',T')$. Throughout, for $v\in \h_2^+$, let $Q_v$ be the component of $H_v$ containing $v$, and for $v\in {\h'_2}^+$, let $Q'_v$ be the component of $H'_v$ containing $v$. Note that $Q_v$ and $Q'_v$ may be paths or even cycles.
+
+From \Cref{def-gamma},
+\[\rho=\begin{cases}
+    s_{\sigma(2)} \sigma&\text{if $s(\h_2^+)\not\in \h_2$}\\
+    s_{\sigma(2)-1} \sigma&\text{if $s(\h_2^+)\in \h_2$ and $\sigma(2)>2$},\\
+\end{cases}\] so
+by \Cref{prop:THC-to-Permutation}, $\sgn(T') = -\sgn(T)$. Therefore, $\gamma$ is sign-reversing. We need to show that $(S',T') \in C$ and that $\gamma$ is an involution. The rest of the proof is organized as follows. We first show that $(S',T')$ satisfies the first two conditions required to be in $C$. We then show that $s({\h'_2}^+) = s(\h_2^+)$, which implies that $(S',T')$ satisfies the additional conditions needed to be in $C$ and that $\gamma$ is in fact a toggling involution.
+
+Observe that the ranks of the vertices in $\h_2^+$ and below in the leg are unaffected by the action of $\gamma$, as it simply reorders vertices that form an independent set.
+Thus $(S',T')$ has no $\CG$-descents below $\h_2'=\h_2\cup \{s(\h_2^+)\}$.
+
+We next show that $(S',T')$ is $\rho$-lattice if  $(S,T)\in C$. First assume $(S,T)\in C_1$, so $s(\h_2^+) \notin \h_2$.
+Consider the three possibilities for $s(\h_2^+)$.
+
+\begin{itemize}
+\item \textbf{Case I: $s(\h_2^+)$ is the smallest endpoint of an odd path in $H_{s(\h_2^+)}$.} Then $Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ is an even path in $\h_1\cup \h_2$. Hence, $w'$ has one more 2 than $w$ but is otherwise the same. We now need to locate this 2 in $w'$. Recall that  $H'_{s(\h_2^+)}=\h_1\cup \h_2'=\h_1 \cup \h_2 \cup \{s(\h_2^+)\}$.
+Then $s(\h_2^+)\in \MOE(H'_{s(\h_2^+)})$ and by construction it is the smallest $v \in \MOE(H'_{s(\h_2^+)})$ such that both endpoints of $Q_v$ are contained in $\h_2'$.
+Thus, if $w_{i+1}$ is the first 2 in $w$, %we have 
+then $w'=w_1 \cdots w_i 2 w_{i+1} \dots w_t$.
+
+
+Therefore, since $\rho(2)=\sigma(2)+1$, $\rho(1)=\sigma(1)$, and \[m_2(w_1\cdots w_j)\leq m_1(w_1\cdots w_j)+(\sigma(2)-\sigma(1)-1)\] for all $j$ (where, in particular, $m_2(w_1\cdots w_j)=0$ for $j \leq i$), we have that for all $j \geq i+1$,
+\begin{align*}
+    m_2(w_1 \cdots w_i 2 w_{i+1} \cdots w_j)&= m_2(w_1\cdots w_{j})+1 \\
+    &\leq 1 + m_1(w_1\cdots w_{j})+(\sigma(2)-\sigma(1)-1)\\
+    &=m_1(w_1 \cdots w_i 2 w_{i+1} \cdots w_j)+(\rho(2)-\rho(1)-1)
+\end{align*}
+ as well.
+Thus, $(S',T')$ is $\rho$-lattice.
+
+\item \textbf{Case II: $s(\h_2^+)$ is the smallest endpoint of an even path in $H_{s(\h_2^+)}$.} We can conclude that $\h_1\cup \h_2$ has no odd path with endpoints in $\h_2$: if there were, then we would have selected $s(\h_2^+)$ to be an endpoint of one of those paths. Thus, $m_2(w)=0$. Since $Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ is an odd path in $\h_1\cup \h_2$, it must have both of its endpoints in $\h_1$. Hence, $w'$ has one fewer 1 than $w$ but is otherwise the same. Therefore, $m_2(w')=0$, so $(S',T')$ is $\rho$-lattice.
+
+
+\item \textbf{Case III: $s(\h_2^+)$ is NOT the endpoint of any path in $H_{s(\h_2^+)}$.}  Then  $\h_1\cup \h_2$ has no paths with endpoints in $\h_2$, so $m_2(w)=0$. Thus $Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ is either one odd path or two odd paths in $\h_1\cup \h_2$ with endpoints in $\h_1$ (depending on whether $Q_{s(\h_2^+)}$ is an even cycle or an odd path). Hence, $w'$ has one fewer 1 than $w$ but is otherwise the same. Therefore, $m_2(w')=0$, so $(S',T')$ is $\rho$-lattice. 
+\end{itemize}
+
+Now we show $(S',T')$ is $\rho$-lattice if $(S,T)\in C_2$, meaning $s(\h_2^+)\in \h_2$ and $\sigma(2) > 2$. Note that in this case, $H_{s(\h_2^+)}=\h_1\cup \h_2\cup \{s(\h_2^+)\}=\h_1\cup \h_2$,  and  $\rho=s_{\sigma(2)-1}\sigma.$
+
+\begin{itemize}
+
+\item \textbf{Case I: $s(\h_2^+)$ is the smallest endpoint of an odd path in $H_{s(\h_2^+)}$.} Since $s(\h_2^+)$ is the smallest element of $\MOE(\h_1 \cup \h_2)$ in $\h_2$, $w'$ is $w$ with its first $2$ removed, say $w'=w_1\cdots w_{i-1}w_{i+1}\cdots w_t$, so that $m_2(w_1\cdots w_{i-1})=0$ and $w_i=2$. As $\rho(2)=\sigma(2)-1$ and $(S,T)$ is $\sigma$-lattice, %we have that 
+for all $j\geq i+1$,
+\begin{align*}
+    m_2(w_1\cdots w_{i-1}w_{i+1}\cdots w_j)&=m_2(w_1\cdots w_j)-1\\
+    &\leq m_1(w_1\cdots w_j)+(\sigma(2)-\sigma(1)-1)-1\\
+    &=  m_1(w_1\cdots w_{i-1}w_{i+1}\cdots w_j)+(\rho(2)-\rho(1)-1).
+\end{align*}
+ Thus, $(S',T')$ is $\rho$-lattice.  
+
+\item \textbf{Case II: $s(\h_2^+)$ is the smallest endpoint of an even path in $H_{s(\h_2^+)}$.}
+By definition of $s(\h_2^+)$, any odd paths in  $\h_1 \cup \h_2$ must have endpoints in $\h_1$.  Thus $m_2(w)=0$. Since $Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ is an odd path with endpoints in $\h_1$, this means $w'$ has one more 1 than $w$ but is otherwise the same. Thus $m_2(w')=0$, so $(S',T')$ is $\rho$-lattice.
+
+\item \textbf{Case III:  $s(\h_2^+)$ is NOT the smallest endpoint of any path in $H_{s(\h_2^+)}$.} Then all paths in  $\h_1 \cup \h_2$ must have endpoints in $\h_1$. Thus $m_2(w)=0$. Then $Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ is either one or two odd paths in $\h_1\cup \h_2$ with endpoints in $\h_1$. Hence, $w'$ has one more 1 than $w$ but is otherwise the same. Therefore, $m_2(w')=0$, so $(S',T')$ is $\rho$-lattice.
+\end{itemize}
+ 
+
+Next we show that $\gamma$ preserves the toggled element of $(S,T)$, that
+is, $s({\h'_2}^+) = s(\h_2^+)$. This shows that if $(S,T) \in C_1$, then $(S',T') \in C_2$, and vice versa. Moreover, it proves that $\gamma(S',T') = (S,T)$. We organize this portion of the proof into Cases I, II, and III according to the role of $s(\h_2^+)$, and then further based on whether $(S,T) \in C_1$ or $C_2$.
+
+%We still need to show that $\gamma(C_1)\subset C_2$ and $\gamma(C_2)\subset C_1$. Let $(S',T')=(\h'_1,\h'_2,\dots,\h'_\ell)$. Note that in all cases, $(\h'_2)^+=\h_2^+$ (this may require proof).
+
+
+%We show that in every case, applying $\gamma$ does not affect the choice of $s(\h_2^+)$, so the involution truly is just toggling the element $s(\h_2^+)$. 
+
+\textbf{Case I: $s(\h_2^+)$ is the smallest endpoint of an odd path in $H_{s(\h_2^+)}$.}  Then $s(\h_2^+)$ is an endpoint of an odd path in $H'_{s(\h_2^+)}$, so we know that $s({\h'_2}^+)$ must be an endpoint of an odd path in $H'_{s({\h'_2}^+)}$. Suppose to the contrary that $s({\h'_2}^+) =v \neq s(\h_2^+)$, meaning $v \in \h_2^+$ is an endpoint of an odd path in $H'_{v}$ and $v < s(\h_2^+)$. Consider the following cases:
+\begin{itemize}
+    \item[(1)] Suppose $(S,T) \in C_1$, so $\h_2' = \h_2 \cup \{s(\h_2^+)\}$. If $s(\h_2^+)\not\in Q'_{v}$, then $Q_{v}$ (the path containing $v$ in $H_{v}=\h_1\cup \h_2\cup \{v\}$) does not contain $s(\h_2^+)$. But since $v\in \h_2$ if and only if $v\in \h_{2}'$ (since they only differ in $s(\h_2^+)$), we can conclude that $Q_{v}=Q'_{v}.$ Hence, $v$ is an endpoint of an odd path in $H_{v}$. But this a contradiction of the minimality of $s(\h_2^+)$. Thus, we can assume that $s(\h_2^+) \in Q'_{v}$ and is moreover the other endpoint of this path.
+        Under this assumption, if $v\not\in \h_2'$, then $v\not\in \h_2$, so $Q_{s(\h_2^+)}=Q_{v}'\setminus \{v\}$ is thus an even path, which is a contradiction. If $v\in \h_2'$, then $Q_{s(\h_2^+)}=Q_{v}'$, which is a contradiction of the minimality of $s(\h_2^+).$
+
+    \item[(2)] Suppose $(S,T) \in C_2$, so $\h_2' = \h_2 \setminus \{s(\h_2^+)\}$. Since $Q'_v\subset \h_1\cup \h_2'\cup \{v\}=(\h_1\cup \h_2 \cup \{v\})\setminus \{s(\h_2^+)\}$, we know that $s(\h_2^+)\notin Q'_{v}$. If $s(\h_2^+)\in Q_{v}$, then either $v\in \h_2$, in which case $Q_{v}=Q_{s(\h_2^+)}$, contradicting the minimality of $s(\h_2^+)$; or, $v\not\in \h_2$, in which case $Q_{v}=Q_{s(\h_2^+)}\cup \{v\}$ is an odd path (since its other endpoint is $s(\h_2^+)$) making $Q_{s(\h_2^+)}$ an even path, which is a contradiction. If $s(\h_2^+)\notin Q_{v}$, then $Q_v=Q'_v$, contradicting the minimality of $s(\h_2^+)$. 
+\end{itemize}
+Therefore, $s({\h'_2}^+)=s(\h_2^+)$ and moreover, it is still the endpoint of an odd path in $H'_{s(\h_2^+)}.$ Hence, %we have
+$\gamma(S',T')=(S,T)$.
+
+\textbf{Case II: $s(\h_2^+)$ is the endpoint of an even path in $H_{s(\h_2^+)}$.} We likewise know that $s(\h_2^+)$ is an endpoint of an even path $Q_{s(\h_2^+)}'$ in $H_{s(\h_2^+)}'.$ First suppose to the contrary that there exists $v \in \h_2^+$ that becomes the smallest endpoint of the odd path $Q'_v$ in $H'_{v} = \h_1 \cup \h_2' \cup \{v\}$. 
+\begin{itemize}
+    \item[(1)] Suppose $(S,T) \in C_1$, so $\h_2' = \h_2 \cup \{s(\h_2^+)\}$. If $s(\h_2^+)\not\in Q_{v}'$, then $Q_{v}'=Q_{v}$. But then $Q_{v}$ is an odd path in $H_{v}$ that has $v$ as the smallest endpoint, contradicting the original choice of $s(\h_2^+)$. Hence, $s(\h_2^+)\in Q_{v}'$.
+
+    If $v\in \h_2$, then $Q_{v}'=Q_{s(\h_2^+)}$. But this would mean that $s(\h_2^+)$ was contained in an odd path in $H_{s(\h_2^+)}$, which is a contradiction. Thus, $v\not\in \h_2$ and hence $v\not\in \h_2'$. Thus, $Q'_{v}\setminus \{v\}=Q_{s(\h_2^+)}$ and so $s(\h_2^+)$ is the other endpoint of $Q_{v}'$. Hence $v < s(\h_2^+)$ by definition of $v$. But then we would have $Q_{v}=Q'_{v}\setminus \{s(\h_2^+)\}$, so $v$ is the endpoint of an even path in $H_{v}$. This contradicts the minimality of $s(\h_2^+)$.
+
+    \item[(2)] Suppose $(S,T) \in C_2$, so $\h_2' = \h_2 \setminus \{s(\h_2^+)\}$.  Since $Q_{v}'$ only contains elements of $\h_1\cup \h_2'$, %we have that
+ $s(\h_2^+)\not\in Q_{v}'$. If $v\not\in \h_2$, then $Q_{v}'=Q_{v}$ and we have a contradiction of the selection of $s(\h_2^+)$. Suppose $v\in \h_2$. If $s(\h_2^+)\in Q_{v}$, then $Q_{s(\h_2^+)}=Q_{v}$. Then since $s(\h_2^+)$ is an endpoint of this even path, $v$ must be an interior vertex. But then $Q'_v=Q_{s(\h_2^+)}\setminus \{s(\h_2^+)\}$ and $v$ is still an interior vertex. This contradicts the assumption that $v$ is an endpoint of $Q'_v$.
+If $s(\h_2^+)\not\in Q_{v}$, then  $Q_{v}=Q_{v}'$ and we have another contradiction of the selection of $s(\h_2^+)$.
+
+\end{itemize}
+
+Now suppose to the contrary that there exists $v \in \h_2^+$ that is smaller than $s(\h_2^+)$ that becomes the endpoint of an even path in $H'_{v}$.
+\begin{itemize}
+    \item[(1)] Suppose $(S,T) \in C_1$, so $\h_2' = \h_2 \cup \{s(\h_2^+)\}$. If $s(\h_2^+)\not\in Q'_{v}$, then $Q_{v}=Q_{v}'$. But this contradicts the minimality of $s(\h_2^+).$ Hence, $s(\h_2^+)$ is in $Q'_{v}$ and moreover must be an interior point of $Q'_{v}$ because the path is even. But then $s(\h_2^+)$ would not have been an endpoint of its path in $H_{s(\h_2^+)}$, which is a contradiction.
+
+    \item[(2)] Suppose $(S,T) \in C_2$, so $\h_2' = \h_2 \setminus \{s(\h_2^+)\}$. Then $s(\h_2^+)\not\in Q_{v}'$.
+    Suppose $v\in \h_2$. If $s(\h_2^+)\in Q_{v}$, then $Q_{v}=Q_{s(\h_2^+)}$. This is a contradiction because we are assuming both $v$ and $s(\h_2^+)$ are endpoints of even paths. Thus, $s(\h_2^+)\not\in Q_{v}$ and so $Q_{v}=Q_{v}'$ which is a contradiction of the minimality of $s(\h_2^+)$.
+
+    Now suppose $v\not\in \h_2$. If $s(\h_2^+)\in Q_{v}$, then $Q_{s(\h_2^+)}=Q_{v}\setminus \{v\}$ and hence is an odd path, which is a contradiction. If $s(\h_2^+)\not\in Q_{v}$, then $Q_{v}=Q_{v}'$, which is also a contradiction of the minimality of $s(\h_2^+)$.
+
+\end{itemize}
+Therefore, $s({\h'_2}^+)=s(\h_2^+)$ and moreover, it is still the endpoint of an even path in $H'_{s(\h_2^+)}.$ Hence, %we have 
+$\gamma(S',T')=(S,T)$.
+
+\textbf{Case III: $s(\h_2^+)$ is NOT the endpoint of any path in $H_{s(\h_2^+)}$.} We claim that $H_v$ for every $v \in \h_2^+$ is a disjoint union of even cycles and odd paths ending in $\h_1$. Since we are not in Cases I or II, we know that $\h_1 \cup \h_2$ is a disjoint union of even cycles and odd paths ending in $\h_1$. Thus for each $v\in \h_2$, $H_v$ is a disjoint union of cycles and odd paths ending in $\h_1$.
+
+Suppose there is $v \in \h_2^+ \setminus \h_2$ such that $H_v$ contains an odd path ending in $\h_2$. Then $v$ must be an endpoint of $Q_v$, which would mean that $Q_{v}\setminus \{v\}$ is an even path in $\h_1 \cup \h_2$, which is a contradiction. If $H_v$ contains an even path, then $v$ would have to be an endpoint of it, which contradicts the fact that we are in Case III. Thus, we know that for each $v\in \h_2^+$, $H_v$ is a disjoint union of even cycles and odd paths ending in $\h_1$.
+
+We show that for each $v\in \h_2^+$, $H_{v}'$ is a disjoint union of even cycles and odd paths ending in $\h_1$. Suppose for contradiction that $H_{v}'$ has a path $Q'$ with an endpoint in $\h_2$. Then we claim $Q'$ must contain $v$ or $s(\h_2^+)$ (or both). If not, then this path would be entirely in $\h_1\cup \h_2\setminus s(\h_2^+)$ and hence be a path $Q'_{u}$ in $H'_{u}$ for some $u\in \h_2\setminus s(\h_2^+)$. And thus, this would be a path $Q_{u}$ in $H_u$, which is a contradiction.
+
+\begin{itemize}
+
+\item[(1)] Suppose $(S,T) \in C_1$, so $\h_2' = \h_2 \cup \{s(\h_2^+)\}$. If $s(\h_2^+)\in Q'$, then $Q_{s(\h_2^+)}$ is a path with an endpoint in $\h_2$, which is a contradiction. Hence, assume $s(\h_2^+)\not\in Q'$ and thus $v\in Q'$, meaning that $Q'=Q_v'$. Thus $s(\h_2^+)\not\in Q'_{v}$, so $Q'_v=Q_v$, which is a contradiction.
+
+\item[(2)] Suppose $(S,T) \in C_2$, so $\h_2' = \h_2 \setminus \{s(\h_2^+)\}$. If $s(\h_2^+)\in Q'$, then $Q' = Q'_{s(\h_2^+)} = Q_{s(\h_2^+)}$, which is a contradiction. Observe that $s(\h_2^+)\not\in Q'_{v}$ when $v\neq s(\h_2^+)$. Then again we have that $Q'_v=Q_v$, giving a contradiction.
+  \end{itemize}
+
+Thus, in this case as well, $s({\h'_2}^+)=s(\h_2^+)$ and  $\gamma(S',T')=(S,T)$.
+
+\vspace*{9pt}
+
+So in all cases, $\gamma(C_1)\subseteq C_2$, $\gamma(C_2)\subseteq C_1$,
+and $\gamma^2$ is the identity.  Therefore $\gamma$ is a sign-reversing
+involution on $C$ with no fixed points.  Finally, this gives
+    \[\sum_{(S,T)\in C}\sgn(T)=0\]
+as desired.
+\end{proof}
+
+
+\begin{theorem}[Theorem \ref{main thm}]
+       Fix $\lambda_1\geq \lambda_2$. Let  $G$ be a claw-free graph on  $|V(G)|\geq \lambda_1+\lambda_2$ vertices and set $k=|V(G)|-\lambda_1-\lambda_2$. The coefficient of $s_{(\lambda_1,\lambda_2,1^k)}$ in $X_G$ is the number of $G$-labeled tunnel hook coverings $(S,T)$ with the identity permutation such that \begin{itemize}
+           \item[(i)] $(S,T)$ is $\sigma$-lattice,
+           \item[(ii)] there are no $\CG$-descents starting below $\h_2$, and
+           \item[(iii)] $s(\h_2^+)$ is contained in $\h_2$.
+       \end{itemize}
+\end{theorem}
+\begin{proof}
+
+  Combine Lemmas \ref{lem: A}, \ref{lem: B}, and \ref{lem: C}. The remaining $G$-labeled tunnel hook coverings whose signs are not canceled by these lemmas satisfy conditions (i), (ii), and (iii). Theorem \ref{lem: C} (implicitly using Lemmas \ref{lem: sigma_1} and \ref{lem: sigma_i below sigma_2}) shows that these remaining $G$-labeled tunnel hook coverings all have the identity permutation.
+\end{proof}
+
+\section{Conclusion}\label{sec:conclusion}
+ 
+
+In this paper, we described some positive coefficients of the Schur expansions of claw-free graphs. Our starting point was the signed expression in \Cref{thm:signed-schur-expression}, which holds for all graphs. Since the Foley--Ho\`{a}ng--Merkel $e$-positivity conjecture is for claw-free graphs that are also net-free (\Cref{conj:claw-net-free-e-pos}), it is natural to wonder how our involutions can be extended once the net-free condition is added. For us, the important property of claw-free graphs was that any claw-free bipartite graph is a disjoint union of paths and even cycles. What is the analogous useful property of claw-free, net-free graphs? One candidate could be the fact that any connected claw-free, net-free graph has a ``dominating'' path, meaning that every vertex is either on or adjacent to that path \cite{MR1814207}. Further, any claw-free, net-free graph without a doubly dominating cycle is automatically an incomparability graph of a $(\mathbf{3+1})$-free poset.
+
+
+Our work holds for all claw-free graphs, which include the incomparability graphs of $(\mathbf{3+1})$-free posets. It would be interesting to compare \Cref{main thm} with the Schur expansion found by Gasharov in terms of $P$-tableaux \cite{gasharov_1996} (see his paper for definitions). A natural thought is that perhaps a $G$-labeled tunnel hook covering with the identity permutation is a $P$-tableau. But this is not true. Consider the poset $P$ in Figure~\ref{fig:poset} with  corresponding incomparability graph $G$ in Figure~\ref{fig:incomparability-graph}. The tableau $S$ in Figure~\ref{fig:ptableau1} is a $P$-tableau, but the labeled tunnel hook covering $(S,T)$, where $T$ has the identity permutation, is not a $G$-labeled tunnel hook covering. Indeed, the tunnel word $\tw(S,T)=31524$ does not have a $\CG$-descent at position 3 since $\rk(\tw(S,T),3)=1<\rk(\tw(S,T),4)=2$. 
+Hence, $P$-tableaux are not simply what is being counted by \Cref{main thm}, and it is open to find a correspondence.\footnote{Related, for a poset $P$ with $n$ vertices and incomparability graph $G$, Chow's $F$-expansion combined with the work of Gasharov implies there is a bijection
+\[\{\pi\in S_n: \CG_G(\pi)=K\} \to\{\pi\in S_n: \DES_P(\pi)=K\}\]
+for each $K\subset[n-1]$, where $\DES_P(\pi)$ is the $P$-descent set of $\pi$. However, none is known.
+}
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{.25\textwidth}
+        \centering
+        \begin{tikzpicture}[xscale=1.5]
+         \tikzset{every node/.style={draw,circle,inner sep=1pt}}
+            \node (1) at (0,0) {1};
+            \node (2) at (.5,.5) {2};
+            \node (3) at (0,1) {3};
+            \node (4) at (.5,1.5) {4};
+            \node (5) at (0,2) {5};
+            \draw (1)--(3)--(5)--(2)--(4)--(1);
+        \end{tikzpicture}
+        \caption{$(\mathbf{3+1})$-free poset $P$}\label{fig:poset}
+    \end{subfigure}
+      \begin{subfigure}[b]{.2\textwidth}
+        \centering
+        \begin{tikzpicture}[xscale=1.25]
+        \tikzset{every node/.style={draw,circle,inner sep=1pt}}
+            \node (1) at (0,0) {1};
+            \node (2) at (.5,.5) {2};
+            \node (3) at (1,0) {3};
+            \node (4) at (1.5,.5) {4};
+            \node (5) at (2,0) {5};
+            \draw (1)--(2)--(3)--(4)--(5);
+        \end{tikzpicture}
+        \caption{$G=\inc(P)$}
+        \label{fig:incomparability-graph}
+    \end{subfigure}
+         \begin{subfigure}[b]{.2\textwidth}
+        \centering
+        $\ytableaushort{13,25,4}$
+        \caption{$P$-tableau $S$}
+        \label{fig:ptableau1}
+    \end{subfigure}
+    \caption{}
+\end{figure}
+
+\begin{problem}
+    Suppose $P$ is a $(\mathbf{3+1})$-free poset with incomparability graph $G$. Let $\lambda_1\geq \lambda_2$ and let $k=|V(G)|-\lambda_1-\lambda_2$. Find a bijection between $P$-tableaux of shape $\lambda=(\lambda_1,\lambda_2,1^k)$ and the $G$-labeled tunnel hook coverings described in \Cref{main thm}. 
+\end{problem}
+
+\section*{Acknowledgments}
+
+This project began during the 2024 Graduate Research Workshop in Combinatorics, which was supported by the University of Wisconsin-Milwaukee, the Combinatorics Foundation, and the National Science Foundation (NSF Grant DMS-1953445). B.~A.~Castellano was supported by an NSF Graduate Research Fellowship. We would like to thank Portia Anderson, Jonah Berggren, Aram Bingham, Reuven Hodges, Yichen Ma, Jeremy Martin, and Kyle Salois for their early contributions to this project. We would also like to thank Foster Tom for helpful conversations related to this work.
+
+\section*{AI disclosure statement}
+
+No AI tools were used for any aspect of this work including exploration, brainstorming, coding, computation, mathematical reasoning, proving, writing, generating figures, or proofreading. 
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+
+
+\end{document}
