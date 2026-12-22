@@ -51,6 +51,14 @@ Astra reply #2 (received 02:09 UTC; memos/astra/R2-structural/): an independent 
   (same construction as L12) — give that referee's verdict to both.
   Astra A7 (referee of L14) is now lower priority; better use of scarce Astra usage: literature/priority search with
   full web access and an independent look at Vailaya's proof.
+Astra reply #1 (02:13; memos/astra/R1-full/): third full draft, same architecture — L302 (α ≤ 3), L303 (α ≥ 4,
+  induction on (|V|, twin classes), uses Cao–Yuan–Wang Cor. 9), L304 (exact check: all 24.6M connected CN-free graphs
+  n ≤ 13 e-positive; director re-run in progress in scratchpad/astra1_zip/FHM-checks/verify13).
+Astra reply delivered as "#4" (02:16; memos/astra/R4/): fourth full draft — L305: same α ≤ 3 construction; α ≥ 4 by a
+  different route (wing graph of a maximum stable set, periodic cover, umbrella order ⇒ Vailaya's trace input
+  directly, no Cao–Yuan–Wang). Also proves our L15(b) independently. Which Astra chat produced it: ask the owner.
+FOUR independent derivations now agree on Theorem A's construction and three structural routes agree on the α ≥ 4
+  dichotomy. All of them rest on Vailaya's preprint for the circular-arc case. Remaining risk = that dependency.
 Other claimed results: L15 (c_(n−1,1) ≥ 0 all graphs; c_(n−2,2) ≥ 0 all claw-free), L16 (recurrence; b=3,4; exact check
   n ≤ 12 for CN-free α ≤ 3). L6(c) unreviewed, unused.
 Workers running: counterexample engineer (scratchpad/cex), referee_alpha3, vailaya audit, literature2 (priority re-check #2).

@@ -70,3 +70,9 @@
     CN-free graphs n ≤ 13 e-positive). All filed `claimed`. Astra's stated literature scope: both versions of FHM,
     recent arXiv, full-text searches, two MathDB entries (no posted solution on 21 Dec 2026).
     Director re-ran local_checks.py (2.5 s): output identical. verify13/run.sh started in background 02:17.
+  - 02:16 UTC owner delivered a further Astra draft ("astra 4"; memos/astra/R4/FHM.pdf, 16 pp.): full proposed proof
+    conditional on Vailaya; α ≤ 3 by the same pair/six-set construction; α ≥ 4 by wings + periodic cover + umbrella
+    order (no Cao–Yuan–Wang). Filed L305 (claimed). Its Prop 16 = our L15(b). Director reproduced its ten-vertex
+    averaging example exactly with experiments/csf_baseline.py.
+    Failed route recorded from that draft: local (even fractional) correspondence unique-sink orientations → ordered
+    (2,4) splits preserving triangle invariants fails on the diamond with two leaves (edges 01 14 15 23 24 25 45).
