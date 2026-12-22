@@ -46,14 +46,18 @@ We prove three statements. Their precise forms are Theorems~\ref{F:thm:A}, \ref{
 The \emph{independence number} of a graph is the largest number of pairwise non-adjacent vertices. A \emph{proper circular
 arc graph} is the intersection graph of finitely many arcs of a circle, none of which contains another
 (Definition~\ref{F:def:pca}).
-\begin{description}[leftmargin=1.6em]
-\item[Theorem A (Theorem~\ref{F:thm:A}).] Every graph with no induced claw, no induced net and independence number at
+\begin{theoremA}[Theorem~\ref{F:thm:A}]
+Every graph with no induced claw, no induced net and independence number at
 most $3$ is $e$-positive.
-\item[Theorem B (Theorem~\ref{F:thm:B}).] If every proper circular arc graph is $e$-positive, then every connected graph with
+\end{theoremA}
+\begin{theoremB}[Theorem~\ref{F:thm:B}]
+If every proper circular arc graph is $e$-positive, then every connected graph with
 no induced claw, no induced net and independence number at least $4$ is $e$-positive.
-\item[Main theorem (Theorem~\ref{F:thm:main}).] If every proper circular arc graph is $e$-positive, then every graph with no induced claw
+\end{theoremB}
+\begin{maintheorem}[Theorem~\ref{F:thm:main}]
+If every proper circular arc graph is $e$-positive, then every graph with no induced claw
 and no induced net is $e$-positive.
-\end{description}
+\end{maintheorem}
 Theorem~A does not depend on any result about proper circular arc graphs. The form of Theorem~B proved in the text is
 slightly stronger: it also covers all graphs obtained from $G$ by replacing vertices by cliques
 (Theorem~\ref{B:thm:B}). The main theorem follows from Theorems~A and~B, because the chromatic symmetric function is
@@ -108,9 +112,9 @@ close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states 
 \subsection*{Organization of the paper}
 
 Section~\ref{R:sec:related} reviews the background and related work. Section~\ref{O:sec:overview} gives an overview of the proof.
-Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the conventions, the external results used and
+Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the two external results used and
 the definitions. Part~A proves Theorem~A, and Part~B proves Theorem~B and the main theorem. Section~\ref{L:sec:lean} describes the Lean
-formalization, and Section~\ref{H:sec:produced} describes how this work was produced.
+formalization, and Section~\ref{H:sec:produced} describes how this work was produced. Two appendices give the details of the formal verification and a record of the process.
 
 % NOTE TO DIRECTOR: labels defined elsewhere: O:sec:overview (guessed name), L:sec:lean, H:sec:produced, R:sec:related.
 %

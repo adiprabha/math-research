@@ -4,10 +4,28 @@
 nothing merged, nothing posted. (If a check finds an error it is written HERE, above everything else, and the affected
 lemmas are downgraded.)
 
-Last rewritten: 2026-12-22 18:00 UTC (director). The owner's task of 22 Dec (STAGE 1: process three outside review
-documents + CI workflow; STAGE 2: publication-style paper + arXiv archive) is COMPLETE. Deliverables:
-`manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp.) · `manuscript/fhm-paper.pdf` (paper, 73 pp.;
-source `fhm-paper.tex`; `manuscript/fhm-paper-arxiv.tar.gz`) · `manuscript/verification-report.pdf` (17 pp.).
+Last rewritten: 2026-12-22 18:33 UTC (director). The owner's task of 22 Dec (STAGE 1: process three outside review
+documents + CI workflow; STAGE 2: publication-style paper + arXiv archive) is COMPLETE, and the paper was then
+RESTYLED into a conventional journal format at the owner's request (see "Restyle" below). Deliverables:
+`manuscript/fhm-proof.pdf` (referee version, **version 3**, 49 pp., every use of a hypothesis tagged) ·
+`manuscript/fhm-paper.pdf` (paper, 64 pp.; source `fhm-paper.tex`; `manuscript/fhm-paper-arxiv.tar.gz`) ·
+`manuscript/verification-report.pdf` (17 pp.).
+
+## Restyle of the paper (LOG entry of 18:33 UTC)
+
+- Build: `sh manuscript/assemble-paper.sh` (amsart; sources `paper/*.tex`, `front.tex` from Definitions on, `part-A.tex`,
+  `part-B.tex`). Parts A/B are shared with fhm-proof: `paper/untag.py` drops the blocks between `%%BEGIN-PROOF-ONLY` /
+  `%%END-PROOF-ONLY`, prints the hypothesis tags as nothing and turns "(via X: tags)" into "(by X)" or removes it;
+  `paper/paper_edits.py` then applies 16 listed rewordings (12 citations, 2 theorem headings, 2 section titles).
+  NEVER edit fhm-paper.tex by hand; never change proof wording in the paper only, except through that list.
+- Structure now: abstract, contents, 1 Introduction, 2 Background, 3 Overview, 4 Statements (`paper/statements.tex`),
+  5 Definitions, Part A (6-11), Part B (12-18), 19 The Lean formalization, 20 How this work was produced,
+  Appendix A (details of the formal verification), Appendix B (record of the process), References. Author line and
+  acknowledgements are blank placeholders (comment lines `%%%` in the .tex). Title is neutral; the owner may change it.
+- Checked: one fresh Opus proofreader compared Definitions + Parts A/B with fhm-proof by program — no unintended
+  difference; Theorems 4.1-4.3 identical (`reviews/paper/restyle-proofread.md`). Its fixes were applied.
+  NOT re-reviewed: the 16 rewordings (director's line diff only); the new summary paragraph Section 19.3.
+- The mathematics, the lemma statuses and fhm-proof are unchanged.
 
 ## Stage 1 — outcome (details: LOG.md entries 16:31, 16:57, 17:3x, 17:5x UTC; verification report §11)
 

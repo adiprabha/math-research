@@ -29,12 +29,15 @@ We write $\clawof{c}{x,y,z}$ for the graph in which $c$ is adjacent to $x,y,z$ a
 non-adjacent, and $\netof{p,q,r}{x,y,z}$ for the graph in which $p,q,r$ are pairwise adjacent, $x\sim p$, $y\sim q$,
 $z\sim r$, and there are no other edges. Whenever we say that a graph \emph{contains}
 $\clawof{c}{x,y,z}$ or $\netof{p,q,r}{x,y,z}$ we mean that the named vertices are distinct and induce exactly this
-graph. The four hypotheses of Theorem~\ref{B:thm:B} are denoted by the tags
+graph.
+%%BEGIN-PROOF-ONLY
+The four hypotheses of Theorem~\ref{B:thm:B} are denoted by the tags
 \hCLAW{} (no induced claw), \hNET{} (no induced net), \hALPHA{} ($\alpha(G)\ge4$), \hCONN{} ($G$ is connected).
 In a proof, a tag standing alone marks a direct use of the hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the
 quotation of an earlier statement and name the hypotheses under which that statement was proved; if a step quotes the same statement
 several times, they are given once. Where a step uses an earlier step of the same proof, the tags of the earlier step are not repeated.
 The tags are collected in Section~\ref{B:sec:hyp}.
+%%END-PROOF-ONLY
 
 \begin{definition}[blow-up]\label{B:def:blowup}
 Let $G=(V,E)$ be a graph. A \emph{multiplicity vector} on $V$ is a function $\mu:V\to\Z_{\ge0}$. The
@@ -450,8 +453,10 @@ dominating, then $G$ is a proper circular arc graph.
 
 \noindent\textbf{Standing assumptions of this section.} $G=(V,E)$ is a connected graph with no induced claw and no
 induced net, $m:=\alpha(G)\ge4$, every induced $C_4$ of $G$ is dominating, and $S$ is a fixed stable set with $|S|=m$.
+%%BEGIN-PROOF-ONLY
 In this section \hALPHA{} is also used for $m=|S|\ge4$. Two further tags are used in this section only: \hDOM{} marks the use of the assumption that every
 induced $C_4$ of $G$ is dominating, and \hMAX{} marks the use of $|S|=\alpha(G)$ in the form that no stable set of $G$ has more elements than $S$.
+%%END-PROOF-ONLY
 
 \begin{lemma}[two tools]\label{B:lem:tools}
 \begin{enumerate}[label=\textup{(T\arabic*)}]
@@ -816,6 +821,7 @@ This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\
 \section{Where the hypotheses are used}
 \label{B:sec:hyp}
 
+%%BEGIN-PROOF-ONLY
 The following table collects the tags of the four hypotheses. It has one row for each theorem, lemma and proposition of Part~B, separate rows
 for the parts of a lemma whose hypotheses differ, and two rows for the unnumbered paragraphs of Section~\ref{B:sec:arcs} which contain tags. The row of a theorem refers to its proof.
 Numbers without the word ``via'' are the steps of the proof with a direct use; ``via'' is followed by the earlier statements or displayed formulas
@@ -888,6 +894,7 @@ available under all the standing assumptions of Section~\ref{B:sec:arcs}. The us
 proof of Theorem~\ref{B:thm:main} the hypotheses \hALPHA{} and \hCONN{} are those of the component $G_i$.
 \end{itemize}
 
+%%END-PROOF-ONLY
 For each hypothesis we give a graph which satisfies the other three and for which the implication (b)$\Rightarrow$(a) of Theorem~\ref{B:thm:structure} fails. Each of these graphs has no induced $C_4$. So in each of them (c) holds trivially, and (b) holds as well, because a crossing yields an induced $C_4$. It then only has to be shown that the graph is not PCA.
 We use the following remark on arcs, valid for arcs $I,J$ of a PCA representation belonging to distinct vertices.
 \begin{equation}\label{B:eq:end}

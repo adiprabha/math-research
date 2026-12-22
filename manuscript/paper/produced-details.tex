@@ -1,0 +1,82 @@
+\section{Record of the process}\label{H:sec:appendix}
+
+This appendix supplements Section~\ref{H:sec:produced}. Dates and figures come from the project's log and reports. All times are UTC.
+
+\subsection*{Timeline}
+The project files were created on 21 December 2026 (local time of the owner), and the work started on 22 December 2026 at
+01:16. Apart from the starting archive and
+five outside drafts, dated 21~December, everything described here was done on that one day.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{Round 1} (01:16 to about 02:40). First proofs of Theorems~\ref{F:thm:A} and~\ref{F:thm:B}, first reviews, and
+two literature searches.
+\item \emph{Hardening phase} (from 04:48). The proof text was assembled at 04:58 (version~1) and went through seven checks,
+completed by 06:30; version~2 dates from 05:33. Theorem~\ref{F:thm:A} was formalized in Lean by 05:41. Theorem~\ref{F:thm:B}
+and the full statement followed between 06:12 and 06:36 and were audited by 07:10. The exhaustive computations for Part~B
+were extended until 08:05.
+\item \emph{Outside documents} (from 16:15). A referee report on version~2 with a test archive, a priority search and an
+audit of the Lean statement were filed and checked. Version~3 of the proof text, which corrects the defects reported by
+the referee, was completed at about 17:00.
+\end{itemize}
+The interval from the start of the work to version~3 is about sixteen hours. It contains two periods without logged work, from about 02:40 to 04:48 and from about 08:07 to 16:14, so the logged work amounts to about six hours. This is short for a proof of this
+length, and the reader should take it into account.
+
+\subsection*{Rules for reviews, and a calibration}
+The following rules were meant to limit self-confirmation.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item A statement counts as ``verified'' only after a separate agent, which has not seen the proof being written, has tried
+to break it and failed. A refutation needs an explicit counterexample or a named gap in a named step.
+\item Agreement between agents is not verification, and confidence votes are not used.
+\item Reviewers start with a fresh context and are not shown earlier verdicts. In round~1 they wrote down what a proof would
+have to establish before opening it.
+\item The log is append-only and records failed approaches.
+\end{itemize}
+
+The reviewing procedure was calibrated once. Eight copies of the manuscript, each with one planted error, and two unmodified
+copies were given to ten fresh reviewers in two rounds. All eight errors were found. In the
+unmodified copies no error in a proof was reported; one reviewer noted an incomplete table entry. This is weak evidence. The unmodified copies contained the two faulty sentences that the outside report later identified (see below), and neither of their reviewers reported them; a separate review of Part~B had also passed the step containing the first of them. Six of the ten reviews ran no computation. The planted errors were local slips, each review took between 1.5 and 4 minutes,
+and in the first round the instructions contained a checklist naming the kinds of slip that had been planted.
+
+\subsection*{Errors found along the way}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{A gap in the reduction (round 1).} The first version used one smaller graph for all multiplicities. A reviewer
+found an explicit counterexample to that step. The corrected version uses one of two smaller graphs, depending on which
+side of the pair is smaller.
+\item \emph{A gap in the blow-up argument.} An internal note argued that blow-ups of proper circular arc graphs are again
+of this kind by copying an arc and shifting it. This fails for arcs of length zero and for arcs that meet in one point.
+Lemma~\ref{B:lem:pca-blow} contains the repaired proof.
+\item \emph{False intermediate statements.} Two claims in the internal write-up of Theorem~\ref{F:thm:A} were false as
+written: a counting formula, and a remark following a lemma on heaps. Neither was needed in that form, and both were corrected.
+\item \emph{Abandoned approaches.} These include the claim that every connected graph in the class with independence number
+at least~4 is a proper circular arc graph (false, with an 8-vertex example), a rooted cut inequality, a monotonicity
+statement for two-part coefficients, and an insertion with unit weights.
+\item \emph{Version 1 to version 2.} The text claimed that every use of a hypothesis was marked, which was false. An
+author's initial and a conjecture number were wrong. Three sentences in Part~B were imprecise.
+\item \emph{Version 2 to version 3.} The outside referee report identified two faulty sentences. In
+Lemma~\ref{B:lem:reduction}, Step~5, the image of a walk was called a walk although it can repeat a vertex; repeated terms
+are now deleted. In Lemma~\ref{A:lem:in}, Step~1, an unused remark was inaccurate. An internal reviewer had already reported
+the second sentence, and it had been left in place. The internal reviews had not reported the first.
+\item \emph{Version 3 to this paper.} In versions 1 to 3 each use of a hypothesis was marked by a tag in the text, and
+tables collected the tags. For this paper a program removed the tags, the tables and the passages explaining them. It
+turned each attribution of the form ``(via Lemma~X: tags)'' into ``(by Lemma~X)'', or removed it where the same sentence
+already cited Lemma~X. An AI proofreader compared the result with version~3 by program and found no other difference in
+Section~\ref{F:sec:defs} and Parts~A and~B. It reported two places where one part of a cited lemma was no longer named, and
+several attributions that read badly. These were then reworded by hand: twelve citations, two theorem headings and two
+section titles. The rewordings were checked only by comparing the files line by line. Section~\ref{F:sec:statements} was
+shortened, and the proofreader found its three theorems identical to those of version~3. Sections~\ref{L:sec:lean}
+and~\ref{H:sec:produced} were divided between the main text and these appendices; the summary in
+Section~\ref{L:sec:summary} is new and was not reviewed. Version~3, with all tags, is kept in the repository as
+\texttt{manuscript/fhm-proof.pdf}.
+\item \emph{Process slips.} Several log entries carried estimated times, up to about 12 minutes ahead of the clock, and were
+corrected by later entries. Up to 14 agents ran at once, more than planned. Each of the four agents that proved the
+components of Theorem~\ref{F:thm:B} in Lean finished within about five minutes. The evidence for those proofs is their
+acceptance by the kernels, not the agents' reports.
+\end{itemize}
+
+\subsection*{Reproducibility}
+\begin{sloppypar}
+The repository contains the log (\texttt{LOG.md}), the statements and their reviews (\texttt{lemmas/}, \texttt{reviews/}),
+the programs and their outputs (\texttt{experiments/}), the Lean sources (\texttt{lean/TheoremA/}, \texttt{lean/FHM/},
+\texttt{lean/FHM/final/}) and a verification report with the commands to repeat each check
+(\path{manuscript/verification-report.pdf}). The repository is private at the time of writing, so a reader cannot at present consult these files.
+\end{sloppypar}
+

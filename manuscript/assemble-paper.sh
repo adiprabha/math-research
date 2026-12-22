@@ -1,52 +1,81 @@
 #!/bin/sh
-# Builds the single-file paper fhm-paper.tex from the paper sections (paper/*.tex) and the proof text
-# (front.tex, part-A.tex, part-B.tex -- the same sources as fhm-proof.tex), compiles it, and packs the
-# arXiv source archive. Usage: sh assemble-paper.sh [output-directory]   (default: this directory)
+# Builds the single-file paper fhm-paper.tex, compiles it, and packs the arXiv source archive.
+# Sources: paper/*.tex (the paper's own sections) and the proof text front.tex, part-A.tex, part-B.tex,
+# which are also the sources of the referee version fhm-proof.tex.  The proof text is taken over word
+# for word; only the hypothesis tags of the referee version are removed (see paper/untag.py).
+# Usage: sh assemble-paper.sh [output-directory]   (default: this directory)
 cd "$(dirname "$0")"
 OUT="${1:-.}"
-{
-  printf '%s\n' '\pdfoutput=1'
-  cat preamble.tex
-  cat <<'PRE'
+python3 - "$OUT" <<'PY'
+import re, sys
+sys.path.insert(0, 'paper')
+from untag import untag
+import paper_edits as PE
+out = sys.argv[1]
+rd = lambda p: open(p).read()
+
+pre = rd('preamble.tex').split('\n')
+assert pre[0].startswith('\\documentclass')
+pre[0] = '\\documentclass[11pt,reqno]{amsart}'
+preamble = '\\pdfoutput=1\n' + '\n'.join(pre) + r'''
+\usepackage{microtype}
+\raggedbottom
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.6\baselineskip}{-.5em}{\normalfont\itshape}}
+\makeatother
 \usepackage{url}
-% hypothesis tags of Parts A and B, set in a lighter type than in the referee version
-\newcommand{\CLAW}{{\footnotesize\textsf{[CLAW]}}}
-\newcommand{\NET}{{\footnotesize\textsf{[NET]}}}
-\newcommand{\ALPHA}{{\footnotesize\textsf{[ALPHA]}}}
-\newcommand{\hCLAW}{{\footnotesize\textsf{[CLAW]}}}
-\newcommand{\hNET}{{\footnotesize\textsf{[NET]}}}
-\newcommand{\hALPHA}{{\footnotesize\textsf{[ALPHA$\ge$4]}}}
-\newcommand{\hCONN}{{\footnotesize\textsf{[CONN]}}}
-\newcommand{\hDOM}{{\footnotesize\textsf{[DOM]}}}
-\newcommand{\hMAX}{{\footnotesize\textsf{[MAX]}}}
-\hypersetup{pdftitle={Claw-free, net-free graphs are e-positive, given that proper circular arc graphs are}}
-\title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are\\[4pt]
-\large With a formalization in Lean~4}
-\author{}
+% The proof text of Parts A and B is shared with a referee version in which every use of a hypothesis
+% carries a tag. In this paper the tags are typeset as nothing.
+\newcommand{\CLAW}{\unskip}\newcommand{\NET}{\unskip}\newcommand{\ALPHA}{\unskip}
+\newcommand{\hCLAW}{\unskip}\newcommand{\hNET}{\unskip}\newcommand{\hALPHA}{\unskip}
+\newcommand{\hCONN}{\unskip}\newcommand{\hDOM}{\unskip}\newcommand{\hMAX}{\unskip}
+\renewcommand{\EXT}[1]{\textup{(#1)}}
+\theoremstyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{maintheorem}{Main Theorem}
+\hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs}}
+\title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
+%%% Author line left blank for the author:
+%%% \author{}
+%%% \address{}
+%%% \email{}
 \date{22 December 2026}
+\subjclass[2020]{05E05, 05C15, 05C75, 68V20}
+\keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
 \begin{document}
-\maketitle
-\begin{abstract}
-PRE
-  sed -n '/^%%% ABSTRACT/,/^%%% INTRODUCTION/p' paper/abstract-intro.tex | sed '1d;$d'
-  printf '%s\n' '\end{abstract}' '\setcounter{tocdepth}{1}' '\tableofcontents' ''
-  sed -n '/^%%% INTRODUCTION/,$p' paper/abstract-intro.tex | sed '1d'
-  printf '\n'; cat paper/related.tex
-  printf '\n'; cat paper/overview.tex
-  printf '\n'; sed -n '/^\\section{Statements}/,$p' front.tex | sed '/^%%BEGIN-PROOF-ONLY/,/^%%END-PROOF-ONLY/d'
-  printf '\n%s\n' '\part*{Part A. Independence number at most three}' '\addcontentsline{toc}{part}{Part A. Independence number at most three}'; cat part-A.tex
-  printf '\n%s\n' '\part*{Part B. Independence number at least four, and the main theorem}' '\addcontentsline{toc}{part}{Part B. Independence number at least four, and the main theorem}'; cat part-B.tex
-  printf '\n%s\n' '\part*{Formalization and provenance}' '\addcontentsline{toc}{part}{Formalization and provenance}'
-  cat paper/lean.tex
-  printf '\n'; cat paper/produced.tex
-  printf '\n%s\n' '\section*{Acknowledgements}' '' ''
-  cat paper/refs.tex
-  printf '\n%s\n' '\end{document}'
-} | grep -v '^[[:space:]]*%' > "$OUT/fhm-paper.tex"
+'''
+ai = rd('paper/abstract-intro.tex')
+abstract = ai.split('%%% ABSTRACT')[1].split('%%% INTRODUCTION')[0].strip('\n')
+intro = ai.split('%%% INTRODUCTION')[1]
+front = rd('front.tex')
+defs = front[front.index('\\section{Definitions}'):]
+assert '%%BEGIN-PROOF-ONLY' not in defs
+defs = PE.apply(defs, PE.EDITS_DEFS)
+def part(p, edits):
+    return PE.apply(untag(rd(p)), edits)
+doc = [preamble,
+       '\\begin{abstract}\n' + abstract + '\n\\end{abstract}\n\\maketitle\n\\setcounter{tocdepth}{1}\n\\tableofcontents\n',
+       intro, rd('paper/related.tex'), rd('paper/overview.tex'), rd('paper/statements.tex'), defs,
+       '\\part*{Part A. Independence number at most three}\n',
+       part('part-A.tex', PE.EDITS_A),
+       '\\part*{Part B. Independence number at least four, and the main theorem}\n',
+       part('part-B.tex', PE.EDITS_B),
+       '\\part*{Formalization and provenance}\n',
+       rd('paper/lean.tex'), rd('paper/produced.tex'),
+       '%%% Acknowledgements left blank for the author:\n%%% \\section*{Acknowledgements}\n',
+       '\\appendix\n', rd('paper/lean-details.tex'), rd('paper/produced-details.tex'),
+       rd('paper/refs.tex'), '\\end{document}\n']
+text = '\n\n'.join(doc)
+# drop comment lines (working notes); lines beginning with %%% are placeholders for the author and stay
+text = '\n'.join(l for l in text.split('\n') if not (l.lstrip().startswith('%') and not l.startswith('%%%')))
+text = re.sub(r'\n{3,}', '\n\n', text)
+open(out + '/fhm-paper.tex', 'w').write(text)
+PY
+[ $? -eq 0 ] || exit 1
 cd "$OUT" || exit 1
-pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex | grep -E "Output written|undefined|multiply|Overfull" 
-grep -c "Overfull" fhm-paper.log
-rm -f fhm-paper.aux fhm-paper.out fhm-paper.toc
+pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error fhm-paper.tex | grep -E "Output written|undefined|multiply"
+echo "overfull lines: $(grep -c 'Overfull' fhm-paper.log)"
+rm -f fhm-paper.aux fhm-paper.out fhm-paper.toc fhm-paper.log
 # arXiv source archive: the single TeX file (bibliography inline, no figures)
 tar --sort=name --mtime='2026-12-22 00:00:00' --owner=0 --group=0 --numeric-owner -czf fhm-paper-arxiv.tar.gz fhm-paper.tex
-rm -f fhm-paper.log

@@ -1,5 +1,5 @@
 \pdfoutput=1
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,23 +28,32 @@
 \newcommand{\nadj}{\not\sim}
 \newcommand{\Step}[1]{\smallskip\noindent\textbf{Step #1.}\ }
 \newcommand{\EXT}[1]{\textsf{[EXT~#1]}}
+
+\usepackage{microtype}
+\raggedbottom
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.6\baselineskip}{-.5em}{\normalfont\itshape}}
+\makeatother
 \usepackage{url}
-\newcommand{\CLAW}{{\footnotesize\textsf{[CLAW]}}}
-\newcommand{\NET}{{\footnotesize\textsf{[NET]}}}
-\newcommand{\ALPHA}{{\footnotesize\textsf{[ALPHA]}}}
-\newcommand{\hCLAW}{{\footnotesize\textsf{[CLAW]}}}
-\newcommand{\hNET}{{\footnotesize\textsf{[NET]}}}
-\newcommand{\hALPHA}{{\footnotesize\textsf{[ALPHA$\ge$4]}}}
-\newcommand{\hCONN}{{\footnotesize\textsf{[CONN]}}}
-\newcommand{\hDOM}{{\footnotesize\textsf{[DOM]}}}
-\newcommand{\hMAX}{{\footnotesize\textsf{[MAX]}}}
-\hypersetup{pdftitle={Claw-free, net-free graphs are e-positive, given that proper circular arc graphs are}}
-\title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are\\[4pt]
-\large With a formalization in Lean~4}
-\author{}
+\newcommand{\CLAW}{\unskip}\newcommand{\NET}{\unskip}\newcommand{\ALPHA}{\unskip}
+\newcommand{\hCLAW}{\unskip}\newcommand{\hNET}{\unskip}\newcommand{\hALPHA}{\unskip}
+\newcommand{\hCONN}{\unskip}\newcommand{\hDOM}{\unskip}\newcommand{\hMAX}{\unskip}
+\renewcommand{\EXT}[1]{\textup{(#1)}}
+\theoremstyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{maintheorem}{Main Theorem}
+\hypersetup{pdftitle={Chromatic symmetric functions of claw-free, net-free graphs}}
+\title[Claw-free, net-free graphs]{Chromatic symmetric functions of\\ claw-free, net-free graphs}
+%%% Author line left blank for the author:
+%%% \author{}
+%%% \address{}
+%%% \email{}
 \date{22 December 2026}
+\subjclass[2020]{05E05, 05C15, 05C75, 68V20}
+\keywords{chromatic symmetric function, $e$-positivity, claw-free graph, proper circular arc graph, formal proof}
 \begin{document}
-\maketitle
+
 \begin{abstract}
 Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and no induced net has an $e$-positive
 chromatic symmetric function. We prove this for graphs of independence number at most $3$. For connected graphs of
@@ -57,6 +66,7 @@ statement has been checked by the kernel of Lean~4, with the standard axioms onl
 formalization of his theorem at a pinned commit. The written proofs, the Lean development and the reviews of both were produced by AI systems. The records of the project show no check of
 any of them by a human.
 \end{abstract}
+\maketitle
 \setcounter{tocdepth}{1}
 \tableofcontents
 
@@ -96,14 +106,18 @@ We prove three statements. Their precise forms are Theorems~\ref{F:thm:A}, \ref{
 The \emph{independence number} of a graph is the largest number of pairwise non-adjacent vertices. A \emph{proper circular
 arc graph} is the intersection graph of finitely many arcs of a circle, none of which contains another
 (Definition~\ref{F:def:pca}).
-\begin{description}[leftmargin=1.6em]
-\item[Theorem A (Theorem~\ref{F:thm:A}).] Every graph with no induced claw, no induced net and independence number at
+\begin{theoremA}[Theorem~\ref{F:thm:A}]
+Every graph with no induced claw, no induced net and independence number at
 most $3$ is $e$-positive.
-\item[Theorem B (Theorem~\ref{F:thm:B}).] If every proper circular arc graph is $e$-positive, then every connected graph with
+\end{theoremA}
+\begin{theoremB}[Theorem~\ref{F:thm:B}]
+If every proper circular arc graph is $e$-positive, then every connected graph with
 no induced claw, no induced net and independence number at least $4$ is $e$-positive.
-\item[Main theorem (Theorem~\ref{F:thm:main}).] If every proper circular arc graph is $e$-positive, then every graph with no induced claw
+\end{theoremB}
+\begin{maintheorem}[Theorem~\ref{F:thm:main}]
+If every proper circular arc graph is $e$-positive, then every graph with no induced claw
 and no induced net is $e$-positive.
-\end{description}
+\end{maintheorem}
 Theorem~A does not depend on any result about proper circular arc graphs. The form of Theorem~B proved in the text is
 slightly stronger: it also covers all graphs obtained from $G$ by replacing vertices by cliques
 (Theorem~\ref{B:thm:B}). The main theorem follows from Theorems~A and~B, because the chromatic symmetric function is
@@ -158,10 +172,9 @@ close to known theorems on claw-free graphs. Section~\ref{R:sec:related} states 
 \subsection*{Organization of the paper}
 
 Section~\ref{R:sec:related} reviews the background and related work. Section~\ref{O:sec:overview} gives an overview of the proof.
-Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the conventions, the external results used and
+Sections~\ref{F:sec:statements} and~\ref{F:sec:defs} contain the statements, the two external results used and
 the definitions. Part~A proves Theorem~A, and Part~B proves Theorem~B and the main theorem. Section~\ref{L:sec:lean} describes the Lean
-formalization, and Section~\ref{H:sec:produced} describes how this work was produced.
-
+formalization, and Section~\ref{H:sec:produced} describes how this work was produced. Two appendices give the details of the formal verification and a record of the process.
 
 \section{Background and related work}\label{R:sec:related}
 
@@ -378,7 +391,6 @@ corrections. That search did not list the closest earlier structure theory, desc
 lists of citing papers in Google Scholar. The following works were not seen in the original and are cited through other sources: Stanley's papers of 1995 and 1998 and his \emph{Enumerative Combinatorics}, the paper of Stanley and Stembridge, Macdonald's
 book, and the papers of Viennot, of Greene and Zaslavsky, and of Chudnovsky and Seymour. An earlier result under a different terminology may have been
 missed.
-
 
 \section{Overview of the proof}\label{O:sec:overview}
 
@@ -613,7 +625,7 @@ In A7 the dependence on A4 is only through the definition of pair heaps, which r
 
 \subsection{Where each hypothesis is used}\label{O:sec:hyp}
 
-Sections~\ref{A:sec:hyp} and~\ref{B:sec:hyp} list every use. In Part~A, the bound $\alpha\le3$ is used almost everywhere, beginning with the three
+Sections~\ref{A:sec:hyp} and~\ref{B:sec:hyp} show by examples that the hypotheses cannot be omitted. In Part~A, the bound $\alpha\le3$ is used almost everywhere, beginning with the three
 formal roots. Claw-freeness gives that every vertex outside a triple is $B$-adjacent to some vertex of it, and it is used for
 $i_2=s_1s_3$, $i_3\le s_3^2$ and $i_4=0$. Net-freeness excludes suns and is used for $i_3\le s_3^2$ and $i_4=0$. Connectedness is not used. For the claw one has
 $c_{(2,2)}=-2$, and for the net $c_{(3,3)}=-6$; Section~\ref{A:sec:hyp} names the first step that fails for each.
@@ -623,8 +635,7 @@ Theorem~B fails: $c_{(2,2,1)}(K_{1,4})=-3$ (Example~\ref{B:ex:claw}), and a net 
 (Example~\ref{B:ex:net}). If $\alpha\ge4$ or connectedness is omitted, the implication (b)$\Rightarrow$(a) of the structure theorem fails
 (Example~\ref{B:ex:alpha}), but the examples given there are $e$-positive.
 
-
-\section{Statements}\label{F:sec:statements}
+\section{Statements and conventions}\label{F:sec:statements}
 
 All graphs are finite and simple. The definitions of all terms are collected in Section~\ref{F:sec:defs}.
 
@@ -643,49 +654,32 @@ $e$-positive.
 \end{theorem}
 
 Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and Theorem~\ref{F:thm:B} is called
-Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B.
-The conjecture is due to A.~M.~Foley, C.~T.~Ho\`ang and O.~D.~Merkel, \emph{Classes of graphs with $e$-positive
-chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51. In the preprint version
-arXiv:1808.03391v1 it is Conjecture~4.3: ``If $G$ is not $e$-positive, then $G$ contains an induced claw or an induced
-net'', which is the contrapositive of the conclusion of Theorem~\ref{F:thm:main}. Conjecture~4.2 of the same preprint
-states that all induced subgraphs of a graph are $e$-positive if and only if the graph has no induced claw and no
-induced net. The two statements are equivalent: an induced subgraph of a graph with no induced claw and no induced
-net has no induced claw and no induced net, and the claw and the net are not $e$-positive
-(Section~\ref{A:sec:hyp}). In the journal version (p.~17) the first statement is Conjecture~22 and the second is
-Conjecture~21, where a graph is called strongly $e$-positive if all its induced subgraphs are $e$-positive.
+Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B. The conclusion of
+Theorem~\ref{F:thm:main} is the conjecture of Foley, Ho\`ang and Merkel \cite[Conjecture~22]{FHM19} discussed in
+Section~\ref{P:sec:intro}.
 
 \subsection*{External results used}
 
+The proofs use two results that are not proved in this paper. They are referred to as \EXT{V} and \EXT{Sym}.
 \begin{description}[leftmargin=1.6em]
-\item[\EXT{V}] A.~Vailaya, \emph{Proper circular arc graphs are $e$-positive}, arXiv:2609.33124v3 (26 October 2026),
-Lemma~6 and Theorem~21: every proper circular arc graph is $e$-positive. (Theorem~21 of the preprint is stated for a
-proper circular arc graph presented as the trace of a marked natural unit interval graph; Lemma~6 of the preprint
-states that every proper circular arc graph has such a presentation. The definition of proper circular arc graphs is
-in Definition~3 there.) Here ``proper circular arc graph'' and ``$e$-positive''
+\item[\EXT{V}] Every proper circular arc graph is $e$-positive. This is due to Vailaya
+\cite[Lemma~6 and Theorem~21]{Vailaya26}: Theorem~21 of the preprint is stated for a
+proper circular arc graph presented as the trace of a marked natural unit interval graph, and Lemma~6 of the preprint
+states that every proper circular arc graph has such a presentation. Here ``proper circular arc graph'' and ``$e$-positive''
 are taken in the sense of Definitions~\ref{F:def:pca} and~\ref{F:def:epos} below, which are the definitions of the formal
-statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only, and every use is
-marked by the tag \EXT{V}.
+statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only.
 \item[\EXT{Sym}] The fundamental theorem of symmetric functions: the products
 $e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$, $\lambda$ a partition of $n$, form a basis of the $\Q$-vector space of
 homogeneous symmetric functions of degree $n$ in infinitely many variables with rational coefficients, and the
 elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
-the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials},
-2nd ed., Oxford 1995, Chapter~I, Section~2; we have not seen the book and do not give an item number). It is used to define the coefficients $c_\lambda(G)$
-(Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, in Part~A only through the linear independence of the
-$e_\lambda$ (Lemma~\ref{A:lem:coeff}, Step~4; the three-variable case needed in Part~A is proved there, in
-Lemma~\ref{A:lem:roots}), and in Part~B in Lemma~\ref{B:lem:mult}(b), in the last sentence of the proof of Theorem~\ref{B:thm:avg} and in the
-proof of Theorem~\ref{B:thm:B} (linearity of the coefficients $c_\lambda$), and in Examples~\ref{B:ex:claw}
-and~\ref{B:ex:net} (algebraic independence of $e_1,e_2$ in two variables, and a homomorphism defined on the generators
-$e_i$). These places are marked by the tag \EXT{Sym}. Wherever else a coefficient $c_\lambda$ is mentioned, \EXT{Sym}
-enters only through Definition~\ref{F:def:epos} and is not tagged again.
+the ring of symmetric polynomials in $k$ variables; see \cite[Chapter~I, Section~2]{Macdonald95}. It is used to define the coefficients $c_\lambda(G)$
+(Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, and at the places where it is cited.
 \end{description}
 
 No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
-proof, also use the expansion of $X_G$ in power sums (R.~P.~Stanley, \emph{A symmetric function generalization of the
-chromatic polynomial of a graph}, Adv.\ Math.\ 111 (1995), Theorem~2.5, as quoted in S.~Dahlberg, A.~Foley and S.~van Willigenburg, arXiv:1703.05770v3, Lemma~2.3) and Newton's identities; this is said where
-it happens. In particular, no characterisation of proper circular arc graphs by forbidden
+proof, also use the expansion of $X_G$ in power sums (\cite[Theorem~2.5]{Stanley95}, as quoted in
+\cite[Lemma~2.3]{DFvW20}) and Newton's identities. In particular, no characterisation of proper circular arc graphs by forbidden
 induced subgraphs is used: Part~B constructs arc representations directly.
-
 
 \section{Definitions}\label{F:sec:defs}
 
@@ -741,9 +735,9 @@ The graph with no vertices is a proper circular arc graph.
 \end{definition}
 
 \begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
-The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4
+Vailaya's preprint \cite{Vailaya26} is accompanied by a formalisation in Lean~4
 (\texttt{github.com/goombamaui/ProperCircularArcGraphs}, commit \texttt{9c0f9ab}; the statement referred to here is
-the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}; in the file \texttt{comparator/Solution.lean} it is derived from the library theorem \texttt{ProperCircularArc.pca\_graph\_epositive\_infinite}). Its statement that every proper circular arc graph is $e$-positive uses the
+the theorem \texttt{pca\_epositive} in the file \texttt{comparator/Challenge.lean}; in the file \texttt{comparator/Solution.lean} it is derived from the library theorem \path{ProperCircularArc.pca_graph_epositive_infinite}). Its statement that every proper circular arc graph is $e$-positive uses the
 definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
 and expresses $e$-positivity as follows: there is a polynomial $P$ with non-negative rational coefficients in
 variables $y_0,y_1,\dots$ such that for every $N\ge 0$ the polynomial
@@ -787,7 +781,6 @@ for all $\lambda$.
 
 \part*{Part A. Independence number at most three}
 
-\addcontentsline{toc}{part}{Part A. Independence number at most three}
 \providecommand{\CLAW}{\textbf{[CLAW]}}
 \providecommand{\NET}{\textbf{[NET]}}
 \providecommand{\ALPHA}{\textbf{[ALPHA]}}
@@ -803,21 +796,13 @@ for all $\lambda$.
 
 This part proves the following theorem.
 
-\begin{theorem}[Theorem A]\label{A:thm:main}
+\begin{theorem}[Theorem~A; Theorem~\ref{F:thm:A}]\label{A:thm:main}
 Let $G$ be a finite simple graph with no induced claw, no induced net, and $\alpha(G)\le 3$.
 Then every coefficient $c_\lambda(G)$ in $X_G=\sum_\lambda c_\lambda(G)e_\lambda$ is non-negative.
 \end{theorem}
 
 No connectivity assumption is made. The graph with no vertices is allowed; its chromatic symmetric function is
 $1=e_\varnothing$.
-
-The three hypotheses are denoted by the tags \CLAW\ (no induced claw), \NET\ (no induced net) and \ALPHA\
-($\alpha(G)\le3$). In the statements and proofs of Sections~\ref{A:sec:setup}--\ref{A:sec:proof} a tag standing alone marks a direct use of the
-hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the quotation of an earlier statement, or of an earlier part of
-the same statement, and name the hypotheses that the proof of the quoted part uses, directly or through its own quotations; if a step quotes the
-same part several times, they are given once. If a proof or a definition quotes a lemma, proposition or theorem, or a part of one, and the same step contains no such
-attribution for it, then no hypothesis is used in the proof of the quoted part. Where a step uses an earlier step of the same proof, the tags of the earlier step are not
-repeated. Section~\ref{A:sec:hyp} collects the tags.
 
 The lemmas, propositions and theorems of Sections~\ref{A:sec:setup}, \ref{A:sec:heaps} and~\ref{A:sec:pairs}, as well as Lemma~\ref{A:lem:choose} and
 Theorem~\ref{A:thm:EK}, name in their statements those of the three hypotheses under which they are proved. The other definitions and statements that depend on
@@ -827,7 +812,6 @@ the hypotheses rely on standing assumptions:
 pairs'' to the end of the section, $G$ is claw-free and net-free with $\alpha(G)\le3$;
 \item in the subsection ``Starts, paths and targets'' of Section~\ref{A:sec:insertion}, in addition, $b,d\ge1$, $n=2b+d$ and $m=\min(b,d)$.
 \end{itemize}
-In Section~\ref{A:sec:insertion} the fact that $M$-heaps are defined is part of the first standing assumption and is not tagged again.
 
 The coefficients $c_\lambda(G)$ are those of Definition~\ref{F:def:epos}, which rests on \EXT{Sym}. Apart from this definition, \EXT{Sym} is
 used in Part~A only in Step~4 of the proof of Lemma~\ref{A:lem:coeff}.
@@ -1009,7 +993,7 @@ $\phi_{G[S]}$ agree on $\epsilon_1,\epsilon_2,\epsilon_3$, and so they are equal
 \end{equation}
 
 \Step{4} Take $S=V\setminus T$ in \eqref{A:eq:restrict}. Since $\alpha(G-T)\le\alpha(G)\le3$ \ALPHA, Lemma~\ref{A:lem:coeff} applies to $G-T$ and gives
-$\coef{z^{V\setminus T}}{\phi_G(m_\mu)}=c_\mu(G-T)$ \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}. Together with Steps 1 and 2 this proves the formula. If $\mu=\varnothing$, then $n=3$, and
+$\coef{z^{V\setminus T}}{\phi_G(m_\mu)}=c_\mu(G-T)$. Together with Steps 1 and 2 this proves the formula. If $\mu=\varnothing$, then $n=3$, and
 $G-T$ has no vertices.
 \end{proof}
 
@@ -1029,11 +1013,11 @@ K=\begin{cases}\epsilon_3^{\,d}\;p_{b-d}(q)&\text{if }b>d,\\ \epsilon_3^{\,b}\;p
 \end{lemma}
 \begin{proof}
 \Step{1} The distinct rearrangements of $(b,b,0)$ are three in number, and
-$m_{(b,b)}=r_2^br_3^b+r_1^br_3^b+r_1^br_2^b=q_1^b+q_2^b+q_3^b$. Lemma~\ref{A:lem:coeff} gives (a) \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
+$m_{(b,b)}=r_2^br_3^b+r_1^br_3^b+r_1^br_2^b=q_1^b+q_2^b+q_3^b$. Lemma~\ref{A:lem:coeff} gives (a).
 
 \Step{2} The numbers $b+d,b,0$ are distinct, so $m_{(b+d,b)}$ is the sum of the six monomials $r_i^{b+d}r_j^b$ with $i\neq j$. For each $k$, let
 $\{i,j,k\}=\{1,2,3\}$; the two monomials not involving $r_k$ have sum $(r_ir_j)^b(r_i^d+r_j^d)=q_k^b\,(p_d(r)-r_k^d)$. Summing over $k$ gives
-$m_{(b+d,b)}=p_b(q)p_d(r)-\sum_kq_k^br_k^d=E-K$. Lemma~\ref{A:lem:coeff} gives (b) \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
+$m_{(b+d,b)}=p_b(q)p_d(r)-\sum_kq_k^br_k^d=E-K$. Lemma~\ref{A:lem:coeff} gives (b).
 
 \Step{3} By \eqref{A:eq:qrelations}, $q_kr_k=\epsilon_3$. If $b>d$, then $q_k^br_k^d=\epsilon_3^dq_k^{b-d}$. If $b<d$, then
 $q_k^br_k^d=\epsilon_3^br_k^{d-b}$. If $b=d$, then $q_k^br_k^d=\epsilon_3^b$. Summing over $k=1,2,3$ gives (c).
@@ -1186,7 +1170,7 @@ Let $\alpha(G)\le3$, $d\ge1$ and $S\subseteq V$. Then $\coef{z^S}{\phi(p_d(r))}$
 
 \Step{2} The logarithm of power series in $t$ with constant term $1$ over a commutative $\Q$-algebra is additive: $\log(FG)=\log F+\log G$. Indeed, differentiating $\log F=-\sum_{k\ge1}(1-F)^k/k$ term by term with respect to $t$ gives $\sum_{k\ge1}(1-F)^{k-1}F'=F'/F$, because $\sum_{k\ge0}(1-F)^k=1/F$; so $\log(FG)$ and $\log F+\log G$ have the same derivative $F'/F+G'/G$ and the same constant term $0$, and a power series over a $\Q$-algebra is determined by its derivative and its constant term. Also $-\log(1-rt)=\sum_{d\ge1}r^dt^d/d$ by the definition of the logarithm. Hence in $\Lambda_3[[t]]$, $-\log\prod_i(1-r_it)=\sum_{d\ge1}p_d(r)t^d/d$. Applying $\phi$ gives $d\cdot\coef{t^d}{(-\log\mathcal J(t))}=\phi(p_d(r))$. All weights are $1$, so Proposition~\ref{A:prop:heaps} gives the first claim.
 
-\Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
+\Step{3} For $n\ge1$ we have $m_{(n)}=r_1^n+r_2^n+r_3^n=p_n(r)$. Lemma~\ref{A:lem:coeff} and the first claim give the second.
 \end{proof}
 
 \section{Commuting pairs}\label{A:sec:pairs}
@@ -1215,7 +1199,7 @@ For disjoint pairs $e,f$ write $e\to f$ if some endpoint $x$ of $e$ is $B$-adjac
 
 \Step{2} (b) By definition $f\cup g$ contains a triple $T$. If $x$ were $B$-adjacent to all vertices of $f\cup g$, then $T\cup\{x\}$ would be a $K_4$ \ALPHA.
 
-\Step{3} (c) Let $e_1\in e$ be over $f$ and let $y\in e$ be over $g$. By (b), $e_1$ is not over $g$ \Avia{(b)}{\ALPHA}, so $y\ne e_1$. Put $e_2=y$.
+\Step{3} (c) Let $e_1\in e$ be over $f$ and let $y\in e$ be over $g$. By (b), $e_1$ is not over $g$, so $y\ne e_1$. Put $e_2=y$.
 \end{proof}
 
 \subsection{Two commuting pairs}
@@ -1230,7 +1214,7 @@ Let $G$ be claw-free with $\alpha(G)\le3$. Then $i_2=s_1s_3$.
 
 \Step{3} If $A$ contains no triple, both coefficients are $0$.
 
-\Step{4} Suppose $A$ contains exactly one triple $T$, and let $A=T\cup\{v\}$. By Lemma~\ref{A:lem:translate}(b), $N_T(v)\ne\varnothing$ \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW}. If $u,u'\in N_T(v)$ were distinct, then $\{u,u',v\}$ would be a second triple in $A$. So $N_T(v)=\{u\}$ for one vertex $u$.
+\Step{4} Suppose $A$ contains exactly one triple $T$, and let $A=T\cup\{v\}$. By Lemma~\ref{A:lem:translate}(b), $N_T(v)\ne\varnothing$. If $u,u'\in N_T(v)$ were distinct, then $\{u,u',v\}$ would be a second triple in $A$. So $N_T(v)=\{u\}$ for one vertex $u$.
 A perfect matching of $B[A]$ must contain the edge $uv$, and the other two vertices of $T$ are $B$-adjacent. So there is exactly one perfect matching. Both coefficients are $1$.
 
 \Step{5} Suppose $A$ contains two distinct triples. They have two common vertices, so $A=\{x,x',y,y'\}$ with triples $xx'y$ and $xx'y'$. The five $2$-subsets of $A$ other than $yy'$ are $B$-edges. The set $yy'$ is not a $B$-edge, since $A$ is not a $K_4$ \ALPHA. The $3$-subsets of $A$ other than these two triples are
@@ -1245,7 +1229,7 @@ Let $G$ be net-free with $\alpha(G)\le3$. Let $e,f,g$ be pairwise disjoint and p
 \begin{proof}
 \Step{1} By Lemma~\ref{A:lem:arrows}(a), choose for each two of the three pairs one arrow that holds between them. This gives a tournament on $\{e,f,g\}$ with three arrows, so the out-degrees have sum $3$. Either some pair has out-degree $2$, or all out-degrees are $1$.
 
-\Step{2} Suppose some pair has out-degree $2$. Rename the pairs so that $e\to f$ and $e\to g$; the hypotheses and the conclusion do not depend on the names. By Lemma~\ref{A:lem:arrows}(c) \Avia{Lemma~\ref{A:lem:arrows}(c)}{\ALPHA} the endpoints of $e$ can be named so that $e_1$ is over $f$ and $e_2$ is over $g$. Then $\{e_1\}\cup f$ and $\{e_2\}\cup g$
+\Step{2} Suppose some pair has out-degree $2$. Rename the pairs so that $e\to f$ and $e\to g$; the hypotheses and the conclusion do not depend on the names. By Lemma~\ref{A:lem:arrows}(c) the endpoints of $e$ can be named so that $e_1$ is over $f$ and $e_2$ is over $g$. Then $\{e_1\}\cup f$ and $\{e_2\}\cup g$
 are disjoint triples with union $e\cup f\cup g$.
 
 \Step{3} Suppose all out-degrees are $1$. Rename the pairs so that $e\to f$; then the arrow out of $f$ goes to $g$, since $e$ and $f$ are joined by the arrow $e\to f$ only, and the arrow out of $g$ goes to $e$. So $e\to f\to g\to e$. Name the endpoints so that $e_1$ is over $f$, $f_1$ is over $g$, $g_1$ is over $e$, and $e=e_1e_2$, $f=f_1f_2$, $g=g_1g_2$. The following are $B$-edges:
@@ -1262,7 +1246,7 @@ In particular $e_1f_1g_1$ is a triple.
 \end{itemize}
 
 \Step{5} At least one of $e_2f_2$, $f_2g_2$, $g_2e_2$ is a $B$-edge. Suppose none is. By \eqref{A:eq:cyc} and Step 4, $e_2$ is $B$-adjacent to $e_1,g_1$ and not to $f_1$; $f_2$ is $B$-adjacent to $e_1,f_1$ and not to $g_1$; $g_2$ is $B$-adjacent to $f_1,g_1$ and not to $e_1$. So
-$(f_1,g_1,e_1;\,e_2,f_2,g_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
+$(f_1,g_1,e_1;\,e_2,f_2,g_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c).
 
 \Step{6} In each of the three cases the six vertices split into two triples, with edges from \eqref{A:eq:cyc} and the additional edge:
 \begin{itemize}
@@ -1289,7 +1273,7 @@ $C_6$ & $a_1a_1',\ a_2a_1',\ a_2a_2',\ a_3a_2',\ a_3a_3',\ a_1a_3'$\\
 \end{center}
 \end{lemma}
 \begin{proof}
-\Step{1} Apply Lemma~\ref{A:lem:translate}(a),(b) to the triple $S$ and each vertex of $S'$, and to the triple $S'$ and each vertex of $S$. Every vertex of $H$ has degree at least $1$ \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW} and at most $2$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}.
+\Step{1} Apply Lemma~\ref{A:lem:translate}(a),(b) to the triple $S$ and each vertex of $S'$, and to the triple $S'$ and each vertex of $S$. Every vertex of $H$ has degree at least $1$ by Lemma~\ref{A:lem:translate}(b) and at most $2$ by Lemma~\ref{A:lem:translate}(a).
 
 \Step{2} The graph $H$ contains no $4$-cycle. A $4$-cycle would consist of distinct $u,v\in S$ and distinct $u',v'\in S'$ with $uu',uv',vu',vv'$ all $B$-edges; with $uv$ and $u'v'$ this would be a $K_4$ \ALPHA.
 
@@ -1322,7 +1306,7 @@ $\coef{z^A}{i_3}$ & $0$ & $1$ & $4$ & $4$ & $8$\\
 Here $\coef{z^A}{s_3^2}$ counts ordered pairs of disjoint triples with union $A$, and $\coef{z^A}{i_3}$ counts unordered partitions of $A$ into three pairwise commuting pairs.
 \end{lemma}
 \begin{proof}
-Use the names of Lemma~\ref{A:lem:types} \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}. The $B$-edges inside $A$ are the three edges inside $S$, the three edges inside $S'$, and the edges of $H$.
+Use the names of Lemma~\ref{A:lem:types}. The $B$-edges inside $A$ are the three edges inside $S$, the three edges inside $S'$, and the edges of $H$.
 
 \Step{1} \emph{What the coefficients count.} By \eqref{A:eq:product}, $\coef{z^A}{s_3^2}$ is the number of ordered pairs $(T,T')$ of triples with $T\sqcup T'=A$. It is twice the number of \emph{splittings}, a splitting being an unordered set $\{T,T'\}$ of two disjoint triples with union $A$. The statement about $i_3$ is Definition~\ref{A:def:commute}.
 
@@ -1330,9 +1314,9 @@ Use the names of Lemma~\ref{A:lem:types} \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \
 \begin{equation}\label{A:eq:splitcrit}
 a_k'\text{ is }H\text{-adjacent to }a_i,a_j,\quad\text{and}\quad a_l\text{ is }H\text{-adjacent to }a_p',a_q' .
 \end{equation}
-So the other splittings correspond to the pairs $(a_l,a_k')$ such that $a_k'$ is $H$-adjacent to both elements of $S\setminus\{a_l\}$ and $a_l$ is $H$-adjacent to both elements of $S'\setminus\{a_k'\}$. Both vertices then have degree $2$ in $H$ \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.
+So the other splittings correspond to the pairs $(a_l,a_k')$ such that $a_k'$ is $H$-adjacent to both elements of $S\setminus\{a_l\}$ and $a_l$ is $H$-adjacent to both elements of $S'\setminus\{a_k'\}$. Both vertices then have degree $2$ in $H$ (by Lemma~\ref{A:lem:types}).
 
-\Step{3} \emph{Splittings, type by type \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.}
+\Step{3} \emph{Splittings, type by type.} The types are those of Lemma~\ref{A:lem:types}.
 \begin{itemize}
 \item $3K_2$: no vertex has degree $2$. The only splitting is $\{a_1a_2a_3,\ a_1'a_2'a_3'\}$. Total $1$.
 \item $P_4+K_2$: the only vertex of $S'$ of degree $2$ is $a_1'$, with neighbours $a_1,a_2$. So $a_l=a_3$, but $a_3$ has degree $1$. The only splitting is $\{a_1a_2a_3,\ a_1'a_2'a_3'\}$. Total $1$.
@@ -1353,7 +1337,7 @@ $a_ia_p'a_q'$ is a triple, and if $a_ja_p'\in H$ then $a_ia_ja_p'$ is a triple. 
 
 (ii) In a partition of kind II, $a_ia_j$ and $a_la_k'$ commute because their union contains the triple $S$, and $a_p'a_q'$ and $a_la_k'$ commute because their union contains the triple $S'$. The pairs $a_ia_j$ and $a_p'a_q'$ commute if and only if one of the four vertices $a_i,a_j,a_p',a_q'$ is $H$-adjacent to both vertices of the other pair; such a vertex and that pair form a triple, called the \emph{witness}.
 
-\Step{6} \emph{Partitions of kind I into pairwise commuting pairs \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.}
+\Step{6} \emph{Partitions of kind I into pairwise commuting pairs.} The types are those of Lemma~\ref{A:lem:types}.
 \begin{itemize}
 \item $3K_2$: the only candidate is $\{a_1a_1',a_2a_2',a_3a_3'\}$. The pairs $a_1a_1'$ and $a_2a_2'$ do not commute, since $a_1a_2'$ and $a_2a_1'$ are not in $H$. Total $0$.
 \item $P_4+K_2$: $a_1$ has the single neighbour $a_1'$ and $a_3$ the single neighbour $a_3'$, so the only candidate is $\{a_1a_1',a_2a_2',a_3a_3'\}$. The pairs $a_1a_1'$ and $a_3a_3'$ do not commute, since $a_1a_3'$ and $a_3a_1'$ are not in $H$. Total $0$.
@@ -1366,7 +1350,7 @@ $a_ia_p'a_q'$ is a triple, and if $a_ja_p'\in H$ then $a_ia_ja_p'$ is a triple. 
 In both, the pair containing $a_1$ and the pair containing $a_2$ have the triple $a_1a_2a_1'$ in their union; the pair containing $a_2$ and the pair containing $a_3$ have the triple $a_2a_3a_2'$ in their union; the pair containing $a_1$ and the pair containing $a_3$ have the triple $a_1a_3a_3'$ in their union. So both are partitions into pairwise commuting pairs. Total $2$.
 \end{itemize}
 
-\Step{7} \emph{Partitions of kind II into pairwise commuting pairs \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA}.} For each edge $a_la_k'$ of $H$ we give the partition and either a witness for the commutation of the two pairs in the third column or the $H$-edges among $a_i,a_j,a_p',a_q'$, which then show that no vertex is adjacent to both vertices of the opposite pair.
+\Step{7} \emph{Partitions of kind II into pairwise commuting pairs.} The types are those of Lemma~\ref{A:lem:types}. For each edge $a_la_k'$ of $H$ we give the partition and either a witness for the commutation of the two pairs in the third column or the $H$-edges among $a_i,a_j,a_p',a_q'$, which then show that no vertex is adjacent to both vertices of the opposite pair.
 \begin{center}
 \begin{tabular}{llll}
 \toprule
@@ -1412,7 +1396,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then $i_3\le s_3^2$.
 \begin{proof}
 \Step{1} Both sides are combinations of monomials $z^A$ with $|A|=6$. If $\coef{z^A}{i_3}=0$, the inequality holds at $A$, because $\coef{z^A}{s_3^2}\ge0$.
 
-\Step{2} If $\coef{z^A}{i_3}>0$, then $A$ is the union of three pairwise disjoint, pairwise commuting pairs. By Lemma~\ref{A:lem:split} \Avia{Lemma~\ref{A:lem:split}}{\NET\ \ALPHA}, $A$ is the disjoint union of two triples. So, by Lemma~\ref{A:lem:types} \Avia{Lemma~\ref{A:lem:types}}{\CLAW\ \ALPHA} and Lemma~\ref{A:lem:table} \Avia{Lemma~\ref{A:lem:table}}{\CLAW\ \ALPHA}, $\coef{z^A}{i_3}\le\coef{z^A}{s_3^2}$, since $0\le2$, $1\le2$, $4\le4$, $4\le4$, $8\le8$.
+\Step{2} If $\coef{z^A}{i_3}>0$, then $A$ is the union of three pairwise disjoint, pairwise commuting pairs. By Lemma~\ref{A:lem:split}, $A$ is the disjoint union of two triples. So, by Lemma~\ref{A:lem:types} and Lemma~\ref{A:lem:table}, $\coef{z^A}{i_3}\le\coef{z^A}{s_3^2}$, since $0\le2$, $1\le2$, $4\le4$, $4\le4$, $8\le8$.
 \end{proof}
 
 \subsection{Four commuting pairs}
@@ -1440,7 +1424,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Then there are no four p
 \begin{proof}
 Suppose that four pairwise disjoint, pairwise commuting pairs exist.
 
-\Step{1} For each two of the four pairs choose one arrow that holds between them, by Lemma~\ref{A:lem:arrows}(a), and for each chosen arrow choose an endpoint of its tail that is over its head. By Lemma~\ref{A:lem:arrows}(b) \Avia{Lemma~\ref{A:lem:arrows}(b)}{\ALPHA}, one endpoint of a pair is not over two different pairs among the four, since those two commute. A pair has two endpoints, so its out-degree in the tournament of chosen arrows is at most $2$, and if
+\Step{1} For each two of the four pairs choose one arrow that holds between them, by Lemma~\ref{A:lem:arrows}(a), and for each chosen arrow choose an endpoint of its tail that is over its head. By Lemma~\ref{A:lem:arrows}(b), one endpoint of a pair is not over two different pairs among the four, since those two commute. A pair has two endpoints, so its out-degree in the tournament of chosen arrows is at most $2$, and if
 it is $2$ then the two arrows use its two different endpoints. By Lemma~\ref{A:lem:tournaments} the pairs can be named $e,f,g,h$ so that the chosen arrows are (A) or (B). For each pair $p\in\{e,f,g,h\}$ its endpoints are named $p_1,p_2$ as specified below.
 
 \Step{2} \emph{Case (A): edges.} Name the endpoints so that
@@ -1466,7 +1450,7 @@ e_2g_1,\ e_2g_2,\ f_1g_1,\ f_1g_2,\ h_2g_1,\ h_2g_2 .
 \end{itemize}
 
 \Step{4} \emph{Case (A): contradiction.} The set $e_1f_2h_1$ is a triple, with edges $e_1f_2,f_2h_1,h_1e_1$. By Step 3, no two of $e_2,f_1,h_2$ are $B$-adjacent. By Steps 2 and 3, $e_2$ is $B$-adjacent to $e_1,h_1$ and not to $f_2$; $f_1$ is $B$-adjacent to $e_1,f_2$ and not to $h_1$; $h_2$ is $B$-adjacent to $f_2,h_1$ and not to $e_1$. So
-$(f_2,h_1,e_1;\,e_2,f_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
+$(f_2,h_1,e_1;\,e_2,f_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c).
 
 \Step{5} \emph{Case (B): edges.} Name the endpoints so that
 \begin{center}
@@ -1492,15 +1476,15 @@ h_1e_1,\ h_1e_2,\ h_2f_1,\ h_2f_2,\ g_1h_1,\ g_1h_2 .
 \end{itemize}
 
 \Step{7} \emph{Case (B): $f_2g_2$ or $f_2h_1$ is a $B$-edge.} The set $f_1g_1h_2$ is a triple, with edges $f_1g_1$, $g_1h_2$, $f_1h_2$. By Steps 5 and 6, $f_2$ is $B$-adjacent to $f_1,h_2$ and not to $g_1$; $g_2$ is $B$-adjacent to $f_1,g_1$ and not to $h_2$; $h_1$ is $B$-adjacent to $g_1,h_2$ and not to $f_1$. If no two of $f_2,g_2,h_1$ were $B$-adjacent, then
-$(g_1,h_2,f_1;\,f_2,g_2,h_1)$ would be a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}. So one of $f_2g_2$, $f_2h_1$, $g_2h_1$ is a $B$-edge, and $g_2h_1$ is not, by Step 6.
+$(g_1,h_2,f_1;\,f_2,g_2,h_1)$ would be a sun, contradicting Lemma~\ref{A:lem:translate}(c). So one of $f_2g_2$, $f_2h_1$, $g_2h_1$ is a $B$-edge, and $g_2h_1$ is not, by Step 6.
 
 \Step{8} \emph{Case (B): $f_2g_2$ is a $B$-edge.} If it is not, then $f_2h_1$ is a $B$-edge by Step 7. Then $e_2f_2$ is not a $B$-edge: otherwise $e_1e_2f_2h_1$ would be a $K_4$, with edges $e_1e_2,e_1f_2,e_1h_1,e_2h_1,f_2h_1$ and $e_2f_2$ \ALPHA. The set $e_2g_1g_2$ is a triple, with edges $e_2g_1,e_2g_2,g_1g_2$, and $f_2$ is not in it. By
-Lemma~\ref{A:lem:translate}(b) \Avia{Lemma~\ref{A:lem:translate}(b)}{\CLAW}, $f_2$ is $B$-adjacent to one of $e_2,g_1,g_2$. It is not $B$-adjacent to $e_2$, as just shown, nor to $g_1$, by Step 6. So $f_2g_2$ is a $B$-edge after all.
+Lemma~\ref{A:lem:translate}(b), $f_2$ is $B$-adjacent to one of $e_2,g_1,g_2$. It is not $B$-adjacent to $e_2$, as just shown, nor to $g_1$, by Step 6. So $f_2g_2$ is a $B$-edge after all.
 
 \Step{9} \emph{Case (B): $e_1g_2$ is not a $B$-edge.} Otherwise $e_1f_1f_2g_2$ would be a $K_4$, with edges $e_1f_1,e_1f_2,f_1f_2,f_1g_2$ from Step 5, $f_2g_2$ from Step 8, and $e_1g_2$ \ALPHA.
 
 \Step{10} \emph{Case (B): contradiction.} The set $e_2g_1h_1$ is a triple, with edges $e_2g_1,g_1h_1,h_1e_2$. By Steps 5 and 6, $g_2$ is $B$-adjacent to $e_2,g_1$ and not to $h_1$; $e_1$ is $B$-adjacent to $e_2,h_1$ and not to $g_1$; $h_2$ is $B$-adjacent to $g_1,h_1$ and not to $e_2$. No two of $g_2,e_1,h_2$ are $B$-adjacent: $e_1g_2$ by Step 9, and $g_2h_2$, $e_1h_2$ by Step 6. So
-$(h_1,g_1,e_2;\,g_2,e_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c) \Avia{Lemma~\ref{A:lem:translate}(c)}{\NET}.
+$(h_1,g_1,e_2;\,g_2,e_1,h_2)$ is a sun, contradicting Lemma~\ref{A:lem:translate}(c).
 
 \Step{11} Both cases are impossible, so there are no four pairwise disjoint, pairwise commuting pairs. For $k\ge4$, any $k$ pairwise disjoint, pairwise commuting pairs would contain four such pairs, so $i_k=0$.
 \end{proof}
@@ -1511,7 +1495,7 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. Put
 \[
 \Delta=s_3^2-i_3 .
 \]
-By Lemma~\ref{A:lem:i3}, all coefficients of $\Delta$ are non-negative integers \Avia{Lemma~\ref{A:lem:i3}}{\CLAW\ \NET\ \ALPHA}, and only monomials $z^A$ with $|A|=6$ occur.
+By Lemma~\ref{A:lem:i3}, all coefficients of $\Delta$ are non-negative integers, and only monomials $z^A$ with $|A|=6$ occur.
 
 \begin{definition}\label{A:def:Mheap}
 An \emph{$M$-heap} is a heap of the following piece system.
@@ -1532,12 +1516,12 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$. For $b\ge1$ and $S\subse
 summed over the connected $M$-heaps $M$ with degree $b$ and support $S$. In particular, if $n=2b$, then $c_{(b,b)}(G)\ge0$.
 \end{proposition}
 \begin{proof}
-\Step{1} The $\mathcal N$-stable sets of pieces are the empty set, the sets consisting of one big piece, and the sets of $k\ge1$ pairwise disjoint, pairwise commuting pairs \Avia{Definition~\ref{A:def:Mheap}}{\CLAW\ \NET\ \ALPHA}. Hence, for this system,
+\Step{1} The $\mathcal N$-stable sets of pieces are the empty set, the sets consisting of one big piece, and the sets of $k\ge1$ pairwise disjoint, pairwise commuting pairs (by Definition~\ref{A:def:Mheap}). Hence, for this system,
 \[
 \mathcal J(t)=\sum_{k\ge0}(-1)^k\,i_k\,t^k-\Delta\,t^3 .
 \]
 
-\Step{2} We have $i_0=1$ and $i_1=s_2$; $i_2=s_1s_3$ by Lemma~\ref{A:lem:i2} \Avia{Lemma~\ref{A:lem:i2}}{\CLAW\ \ALPHA}; $i_k=0$ for $k\ge4$ by Lemma~\ref{A:lem:i4} \Avia{Lemma~\ref{A:lem:i4}}{\CLAW\ \NET\ \ALPHA}; and $i_3+\Delta=s_3^2$. Therefore
+\Step{2} We have $i_0=1$ and $i_1=s_2$; $i_2=s_1s_3$ by Lemma~\ref{A:lem:i2}; $i_k=0$ for $k\ge4$ by Lemma~\ref{A:lem:i4}; and $i_3+\Delta=s_3^2$. Therefore
 \[
 \mathcal J(t)=1-s_2t+s_1s_3t^2-s_3^2t^3=\phi\bigl((1-q_1t)(1-q_2t)(1-q_3t)\bigr),
 \]
@@ -1545,7 +1529,7 @@ where the last equality is \eqref{A:eq:qrelations}.
 
 \Step{3} In $\Lambda_3[[t]]$, $-\log\prod_k(1-q_kt)=\sum_{b\ge1}p_b(q)t^b/b$, by the additivity of the logarithm (proof of Lemma~\ref{A:lem:Dheaps}, Step~2). Applying $\phi$ gives $b\cdot\coef{t^b}{(-\log\mathcal J(t))}=\phi(p_b(q))$. Proposition~\ref{A:prop:heaps} gives the formula.
 
-\Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a) \Avia{Lemma~\ref{A:lem:twoparts}(a)}{\ALPHA}, and this is a sum of positive integers, possibly empty.
+\Step{4} If $n=2b$, then $c_{(b,b)}(G)=\coef{z^V}{\phi(p_b(q))}$ by Lemma~\ref{A:lem:twoparts}(a), and this is a sum of positive integers, possibly empty.
 \end{proof}
 
 \section{The weighted insertion}\label{A:sec:insertion}
@@ -1560,7 +1544,7 @@ Let $\alpha(G)\le3$. Let $T$ be a triple and $f=\{y,z\}$ a pair disjoint from $T
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} By Lemma~\ref{A:lem:translate}(a), $|N_T(v)|\le2$ for all $v\notin T$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}. Let $P\subseteq T$ with $|P|=2$. A triple contained in $P\cup f$ consists either of $P$ and one of $y,z$, or of $f$ and one element of $P$. The first occurs if and only if $P\subseteq N_T(y)$ or $P\subseteq N_T(z)$, which, as these sets have at most two elements, means $P=N_T(y)$ or $P=N_T(z)$. The
+\Step{1} By Lemma~\ref{A:lem:translate}(a), $|N_T(v)|\le2$ for all $v\notin T$. Let $P\subseteq T$ with $|P|=2$. A triple contained in $P\cup f$ consists either of $P$ and one of $y,z$, or of $f$ and one element of $P$. The first occurs if and only if $P\subseteq N_T(y)$ or $P\subseteq N_T(z)$, which, as these sets have at most two elements, means $P=N_T(y)$ or $P=N_T(z)$. The
 second occurs if and only if $P$ meets $N_T(y)\cap N_T(z)$. So $P$ commutes with $f$ if and only if
 \begin{equation}\label{A:eq:Pcommutes}
 P=N_T(y),\quad\text{or}\quad P=N_T(z),\quad\text{or}\quad P\cap N_T(y)\cap N_T(z)\ne\varnothing .
@@ -1571,7 +1555,7 @@ P=N_T(y),\quad\text{or}\quad P=N_T(z),\quad\text{or}\quad P\cap N_T(y)\cap N_T(z
 \Step{3} \emph{Case $N_T(y)\cap N_T(z)=\{u\}$.} Let $P=T\setminus\{u\}$. Then $P\ne N_T(y)$ and $P\neq N_T(z)$, because $u$ belongs to both of these sets and not to $P$; and $P\cap N_T(y)\cap N_T(z)=\varnothing$. By \eqref{A:eq:Pcommutes}, $P$ does not commute with $f$. This proves (i). For (ii), $u$ is not $B$-adjacent to $x$, because otherwise
 $\{x,y,z,u\}$ would be a $K_4$ \ALPHA. Since $u\ne x$, the vertices $u$ and $x$ are adjacent in $G$.
 
-\Step{4} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and neither set has two elements.} By \eqref{A:eq:Pcommutes}, no $2$-subset of $T$ commutes with $f$, so every $u\in T$ satisfies (i). For (ii), $|N_T(x)|\le2$ \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}, so there is $u\in T\setminus N_T(x)$, and this $u$ is adjacent to $x$ in $G$.
+\Step{4} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and neither set has two elements.} By \eqref{A:eq:Pcommutes}, no $2$-subset of $T$ commutes with $f$, so every $u\in T$ satisfies (i). For (ii), $|N_T(x)|\le2$ (by Lemma~\ref{A:lem:translate}(a)), so there is $u\in T\setminus N_T(x)$, and this $u$ is adjacent to $x$ in $G$.
 
 \Step{5} \emph{Case $N_T(y)\cap N_T(z)=\varnothing$ and at least one set has two elements.} Two $2$-subsets of the $3$-set $T$ intersect, so exactly one of the two sets has two elements. Let $v\in\{y,z\}$ be the vertex with $|N_T(v)|=2$. By \eqref{A:eq:Pcommutes}, $N_T(v)$ is the only $2$-subset of $T$ that commutes with $f$. For each $u\in N_T(v)$ we have $T\setminus\{u\}\neq N_T(v)$, so $T\setminus\{u\}$ does not
 commute with $f$. This proves (i). For (ii), if both elements of $N_T(v)$ were $B$-adjacent to $x$, then $\{x,v\}\cup N_T(v)$ would be a $K_4$, because $x\Bd v$, the two elements of $N_T(v)$ are $B$-adjacent to each other, and both are $B$-adjacent to $v$ \ALPHA. So some $u\in N_T(v)$ is not $B$-adjacent to $x$, and it is adjacent to $x$ in $G$.
@@ -1579,7 +1563,7 @@ commute with $f$. This proves (i). For (ii), if both elements of $N_T(v)$ were $
 
 \subsection{States, choices and peelable pairs}
 
-From here to the end of this section, $G$ is claw-free and net-free with $\alpha(G)\le3$, so that $M$-heaps are defined \Avia{Lemma~\ref{A:lem:i3}}{\CLAW\ \NET\ \ALPHA}.
+From here to the end of this section, $G$ is claw-free and net-free with $\alpha(G)\le3$, so that $M$-heaps are defined (by Lemma~\ref{A:lem:i3}).
 
 \begin{definition}\label{A:def:state}
 A \emph{state} is an ordered pair $(M,D)$ consisting of an $M$-heap $M$ and a $D$-heap $D$, each possibly empty, with $\supp(M)\cap\supp(D)=\varnothing$. Its support is $\supp(M)\cup\supp(D)$. A state is \emph{good} if each of $M$ and $D$ is empty or connected.
@@ -1629,13 +1613,13 @@ Let $(M,D)$ be a state.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} (P1) Let $(e,v)$ and $(e',v)$ be peelable with $e\ne e'$. Both $e$ and $e'$ are sources of $M$, so they commute by \eqref{A:eq:sinksstable}, and they are disjoint. The vertex $v$ is not in $e\cup e'$, because the supports of $M$ and $D$ are disjoint. Since $e\cup\{v\}$ and $e'\cup\{v\}$ are triples, $v$ is over both $e$ and $e'$. This contradicts Lemma~\ref{A:lem:arrows}(b) \Avia{Lemma~\ref{A:lem:arrows}(b)}{\ALPHA}.
+\Step{1} (P1) Let $(e,v)$ and $(e',v)$ be peelable with $e\ne e'$. Both $e$ and $e'$ are sources of $M$, so they commute by \eqref{A:eq:sinksstable}, and they are disjoint. The vertex $v$ is not in $e\cup e'$, because the supports of $M$ and $D$ are disjoint. Since $e\cup\{v\}$ and $e'\cup\{v\}$ are triples, $v$ is over both $e$ and $e'$. This contradicts Lemma~\ref{A:lem:arrows}(b).
 
 \Step{2} (P2) Let $(e,v)$ and $(e,v')$ be peelable with $v\ne v'$. Both $v$ and $v'$ are sources of $D$, so they are not adjacent in $G$ by \eqref{A:eq:sinksstable}; hence $v\Bd v'$. Since $e\cup\{v\}$ and $e\cup\{v'\}$ are triples, $e\cup\{v,v'\}$ is a $K_4$ \ALPHA.
 
-\Step{3} (P3) By (P1) and (P2), distinct peelable pairs have distinct first components and distinct second components \Avia{(P1), (P2)}{\ALPHA}. The $e_i$ are distinct sources of $M$, so they are disjoint and pairwise commute by \eqref{A:eq:sinksstable}. The $v_i$ are distinct sources of $D$, so they are pairwise non-adjacent in $G$ by \eqref{A:eq:sinksstable}, that is, pairwise $B$-adjacent. So they form a stable set of $G$ and $p\le3$ \ALPHA.
+\Step{3} (P3) By (P1) and (P2), distinct peelable pairs have distinct first components and distinct second components. The $e_i$ are distinct sources of $M$, so they are disjoint and pairwise commute by \eqref{A:eq:sinksstable}. The $v_i$ are distinct sources of $D$, so they are pairwise non-adjacent in $G$ by \eqref{A:eq:sinksstable}, that is, pairwise $B$-adjacent. So they form a stable set of $G$ and $p\le3$ \ALPHA.
 
-\Step{4} (P4) Let $e=T\setminus\{u\}$. By (H1), $e$ is a source of $M'$ and $u$ is a source of $D'$, and $e\cup\{u\}=T$ is a triple. So $(e,u)$ is peelable in $(M',D')$. By (P1) and (P2), applied to the state $(M',D')$, no other peelable pair of $(M',D')$ has first component $e$ or second component $u$ \Avia{(P1), (P2)}{\ALPHA}.
+\Step{4} (P4) Let $e=T\setminus\{u\}$. By (H1), $e$ is a source of $M'$ and $u$ is a source of $D'$, and $e\cup\{u\}=T$ is a triple. So $(e,u)$ is peelable in $(M',D')$. By (P1) and (P2), applied to the state $(M',D')$, no other peelable pair of $(M',D')$ has first component $e$ or second component $u$.
 
 \Step{5} Every other peelable pair $(e',v')$ of $(M',D')$ therefore has $e'\in M$ and $v'\in D$. By (H1), $e'$ is a source of $M$ and $v'$ is a source of $D$, so $(e',v')$ is a peelable pair of $(M,D)$, that is, one of the $P_i$. Conversely, by (H1), $P_i$ is peelable in $(M',D')$ if and only if $e_i$ commutes with $e$ and $v_i$ commutes with $u$ in the piece system of $D$-heaps, that is, $v_i$ is not
 adjacent to $u$ in $G$. As $v_i\neq u$, this means $v_i\Bd u$.
@@ -1646,7 +1630,7 @@ In the situation of (P4), $P_i$ \emph{survives} the choice $u$ if it is a peelab
 \[
 k(u)=1+\#\{i:P_i\text{ survives }u\}.
 \]
-By (P4) \Avia{Lemma~\ref{A:lem:peel}(P4)}{\ALPHA}, $k(u)$ is the number of peelable pairs of the state $(M',D')$ produced by $u$. The \emph{weight} of the choice $u$ is $1/k(u)$.
+By (P4), $k(u)$ is the number of peelable pairs of the state $(M',D')$ produced by $u$. The \emph{weight} of the choice $u$ is $1/k(u)$.
 \end{definition}
 
 \begin{lemma}\label{A:lem:localsum}
@@ -1660,19 +1644,19 @@ Let $(M,D)$ be a good state and $T$ a triple disjoint from its support.
 \Step{1} (a) Both validity conditions hold because both heaps are empty. There are no peelable pairs, so $k(u)=1$.
 
 \Step{2} (b) \emph{Case $D=\varnothing\ne M$.} There are no peelable pairs, so $k(u)=1$ for every $u$, and it suffices to find one valid $u$. The condition on $D$ is satisfied. Let $g$ be a piece of $M$. If $g$ is a big piece, then $g$ is $\mathcal N$-adjacent to $T\setminus\{u\}$ for each $u\in T$, so every $u$ is valid. If $g$ is a pair, it is disjoint from $T$, and Lemma~\ref{A:lem:choose}(i) with $f=g$ gives $u\in T$ such that
-$T\setminus\{u\}$ does not commute with $g$ \Avia{Lemma~\ref{A:lem:choose}(i)}{\ALPHA}. This $u$ is valid.
+$T\setminus\{u\}$ does not commute with $g$. This $u$ is valid.
 
-\Step{3} (b) \emph{Case $M=\varnothing\ne D$.} There are no peelable pairs, so $k(u)=1$ for every $u$. The condition on $M$ is satisfied. Let $x$ be a vertex of $D$. Since $x\notin T$, $|N_T(x)|\le2$ by Lemma~\ref{A:lem:translate}(a) \Avia{Lemma~\ref{A:lem:translate}(a)}{\ALPHA}. So some $u\in T$ is not $B$-adjacent to $x$; it is adjacent to $x$ in $G$, hence valid.
+\Step{3} (b) \emph{Case $M=\varnothing\ne D$.} There are no peelable pairs, so $k(u)=1$ for every $u$. The condition on $M$ is satisfied. Let $x$ be a vertex of $D$. Since $x\notin T$, $|N_T(x)|\le2$ by Lemma~\ref{A:lem:translate}(a). So some $u\in T$ is not $B$-adjacent to $x$; it is adjacent to $x$ in $G$, hence valid.
 
-\Step{4} (b) \emph{Case $M\neq\varnothing\neq D$: preparation.} Let $P_i=(e_i,v_i)$, $1\le i\le p$, be the peelable pairs. By assumption $p\ge1$ and by (P3) $p\le3$ \Avia{Lemma~\ref{A:lem:peel}(P3)}{\ALPHA}. For each $i$, apply Lemma~\ref{A:lem:choose}(ii) with $f=e_i$ and $x=v_i$ \Avia{Lemma~\ref{A:lem:choose}(ii)}{\ALPHA}; this is allowed because $e_i\cup\{v_i\}$ is a triple disjoint from $T$. It gives $u_i\in T$ such that $T\setminus\{u_i\}$ does not commute with $e_i$, a piece of $M$, and $u_i$ is adjacent in
+\Step{4} (b) \emph{Case $M\neq\varnothing\neq D$: preparation.} Let $P_i=(e_i,v_i)$, $1\le i\le p$, be the peelable pairs. By assumption $p\ge1$ and by (P3) $p\le3$. For each $i$, apply Lemma~\ref{A:lem:choose}(ii) with $f=e_i$ and $x=v_i$; this is allowed because $e_i\cup\{v_i\}$ is a triple disjoint from $T$. It gives $u_i\in T$ such that $T\setminus\{u_i\}$ does not commute with $e_i$, a piece of $M$, and $u_i$ is adjacent in
 $G$ to $v_i$, a vertex of $D$. So $u_i$ is valid and covers $P_i$.
 
 \Step{5} \emph{$p=1$.} The choice $u_1$ covers the only peelable pair, so $k(u_1)=1$ and the sum is at least $1$.
 
 \Step{6} \emph{$p=2$.} If $u_1=u_2$, this choice covers both $P_1$ and $P_2$, so its weight is $1$. If $u_1\ne u_2$, then each $u_i$ covers $P_i$, so at most one peelable pair survives it and $k(u_i)\le2$. The sum is at least $\frac12+\frac12=1$.
 
-\Step{7} \emph{$p=3$.} Let $u\in T$ be arbitrary. By (P3), $v_1,v_2,v_3$ form a triple \Avia{Lemma~\ref{A:lem:peel}(P3)}{\ALPHA}, and $u\notin\{v_1,v_2,v_3\}$. If $u$ were $B$-adjacent to all three, there would be a $K_4$ \ALPHA. So $u$ is adjacent in $G$ to some $v_i$; this $v_i$ is a vertex of $D$, and $u$ covers $P_i$. By (P3), $e_1,e_2,e_3$ are pairwise disjoint and pairwise commuting, and $T\setminus\{u\}$ is a pair disjoint from them. If
-$T\setminus\{u\}$ commuted with all of them, there would be four pairwise disjoint, pairwise commuting pairs, contradicting Lemma~\ref{A:lem:i4} \Avia{Lemma~\ref{A:lem:i4}}{\CLAW\ \NET\ \ALPHA}. So $T\setminus\{u\}$ fails to commute with some $e_j$, a piece of $M$. Hence $u$ is valid. Since $u$ covers at least one of $P_1,P_2,P_3$, at most two survive and $k(u)\le3$. This holds for all three $u\in T$, so the sum is at least $3\cdot\frac13=1$.
+\Step{7} \emph{$p=3$.} Let $u\in T$ be arbitrary. By (P3), $v_1,v_2,v_3$ form a triple, and $u\notin\{v_1,v_2,v_3\}$. If $u$ were $B$-adjacent to all three, there would be a $K_4$ \ALPHA. So $u$ is adjacent in $G$ to some $v_i$; this $v_i$ is a vertex of $D$, and $u$ covers $P_i$. By (P3), $e_1,e_2,e_3$ are pairwise disjoint and pairwise commuting, and $T\setminus\{u\}$ is a pair disjoint from them. If
+$T\setminus\{u\}$ commuted with all of them, there would be four pairwise disjoint, pairwise commuting pairs, contradicting Lemma~\ref{A:lem:i4}. So $T\setminus\{u\}$ fails to commute with some $e_j$, a piece of $M$. Hence $u$ is valid. Since $u$ covers at least one of $P_1,P_2,P_3$, at most two survive and $k(u)\le3$. This holds for all three $u\in T$, so the sum is at least $3\cdot\frac13=1$.
 \end{proof}
 
 \subsection{Starts, paths and targets}
@@ -1701,18 +1685,18 @@ With $E$ and $K$ as in Lemma~\ref{A:lem:twoparts},
 \]
 \end{lemma}
 \begin{proof}
-\Step{1} By \eqref{A:eq:product}, $\coef{z^V}{\phi(E)}=\sum_{S\sqcup S'=V}\coef{z^S}{\phi(p_b(q))}\cdot\coef{z^{S'}}{\phi(p_d(r))}$. By Proposition~\ref{A:prop:Mheaps} the first factor is the sum of $w(\operatorname{sink}(M))$ over the connected $M$-heaps of degree $b$ and support $S$ \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}. By Lemma~\ref{A:lem:Dheaps} the second is the number of connected $D$-heaps of degree $d$ and support $S'$ \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}. This gives the first formula.
+\Step{1} By \eqref{A:eq:product}, $\coef{z^V}{\phi(E)}=\sum_{S\sqcup S'=V}\coef{z^S}{\phi(p_b(q))}\cdot\coef{z^{S'}}{\phi(p_d(r))}$. By Proposition~\ref{A:prop:Mheaps} the first factor is the sum of $w(\operatorname{sink}(M))$ over the connected $M$-heaps of degree $b$ and support $S$. By Lemma~\ref{A:lem:Dheaps} the second is the number of connected $D$-heaps of degree $d$ and support $S'$. This gives the first formula.
 
-\Step{2} \emph{Case $b>d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^d\,\phi(p_{b-d}(q))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_d)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{b-d}(q))}$. By Proposition~\ref{A:prop:Mheaps} this is the sum of $\omega(\sigma)$ over the starts \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}, and $c=1$.
+\Step{2} \emph{Case $b>d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^d\,\phi(p_{b-d}(q))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_d)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{b-d}(q))}$. By Proposition~\ref{A:prop:Mheaps} this is the sum of $\omega(\sigma)$ over the starts, and $c=1$.
 
-\Step{3} \emph{Case $b<d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^b\,\phi(p_{d-b}(r))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{d-b}(r))}$. By Lemma~\ref{A:lem:Dheaps} this is the number of starts \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}, and $\omega=1$, $c=1$.
+\Step{3} \emph{Case $b<d$.} By \eqref{A:eq:K}, $\phi(K)=s_3^b\,\phi(p_{d-b}(r))$. By \eqref{A:eq:product}, its coefficient at $z^V$ is the sum, over the ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples, of $\coef{z^{V\setminus\bigcup T_i}}{\phi(p_{d-b}(r))}$. By Lemma~\ref{A:lem:Dheaps} this is the number of starts, and $\omega=1$, $c=1$.
 
 \Step{4} \emph{Case $b=d$.} By \eqref{A:eq:K}, $\phi(K)=3s_3^b$, and $n=3b$. By \eqref{A:eq:product}, its coefficient at $z^V$ is three times the number of ordered lists $(T_1,\dots,T_b)$ of pairwise disjoint triples with union $V$. This is three times the number of starts, and $\omega=1$, $c=3$.
 \end{proof}
 
 \begin{definition}\label{A:def:path}
 A \emph{path} from a start $\sigma=(T_1,\dots,T_m;s_0)$ is a sequence $\pi=(u_1,\dots,u_m)$ such that, for $i=1,\dots,m$ in this order, $u_i\in T_i$ is a valid choice for $T_i$ in the state $s_{i-1}$, where $s_i$ denotes the state produced by this choice. The path \emph{ends} at $s_m$. Its weight is
-$\operatorname{wt}(\sigma,\pi)=\prod_{i=1}^m1/k_i$, where $k_i=k(u_i)$ is computed for the triple $T_i$ in the state $s_{i-1}$; by Definition~\ref{A:def:cover}, $k_i$ is the number of peelable pairs of $s_i$ \Avia{Definition~\ref{A:def:cover}}{\ALPHA}.
+$\operatorname{wt}(\sigma,\pi)=\prod_{i=1}^m1/k_i$, where $k_i=k(u_i)$ is computed for the triple $T_i$ in the state $s_{i-1}$; by Definition~\ref{A:def:cover}, $k_i$ is the number of peelable pairs of $s_i$.
 \end{definition}
 
 The definition makes sense because the support of $s_{i-1}$ is $\supp(s_0)\cup T_1\cup\dots\cup T_{i-1}$, which is disjoint from $T_i$.
@@ -1738,10 +1722,10 @@ W(u_1,\dots,u_i)=\sum_{u}\frac1{k(u)}\,W(u_1,\dots,u_i,u),
 \]
 summed over the valid choices $u$ for $T_{i+1}$ in $s_i$.
 
-\Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$ \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}, so the recursion gives
+\Step{2} \emph{For $1\le i\le m$, $W(u_1,\dots,u_i)\ge1$.} This holds for $i=m$. Let $1\le i<m$ and suppose it holds for $i+1$. By Lemma~\ref{A:lem:paths}, whose Step 1 applies to initial segments of paths, $s_i$ is good, both its heaps are non-empty, and it has a peelable pair. Lemma~\ref{A:lem:localsum}(b) gives $\sum_u1/k(u)\ge1$, so the recursion gives
 $W(u_1,\dots,u_i)\ge1$.
 
-\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. The base $s_0$ is a good state, because each of its heaps is empty or connected (Definition~\ref{A:def:start}), so Lemma~\ref{A:lem:localsum} applies to it. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b) \Avia{Lemma~\ref{A:lem:localsum}(b)}{\CLAW\ \NET\ \ALPHA}.
+\Step{3} \emph{The first step.} The quantity to be bounded is the value of $W$ at the empty sequence, which is $\sum_u\frac1{k(u)}W(u)\ge\sum_u\frac1{k(u)}$ by Step 2, summed over the valid choices for $T_1$ in $s_0$. The base $s_0$ is a good state, because each of its heaps is empty or connected (Definition~\ref{A:def:start}), so Lemma~\ref{A:lem:localsum} applies to it. If $b=d$, both heaps of $s_0$ are empty and the sum $\sum_u\frac1{k(u)}$ over the valid choices for $T_1$ is $3=c$ by Lemma~\ref{A:lem:localsum}(a). If $b\neq d$, exactly one heap of $s_0$ is empty, and this sum $\sum_u\frac1{k(u)}$ is at least $1=c$ by Lemma~\ref{A:lem:localsum}(b).
 \end{proof}
 
 \begin{lemma}\label{A:lem:in}
@@ -1757,7 +1741,7 @@ and the result is the new current state. It is again a state in the sense of Def
 \[
 \rho(\sigma,\pi)=\bigl((e_m,u_m),(e_{m-1},u_{m-1}),\dots,(e_1,u_1)\bigr).
 \]
-By (P4), $(e_i,u_i)$ is a peelable pair of $s_i$ (this part of (P4) follows from (H1) and uses no hypothesis), and by (H3), removing it from $s_i$ yields $s_{i-1}$. So if the process has removed $(e_m,u_m),\dots,(e_{i+1},u_{i+1})$, its current state is $s_i$; the conditional probability that it removes $(e_i,u_i)$ next is $1/k_i$, because $k_i$ is the number of peelable pairs of $s_i$ \Avia{Definition~\ref{A:def:path}}{\ALPHA}. Therefore
+By (P4), $(e_i,u_i)$ is a peelable pair of $s_i$ (this part of (P4) follows from (H1) and uses no hypothesis), and by (H3), removing it from $s_i$ yields $s_{i-1}$. So if the process has removed $(e_m,u_m),\dots,(e_{i+1},u_{i+1})$, its current state is $s_i$; the conditional probability that it removes $(e_i,u_i)$ next is $1/k_i$, because $k_i$ is the number of peelable pairs of $s_i$ (by Definition~\ref{A:def:path}). Therefore
 \[
 \Pr(\mathcal E_{\rho(\sigma,\pi)})=\prod_{i=1}^m\frac1{k_i}=\operatorname{wt}(\sigma,\pi).
 \]
@@ -1777,14 +1761,14 @@ Let $G$ be claw-free and net-free with $\alpha(G)\le3$, and let $b,d\ge1$ with $
 \]
 over all starts $\sigma$ and all paths $\pi$ from $\sigma$. All its terms are positive.
 
-\Step{2} By Lemma~\ref{A:lem:out} \Avia{Lemma~\ref{A:lem:out}}{\CLAW\ \NET\ \ALPHA} and Lemma~\ref{A:lem:EK} \Avia{Lemma~\ref{A:lem:EK}}{\CLAW\ \NET\ \ALPHA}, $\Phi\ge\sum_\sigma\omega(\sigma)\,c=\coef{z^V}{\phi(K)}$.
+\Step{2} By Lemma~\ref{A:lem:out} and Lemma~\ref{A:lem:EK}, $\Phi\ge\sum_\sigma\omega(\sigma)\,c=\coef{z^V}{\phi(K)}$.
 
-\Step{3} By Lemma~\ref{A:lem:paths}, every path ends at a target $(M,D)$ with $w(\operatorname{sink}(M))=\omega(\sigma)$. Grouping the terms of $\Phi$ by target, and then using Lemma~\ref{A:lem:in} \Avia{Lemma~\ref{A:lem:in}}{\ALPHA} and Lemma~\ref{A:lem:EK} \Avia{Lemma~\ref{A:lem:EK}}{\CLAW\ \NET\ \ALPHA},
+\Step{3} By Lemma~\ref{A:lem:paths}, every path ends at a target $(M,D)$ with $w(\operatorname{sink}(M))=\omega(\sigma)$. Grouping the terms of $\Phi$ by target, and then using Lemma~\ref{A:lem:in} and Lemma~\ref{A:lem:EK},
 \[
 \Phi=\sum_{\tau=(M,D)}w(\operatorname{sink}(M))\sum_{(\sigma,\pi)\text{ ending at }\tau}\operatorname{wt}(\sigma,\pi)\ \le\ \sum_{\tau=(M,D)}w(\operatorname{sink}(M))=\coef{z^V}{\phi(E)} .
 \]
 
-\Step{4} Steps 2 and 3 give the inequality. The equivalence with $c_{(b+d,b)}(G)\ge0$ is Lemma~\ref{A:lem:twoparts}(b) \Avia{Lemma~\ref{A:lem:twoparts}(b)}{\ALPHA}.
+\Step{4} Steps 2 and 3 give the inequality. The equivalence with $c_{(b+d,b)}(G)\ge0$ is Lemma~\ref{A:lem:twoparts}(b).
 \end{proof}
 
 \section{Proof of Theorem A}\label{A:sec:proof}
@@ -1794,69 +1778,18 @@ The proof is by induction on $n=|V|$.
 
 \Step{1} If $n=0$, then $X_G=1=e_\varnothing$, and the only coefficient is $1$. Let $n\ge1$, and assume the theorem for all graphs with fewer vertices. Let $\lambda$ be a partition of $n$.
 
-\Step{2} If $\lambda$ has more than three parts, then $c_\lambda(G)=0$ by Lemma~\ref{A:lem:coeff} \Avia{Lemma~\ref{A:lem:coeff}}{\ALPHA}.
+\Step{2} If $\lambda$ has more than three parts, then $c_\lambda(G)=0$ by Lemma~\ref{A:lem:coeff}.
 
-\Step{3} If $\lambda=(n)$, then $c_\lambda(G)\ge0$ by Lemma~\ref{A:lem:Dheaps} \Avia{Lemma~\ref{A:lem:Dheaps}}{\ALPHA}.
+\Step{3} If $\lambda=(n)$, then $c_\lambda(G)\ge0$ by Lemma~\ref{A:lem:Dheaps}.
 
-\Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps} \Avia{Proposition~\ref{A:prop:Mheaps}}{\CLAW\ \NET\ \ALPHA}.
+\Step{4} If $\lambda=(b,b)$ with $b\ge1$, then $c_\lambda(G)\ge0$ by Proposition~\ref{A:prop:Mheaps}.
 
-\Step{5} If $\lambda$ has exactly two parts and $\lambda_1>\lambda_2$, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK} \Avia{Theorem~\ref{A:thm:EK}}{\CLAW\ \NET\ \ALPHA}.
+\Step{5} If $\lambda$ has exactly two parts and $\lambda_1>\lambda_2$, write $\lambda=(b+d,b)$ with $b,d\ge1$. Then $n=2b+d$, and $c_\lambda(G)\ge0$ by Theorem~\ref{A:thm:EK}.
 
-\Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} \Avia{Lemma~\ref{A:lem:threeparts}}{\ALPHA} gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
+\Step{6} If $\lambda$ has exactly three parts, then Lemma~\ref{A:lem:threeparts} gives $c_\lambda(G)=\sum_Tc_\mu(G-T)$, summed over the triples $T$, with $\mu$ a partition of $n-3$. Each $G-T$ is an induced subgraph of $G$. An induced subgraph of $G-T$ is an induced subgraph of $G$, so $G-T$ has no induced claw and no induced net, and $\alpha(G-T)\le3$ \CLAW\ \NET\ \ALPHA. By the induction hypothesis all terms are non-negative.
 \end{proof}
 
-\section{Where the hypotheses are used}\label{A:sec:hyp}
-
-\subsection{Table of uses}
-
-The table lists the tags of Sections~\ref{A:sec:setup}--\ref{A:sec:proof}. ``Step'' without further words gives the steps with a direct use of the hypothesis. After the word ``via'' stand the numbers of the earlier statements, or the parts of the same statement, through which it is used, each with the steps in which they are quoted. A dash means that there is no tag for the hypothesis. Uses through an earlier step of the same proof are not listed.
-
-\begin{center}
-\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
-\toprule
-statement & \CLAW & \NET & \ALPHA\\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Lemma~\ref{A:lem:translate} (neighbours in a triple; suns) & Step 2 & Step 3 & Step 1\\
-The sentence on $s_i=0$ for $i\ge4$ before Lemma~\ref{A:lem:roots} & --- & --- & direct\\
-Lemma~\ref{A:lem:roots} (homomorphism $\phi$) & --- & --- & ---\\
-Lemma~\ref{A:lem:coeff} (coefficient formula) & --- & --- & Step 1\\
-Lemma~\ref{A:lem:threeparts} (three parts) & --- & --- & Step 4; via \ref{A:lem:coeff} (Step 4)\\
-Lemma~\ref{A:lem:twoparts} (two parts) & --- & --- & via \ref{A:lem:coeff} (Steps 1, 2)\\
-Lemma~\ref{A:lem:ext} (prescribed sinks) & --- & --- & ---\\
-Lemma~\ref{A:lem:inverse} (coefficients of $1/J$) & --- & --- & ---\\
-Lemma~\ref{A:lem:log} (coefficients of $-\log J$) & --- & --- & ---\\
-Proposition~\ref{A:prop:heaps} (heap sums) & --- & --- & ---\\
-Lemma~\ref{A:lem:Dheaps} (vertex heaps) & --- & --- & Step 1; via \ref{A:lem:coeff} (Step 3)\\
-Lemma~\ref{A:lem:arrows} (arrows) & --- & --- & Step 2; via (b) (Step 3)\\
-Lemma~\ref{A:lem:i2} ($i_2=s_1s_3$) & via \ref{A:lem:translate} (Step 4) & --- & Step 5\\
-Lemma~\ref{A:lem:split} (splitting into triples) & --- & via \ref{A:lem:translate} (Step 5) & Step 4; via \ref{A:lem:arrows} (Step 2)\\
-Lemma~\ref{A:lem:types} (five types) & via \ref{A:lem:translate} (Step 1) & --- & Step 2; via \ref{A:lem:translate} (Step 1)\\
-Lemma~\ref{A:lem:table} (table) & via \ref{A:lem:types} (opening sentence, Steps 2, 3, 6, 7) & --- & via \ref{A:lem:types} (opening sentence, Steps 2, 3, 6, 7)\\
-Lemma~\ref{A:lem:i3} ($i_3\le s_3^2$) & via \ref{A:lem:types} (Step 2), \ref{A:lem:table} (Step 2) & via \ref{A:lem:split} (Step 2) & via \ref{A:lem:split} (Step 2), \ref{A:lem:types} (Step 2), \ref{A:lem:table} (Step 2)\\
-Lemma~\ref{A:lem:tournaments} (tournaments) & --- & --- & ---\\
-Lemma~\ref{A:lem:i4} ($i_k=0$, $k\ge4$) & via \ref{A:lem:translate} (Step 8) & via \ref{A:lem:translate} (Steps 4, 7, 10) & Steps 3, 6, 8, 9; via \ref{A:lem:arrows} (Step 1)\\
-Definition~\ref{A:def:Mheap} ($M$-heaps; with the sentence on $\Delta$ before it and the first sentence after Lemma~\ref{A:lem:choose}) & via \ref{A:lem:i3} & via \ref{A:lem:i3} & via \ref{A:lem:i3}\\
-Proposition~\ref{A:prop:Mheaps} (pair heaps) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i2} (Step 2), \ref{A:lem:i4} (Step 2) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i4} (Step 2) & via \ref{A:def:Mheap} (Step 1), \ref{A:lem:i2} (Step 2), \ref{A:lem:i4} (Step 2), \ref{A:lem:twoparts} (Step 4)\\
-Lemma~\ref{A:lem:choose} (splitting a triple) & --- & --- & Steps 2, 3, 5; via \ref{A:lem:translate} (Steps 1, 4)\\
-Lemma~\ref{A:lem:good} (good states) & --- & --- & ---\\
-Lemma~\ref{A:lem:peel} (peelable pairs) & --- & --- & Steps 2, 3; via \ref{A:lem:arrows} (Step 1), (P1), (P2) (Steps 3, 4)\\
-Definition~\ref{A:def:cover} ($k(u)$) & --- & --- & via \ref{A:lem:peel}\\
-Lemma~\ref{A:lem:localsum} (local sum) & via \ref{A:lem:i4} (Step 7) & via \ref{A:lem:i4} (Step 7) & Step 7; via \ref{A:lem:choose} (Steps 2, 4), \ref{A:lem:translate} (Step 3), \ref{A:lem:peel} (Steps 4, 7), \ref{A:lem:i4} (Step 7)\\
-Lemma~\ref{A:lem:EK} ($E$ and $K$ as heap sums) & via \ref{A:prop:Mheaps} (Steps 1, 2) & via \ref{A:prop:Mheaps} (Steps 1, 2) & via \ref{A:prop:Mheaps} (Steps 1, 2), \ref{A:lem:Dheaps} (Steps 1, 3)\\
-Definition~\ref{A:def:path} (paths and weights) & --- & --- & via \ref{A:def:cover}\\
-Lemma~\ref{A:lem:paths} (paths) & --- & --- & ---\\
-Lemma~\ref{A:lem:out} (outgoing weight) & via \ref{A:lem:localsum} (Steps 2, 3) & via \ref{A:lem:localsum} (Steps 2, 3) & via \ref{A:lem:localsum} (Steps 2, 3)\\
-Lemma~\ref{A:lem:in} (incoming weight) & --- & --- & via \ref{A:def:path} (Step 3)\\
-Theorem~\ref{A:thm:EK} (two different parts) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3) & via \ref{A:lem:out} (Step 2), \ref{A:lem:EK} (Steps 2, 3), \ref{A:lem:in} (Step 3), \ref{A:lem:twoparts} (Step 4)\\
-Theorem~\ref{A:thm:main} (Theorem A) & Step 6; via \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5) & Step 6; via \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5) & Step 6; via \ref{A:lem:coeff} (Step 2), \ref{A:lem:Dheaps} (Step 3), \ref{A:prop:Mheaps} (Step 4), \ref{A:thm:EK} (Step 5), \ref{A:lem:threeparts} (Step 6)\\
-\end{longtable}
-\end{center}
-
-The definitions that do not appear in the table carry no tag. The definition of an $M$-heap requires $\Delta\ge0$, which is Lemma~\ref{A:lem:i3}. So, from the subsection ``States, choices and peelable pairs'' to the end of Section~\ref{A:sec:insertion}, the standing assumption is that $G$ is claw-free and net-free with $\alpha(G)\le3$. For the statements proved under it, the table records where the proofs use the hypotheses beyond the fact that $M$-heaps are defined; a row with three dashes there means that the proof uses nothing beyond this fact. Connectivity of $G$ is used nowhere.
+\section{The role of the hypotheses in Part~A}\label{A:sec:hyp}
 
 \subsection{The claw}
 
@@ -1907,7 +1840,6 @@ Theorem~A is not contradicted: its hypothesis $\alpha(G)\le3$ does not hold for 
 
 \part*{Part B. Independence number at least four, and the main theorem}
 
-\addcontentsline{toc}{part}{Part B. Independence number at least four, and the main theorem}
 \providecommand{\hCLAW}{\textbf{[CLAW]}}
 \providecommand{\hNET}{\textbf{[NET]}}
 \providecommand{\hALPHA}{\textbf{[ALPHA$\ge$4]}}
@@ -1938,12 +1870,7 @@ We write $\clawof{c}{x,y,z}$ for the graph in which $c$ is adjacent to $x,y,z$ a
 non-adjacent, and $\netof{p,q,r}{x,y,z}$ for the graph in which $p,q,r$ are pairwise adjacent, $x\sim p$, $y\sim q$,
 $z\sim r$, and there are no other edges. Whenever we say that a graph \emph{contains}
 $\clawof{c}{x,y,z}$ or $\netof{p,q,r}{x,y,z}$ we mean that the named vertices are distinct and induce exactly this
-graph. The four hypotheses of Theorem~\ref{B:thm:B} are denoted by the tags
-\hCLAW{} (no induced claw), \hNET{} (no induced net), \hALPHA{} ($\alpha(G)\ge4$), \hCONN{} ($G$ is connected).
-In a proof, a tag standing alone marks a direct use of the hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the
-quotation of an earlier statement and name the hypotheses under which that statement was proved; if a step quotes the same statement
-several times, they are given once. Where a step uses an earlier step of the same proof, the tags of the earlier step are not repeated.
-The tags are collected in Section~\ref{B:sec:hyp}.
+graph.
 
 \begin{definition}[blow-up]\label{B:def:blowup}
 Let $G=(V,E)$ be a graph. A \emph{multiplicity vector} on $V$ is a function $\mu:V\to\Z_{\ge0}$. The
@@ -2280,7 +2207,7 @@ not dominating, then $G$ has a crossing homogeneous pair of cliques.
 \end{lemma}
 \begin{proof}
 \Step{1} \emph{Start.} Let $c_1c_2c_3c_4$ be a non-dominating induced $C_4$. By Lemma~\ref{B:lem:C4} it is of type~I
-\hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
+, so there are $z$ without neighbours in $\{c_1,\dots,c_4\}$ and $x\sim z$ with $x\in E_j$ for some $j$. Replacing
 the sequence $c_1c_2c_3c_4$ by its cyclic shift $c_jc_{j+1}c_{j+2}c_{j+3}$, which is again an induced $C_4$ with the
 same vertex set, we may assume $j=1$: $x$ is adjacent to $c_1,c_2$ and not to $c_3,c_4$. Put $A_0=\{c_1,c_2\}$, $B_0=\{c_3,c_4\}$.
 
@@ -2298,7 +2225,7 @@ $N(c_3)\cap A_0=\{c_2\}$, $N(c_4)\cap A_0=\{c_1\}$.
 
 \Step{3} \emph{Key fact.} Let $(A,B)$ satisfy (J1), let $a,a'\in A$, $b,b'\in B$ with $a\sim b$, $a'\sim b'$,
 $a\nadj b'$, $a'\nadj b$. Then $C'=a\,a'\,b'\,b$ is an induced $C_4$. By (J1) $z$ has no neighbour in $C'$, so $C'$ is not dominating and is of type I
-by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. By (J1) the neighbours of $x$ in $C'$ are exactly $a$ and $a'$. So, by the first
+by Lemma~\ref{B:lem:C4}. By (J1) the neighbours of $x$ in $C'$ are exactly $a$ and $a'$. So, by the first
 statement in (I), no vertex outside $C'$ has $\{a',b'\}$ or $\{a,b\}$ as its set of neighbours in $C'$. We claim:
 \begin{quote}
 $(\ast)$ if $u\notin C'$ is mixed on $\{a,a'\}$ or mixed on $\{b,b'\}$, then $u$ is adjacent to exactly three
@@ -2359,8 +2286,6 @@ dominating, then $G$ is a proper circular arc graph.
 
 \noindent\textbf{Standing assumptions of this section.} $G=(V,E)$ is a connected graph with no induced claw and no
 induced net, $m:=\alpha(G)\ge4$, every induced $C_4$ of $G$ is dominating, and $S$ is a fixed stable set with $|S|=m$.
-In this section \hALPHA{} is also used for $m=|S|\ge4$. Two further tags are used in this section only: \hDOM{} marks the use of the assumption that every
-induced $C_4$ of $G$ is dominating, and \hMAX{} marks the use of $|S|=\alpha(G)$ in the form that no stable set of $G$ has more elements than $S$.
 
 \begin{lemma}[two tools]\label{B:lem:tools}
 \begin{enumerate}[label=\textup{(T\arabic*)}]
@@ -2369,7 +2294,7 @@ induced $C_4$ of $G$ is dominating, and \hMAX{} marks the use of $|S|=\alpha(G)$
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\Step{1} \emph{(T1).} $C$ is dominating \hDOM, so it is of type II by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. As
+\Step{1} \emph{(T1).} $C$ is dominating \hDOM, so it is of type II by Lemma~\ref{B:lem:C4}. As
 $|S|\ge4$ \hALPHA, $S=\{e_1,\dots,e_4\}$ with $e_i\in E_i$. The $e_i$ are outside $C$ and have neighbours in $C$.
 
 \Step{2} \emph{(T2).} Suppose some vertex of $V\setminus H$ has no neighbour in $H$. As $G$ is connected, a shortest path from
@@ -2400,7 +2325,7 @@ $v\notin S$ and three elements of $\trS(v)$ are the leaves of an induced claw wi
 elements, a contradiction \hMAX.
 
 \Step{3} \emph{(b) for $W_{st}$.} Let $w,w'\in W_{st}$ be distinct and non-adjacent. Then $s\,w\,t\,w'$ is an induced $C_4$ which contains
-$s\in S$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
+$s\in S$, contrary to (T1).
 
 \Step{4} \emph{(c).} Suppose $|\trS(w)|=2$, $\trS(w)=\{s,t\}$. Then $w\notin S$ and $w\sim s,t$. As $s,t\notin\trS(v)$, $v$ is different from
 and not adjacent to $s$ and $t$. So $G$ contains $\clawof{w}{s,t,v}$, a contradiction \hCLAW. Hence $|\trS(w)|=1$. The hypothesis of (c) is symmetric in $v$ and $w$, so exchanging the names $v$ and $w$ gives $|\trS(v)|=1$.
@@ -2416,8 +2341,8 @@ $L$ is connected, and every vertex of $L$ has degree at most $2$. So $L$ is a pa
 \Step{1} \emph{$L$ is connected.} Suppose $S=S'\cup S''$ with $S',S''$ disjoint and non-empty and no $s'\in S'$ linked to an $s''\in S''$.
 A vertex $v$ with $\trS(v)=\{s',s''\}$, $s'\in S'$, $s''\in S''$, does not exist, since it would link $s'$ and $s''$. So $V$ is the disjoint union of
 $V'=\{v:\trS(v)\subseteq S'\}\supseteq S'$ and $V''=\{v:\trS(v)\subseteq S''\}\supseteq S''$. As $G$ is connected, there are $v'\in V'$, $v''\in V''$ with
-$v'\sim v''$ \hCONN. Their traces are disjoint, so by Lemma~\ref{B:lem:classes}(c) $v'\in V_{s'}$, $v''\in V_{s''}$ with $s'\in S'$,
-$s''\in S''$ \hvia{Lemma~\ref{B:lem:classes}(a),(c)}{\hCLAW{} \hMAX}, and these are linked, a contradiction.
+$v'\sim v''$ \hCONN. Their traces are disjoint, so by Lemma~\ref{B:lem:classes}(a),(c) $v'\in V_{s'}$, $v''\in V_{s''}$ with $s'\in S'$,
+$s''\in S''$, and these are linked, a contradiction.
 
 \Step{2} \emph{If $v\in V_s$ and $t,t'\in S\setminus\{s\}$ are distinct, then $v$ does not have both a neighbour $q\in V_t$ and a neighbour $q'\in V_{t'}$.} Suppose it does.
 Then $v\ne s$, because $s\notin\trS(q)$ gives $s\nadj q$. Also $q\ne t$ because $t\notin\trS(v)$, and $q'\neq t'$ because $t'\notin\trS(v)$. If $q\nadj q'$, then
@@ -2432,7 +2357,7 @@ distinct. No $q_j$ equals a $p_k$, because $s\in\trS(p_k)$.
 
 \Step{4} \emph{$p_1,p_2,p_3$ are distinct, and $p_k\nadj q_j$ for $j\ne k$.} Let $j\ne k$. Suppose $p_j=p_k$. The trace of $p_j$ is $\{s\}$ or $\{s,t_j\}$, the trace of $p_k$ is $\{s\}$ or $\{s,t_k\}$, and $t_j\ne t_k$; so the common trace is $\{s\}$,
 $p_j$ and $p_k$ are both of the second kind, and $p_j\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2. Suppose $p_k\sim q_j$. If $p_k$ is of the
-first kind, then $\trS(p_k)=\{s,t_k\}$ and $\trS(q_j)=\{t_j\}$ are disjoint, contrary to Lemma~\ref{B:lem:classes}(c) \hvia{Lemma~\ref{B:lem:classes}(c)}{\hCLAW{} \hMAX}. If $p_k$ is of the second kind,
+first kind, then $\trS(p_k)=\{s,t_k\}$ and $\trS(q_j)=\{t_j\}$ are disjoint, contrary to Lemma~\ref{B:lem:classes}(c). If $p_k$ is of the second kind,
 then $p_k\in V_s$ has the neighbours $q_j\in V_{t_j}$ and $q_k\in V_{t_k}$, contrary to Step~2.
 
 \Step{5} \emph{$q_1,q_2,q_3$ are pairwise non-adjacent.} Let $j\neq k$ and suppose $q_j\sim q_k$. The trace of $q_k$ does not contain $t_j$, so
@@ -2450,7 +2375,7 @@ adjacent pairs among $p_1,p_2,p_3$.
 So every vertex of $L$ has degree at most $2$. A connected graph with at least three vertices and all degrees at most $2$ is a path or a cycle; here $L$ has $m\ge4$ vertices \hALPHA{} (only $m\ge3$ is needed).
 \end{proof}
 
-\noindent\textbf{Cyclic clique arrangement.} Number $S$ as $s_1,\dots,s_m$ along the path or cycle $L$ \hvia{Lemma~\ref{B:lem:linking}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}, and read the indices modulo $m$. Then
+\noindent\textbf{Cyclic clique arrangement.} Number $S$ as $s_1,\dots,s_m$ along the path or cycle $L$ (by Lemma~\ref{B:lem:linking}), and read the indices modulo $m$. Then
 \begin{equation}\label{B:eq:N}
 \text{if $s_i$ and $s_j$ are linked, then } j\equiv i+1\text{ or }j\equiv i-1 \pmod m .
 \end{equation}
@@ -2460,12 +2385,12 @@ this is permitted.) If $s_1,\dots,s_m$ is admissible, then so is the \emph{refle
 K_{2i-1}=V_i,\qquad K_{2i}=W_{i,i+1}\qquad(i\in\Z/m).
 \]
 So the cyclic order of the classes is $V_1,W_{1,2},V_2,W_{2,3},\dots,V_m,W_{m,1}$. Since $m\ge4$, the pairs $\{i,i+1\}$ are pairwise distinct \hALPHA{} (only $m\ge3$ is needed). A non-empty $W_{st}$ links $s$ and
-$t$. So by \eqref{B:eq:N} and Lemma~\ref{B:lem:classes}, $V$ is the disjoint union of the cliques $K_1,\dots,K_{2m}$, some of which may be empty \hvia{Lemma~\ref{B:lem:classes}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
+$t$. So by \eqref{B:eq:N} and Lemma~\ref{B:lem:classes}, $V$ is the disjoint union of the cliques $K_1,\dots,K_{2m}$, some of which may be empty.
 If $v\in K_c$ and $w\in K_d$ are adjacent, then
 \begin{equation}\label{B:eq:dist}
 d-c\in\{-2,-1,0,1,2\}\pmod{2m}.
 \end{equation}
-Indeed, if the traces are disjoint, then $v\in V_i$, $w\in V_j$ by Lemma~\ref{B:lem:classes}(c) \hvia{Lemma~\ref{B:lem:classes}(c)}{\hCLAW{} \hMAX}, $s_i$ and $s_j$ are linked, $j=i\pm1$ and $d-c=\pm2$. If the traces
+Indeed, if the traces are disjoint, then $v\in V_i$, $w\in V_j$ by Lemma~\ref{B:lem:classes}(c), $s_i$ and $s_j$ are linked, $j=i\pm1$ and $d-c=\pm2$. If the traces
 intersect, the possibilities are: both in $V_i$ ($d-c=0$); one in $V_i$ and the other in $W_{i,i+1}$ or $W_{i-1,i}$ ($d-c=\pm1$); one in $W_{i,i+1}$
 and the other in $W_{i,i+1}$, $W_{i-1,i}$ or $W_{i+1,i+2}$ ($d-c\in\{0,\pm2\}$).
 
@@ -2494,11 +2419,11 @@ This relation is reflexive and transitive.
 If $u,v$ are in the same class, then $u\preceq v$ or $v\preceq u$.
 \end{lemma}
 \begin{proof}
-Let $u\ne v$ be in the class $K_c$. Then $u\sim v$ by Lemma~\ref{B:lem:classes}(b) \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
+Let $u\ne v$ be in the class $K_c$. Then $u\sim v$ by Lemma~\ref{B:lem:classes}(b).
 
 \Step{1} \emph{There are no $w^+\in\Nout(v)$, $w^-\in\Nin(v)$ with $u\nadj w^+$ and $u\nadj w^-$.} Suppose there are. If $w^+\nadj w^-$, then
 $G$ contains $\clawof{v}{u,w^+,w^-}$ \hCLAW, a contradiction. So $w^+\sim w^-$. Let $w^+\in K_{c+d}$, $w^-\in K_{c-d'}$ with $d,d'\in\{1,2\}$. By \eqref{B:eq:dist}, $d+d'$ is
-congruent to one of $-2,\dots,2$ modulo $2m$ \hvia{\eqref{B:eq:dist}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}, and $2\le d+d'\le4\le 2m-4$, so $d+d'=2$ \hALPHA. So $w^+\in K_{c+1}$ and $w^-\in K_{c-1}$.
+congruent to one of $-2,\dots,2$ modulo $2m$, and $2\le d+d'\le4\le 2m-4$, so $d+d'=2$ \hALPHA. So $w^+\in K_{c+1}$ and $w^-\in K_{c-1}$.
 
 \emph{Case $K_c=V_i$.} Then $w^+\in W_{i,i+1}$ and $w^-\in W_{i-1,i}$. The graph $G$ contains
 \[\netof{v,w^+,w^-}{u,s_{i+1},s_{i-1}}:\]
@@ -2508,20 +2433,20 @@ $s_{i\pm1}$; $s_{i+1}\nadj w^-$ and $s_{i-1}\nadj w^+$ because $s_{i-1},s_i,s_{i
 
 \emph{Case $K_c=W_{i,i+1}$.} Then $w^+\in V_{i+1}$, $w^-\in V_i$. We have $u\sim s_i$, $u\sim s_{i+1}$, so $w^-\ne s_i$ and $w^+\ne s_{i+1}$. Hence $s_i\sim w^-$, $w^-\sim w^+$, $w^+\sim s_{i+1}$,
 $s_{i+1}\sim u$, $u\sim s_i$, while $s_i\nadj w^+$, $s_i\nadj s_{i+1}$, $w^-\nadj s_{i+1}$, $w^-\nadj u$, $w^+\nadj u$. So $s_i\,w^-\,w^+\,s_{i+1}\,u$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so
-$s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
+$s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2).
 
 \Step{2} \emph{$\Nout(u)\subseteq\Nout(v)$ or $\Nout(v)\subseteq\Nout(u)$.} Suppose there are $w\in\Nout(v)\setminus\Nout(u)$ and
 $w'\in\Nout(u)\setminus\Nout(v)$. As $w,w'\in K_{c+1}\cup K_{c+2}$, this means $w\nadj u$ and $w'\nadj v$. So $u\sim v$, $v\sim w$, $u\sim w'$, $u\nadj w$, $v\nadj w'$, and $w\ne w'$.
 
 \emph{Case $w\sim w'$.} Then $C=u\,v\,w\,w'$ is an induced $C_4$. By \eqref{B:eq:outin} the traces of its vertices are contained in $\{s_i,s_{i+1}\}$ if
-$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$ \hvia{\eqref{B:eq:outin}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. The trace of $s_{i+3}$ contains $s_{i+3}$, so $s_{i+3}$ is not a vertex of $C$; and a neighbour of $s_{i+3}$ has $s_{i+3}$ in its trace, so $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}.
+$K_c=V_i$, and in $\{s_i,s_{i+1},s_{i+2}\}$ if $K_c=W_{i,i+1}$. Since $m\ge4$, the elements $s_i,s_{i+1},s_{i+2},s_{i+3}$ are distinct \hALPHA. The trace of $s_{i+3}$ contains $s_{i+3}$, so $s_{i+3}$ is not a vertex of $C$; and a neighbour of $s_{i+3}$ has $s_{i+3}$ in its trace, so $s_{i+3}\in S$ has no neighbour in $C$, contrary to (T1).
 
-\emph{Case $w\nadj w'$.} Since classes are cliques \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}, $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
+\emph{Case $w\nadj w'$.} Since classes are cliques (by Lemma~\ref{B:lem:classes}(b)), $w$ and $w'$ are in different classes. The conditions on $(u,v,w,w')$ are unchanged under the relabelling $(u,v,w,w')\mapsto(v,u,w',w)$, so we may
 assume $w\in K_{c+1}$ and $w'\in K_{c+2}$.
 
 If $K_c=V_i$, then $w\in W_{i,i+1}$ and $w'\in V_{i+1}$. We have $w\sim s_{i+1}$ and $w\nadj w'$, so $w'\ne s_{i+1}$ and $w'\sim s_{i+1}$. So
 $u\sim v$, $v\sim w$, $w\sim s_{i+1}$, $s_{i+1}\sim w'$, $w'\sim u$, while $u\nadj w$, $u\nadj s_{i+1}$, $v\nadj s_{i+1}$, $v\nadj w'$, $w\nadj w'$. The five vertices $u,v,w,s_{i+1},w'$ are distinct: $u\ne v$ are in $V_i$, $w$ is in $W_{i,i+1}$, and $w'\ne s_{i+1}$ are in $V_{i+1}$, and different classes are disjoint by Lemma~\ref{B:lem:classes}(a). So
-$u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}.
+$u\,v\,w\,s_{i+1}\,w'$ is an induced $C_5$. The traces of its vertices are contained in $\{s_i,s_{i+1}\}$, so $s_{i+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them, contrary to (T2).
 
 If $K_c=W_{i,i+1}$, then $w\in V_{i+1}$ and $w'\in W_{i+1,i+2}$. We have $u\sim s_{i+1}$ and $u\nadj w$, so $w\neq s_{i+1}$ and $w\sim s_{i+1}$. The six vertices $s_{i+1},u,w',w,s_i,s_{i+2}$ are distinct: they lie in the classes $V_{i+1}$, $W_{i,i+1}$, $W_{i+1,i+2}$, $V_{i+1}$, $V_i$, $V_{i+2}$ respectively, different classes are disjoint by Lemma~\ref{B:lem:classes}(a), and $w\ne s_{i+1}$. Then $G$ contains
 $\netof{s_{i+1},u,w'}{w,s_i,s_{i+2}}$: the edges $s_{i+1}\sim u$, $s_{i+1}\sim w'$, $u\sim w'$, $w\sim s_{i+1}$, $s_i\sim u$, $s_{i+2}\sim w'$ are present; $w\nadj u$, $w\nadj w'$, $w\nadj s_i$, $w\nadj s_{i+2}$; $s_i\nadj w'$ and $s_{i+2}\nadj u$ since $s_i,s_{i+1},s_{i+2}$ are distinct \hALPHA{} (only $m\ge3$ is needed); and
@@ -2536,10 +2461,10 @@ hold, there are $w^+\in\Nout(u)\setminus\Nout(v)$ and $w^-\in\Nin(u)\setminus\Ni
 and ($1'$) hold, there are $w^+\in\Nout(v)\setminus\Nout(u)$ and $w^-\in\Nin(v)\setminus\Nin(u)$. Then $w^+,w^-\nadj u$, contrary to Step~1.
 \end{proof}
 
-\noindent\textbf{The cyclic order.} By Lemma~\ref{B:lem:compare} the relation $\preceq$ is a total preorder on each class \hvia{Lemma~\ref{B:lem:compare}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. So each class can be listed in such a way that $u\preceq v$ whenever $u$ is listed before $v$; fix such a list (the order of vertices with $u\preceq v\preceq u$ is chosen arbitrarily). Concatenate the lists of
+\noindent\textbf{The cyclic order.} By Lemma~\ref{B:lem:compare} the relation $\preceq$ is a total preorder on each class. So each class can be listed in such a way that $u\preceq v$ whenever $u$ is listed before $v$; fix such a list (the order of vertices with $u\preceq v\preceq u$ is chosen arbitrarily). Concatenate the lists of
 $K_1,K_2,\dots,K_{2m}$ to a list $v_1,\dots,v_n$ of $V$, $n=|V|$. Extend it to all $i\in\Z$ by $v_{i+n}=v_i$. For $1\le i\le n$ let $\gamma(i)\in\{1,\dots,2m\}$ be the index with $v_i\in K_{\gamma(i)}$, and extend
 this to $\Z$ by $\gamma(i+n)=\gamma(i)+2m$. Then $\gamma:\Z\to\Z$ is non-decreasing, and $v_i\in K_{\gamma(i)}$ for all $i$, where the index of $K$ is read modulo $2m$. If $i<j$ and $\gamma(i)=\gamma(j)$, then $i$ and $j$ lie in the same
-block of $n$ consecutive integers $kn+1,\dots,kn+n$, so \hvia{Lemma~\ref{B:lem:classes}(b)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}
+block of $n$ consecutive integers $kn+1,\dots,kn+n$, so by Lemma~\ref{B:lem:classes}(b)
 \begin{equation}\label{B:eq:order}
 i<j,\ \gamma(i)=\gamma(j)\ \Longrightarrow\ v_i\ne v_j,\ v_i\sim v_j,\ v_i\preceq v_j .
 \end{equation}
@@ -2554,7 +2479,7 @@ Let $v,w\in V$ be distinct. Then $v\sim w$ if and only if there are integers $i<
 \Step{1} ``If'' holds by definition of $\to$.
 
 \Step{2} ``Only if'': let $v\sim w$. If $v,w$ are in the same class, then $v=v_i$, $w=v_j$ with $1\le i,j\le n$ and $\gamma(i)=\gamma(j)$, and $i\to j$ or $j\to i$ according to whether $i<j$ or $j<i$. Otherwise, by
-\eqref{B:eq:dist}, one of $w\in\Nout(v)$, $v\in\Nout(w)$ holds \hvia{\eqref{B:eq:dist}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hMAX}. Let $\{v,w\}=\{y,y'\}$ with $y'\in\Nout(y)$. Choose $i$ with $v_i=y$. There is an integer $j$ with $v_j=y'$ and
+\eqref{B:eq:dist}, one of $w\in\Nout(v)$, $v\in\Nout(w)$ holds. Let $\{v,w\}=\{y,y'\}$ with $y'\in\Nout(y)$. Choose $i$ with $v_i=y$. There is an integer $j$ with $v_j=y'$ and
 $\gamma(j)-\gamma(i)\in\{1,2\}$, because $\gamma$ takes on the set $\{j:v_j=y'\}$ exactly the values in one residue class modulo $2m$, and by $y'\in\Nout(y)$ this class contains $\gamma(i)+1$ or $\gamma(i)+2$. Since $\gamma$ is non-decreasing, $j>i$. So $i\to j$.
 \end{proof}
 
@@ -2564,17 +2489,17 @@ If $i<t<j$ and $i\to j$, then $i\to t$ and $t\to j$.
 \begin{proof}
 We have $\gamma(i)\le\gamma(t)\le\gamma(j)\le\gamma(i)+2$, so it remains to show $v_i\sim v_t$ and $v_t\sim v_j$.
 
-\Step{1} \emph{Case $\gamma(t)=\gamma(i)$.} By \eqref{B:eq:order} $v_i\sim v_t$ and $v_i\preceq v_t$ \hvia{\eqref{B:eq:order}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. If $\gamma(j)=\gamma(i)$, then $\gamma(t)=\gamma(j)$ and $v_t\sim v_j$ by \eqref{B:eq:order}. Otherwise $v_j\in\Nout(v_i)\subseteq\Nout(v_t)$, so $v_t\sim v_j$.
+\Step{1} \emph{Case $\gamma(t)=\gamma(i)$.} By \eqref{B:eq:order} $v_i\sim v_t$ and $v_i\preceq v_t$. If $\gamma(j)=\gamma(i)$, then $\gamma(t)=\gamma(j)$ and $v_t\sim v_j$ by \eqref{B:eq:order}. Otherwise $v_j\in\Nout(v_i)\subseteq\Nout(v_t)$, so $v_t\sim v_j$.
 
-\Step{2} \emph{Case $\gamma(i)<\gamma(t)=\gamma(j)$.} By \eqref{B:eq:order} $v_t\sim v_j$ and $v_t\preceq v_j$ \hvia{\eqref{B:eq:order}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}. So $v_i\in\Nin(v_j)\subseteq\Nin(v_t)$, and $v_i\sim v_t$.
+\Step{2} \emph{Case $\gamma(i)<\gamma(t)=\gamma(j)$.} By \eqref{B:eq:order} $v_t\sim v_j$ and $v_t\preceq v_j$. So $v_i\in\Nin(v_j)\subseteq\Nin(v_t)$, and $v_i\sim v_t$.
 
 \Step{3} \emph{Case $\gamma(i)<\gamma(t)<\gamma(j)$.} Then $\gamma(t)=\gamma(i)+1$ and $\gamma(j)=\gamma(i)+2$. Write $v=v_i$, $y=v_j$, $t$ also for the vertex $v_t$. We know $v\sim y$ and must show $v\sim t$ and $t\sim y$.
 
 \emph{(3a) $v\in V_a$, $t\in W_{a,a+1}$, $y\in V_{a+1}$ for some $a\in\Z/m$.} Here $v\ne s_a$, since $s_a\notin\trS(y)$, and $y\neq s_{a+1}$, since $s_{a+1}\notin\trS(v)$. So $v\sim s_a$, $y\sim s_{a+1}$, $v\nadj s_{a+1}$, $y\nadj s_a$, and $t\sim s_a,s_{a+1}$.
 
-Suppose $v\nadj t$. If $t\sim y$, then $s_a\sim v\sim y\sim t\sim s_a$, $s_a\nadj y$, $v\nadj t$, so $s_a\,v\,y\,t$ is an induced $C_4$ containing $s_a\in S$, contrary to (T1) \hvia{(T1)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM}. If $t\nadj y$, then
+Suppose $v\nadj t$. If $t\sim y$, then $s_a\sim v\sim y\sim t\sim s_a$, $s_a\nadj y$, $v\nadj t$, so $s_a\,v\,y\,t$ is an induced $C_4$ containing $s_a\in S$, contrary to (T1). If $t\nadj y$, then
 $s_a\sim v\sim y\sim s_{a+1}\sim t\sim s_a$ and $s_a\nadj y$, $s_a\nadj s_{a+1}$, $v\nadj s_{a+1}$, $v\nadj t$, $y\nadj t$, so $s_a\,v\,y\,s_{a+1}\,t$ is an induced $C_5$. The traces of its vertices are contained in $\{s_a,s_{a+1}\}$, so $s_{a+2}$ is not one of them \hALPHA{} (only $m\ge3$ is needed) and has no neighbour among them,
-contrary to (T2) \hvia{(T2)}{\hCLAW{} \hNET{} \hCONN}. So $v\sim t$.
+contrary to (T2). So $v\sim t$.
 
 Suppose $t\nadj y$. Then $s_{a+1}\sim y\sim v\sim t\sim s_{a+1}$, $s_{a+1}\nadj v$, $y\nadj t$, so $s_{a+1}\,y\,v\,t$ is an induced $C_4$ containing $s_{a+1}\in S$, contrary to (T1). So $t\sim y$.
 
@@ -2595,7 +2520,7 @@ Since the classes with odd index are the $V_a$ and those with even index are the
 \item for integers $i<j$: $i\to j$ if and only if $j\le R(i)$;
 \item $R(i)\le R(i+1)$.
 \end{enumerate}
-(R1) holds because $i\to j$ implies $j<i+n$, and $i\to j$ is equivalent to $i+n\to j+n$. In (R2), ``only if'' holds by definition; if $i<j\le R(i)$, then $i\to R(i)$, and Lemma~\ref{B:lem:interval} gives $i\to j$ \hvia{Lemma~\ref{B:lem:interval}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX} (if $j=R(i)$ there is nothing to show). For (R3): if $R(i)\le i+1$, then $R(i)\le i+1\le R(i+1)$. If
+(R1) holds because $i\to j$ implies $j<i+n$, and $i\to j$ is equivalent to $i+n\to j+n$. In (R2), ``only if'' holds by definition; if $i<j\le R(i)$, then $i\to R(i)$, and Lemma~\ref{B:lem:interval} gives $i\to j$ (if $j=R(i)$ there is nothing to show). For (R3): if $R(i)\le i+1$, then $R(i)\le i+1\le R(i+1)$. If
 $R(i)>i+1$, then $i<i+1<R(i)$ and $i\to R(i)$, so $i+1\to R(i)$ by Lemma~\ref{B:lem:interval} and $R(i+1)\ge R(i)$.
 
 \Step{2} \emph{Strictly increasing right ends.} For $i\in\Z$ the set $\{i'\in\Z:R(i')=R(i)\}$ consists of consecutive integers by (R3), and it has at most $n$ elements, because $R(i'+n)=R(i')+n\neq R(i')$. Let $f(i)$ be its smallest element, and put
@@ -2617,7 +2542,7 @@ some $k\in\Z$. Replacing $i$ by $i+kn$ we may assume $[j,g(j)]\subseteq[i,g(i)]$
 
 \Step{5} \emph{Condition \textup{(ii)}: adjacency.} Let $v,w\in V$ be distinct. By \eqref{B:eq:lift}, $I_v$ and $I_w$ meet if and only if there are $i,j\in\Z$ with $v_i=v$, $v_j=w$ and $J_i\cap J_j\ne\emptyset$. Here $i\neq j$. If $i<j$, then $[i,g(i)]$ and $[j,g(j)]$ meet if and only if $j\le g(i)$; since $j$ is an integer and
 $R(i)\le g(i)<R(i)+1$, this holds if and only if $j\le R(i)$, that is, if and only if $i\to j$ by (R2). If $j<i$, then exchanging the names of $i$ and $j$ in the previous sentence shows that the intervals meet if and only if $j\to i$. So $I_v$ and $I_w$ meet if and only if there are integers $i<j$ with $i\to j$ and $\{v_i,v_j\}=\{v,w\}$. By
-Lemma~\ref{B:lem:edges} this holds if and only if $v\sim w$ \hvia{Lemma~\ref{B:lem:edges}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN{} \hDOM{} \hMAX}.
+Lemma~\ref{B:lem:edges} this holds if and only if $v\sim w$.
 
 So $s,l$ satisfy (i) and (ii), and $G$ is a proper circular arc graph.
 \end{proof}
@@ -2637,15 +2562,15 @@ Let $G$ be a connected graph with no induced claw, no induced net and $\alpha(G)
 Only the implication (b)$\Rightarrow$(a) is used in the proof of Theorem~\ref{B:thm:B}. It is the combination of (b)$\Rightarrow$(c) and (c)$\Rightarrow$(a). The implications (a)$\Rightarrow$(c)$\Rightarrow$(b) are proved for completeness.
 
 \begin{proof}
-\Step{1} \emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If (c) fails, $G$ has a non-dominating induced $C_4$, and Lemma~\ref{B:lem:closure} gives a crossing homogeneous pair of cliques, so (b) fails \hvia{Lemma~\ref{B:lem:closure}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}.
+\Step{1} \emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If (c) fails, $G$ has a non-dominating induced $C_4$, and Lemma~\ref{B:lem:closure} gives a crossing homogeneous pair of cliques, so (b) fails.
 
-\Step{2} \emph{\textup{(c)}$\Rightarrow$\textup{(a)}.} This is Proposition~\ref{B:prop:arc} \hvia{Proposition~\ref{B:prop:arc}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}.
+\Step{2} \emph{\textup{(c)}$\Rightarrow$\textup{(a)}.} This is Proposition~\ref{B:prop:arc}.
 
 \Step{3} \emph{\textup{(a)}$\Rightarrow$\textup{(c)}} (no other hypothesis is used). Let $G$ be PCA with arcs $I_v$, let $C=c_1c_2c_3c_4$ be an induced $C_4$, and suppose that some $z\notin C$ has no neighbour in $C$. Then $I_z$ is disjoint from $I_{c_1},\dots,I_{c_4}$. Choose a point $x\in I_z$ and a representative
 $\tilde x\in\R$ of $x$. The arcs $I_{c_i}$ do not contain $x$, so each $I_{c_i}$ is the image of a closed interval $[l_i,r_i]\subset(\tilde x,\tilde x+1)$, and since $(\tilde x,\tilde x+1)$ is mapped injectively to $\R/\Z$, $I_{c_i}$ meets $I_{c_j}$ if and only if $[l_i,r_i]$ meets $[l_j,r_j]$. Let $i$ be such that $r_i$ is minimal among $r_1,\dots,r_4$. For $j=i-1$ and
 $j=i+1$ the intervals $[l_j,r_j]$ and $[l_i,r_i]$ meet, so $l_j\le r_i\le r_j$, that is, $r_i\in[l_j,r_j]$. So $I_{c_{i-1}}$ and $I_{c_{i+1}}$ meet, contrary to $c_{i-1}\nadj c_{i+1}$.
 
-\Step{4} \emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} Suppose (c) holds and $(A,B)$ is a homogeneous pair of cliques with a crossing $(a_1,a_2,b_1,b_2)$. Then $c_1c_2c_3c_4=a_1a_2b_2b_1$ is an induced $C_4$. It is dominating by (c), so it is of type II by Lemma~\ref{B:lem:C4} \hvia{Lemma~\ref{B:lem:C4}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}, and there is
+\Step{4} \emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} Suppose (c) holds and $(A,B)$ is a homogeneous pair of cliques with a crossing $(a_1,a_2,b_1,b_2)$. Then $c_1c_2c_3c_4=a_1a_2b_2b_1$ is an induced $C_4$. It is dominating by (c), so it is of type II by Lemma~\ref{B:lem:C4}, and there is
 a vertex $e\in E_2$: $e\notin\{a_1,a_2,b_1,b_2\}$, $e\sim a_2$, $e\sim b_2$, $e\nadj a_1$, $e\nadj b_1$. Since $A$ is a clique and $e\nadj a_1$, $e\notin A$. Since $B$ is a clique and $e\nadj b_1$, $e\notin B$. So $e\in V\setminus(A\cup B)$ is mixed on $A$, contrary to homogeneity.
 \end{proof}
 
@@ -2712,8 +2637,8 @@ We prove $\mathcal P(N)$ for all $N$ by strong induction on $N$. Let $G\in\mathc
 
 \Step{1} \emph{Case 1: $G$ is a proper circular arc graph.} By Lemma~\ref{B:lem:pca-blow}, $\blow G\mu$ is a proper circular arc graph (possibly disconnected, possibly with no vertices). By the external theorem \EXT{V} it is $e$-positive.
 
-\Step{2} \emph{Case 2: $G$ is not a proper circular arc graph.} By Theorem~\ref{B:thm:structure}, (b)$\Rightarrow$(a), $G$ has a homogeneous pair of cliques $(A,B)$ with a crossing $(a_1,a_2,b_1,b_2)$ \hvia{Theorem~\ref{B:thm:structure}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. Let $G',G''$ be as in Lemma~\ref{B:lem:reduction}. By parts (a)--(d) of that lemma, $G'$ and $G''$ are in $\mathcal C$
-and have fewer than $N$ vertices \hvia{Lemma~\ref{B:lem:reduction}(b),(c),(d)}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. Let $H=G'$ if $\sum_{a\in A}\mu(a)\le\sum_{b\in B}\mu(b)$, and $H=G''$ otherwise. By part (e),
+\Step{2} \emph{Case 2: $G$ is not a proper circular arc graph.} By Theorem~\ref{B:thm:structure}, (b)$\Rightarrow$(a), $G$ has a homogeneous pair of cliques $(A,B)$ with a crossing $(a_1,a_2,b_1,b_2)$. Let $G',G''$ be as in Lemma~\ref{B:lem:reduction}. By parts (a)--(d) of that lemma, $G'$ and $G''$ are in $\mathcal C$
+and have fewer than $N$ vertices. Let $H=G'$ if $\sum_{a\in A}\mu(a)\le\sum_{b\in B}\mu(b)$, and $H=G''$ otherwise. By part (e),
 \[
 X_{\blow G\mu}=\sum_kw_k\,X_{\blow H{\nu_k}}\qquad\text{with rational }w_k>0,\quad\sum_kw_k=1,
 \]
@@ -2722,80 +2647,8 @@ and multiplicity vectors $\nu_k$ on $V(H)$. By the induction hypothesis $\mathca
 This proves $\mathcal P(N)$. The last statement of the theorem is the case $\mu\equiv1$, where $\blow G\mu\cong G$.
 \end{proof}
 
-\section{Where the hypotheses are used}
+\section{The role of the hypotheses in Part~B}
 \label{B:sec:hyp}
-
-The following table collects the tags of the four hypotheses. It has one row for each theorem, lemma and proposition of Part~B, separate rows
-for the parts of a lemma whose hypotheses differ, and two rows for the unnumbered paragraphs of Section~\ref{B:sec:arcs} which contain tags. The row of a theorem refers to its proof.
-Numbers without the word ``via'' are the steps of the proof with a direct use; ``via'' is followed by the earlier statements or displayed formulas
-through whose quotation the hypothesis is inherited. The word ``direct'' marks a direct use in one of the two paragraphs. A dash means that the hypothesis has no tag in the proof.
-
-\begin{footnotesize}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}}
-\toprule
-Statement & CLAW & NET & $\alpha\ge4$ & CONN\\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Lemma~\ref{B:lem:pca-sub} & -- & -- & -- & --\\
-Lemma~\ref{B:lem:pca-blow} & -- & -- & -- & --\\
-Theorem~\ref{B:thm:avg} & -- & -- & -- & --\\
-Lemma~\ref{B:lem:C4} & 1, 2, 3, 4, 6, 7a, 7c, 7d, 7e & 7a, 7c & 5, 7e, 8 & 5, 7c, 8\\
-Lemma~\ref{B:lem:closure} & 4a, 4b; via \ref{B:lem:C4} & via \ref{B:lem:C4} & via \ref{B:lem:C4} & via \ref{B:lem:C4}\\
-Proposition~\ref{B:prop:arc} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval}\\
-Lemma~\ref{B:lem:tools} (T1) & via \ref{B:lem:C4} & via \ref{B:lem:C4} & 1; via \ref{B:lem:C4} & via \ref{B:lem:C4}\\
-Lemma~\ref{B:lem:tools} (T2) & 2 & 2 & -- & 2\\
-Lemma~\ref{B:lem:classes}(a) & 1 & -- & -- & --\\
-Lemma~\ref{B:lem:classes}(b) & via (T1) & via (T1) & via (T1) & via (T1)\\
-Lemma~\ref{B:lem:classes}(c) & 4 & -- & -- & --\\
-Lemma~\ref{B:lem:linking} & 2, 5, 6; via \ref{B:lem:classes}(a),(c) & 2, 6 & 6 & 1\\
-Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking} & direct; via \ref{B:lem:classes}, \ref{B:lem:linking} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
-Lemma~\ref{B:lem:compare} & 1; via \ref{B:lem:classes}(a),(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2) & 1, 2; via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1) & via \ref{B:lem:classes}(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}, (T1), (T2)\\
-Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & direct; via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
-Lemma~\ref{B:lem:edges} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist} & via \eqref{B:eq:dist}\\
-Lemma~\ref{B:lem:interval} & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3b; via \eqref{B:eq:order}, (T1), (T2) & 3a, 3b; via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}, (T1), (T2)\\
-Theorem~\ref{B:thm:structure} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc} & via \ref{B:lem:C4}, \ref{B:lem:closure}, \ref{B:prop:arc}\\
-Lemma~\ref{B:lem:reduction} & -- & -- & -- & 5\\
-Theorem~\ref{B:thm:B} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction} & via \ref{B:thm:structure}, \ref{B:lem:reduction}\\
-Lemma~\ref{B:lem:mult} & -- & -- & -- & --\\
-Theorem~\ref{B:thm:main} & 1; via Theorem~A, \ref{B:thm:B} & 1; via Theorem~A, \ref{B:thm:B} & via \ref{B:thm:B} & via \ref{B:thm:B}\\
-\end{longtable}
-\end{footnotesize}
-
-The two further tags of Section~\ref{B:sec:arcs}, \hDOM{} (every induced $C_4$ is dominating) and \hMAX{} ($|S|=\alpha(G)$), occur in the following places.
-
-\begin{footnotesize}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}}
-\toprule
-Statement & DOM & MAX\\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Lemma~\ref{B:lem:tools} (T1) & 1 & --\\
-Lemma~\ref{B:lem:classes}(a) & -- & 1\\
-Lemma~\ref{B:lem:classes}(b) & via (T1) & 2\\
-Lemma~\ref{B:lem:linking} & -- & via \ref{B:lem:classes}(a),(c)\\
-Paragraph ``Cyclic clique arrangement'' & via \ref{B:lem:classes} & via \ref{B:lem:classes}, \ref{B:lem:linking}\\
-Lemma~\ref{B:lem:compare} & via \ref{B:lem:classes}(b), (T1) & via \ref{B:lem:classes}(a),(b), \eqref{B:eq:dist}, \eqref{B:eq:outin}\\
-Paragraph ``The cyclic order'' & via \ref{B:lem:classes}(b), \ref{B:lem:compare} & via \ref{B:lem:classes}(b), \ref{B:lem:compare}\\
-Lemma~\ref{B:lem:edges} & -- & via \eqref{B:eq:dist}\\
-Lemma~\ref{B:lem:interval} & via \eqref{B:eq:order}, (T1) & via \eqref{B:eq:order}\\
-Proposition~\ref{B:prop:arc} & via \ref{B:lem:edges}, \ref{B:lem:interval} & via \ref{B:lem:edges}, \ref{B:lem:interval}\\
-\end{longtable}
-\end{footnotesize}
-
-Four comments on the tables.
-\begin{itemize}
-\item The following steps carry no tag and depend on the hypotheses through earlier steps of the same proof: Steps 7b and 9 of Lemma~\ref{B:lem:C4}; Steps 4c and 5 of Lemma~\ref{B:lem:closure};
-Steps 3 and 4 of Lemma~\ref{B:lem:compare}; Steps 2, 3 and 4 of the proof of Proposition~\ref{B:prop:arc}. The proof of Lemma~\ref{B:lem:classes}(c) uses part (a), and with it \hMAX.
-\item Lemmas~\ref{B:lem:compare}, \ref{B:lem:edges} and~\ref{B:lem:interval} are formulated in the notation of the paragraphs ``Cyclic clique arrangement'' and ``The cyclic order''. This notation is
-available under all the standing assumptions of Section~\ref{B:sec:arcs}. The use of the notation, and of the facts recorded in the running text of the two paragraphs, is not tagged; the quotation of a displayed formula is. For this reason all six tags are given where one of these three lemmas is quoted.
-\item The implication (a)$\Rightarrow$(c) of Theorem~\ref{B:thm:structure} (Step~3) uses none of the hypotheses. In Steps~2 and~4 the assumption that every induced $C_4$ is dominating is condition (c).
-\item Parts (b) and (c) of Lemma~\ref{B:lem:reduction} hold for every graph $G$ with a crossing homogeneous pair of cliques. In the proof of Theorem~\ref{B:thm:B} they pass \hCLAW, \hNET{} and \hALPHA{} from $G$ on to $G'$ and $G''$. In Step~3 of the
-proof of Theorem~\ref{B:thm:main} the hypotheses \hALPHA{} and \hCONN{} are those of the component $G_i$.
-\end{itemize}
 
 For each hypothesis we give a graph which satisfies the other three and for which the implication (b)$\Rightarrow$(a) of Theorem~\ref{B:thm:structure} fails. Each of these graphs has no induced $C_4$. So in each of them (c) holds trivially, and (b) holds as well, because a crossing yields an induced $C_4$. It then only has to be shown that the graph is not PCA.
 We use the following remark on arcs, valid for arcs $I,J$ of a PCA representation belonging to distinct vertices.
@@ -2815,7 +2668,7 @@ It is not PCA, because its induced subgraph, the net $\netof{p,q,r}{x,y,z}$, is 
 $I_y\cup I_z$, so it is contained in $\Gamma_{xz}\cup I_x\cup\Gamma_{xy}$. It does not contain $I_x$, so it does not meet both $\Gamma_{xz}$ and $\Gamma_{xy}$. The connected set $I_q$ meets $I_y$ and is disjoint from $I_x\cup I_z$, so it is contained in $\Gamma_{xy}\cup I_y\cup\Gamma_{yz}$. The connected set $I_r$ meets $I_z$ and is disjoint from $I_x\cup I_y$, so it is contained in $\Gamma_{xz}\cup I_z\cup\Gamma_{yz}$. Now $I_p$ meets $I_q$, and a common point must lie in $\Gamma_{xy}$; and
 $I_p$ meets $I_r$, and a common point must lie in $\Gamma_{xz}$. So $I_p$ meets both gaps, a contradiction.
 
-The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (R.~P.~Stanley, Adv.\ Math.\ 111 (1995), Theorem~2.5, as quoted in arXiv:1703.05770v3, Lemma~2.3; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. Newton's identities, in the form $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log\sum_{k\ge0}e_kt^k$ (the logarithm of $\sum_{k\ge0}e_kt^k=\prod_i(1+x_it)$), become
+The conclusion of Theorem~\ref{B:thm:B} also fails: $c_{(4,3)}(G)=-2$. To see this, recall the expansion in power sums (\cite[Theorem~2.5]{Stanley95}, as quoted in \cite[Lemma~2.3]{DFvW20}; it is used in this example only, and in no proof): by inclusion--exclusion over the set $F$ of edges whose ends receive equal colours, $X_G=\sum_{F\subseteq E}(-1)^{|F|}\prod_{K}p_{|K|}$, the product being over the components $K$ of the graph $(V,F)$ and $p_k=\sum_ix_i^k$. Apply the ring homomorphism from the ring of symmetric functions to $\Q[e_3,e_4]$ (with rational coefficients) which fixes $e_3$ and $e_4$ and sends the other $e_i$, $i\ge1$, to $0$; it exists because the $e_i$ are algebraically independent generators of that ring \EXT{Sym}. In degree $7$ the only surviving $e_\lambda$ is $e_4e_3$. Newton's identities, in the form $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log\sum_{k\ge0}e_kt^k$ (the logarithm of $\sum_{k\ge0}e_kt^k=\prod_i(1+x_it)$), become
 $\sum_{k\ge1}(-1)^{k-1}p_kt^k/k=\log(1+e_3t^3+e_4t^4)$ after the homomorphism is applied, and we get $p_1,p_2,p_5\mapsto0$, $p_3\mapsto3e_3$, $p_4\mapsto-4e_4$, $p_7\mapsto-7e_3e_4$. So only sets $F$ with $(V,F)$ connected, or with two components of sizes $3$ and $4$, contribute. The connected ones contain the four edges $px,xx',qy,rz$ and at least two edges of the triangle; there is one with $7$ edges and there are three with $6$ edges, contributing $(-1+3)(-7)=-14$. Two components of sizes $3$ and $4$ are possible only as
 $\{p,x,x'\}$ and $\{q,r,y,z\}$, with $F=\{px,xx',qr,qy,rz\}$, contributing $(-1)\cdot3\cdot(-4)=12$. The sum is $-2$.
 \end{example}
@@ -2853,22 +2706,21 @@ These two graphs show that the dichotomy on which the proof of Theorem~\ref{B:th
 \Step{2} \emph{(b).} The coefficients $c_\lambda$ are defined through \EXT{Sym}. By definition $e_\lambda=\prod_ie_{\lambda_i}$, so $e_\lambda e_\mu=e_{\lambda\cup\mu}$, where $\lambda\cup\mu$ is the partition whose multiset of parts is the union, with multiplicities, of those of $\lambda$ and $\mu$. So a product of two linear combinations of the $e_\lambda$ with non-negative coefficients is again such a linear combination, and (a) applies.
 \end{proof}
 
-\begin{theorem}[main theorem]\label{B:thm:main}
+\begin{theorem}[Main theorem; Theorem~\ref{F:thm:main}]\label{B:thm:main}
 Assume that every proper circular arc graph is $e$-positive \EXT{V}. Then every graph with no induced claw and no induced net is $e$-positive.
 \end{theorem}
 \begin{proof}
 \Step{1} \emph{Components.} Let $G$ be a graph with no induced claw and no induced net. If $G$ has no vertices, then $X_G=1=e_\emptyset$. Otherwise let $G_1,\dots,G_r$ be its connected components. Each $G_i$ is an induced subgraph of $G$, so it has no induced claw and no induced net \hCLAW{} \hNET. By Lemma~\ref{B:lem:mult}(b) and induction on $r$ it suffices to show that each $G_i$ is $e$-positive.
 
-\Step{2} \emph{Components with $\alpha(G_i)\le3$.} Theorem~A states that every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive. So $G_i$ is $e$-positive \hvia{Theorem~A}{\hCLAW{} \hNET}. This case does not use \EXT{V}.
+\Step{2} \emph{Components with $\alpha(G_i)\le3$.} Theorem~A states that every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive. So $G_i$ is $e$-positive. This case does not use \EXT{V}.
 
-\Step{3} \emph{Components with $\alpha(G_i)\ge4$.} $G_i$ is connected, so Theorem~\ref{B:thm:B} with $\mu\equiv1$ shows that $G_i$ is $e$-positive \hvia{Theorem~\ref{B:thm:B}}{\hCLAW{} \hNET{} \hALPHA{} \hCONN}. This case uses \EXT{V}, through Case~1 of the proof of Theorem~\ref{B:thm:B}.
+\Step{3} \emph{Components with $\alpha(G_i)\ge4$.} $G_i$ is connected, so Theorem~\ref{B:thm:B} with $\mu\equiv1$ shows that $G_i$ is $e$-positive. This case uses \EXT{V}, through Case~1 of the proof of Theorem~\ref{B:thm:B}.
 
 Since $\alpha(G_i)\le3$ or $\alpha(G_i)\ge4$ for every $i$, the proof is complete.
 \end{proof}
 
 \part*{Formalization and provenance}
 
-\addcontentsline{toc}{part}{Formalization and provenance}
 \section{The Lean formalization}\label{L:sec:lean}
 
 \makeatletter
@@ -2880,8 +2732,8 @@ Since $\alpha(G_i)\le3$ or $\alpha(G_i)\ge4$ for every $i$, the proof is complet
 
 The conclusion of Theorem~\ref{F:thm:main} has also been proved in the proof assistant Lean~4 \cite{Lean4}, on top of the
 library Mathlib \cite{Mathlib}. In that proof the external input \EXT{V} is not a hypothesis: it is supplied by
-Vailaya's own Lean formalization \cite{Vailaya26}, which is imported. This section says what the formal statement is, how
-the development is built and was checked, and where the formal proof differs from Parts~A and~B.
+Vailaya's own Lean formalization \cite{Vailaya26}, which is imported. This section says what the formal statement is and how
+the development is built; Appendix~\ref{L:sec:appendix} gives the details of how it was checked and of where the formal proof differs from Parts~A and~B.
 
 \subsection{The formal statement}\label{L:sec:statement}
 
@@ -2938,7 +2790,7 @@ Lemma~\ref{F:lem:bridge} proves that \texttt{EPositive} implies $e$-positivity. 
 $N$: if $N\ge|V|$ is larger than every index $j+1$ with $y_j$ in $P$, then $e_1,\dots,e_N$ are algebraically independent,
 so $P$ must be the polynomial obtained from $\sum_\lambda c_\lambda(G)e_\lambda$ by writing $y_{j}$ for $e_{j+1}$.
 Conversely, if all $c_\lambda(G)\ge0$, that polynomial is a valid $P$. Both directions have been proved in Lean as well, in
-two files of the audit described in Section~\ref{L:sec:audit}. There $X_G$ and $e_\lambda$ are formal power series in
+two files of the audit described in Appendix~\ref{L:sec:audit}. There $X_G$ and $e_\lambda$ are formal power series in
 infinitely many variables (\texttt{Check5.XG}, \texttt{Check5.eInf}, \texttt{Check5.eLam}), and
 \texttt{Check5.IsExpansion G c} says $X_G=\sum_\lambda c_\lambda e_\lambda$, the sum being over the partitions of $|V|$.
 The theorem \texttt{Check5.bridge} (\texttt{Bridge5.lean}) states that \texttt{EPositive G} implies that such a family $c$
@@ -2993,6 +2845,136 @@ vertices are adjacent exactly when their arcs meet; the library stores the data 
 statement. That \texttt{IsPCA} is equivalent to Definition~\ref{F:def:pca} was proved in Lean separately
 (\texttt{manuscriptPCA\_iff}).
 
+\subsection{Checks, and differences from the text}\label{L:sec:summary}
+
+The development compiles with no \texttt{sorry}, no added axiom and no \texttt{native\_decide}. The command
+\texttt{\#print axioms FHM.fhm} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. An export of
+\texttt{FHM.fhm} with everything it depends on was accepted by nanoda, an independent implementation of Lean's kernel
+(31{,}931 declarations), and the build was repeated from a fresh checkout on a second machine. All of these checks were made by automated
+agents. Appendix~\ref{L:sec:audit} describes them, their negative controls and their limits.
+
+The formal proof is not a line-by-line formalization of Parts~A and~B. It proves Theorems~A and~B and the main theorem with
+the same strategy, but a number of steps are carried out differently, and some statements of the text have no formal
+counterpart. Appendix~\ref{L:sec:departures} lists the known differences.
+
+\subsection{What the formalization establishes}\label{L:sec:scope}
+
+A kernel checks that a proof proves a given formal statement. It does not check that the formal statement is the intended
+one. For \texttt{FHM.fhm} this has to be judged by reading a short list of definitions: \texttt{chromSym}, \texttt{EPositive},
+\texttt{claw}, \texttt{net}, \texttt{HasInduced}, \texttt{ClawFree} and \texttt{NetFree}, all displayed above, together with
+the Mathlib notions they use (simple graphs, \texttt{fromRel}, finite types, polynomials and their coefficients,
+\texttt{aeval}, \texttt{esymm}, finite sums and products). The definition of proper circular arc graphs is not on this list,
+because it does not occur in the statement of \texttt{FHM.fhm}. What must be trusted for the proof is a kernel, the three axioms and the
+programs that run them.
+
+The formal proof does not certify each sentence of Parts~A and~B, by Appendix~\ref{L:sec:departures}. The
+two results also differ in their hypotheses. In the text, Theorems~\ref{F:thm:B} and~\ref{F:thm:main} are conditional on
+\EXT{V}, which rests on a preprint whose written proof we have not refereed. In Lean the corresponding conditional statement is
+\texttt{FHM.conditionalMain}, and \texttt{FHM.fhm} has no such hypothesis; its proof depends instead on the
+imported formal proof of Vailaya's theorem, which is not our work.
+
+\section{How this work was produced}\label{H:sec:produced}
+
+The proofs, their reviews, the computations and the formalization in this work were produced by large language model
+systems. This section says who did what, separates the kinds of checking that were done, and lists what has not been
+checked. Figures come from the project's log and reports.
+
+\subsection*{Division of labour}
+A human owner chose the problem, set the rules and the phases of the work, and supplied documents from outside the
+repository. One of these was a starting archive of notes, which the archive itself described as unverified. It already contained the averaging identity for
+homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}), the reduction to two-part coefficients when the independence
+number is at most three, and a plan for independence number at least four: remove crossings of homogeneous pairs by averaging, rebuild the averaged graphs from fewer vertices by twins, show that the remaining graphs are proper circular arc graphs, and apply Vailaya's theorem. It sketched the step from a crossing to a homogeneous pair, suggested acyclic orientations with one sink and heaps for the two-part coefficients, and pointed to the papers of Guay-Paquet, of Crew, Haithcock, Reynes and Spirkl, and of Nobili and Sassano. So the plan of Part~B was given at the start. The project treated these notes as hypotheses; according to its records, the structural argument sketched there for the proper circular arc step was replaced by a different one (the proof of Theorem~\ref{B:thm:structure}). The project records do not say who or what wrote that archive.
+
+Three AI systems are named in the records.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Anthropic's Claude models, running as coding agents, did the work in the repository: the proofs given in this
+paper, the text, the programs, the internal reviews and our part of the Lean development. One agent acted as director and
+started the others.
+\item ``ChatGPT Astra Pro'', operated by the owner, supplied five drafts, each proposing a full proof conditional on the
+theorem on proper circular arc graphs, and one report on our proof of Theorem~\ref{F:thm:A}. The drafts are kept as
+separate, unverified claims, and no proof in this paper depends on them. Their overall architecture is similar to ours.
+The project records do not contain the prompts that produced the five drafts, so we cannot say how independent the drafts
+are of the starting archive.
+\item ``Codex'' was assigned a role in the collaboration rules, but the records contain no result from it.
+\end{itemize}
+
+\textbf{Authors and reviewers were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
+are not independent in the sense in which a human referee is independent.
+
+\subsection*{What was checked, and how}
+\emph{Machine-checked.} The statement that every finite graph with no induced claw and no induced net is $e$-positive is
+accepted by the Lean kernel and by a second kernel, nanoda (31{,}931 declarations, no errors). The proof has no
+\texttt{sorry} and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It includes the
+theorem on proper circular arc graphs through Vailaya's own formalization, which is not our work. The build was repeated once from a fresh checkout on a machine hosted by GitHub, after a first attempt had failed for lack of memory in the re-checking step (Appendix~\ref{L:sec:audit}). The Lean proofs depart from
+the written proofs in several places, so they certify the theorems and not each sentence of Parts~A and~B.
+
+\emph{Exhaustively computed.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
+support the general statements but do not prove them.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Theorem~\ref{F:thm:A}: all graphs in its scope with at most 10 vertices; the weighted insertion, all with at most~9.
+\item Structural statements of Part~B (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}): all connected claw-free, net-free graphs with independence number at least~4 and
+at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). The lemma on blow-ups of proper circular arc graphs, part~(e) of Lemma~\ref{B:lem:reduction} and the recursion of Theorem~\ref{B:thm:B} were tested on samples only. The program for 13 to 15 vertices is the earlier program with tests added, so an error of interpretation in it would carry over. At 15 vertices the coverage is reduced: one starting point of
+the cyclic numbering was used, and one implication of Theorem~\ref{B:thm:structure} was not tested. The lists for 14 and
+15 vertices rest on a short lemma that was not reviewed separately.
+\item The averaging identity: all graphs with at most 7 vertices, and part of the case of 8 vertices.
+\item The conjecture itself: no negative coefficient for any connected claw-free, net-free graph with independence
+number at least~3 and at most 14 vertices. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, its program was not reviewed, and at 14 vertices the second of its two methods was applied to every 300th graph only.
+\end{itemize}
+
+\emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
+the manuscript. The proof text went through three versions, in which every use of a hypothesis was marked by a tag; the proofs printed here are those of version~3 without the tags, with twelve citations reworded (Appendix~\ref{H:sec:appendix}). Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
+insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
+steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
+Computations on samples belong to this group, not to the previous one.
+
+A further review in a fresh context (about 19 minutes) covered nine passages of version~3, without being told that they had been changed. It found no
+mathematical error and noted four places where a justification was incomplete. The sentences then added, and the new remarks on earlier work, were not reviewed again.
+
+\emph{Unchecked.} The records contain no blind review of the complete text of version~2 or version~3. The changes from
+version~1 to version~2 were compared mechanically and concern hypothesis tags, tables, citations and wording. The
+remaining gaps are listed at the end of this section.
+
+\subsection*{What has not been checked by a human}
+As far as the project records show, no human has read or checked the written proofs or the Lean
+development. Three outside documents, namely a referee report on version~2 with a test archive, a priority search and an audit of the Lean statement, were supplied by the owner, and the records do not say who or what produced them.
+They are therefore not counted here as human checks. The referee report found no fatal gap and requested corrections. Its
+12 test programs were re-run and gave identical output; what these programs cover was not reviewed.
+
+The following points are also open.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{The external theorem.} Vailaya's preprint \cite{Vailaya26} has not been refereed by this project and, as far as
+we know, has not yet been published in a journal.
+\item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
+publisher sites could not be reached from the project's environment. The originals of the following works were not seen
+and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{StanleyEC2}, \cite{StanleyStembridge93}, \cite{Macdonald95},
+\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An earlier resolution of the conjecture may have been missed.
+\end{itemize}
+
+A reader who wants to test the result should begin with the following items.
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \emph{The definitions behind the Lean statement.} No kernel can check that the formal statement is the conjecture.
+The definitions to read are those of the claw, the net, induced containment, the chromatic symmetric function as a sum
+over proper colourings, and $e$-positivity. They are in \path{lean/TheoremA/TheoremA/Statement.lean}; a textbook form
+is derived in \path{experiments/lean-full/audit/FinalStatement.lean}.
+\item \emph{The external theorem}, on which the written proof of the main theorem depends.
+\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular steps with three peelable pairs. These
+first occur on a path at 13 vertices, beyond the range of the exhaustive computation for Part~A. The project's records
+describe this as the part of Theorem~\ref{F:thm:A} least covered by computation.
+\item \emph{Step~2 of Lemma~\ref{B:lem:compare}}, which the outside referee report names as the step it trusts least,
+although it found no error there.
+\end{enumerate}
+
+A record of the process, with the timeline, the rules for reviews, the errors found along the way and the contents of the repository, is given in Appendix~\ref{H:sec:appendix}.
+
+%%% Acknowledgements left blank for the author:
+%%% \section*{Acknowledgements}
+
+\appendix
+
+\section{Details of the formal verification}\label{L:sec:appendix}
+
+This appendix supplements Section~\ref{L:sec:lean}.
+
 \subsection{How it was checked}\label{L:sec:audit}
 
 \begin{itemize}[itemsep=2pt,topsep=3pt]
@@ -3020,7 +3002,7 @@ command \texttt{\#print axioms} then reports no axioms at all, according to the 
 and the statement, not the proof. It finds the unfolded statement to be the full conjecture and gives the verdict
 ``faithful with caveats''. The main caveat was that it had not been given the files defining \texttt{IsExpansion} and the
 two test graphs \texttt{C8} and \texttt{P7}. These were then located and inspected: \texttt{IsExpansion} is as described
-above, and \texttt{C8} and \texttt{P7} are proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$. The $e$-expansions
+in Section~\ref{L:sec:statement}, and \texttt{C8} and \texttt{P7} are proved to be the cycle $0,1,\dots,7$ and the path $0,1,\dots,6$. The $e$-expansions
 that the document states for the claw, the net, $P_7$ and $C_8$ were recomputed exactly by a different method and agree.
 \end{itemize}
 
@@ -3059,36 +3041,36 @@ item & text & formal proof\\
 \bottomrule
 \endfoot
 Heaps (Section~\ref{A:sec:heaps}) & acyclic orientations with a unique sink; a general formula for $-\log\mathcal J$ & functions
-assigning a level to each piece; only the square-zero form of the identity that is needed, without the logarithm\\
+assigning a level to each piece; only the square-zero form of the identity that is needed, without the logarithm\\\addlinespace
 $i_3\le s_3^2$ (Lemma~\ref{A:lem:i3}) & comparison of coefficients in a table with five types & a finite search over adjacency
-patterns on six vertices, evaluated by the kernel; it does not use claw-freeness\\
+patterns on six vertices, evaluated by the kernel; it does not use claw-freeness\\\addlinespace
 Big pieces (Definition~\ref{A:def:Mheap}) & as many copies of a $6$-set as the coefficient says & one piece for each $6$-tuple of vertices,
-with a non-negative rational weight\\
+with a non-negative rational weight\\\addlinespace
 Weighted insertion (Section~\ref{A:sec:insertion}) & weights of whole insertion paths, bounded below by Lemma~\ref{A:lem:out} and above by a random removal
 process (Lemma~\ref{A:lem:in}) & one insertion at a time: an inequality from $(b,d)$ to $(b+1,d+1)$, in which the weight of a
-state is divided equally among its peelable pairs, is iterated\\
+state is divided equally among its peelable pairs, is iterated\\\addlinespace
 Averaging (Theorem~\ref{B:thm:avg}) & count of $j$-matchings; weights indexed by sizes $k$ & a sum over all permutations of $B$; weights indexed by
-subsets of $A$. Steps~1--3 of the text are not formalized\\
+subsets of $A$. Steps~1--3 of the text are not formalized\\\addlinespace
 Blow-ups of PCA graphs (Lemmas~\ref{B:lem:pca-sub}, \ref{B:lem:pca-blow}) & delete vertices, then add one twin at a time; small shifts exist by
 compactness & a blow-up is given by a map $W\to V$; all copies are placed at once, with an explicit distance bound; deletion needs no
-separate step\\
+separate step\\\addlinespace
 $C_4$ lemma (Lemma~\ref{B:lem:C4}) & a full alternative (I)/(II) & the alternative is not formalized as stated, in particular not
-$\alpha(G)=4$ in type~II; only the parts used later are proved, and one incidence count replaces the cases of Step~6\\
+$\alpha(G)=4$ in type~II; only the parts used later are proved, and one incidence count replaces the cases of Step~6\\\addlinespace
 Forced closure (Lemma~\ref{B:lem:closure}) & the graphs of incomparable pairs on $A$ and on $B$ are connected & every division
-of $A$, or of $B$, into two non-empty parts is crossed by an incomparable pair\\
+of $A$, or of $B$, into two non-empty parts is crossed by an incomparable pair\\\addlinespace
 Linking graph (Lemma~\ref{B:lem:linking}) & ``connected with all degrees at most $2$, so a path or a cycle'' is stated without proof & proved, from a
-path with the largest number of vertices\\
+path with the largest number of vertices\\\addlinespace
 Arc model (proof of Proposition~\ref{B:prop:arc}) & $\varepsilon_i=(i-f(i))/(n+1)$ with an auxiliary function $f$; each class is sorted by a
 total preorder & $\varepsilon_i=(i-R(i)+n)/(n+1)$, without $f$; each class is sorted by a count of neighbours, so transitivity is
-not used\\
+not used\\\addlinespace
 Structure theorem (Theorem~\ref{B:thm:structure}) & three equivalent conditions & only (b)$\Rightarrow$(a), the implication
-used for Theorem~B\\
+used for Theorem~B\\\addlinespace
 Reduction (Lemma~\ref{B:lem:reduction}) & $\alpha(G')=\alpha(G)$, by four cases & only that independence number at least $4$ is inherited, by one
-uniform replacement\\
+uniform replacement\\\addlinespace
 \end{longtable}
 }
 
-In two places an earlier draft of the text contained a faulty sentence, which an outside report pointed out (Section~\ref{H:sec:produced}). The formal proof was written before the correction, and neither sentence has a counterpart in it.
+In two places an earlier draft of the text contained a faulty sentence, which an outside report pointed out (Appendix~\ref{H:sec:appendix}). The formal proof was written before the correction, and neither sentence has a counterpart in it.
 \begin{itemize}[itemsep=1pt,topsep=3pt]
 \item \emph{Lemma~\ref{B:lem:reduction}, Step~5.} The earlier draft said that the collapsing map $\theta$ sends walks to walks.
 The formal proof uses the same map (\texttt{coll}) but not that sentence: \texttt{coll\_adj} states that adjacent vertices
@@ -3099,28 +3081,9 @@ reached by the removal process. The formal proof has no removal process and no s
 \texttt{step\_ineq} concerns a single insertion.
 \end{itemize}
 
-\subsection{What the formalization establishes}\label{L:sec:scope}
+\section{Record of the process}\label{H:sec:appendix}
 
-A kernel checks that a proof proves a given formal statement. It does not check that the formal statement is the intended
-one. For \texttt{FHM.fhm} this has to be judged by reading a short list of definitions: \texttt{chromSym}, \texttt{EPositive},
-\texttt{claw}, \texttt{net}, \texttt{HasInduced}, \texttt{ClawFree} and \texttt{NetFree}, all displayed above, together with
-the Mathlib notions they use (simple graphs, \texttt{fromRel}, finite types, polynomials and their coefficients,
-\texttt{aeval}, \texttt{esymm}, finite sums and products). The definition of proper circular arc graphs is not on this list,
-because it does not occur in the statement of \texttt{FHM.fhm}. What must be trusted for the proof is a kernel, the three axioms and the
-programs that run them.
-
-The formal proof does not certify each sentence of Parts~A and~B, by Section~\ref{L:sec:departures}. The
-two results also differ in their hypotheses. In the text, Theorems~\ref{F:thm:B} and~\ref{F:thm:main} are conditional on
-\EXT{V}, which rests on a preprint whose written proof we have not refereed. In Lean the corresponding conditional statement is
-\texttt{FHM.conditionalMain}, and \texttt{FHM.fhm} has no such hypothesis; its proof depends instead on the
-imported formal proof of Vailaya's theorem, which is not our work.
-
-
-\section{How this work was produced}\label{H:sec:produced}
-
-The proofs, their reviews, the computations and the formalization in this work were produced by large language model
-systems. This section describes the process, separates the kinds of checking that were done, and lists what has not been
-checked. Dates and figures come from the project's log and reports. All times are UTC.
+This appendix supplements Section~\ref{H:sec:produced}. Dates and figures come from the project's log and reports. All times are UTC.
 
 \subsection*{Timeline}
 The project files were created on 21 December 2026 (local time of the owner), and the work started on 22 December 2026 at
@@ -3140,25 +3103,7 @@ the referee, was completed at about 17:00.
 The interval from the start of the work to version~3 is about sixteen hours. It contains two periods without logged work, from about 02:40 to 04:48 and from about 08:07 to 16:14, so the logged work amounts to about six hours. This is short for a proof of this
 length, and the reader should take it into account.
 
-\subsection*{Division of labour}
-A human owner chose the problem, set the rules and the phases of the work, and supplied documents from outside the
-repository. One of these was a starting archive of notes, which the archive itself described as unverified. It already contained the averaging identity for
-homogeneous pairs of cliques (Theorem~\ref{B:thm:avg}), the reduction to two-part coefficients when the independence
-number is at most three, and a plan for independence number at least four: remove crossings of homogeneous pairs by averaging, rebuild the averaged graphs from fewer vertices by twins, show that the remaining graphs are proper circular arc graphs, and apply Vailaya's theorem. It sketched the step from a crossing to a homogeneous pair, suggested acyclic orientations with one sink and heaps for the two-part coefficients, and pointed to the papers of Guay-Paquet, of Crew, Haithcock, Reynes and Spirkl, and of Nobili and Sassano. So the plan of Part~B was given at the start. The project treated these notes as hypotheses; according to its records, the structural argument sketched there for the proper circular arc step was replaced by a different one (the proof of Theorem~\ref{B:thm:structure}). The project records do not say who or what wrote that archive.
-
-Three AI systems are named in the records.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Anthropic's Claude models, running as coding agents, did the work in the repository: the proofs given in this
-paper, the text, the programs, the internal reviews and our part of the Lean development. One agent acted as director and
-started the others.
-\item ``ChatGPT Astra Pro'', operated by the owner, supplied five drafts, each proposing a full proof conditional on the
-theorem on proper circular arc graphs, and one report on our proof of Theorem~\ref{F:thm:A}. The drafts are kept as
-separate, unverified claims, and no proof in this paper depends on them. Their overall architecture is similar to ours.
-The project records do not contain the prompts that produced the five drafts, so we cannot say how independent the drafts
-are of the starting archive.
-\item ``Codex'' was assigned a role in the collaboration rules, but the records contain no result from it.
-\end{itemize}
-
+\subsection*{Rules for reviews, and a calibration}
 The following rules were meant to limit self-confirmation.
 \begin{itemize}[itemsep=1pt,topsep=2pt]
 \item A statement counts as ``verified'' only after a separate agent, which has not seen the proof being written, has tried
@@ -3173,42 +3118,6 @@ The reviewing procedure was calibrated once. Eight copies of the manuscript, eac
 copies were given to ten fresh reviewers in two rounds. All eight errors were found. In the
 unmodified copies no error in a proof was reported; one reviewer noted an incomplete table entry. This is weak evidence. The unmodified copies contained the two faulty sentences that the outside report later identified (see below), and neither of their reviewers reported them; a separate review of Part~B had also passed the step containing the first of them. Six of the ten reviews ran no computation. The planted errors were local slips, each review took between 1.5 and 4 minutes,
 and in the first round the instructions contained a checklist naming the kinds of slip that had been planted.
-
-\textbf{Authors and reviewers were instances of the same family of AI systems.} Their blind spots may coincide. These reviews
-are not independent in the sense in which a human referee is independent.
-
-\subsection*{What was checked, and how}
-\emph{Machine-checked.} The statement that every finite graph with no induced claw and no induced net is $e$-positive is
-accepted by the Lean kernel and by a second kernel, nanoda (31{,}931 declarations, no errors). The proof has no
-\texttt{sorry} and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It includes the
-theorem on proper circular arc graphs through Vailaya's own formalization, which is not our work. The build was repeated once from a fresh checkout on a machine hosted by GitHub, after a first attempt had failed for lack of memory in the re-checking step (Section~\ref{L:sec:lean}). The Lean proofs depart from
-the written proofs in several places, so they certify the theorems and not each sentence of Parts~A and~B.
-
-\emph{Exhaustively computed.} These computations use exact arithmetic wherever an identity or an inequality is tested. They
-support the general statements but do not prove them.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Theorem~\ref{F:thm:A}: all graphs in its scope with at most 10 vertices; the weighted insertion, all with at most~9.
-\item Structural statements of Part~B (the lemma on induced $4$-cycles, the forced closure, the lemmas on the arc model, Theorem~\ref{B:thm:structure} and parts (a)--(d) of Lemma~\ref{B:lem:reduction}): all connected claw-free, net-free graphs with independence number at least~4 and
-at most 15 vertices (5{,}693{,}496 graphs on 15 vertices). The lemma on blow-ups of proper circular arc graphs, part~(e) of Lemma~\ref{B:lem:reduction} and the recursion of Theorem~\ref{B:thm:B} were tested on samples only. The program for 13 to 15 vertices is the earlier program with tests added, so an error of interpretation in it would carry over. At 15 vertices the coverage is reduced: one starting point of
-the cyclic numbering was used, and one implication of Theorem~\ref{B:thm:structure} was not tested. The lists for 14 and
-15 vertices rest on a short lemma that was not reviewed separately.
-\item The averaging identity: all graphs with at most 7 vertices, and part of the case of 8 vertices.
-\item The conjecture itself: no negative coefficient for any connected claw-free, net-free graph with independence
-number at least~3 and at most 14 vertices. The agent that ran this census was stopped before it wrote a report; the result was read from its logs, its program was not reviewed, and at 14 vertices the second of its two methods was applied to every 300th graph only.
-\end{itemize}
-
-\emph{AI-reviewed.} All parts of the written proof were read by AI reviewers in fresh contexts, and none reported a gap in
-the manuscript. Almost all of these reviews were made on version~1. Only two of them covered the complete text without a planted error, and each of these took a few minutes. A longer review (about 55 minutes) covered the weighted
-insertion in version~2, and another (12 minutes) covered Step~2 of Lemma~\ref{B:lem:compare}. An AI agent also read the
-steps of Vailaya's preprint that lead to the theorem we use and reported no gap; we do not regard this as refereeing.
-Computations on samples belong to this group, not to the previous one.
-
-A further review in a fresh context (about 19 minutes) covered nine passages of version~3, without being told that they had been changed. It found no
-mathematical error and noted four places where a justification was incomplete. The sentences then added, and the new remarks on earlier work, were not reviewed again.
-
-\emph{Unchecked.} The records contain no blind review of the complete text of version~2 or version~3. The changes from
-version~1 to version~2 were compared mechanically and concern hypothesis tags, tables, citations and wording. The
-remaining gaps are listed at the end of this section.
 
 \subsection*{Errors found along the way}
 \begin{itemize}[itemsep=1pt,topsep=2pt]
@@ -3229,41 +3138,22 @@ author's initial and a conjecture number were wrong. Three sentences in Part~B w
 Lemma~\ref{B:lem:reduction}, Step~5, the image of a walk was called a walk although it can repeat a vertex; repeated terms
 are now deleted. In Lemma~\ref{A:lem:in}, Step~1, an unused remark was inaccurate. An internal reviewer had already reported
 the second sentence, and it had been left in place. The internal reviews had not reported the first.
+\item \emph{Version 3 to this paper.} In versions 1 to 3 each use of a hypothesis was marked by a tag in the text, and
+tables collected the tags. For this paper a program removed the tags, the tables and the passages explaining them. It
+turned each attribution of the form ``(via Lemma~X: tags)'' into ``(by Lemma~X)'', or removed it where the same sentence
+already cited Lemma~X. An AI proofreader compared the result with version~3 by program and found no other difference in
+Section~\ref{F:sec:defs} and Parts~A and~B. It reported two places where one part of a cited lemma was no longer named, and
+several attributions that read badly. These were then reworded by hand: twelve citations, two theorem headings and two
+section titles. The rewordings were checked only by comparing the files line by line. Section~\ref{F:sec:statements} was
+shortened, and the proofreader found its three theorems identical to those of version~3. Sections~\ref{L:sec:lean}
+and~\ref{H:sec:produced} were divided between the main text and these appendices; the summary in
+Section~\ref{L:sec:summary} is new and was not reviewed. Version~3, with all tags, is kept in the repository as
+\texttt{manuscript/fhm-proof.pdf}.
 \item \emph{Process slips.} Several log entries carried estimated times, up to about 12 minutes ahead of the clock, and were
 corrected by later entries. Up to 14 agents ran at once, more than planned. Each of the four agents that proved the
 components of Theorem~\ref{F:thm:B} in Lean finished within about five minutes. The evidence for those proofs is their
 acceptance by the kernels, not the agents' reports.
 \end{itemize}
-
-\subsection*{What has not been checked by a human}
-As far as the project records show, no human has read or checked the written proofs or the Lean
-development. The three outside documents were supplied by the owner, and the records do not say who or what produced them.
-They are therefore not counted here as human checks. The referee report found no fatal gap and requested corrections. Its
-12 test programs were re-run and gave identical output; what these programs cover was not reviewed.
-
-The following points are also open.
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item \emph{The external theorem.} Vailaya's preprint \cite{Vailaya26} has not been refereed by this project and, as far as
-we know, has not yet been published in a journal.
-\item \emph{The literature search.} MathOverflow, citation indexes (Google Scholar, Semantic Scholar, OpenAlex) and several
-publisher sites could not be reached from the project's environment. The originals of the following works were not seen
-and are known to us only through other sources: \cite{Stanley95}, \cite{Stanley98}, \cite{StanleyEC2}, \cite{StanleyStembridge93}, \cite{Macdonald95},
-\cite{Viennot86}, \cite{GZ83}, \cite{CS08III}. An earlier resolution of the conjecture may have been missed.
-\end{itemize}
-
-A reader who wants to test the result should begin with the following items.
-\begin{enumerate}[itemsep=1pt,topsep=2pt]
-\item \emph{The definitions behind the Lean statement.} No kernel can check that the formal statement is the conjecture.
-The definitions to read are those of the claw, the net, induced containment, the chromatic symmetric function as a sum
-over proper colourings, and $e$-positivity. They are in \path{lean/TheoremA/TheoremA/Statement.lean}; a textbook form
-is derived in \path{experiments/lean-full/audit/FinalStatement.lean}.
-\item \emph{The external theorem}, on which the written proof of the main theorem depends.
-\item \emph{The weighted insertion} (Section~\ref{A:sec:insertion}), in particular steps with three peelable pairs. These
-first occur on a path at 13 vertices, beyond the range of the exhaustive computation for Part~A. The project's records
-describe this as the part of Theorem~\ref{F:thm:A} least covered by computation.
-\item \emph{Step~2 of Lemma~\ref{B:lem:compare}}, which the outside referee report names as the step it trusts least,
-although it found no error there.
-\end{enumerate}
 
 \subsection*{Reproducibility}
 \begin{sloppypar}
@@ -3272,12 +3162,6 @@ the programs and their outputs (\texttt{experiments/}), the Lean sources (\textt
 \texttt{lean/FHM/final/}) and a verification report with the commands to repeat each check
 (\path{manuscript/verification-report.pdf}). The repository is private at the time of writing, so a reader cannot at present consult these files.
 \end{sloppypar}
-
-
-\section*{Acknowledgements}
-
-
-
 
 \begin{thebibliography}{99}\small
 \bibitem{BCC26} M.~Bayer, B.~A.~Castellano and K.~Celano, \emph{Some positive Schur coefficients of claw-free graphs},

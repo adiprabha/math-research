@@ -22,6 +22,7 @@ Then every coefficient $c_\lambda(G)$ in $X_G=\sum_\lambda c_\lambda(G)e_\lambda
 No connectivity assumption is made. The graph with no vertices is allowed; its chromatic symmetric function is
 $1=e_\varnothing$.
 
+%%BEGIN-PROOF-ONLY
 The three hypotheses are denoted by the tags \CLAW\ (no induced claw), \NET\ (no induced net) and \ALPHA\
 ($\alpha(G)\le3$). In the statements and proofs of Sections~\ref{A:sec:setup}--\ref{A:sec:proof} a tag standing alone marks a direct use of the
 hypothesis. Tags in the form ``(via \dots:\ \dots)'' are attached to the quotation of an earlier statement, or of an earlier part of
@@ -29,6 +30,7 @@ the same statement, and name the hypotheses that the proof of the quoted part us
 same part several times, they are given once. If a proof or a definition quotes a lemma, proposition or theorem, or a part of one, and the same step contains no such
 attribution for it, then no hypothesis is used in the proof of the quoted part. Where a step uses an earlier step of the same proof, the tags of the earlier step are not
 repeated. Section~\ref{A:sec:hyp} collects the tags.
+%%END-PROOF-ONLY
 
 The lemmas, propositions and theorems of Sections~\ref{A:sec:setup}, \ref{A:sec:heaps} and~\ref{A:sec:pairs}, as well as Lemma~\ref{A:lem:choose} and
 Theorem~\ref{A:thm:EK}, name in their statements those of the three hypotheses under which they are proved. The other definitions and statements that depend on
@@ -38,7 +40,9 @@ the hypotheses rely on standing assumptions:
 pairs'' to the end of the section, $G$ is claw-free and net-free with $\alpha(G)\le3$;
 \item in the subsection ``Starts, paths and targets'' of Section~\ref{A:sec:insertion}, in addition, $b,d\ge1$, $n=2b+d$ and $m=\min(b,d)$.
 \end{itemize}
+%%BEGIN-PROOF-ONLY
 In Section~\ref{A:sec:insertion} the fact that $M$-heaps are defined is part of the first standing assumption and is not tagged again.
+%%END-PROOF-ONLY
 
 The coefficients $c_\lambda(G)$ are those of Definition~\ref{F:def:epos}, which rests on \EXT{Sym}. Apart from this definition, \EXT{Sym} is
 used in Part~A only in Step~4 of the proof of Lemma~\ref{A:lem:coeff}.
@@ -1018,6 +1022,7 @@ The proof is by induction on $n=|V|$.
 
 \section{Where the hypotheses are used}\label{A:sec:hyp}
 
+%%BEGIN-PROOF-ONLY
 \subsection{Table of uses}
 
 The table lists the tags of Sections~\ref{A:sec:setup}--\ref{A:sec:proof}. ``Step'' without further words gives the steps with a direct use of the hypothesis. After the word ``via'' stand the numbers of the earlier statements, or the parts of the same statement, through which it is used, each with the steps in which they are quoted. A dash means that there is no tag for the hypothesis. Uses through an earlier step of the same proof are not listed.
@@ -1069,6 +1074,7 @@ Theorem~\ref{A:thm:main} (Theorem A) & Step 6; via \ref{A:prop:Mheaps} (Step 4),
 
 The definitions that do not appear in the table carry no tag. The definition of an $M$-heap requires $\Delta\ge0$, which is Lemma~\ref{A:lem:i3}. So, from the subsection ``States, choices and peelable pairs'' to the end of Section~\ref{A:sec:insertion}, the standing assumption is that $G$ is claw-free and net-free with $\alpha(G)\le3$. For the statements proved under it, the table records where the proofs use the hypotheses beyond the fact that $M$-heaps are defined; a row with three dashes there means that the proof uses nothing beyond this fact. Connectivity of $G$ is used nowhere.
 
+%%END-PROOF-ONLY
 \subsection{The claw}
 
 Let $G$ be the claw with centre $0$ and leaves $1,2,3$. Then $\alpha(G)=3$, $G$ is net-free, and $B$ consists of the triangle $123$ and the isolated vertex $0$. The only triple is $123$, and no pair contains $0$.

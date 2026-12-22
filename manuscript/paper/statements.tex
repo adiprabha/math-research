@@ -1,0 +1,46 @@
+\section{Statements and conventions}\label{F:sec:statements}
+
+All graphs are finite and simple. The definitions of all terms are collected in Section~\ref{F:sec:defs}.
+
+\begin{theorem}[Main theorem, conditional]\label{F:thm:main}
+Assume \EXT{V}: every proper circular arc graph is $e$-positive.
+Then every graph with no induced claw and no induced net is $e$-positive.
+\end{theorem}
+
+\begin{theorem}[Theorem A]\label{F:thm:A}
+Every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive.
+\end{theorem}
+
+\begin{theorem}[Theorem B]\label{F:thm:B}
+Assume \EXT{V}. Then every connected graph with no induced claw, no induced net and independence number at least $4$ is
+$e$-positive.
+\end{theorem}
+
+Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and Theorem~\ref{F:thm:B} is called
+Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B. The conclusion of
+Theorem~\ref{F:thm:main} is the conjecture of Foley, Ho\`ang and Merkel \cite[Conjecture~22]{FHM19} discussed in
+Section~\ref{P:sec:intro}.
+
+\subsection*{External results used}
+
+The proofs use two results that are not proved in this paper. They are referred to as \EXT{V} and \EXT{Sym}.
+\begin{description}[leftmargin=1.6em]
+\item[\EXT{V}] Every proper circular arc graph is $e$-positive. This is due to Vailaya
+\cite[Lemma~6 and Theorem~21]{Vailaya26}: Theorem~21 of the preprint is stated for a
+proper circular arc graph presented as the trace of a marked natural unit interval graph, and Lemma~6 of the preprint
+states that every proper circular arc graph has such a presentation. Here ``proper circular arc graph'' and ``$e$-positive''
+are taken in the sense of Definitions~\ref{F:def:pca} and~\ref{F:def:epos} below, which are the definitions of the formal
+statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only.
+\item[\EXT{Sym}] The fundamental theorem of symmetric functions: the products
+$e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$, $\lambda$ a partition of $n$, form a basis of the $\Q$-vector space of
+homogeneous symmetric functions of degree $n$ in infinitely many variables with rational coefficients, and the
+elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
+the ring of symmetric polynomials in $k$ variables; see \cite[Chapter~I, Section~2]{Macdonald95}. It is used to define the coefficients $c_\lambda(G)$
+(Definition~\ref{F:def:epos}), in Lemma~\ref{F:lem:bridge}, and at the places where it is cited.
+\end{description}
+
+No other external theorem is used in a proof. The examples of Section~\ref{B:sec:hyp}, which are not part of any
+proof, also use the expansion of $X_G$ in power sums (\cite[Theorem~2.5]{Stanley95}, as quoted in
+\cite[Lemma~2.3]{DFvW20}) and Newton's identities. In particular, no characterisation of proper circular arc graphs by forbidden
+induced subgraphs is used: Part~B constructs arc representations directly.
+
