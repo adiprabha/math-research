@@ -1,0 +1,108 @@
+# n=14 chunks=58 graphs=1141044
+# crossings (ordered)	16993228
+# graphs(dom)	566785
+# induced C4	2098209
+# maximum stable sets	14084891
+ARC.L connected	15	574259	0		ok
+ARC.L connected	31	566785	0		ok
+ARC.L deg<=2	15	574259	0		ok
+ARC.L deg<=2	31	566785	0		ok
+ARC.L path or cycle	15	406863	0		ok
+ARC.L path or cycle	31	566785	0		ok
+ARC.Nout/Nin disjoint,dual	15	406863	0		ok
+ARC.Nout/Nin disjoint,dual	31	566785	0		ok
+ARC.R1	31	566785	0		ok
+ARC.R2	31	566785	0		ok
+ARC.R3	31	566785	0		ok
+ARC.T1	15	574259	574259	M???GGBPd?AKIAE@_	outside-hypotheses
+ARC.T1	31	27240	0		ok
+ARC.T2 C5 dominating	15	74511	0		ok
+ARC.T2 C5 dominating	31	126870	0		ok
+ARC.V=disjoint union K_c	15	406863	0		ok
+ARC.V=disjoint union K_c	31	566785	0		ok
+ARC.classes(a)	15	574259	0		ok
+ARC.classes(a)	31	566785	0		ok
+ARC.classes(b)V	15	574259	0		ok
+ARC.classes(b)V	31	566785	0		ok
+ARC.classes(b)W	15	574259	490414	M???GGBPd?AKIAE@_	outside-hypotheses
+ARC.classes(b)W	31	566785	0		ok
+ARC.classes(c)	15	574259	0		ok
+ARC.classes(c)	31	566785	0		ok
+ARC.compare	15	406863	406863	M???GR?WGaE@B_Bo?	outside-hypotheses
+ARC.compare	31	566785	0		ok
+ARC.compare S1	15	406863	0		ok
+ARC.compare S1	31	566785	0		ok
+ARC.compare S2 Nout	15	406863	406863	M???GR?WGaE@B_Bo?	outside-hypotheses
+ARC.compare S2 Nout	31	566785	0		ok
+ARC.compare S3 Nin	15	406863	406863	M???GR?WGaE@B_Bo?	outside-hypotheses
+ARC.compare S3 Nin	31	566785	0		ok
+ARC.construction gives model	15	574259	574259	M???GGBPd?AKIAE@_	outside-hypotheses
+ARC.construction gives model	31	566785	0		ok
+ARC.dist<=2	15	406863	0		ok
+ARC.dist<=2	31	566785	0		ok
+ARC.edges lemma	31	566785	0		ok
+ARC.g increasing,<i+n	31	566785	0		ok
+ARC.gamma nondecreasing	31	566785	0		ok
+ARC.i->j implies j<i+n	31	566785	0		ok
+ARC.interval S3a (ungated)	15	331341	318956	M???GR?WGaE@B_Bo?	outside-hypotheses
+ARC.interval S3a (ungated)	31	282377	0		ok
+ARC.interval S3b (ungated)	15	389744	0		ok
+ARC.interval S3b (ungated)	31	563560	0		ok
+ARC.interval lemma	31	566785	0		ok
+ARC.link S2	15	574259	0		ok
+ARC.link S2	31	566785	0		ok
+ARC.model cond (i)+l in[0,1)	31	566785	0		ok
+ARC.model cond (ii)	31	566785	0		ok
+C4.S1 V=C+D+E+Z	15	574259	0		ok
+C4.S1 V=C+D+E+Z	31	27240	0		ok
+C4.S2 E_i clique	15	574259	0		ok
+C4.S2 E_i clique	31	27240	0		ok
+C4.S3 no Z-D edge	15	574259	0		ok
+C4.S3 no Z-D edge	31	27240	0		ok
+C4.S4 stable in C+D <=2	15	574259	0		ok
+C4.S4 stable in C+D <=2	31	27240	0		ok
+C4.S5 E*!=0	15	574259	0		ok
+C4.S5 E*!=0	31	27240	0		ok
+C4.S6 stable P avoiding Z	15	574259	0		ok
+C4.S6 stable P avoiding Z	31	27240	0		ok
+C4.S7a	15	574259	0		ok
+C4.S7a	31	27240	0		ok
+C4.S7b	15	12952	0		ok
+C4.S7b	31	27240	0		ok
+C4.S7c Z complete E*	15	12952	0		ok
+C4.S7c Z complete E*	31	27240	0		ok
+C4.S7d Z clique	15	12952	0		ok
+C4.S7d Z clique	31	27240	0		ok
+C4.S7e => II	15	12952	0		ok
+C4.S7e => II	31	27240	0		ok
+C4.S8 => I	15	574259	0		ok
+C4.S9 I iff nondominating	15	574259	0		ok
+C4.S9 I iff nondominating	31	27240	0		ok
+C4.S9 II iff dominating	15	574259	0		ok
+C4.S9 II iff dominating	31	27240	0		ok
+C4.S9/Lemma: exactly one of I,II	15	574259	0		ok
+C4.S9/Lemma: exactly one of I,II	31	27240	0		ok
+CL.J1 invariant	15	574259	0		ok
+CL.J2 invariant	15	574259	0		ok
+CL.Lemma: nondominating => crossing hom pair	15	574259	0		ok
+CL.S1 x,z exist	15	574259	0		ok
+CL.S3 (*)	15	574259	0		ok
+CL.S4 u!=x,z	15	318775	0		ok
+CL.S4a	15	278099	0		ok
+CL.S4b u complete to B, u!~x	15	278099	0		ok
+CL.S4c u complete to A, u~x	15	278099	0		ok
+CL.S5 terminal crossing homogeneous	15	574259	0		ok
+GRAPHS	15	574259	0		ok
+GRAPHS	31	566785	0		ok
+RED.a smaller	15	574259	0		ok
+RED.b claw,net inherited	15	574259	0		ok
+RED.c alpha equal	15	574259	0		ok
+RED.d G' connected	15	574259	0		ok
+RED.d' G conn => G' conn	15	574259	0		ok
+X.b=>c	31	566785	0		ok
+X.c=>b	31	566785	0		ok
+X.crossing pair OR construction valid for every S	15	574259	0		ok
+X.crossing pair OR construction valid for every S	31	566785	0		ok
+X.not both	15	574259	0		ok
+X.not both	31	566785	0		ok
+# FAILURES: 0

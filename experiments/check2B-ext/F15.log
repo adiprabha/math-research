@@ -1,0 +1,16 @@
+parents 100000 accepted 6654411 buf 3626812
+parents 200000 accepted 13494900 buf 4193774
+parents 300000 accepted 20338620 buf 6183407
+parents 400000 accepted 27818506 buf 4312435
+parents 500000 accepted 34824492 buf 7452782
+parents 600000 accepted 41722509 buf 5580493
+parents 700000 accepted 49082940 buf 8241814
+parents 800000 accepted 56204047 buf 10162785
+parents 900000 accepted 63637294 buf 6780356
+parents 1000000 accepted 70781445 buf 8374372
+parents 1100000 accepted 77753886 buf 9708837
+N=15 alpha>=4 parents=1141044 accepted extensions=80861943 graphs=5693496
+
+real	10m57.615s
+user	10m13.782s
+sys	0m1.068s

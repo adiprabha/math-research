@@ -1,0 +1,20 @@
+parents 100000 accepted 2837987 buf 2837987
+parents 200000 accepted 2974985 buf 2974985
+parents 300000 accepted 2984817 buf 2984817
+parents 400000 accepted 2995038 buf 2995038
+parents 500000 accepted 2995038 buf 2995038
+parents 600000 accepted 2995038 buf 2995038
+parents 700000 accepted 2995038 buf 2995038
+parents 800000 accepted 2995038 buf 2995038
+parents 900000 accepted 2995038 buf 2995038
+parents 1000000 accepted 2995038 buf 2995038
+parents 1100000 accepted 2995038 buf 2995038
+parents 1200000 accepted 2995038 buf 2995038
+parents 1300000 accepted 2995038 buf 2995038
+parents 1400000 accepted 3000186 buf 3000186
+parents 1500000 accepted 3000282 buf 3000282
+N=13 alpha>=4 parents=1570272 accepted extensions=3001978 graphs=227839
+
+real	2m38.038s
+user	2m36.341s
+sys	0m0.373s

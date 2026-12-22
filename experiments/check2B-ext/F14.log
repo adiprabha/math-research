@@ -1,0 +1,7 @@
+parents 100000 accepted 6160904 buf 2729712
+parents 200000 accepted 12566601 buf 2887800
+N=14 alpha>=4 parents=227839 accepted extensions=14322031 graphs=1141044
+
+real	1m27.476s
+user	1m25.951s
+sys	0m0.209s

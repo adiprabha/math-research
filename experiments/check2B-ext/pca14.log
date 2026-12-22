@@ -1,0 +1,18 @@
+pca n=1 models=1 graphs=1
+pca n=2 models=4 graphs=2
+pca n=3 models=18 graphs=4
+pca n=4 models=82 graphs=10
+pca n=5 models=370 graphs=25
+pca n=6 models=1648 graphs=75
+pca n=7 models=7252 graphs=230
+pca n=8 models=31582 graphs=789
+pca n=9 models=136338 graphs=2805
+pca n=10 models=584248 graphs=10453
+pca n=11 models=2488156 graphs=39754
+pca n=12 models=10540484 graphs=154066
+pca n=13 models=44450068 graphs=601874
+pca n=14 models=186715072 graphs=2366858
+
+real	63m5.227s
+user	61m52.276s
+sys	0m3.589s

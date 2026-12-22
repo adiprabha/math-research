@@ -3,7 +3,7 @@
 **No error in the mathematics has been found in phase 2.** Nothing announced, nothing merged, nothing posted.
 (If a check finds an error it is written HERE, above everything else, and the formalization stops.)
 
-Last rewritten: 2026-12-22 07:11 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and the owner's
+Last rewritten: 2026-12-22 08:07 UTC (director). Round 1, phase 2 (hardening + outside-review packet) and the owner's
 overnight instruction: (1) Lean formalization of Theorem B and of the assembly, (2) extend the exhaustive checks of
 Theorem B past 12 vertices, (3) commit/push at every milestone, both PDFs in the repo, STATE.md rewritten each time.
 
@@ -43,10 +43,10 @@ any announcement.
 | item | status |
 |---|---|
 | Manuscript `manuscript/fhm-proof.pdf` (47 pp., version 2) | written; built by `manuscript/assemble.sh`; unchanged tonight |
-| Verification report `manuscript/verification-report.pdf` (12 pp.) | built; §7a = the full Lean formalization and its audit; to be rebuilt when the n = 13/14 extension returns |
+| Verification report `manuscript/verification-report.pdf` (12 pp.) | built; §7a = the full Lean formalization and its audit; final for tonight |
 | Theorem A (α ≤ 3) | machine-checked in Lean (`lean/TheoremA/`), audited (statement, nanoda 20,501 declarations, negative controls) |
 | External theorem V (Vailaya) | machine-checked (two kernels, comparator exit 0); statement matched (check 4) |
-| Theorem B + assembly | **machine-checked in Lean** (`lean/FHM/`, `FHM.conditionalMain`), audited, second kernel. Also: blind review no break; exhaustive n ≤ 12; extension to n = 13/14 RUNNING |
+| Theorem B + assembly | **machine-checked in Lean** (`lean/FHM/`, `FHM.conditionalMain`), audited, second kernel. Also: blind review no break; structural lemmas exhaustive on the whole class for n ≤ 15 (0 failures) |
 | Full statement | **machine-checked in Lean** (`FHM.fhm`, `lean/FHM/final/`, manifest committed), audited, second kernel (nanoda 31,931 declarations) |
 
 Weakest remaining links (verification report §10): (1) the formal proof is hours old; three builds and one
@@ -80,13 +80,27 @@ evidence is the compiler, not their reports.
    Added: 55-minute blind review of the weighted-insertion section of Part A (v2) with computation up to 20 vertices:
    no break (`reviews/check7-partA-insertion.md`).
 
-## Running now (background agents; results arrive as hand-backs; all Opus, fresh contexts)
+## Running now
 
-- Extension of the Part B exhaustive checks to n = 13 (and 14 if practical) → `reviews/check2/partB-extension.md`,
-  `experiments/check2B-ext/`.
+Nothing. All three overnight tasks are finished (08:1x UTC 22 Dec 2026):
+1. Lean: `FHM.fhm` machine-checked and independently audited (above). Did not stall.
+2. Exhaustive extension (`reviews/check2/partB-extension.md`, `experiments/check2B-ext/`): C4 lemma, forced closure,
+   arc-model lemmas, structure theorem, reduction (a)–(d) on ALL graphs of the class with n = 13, 14, 15
+   (227,839 / 1,141,044 / 5,693,496 graphs): 0 failures. n = 13, 14: all numberings, and (a) ⇔ (c) against an independent
+   list of PCA graphs. n = 15: one starting point; (a) ⇒ (c) not tested. n = 16: sample only (252,807 graphs).
+   Limits: checker = check-2 program + added tests; lists for n = 14, 15 rely on a vertex-deletion lemma proved in the
+   report but not separately reviewed. Not extended: averaging identity, reduction (e), recursion, e-positivity.
+   F_16 in full would be ≈ 29M graphs, ≈ 8 CPU hours — not run.
+3. Everything committed and pushed on claude/round-1; both PDFs in manuscript/.
+Also done tonight: deep blind review of the weighted-insertion section (55 min; no break;
+`reviews/check7-partA-insertion.md`). Repo fix: `experiments/check2B/` lacked common.h and xg.h — added.
 
-Done tonight: deep blind review of the weighted-insertion section (55 min; no break; `reviews/check7-partA-insertion.md`);
-Lean formalization of Theorem B, assembly and full statement; its independent audit (`reviews/lean-fhm-audit.md`).
+Next steps for the owner (nothing here is urgent, nothing has been announced):
+- Read the ~40 lines that define the formal statement (`lean/TheoremA/TheoremA/Statement.lean`) and the auditor's
+  textbook form (`experiments/lean-full/audit/FinalStatement.lean`).
+- Have a human, or a different toolchain/machine, rebuild `lean/FHM/final` (`lake exe cache get && lake build`).
+- Full literature/priority re-check from an unrestricted network before any claim (CLAUDE.md rule 5).
+- Decide whether the manuscript should be revised to follow the Lean routes where they are simpler (report §7a).
 
 ## If you are resuming with no other context
 
@@ -160,5 +174,5 @@ c_(n−2,2) ≥ 0 for claw-free graphs (three proofs, no reference found); the t
 manuscript/ (sources, both PDFs, CHANGES-part{A,B}-v2.md) · lean/TheoremA/ · lean/FHM/ (FHM/B/*.lean, FHM/Main.lean,
 final/FHMFinal.lean, PLAN.md, reports/) · experiments/lean-full/ (build logs) ·
 reviews/ (check1/, check2/, check3/, check4-…, check5-…, check6-…, check7-…, L5–L14, L300–L307) ·
-experiments/ (check1A, check1B, check2A, check2B, check2B-ext, check3, check4, check5) · lemmas/ · memos/ · literature/.
-PRs: #2 (claude/round-1 → main, draft), #1 (claude/collab-setup). PR watch check-in scheduled 08:06 UTC.
+experiments/ (check1A, check1B, check2A, check2B, check2B-ext, check3, check4, check5, lean-full) · lemmas/ · memos/ · literature/.
+PRs: #2 (claude/round-1 → main, draft), #1 (claude/collab-setup). PR watch: 08:06 UTC check found no comments or reviews on either PR.
