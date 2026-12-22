@@ -1,3 +1,11 @@
-An independent audit of the formal statement against the manuscript's definitions, with a second kernel and negative
-controls, was still running when this version of the report was built; its result is recorded in
-\p{reviews/check5-lean-theoremA-audit.md} and in \p{STATE.md} once available.
+A third, independent agent audited the formal statement (\p{reviews/check5-lean-theoremA-audit.md}; tests and logs in
+\p{experiments/check5/}): \p{HasInduced} was proved equivalent to Mathlib's notion of an induced copy, \p{AlphaLeThree} to
+Mathlib's independence number being at most three; $P_3$, $C_5$, $2K_1$ and the empty graph
+satisfy the hypotheses and $4K_1$ does not; no \p{sorry}, axiom, macro, notation or instance that could change the meaning
+of the statement was found. Its own clean rebuild succeeded; the independent kernel \textbf{nanoda} accepted the export of
+\p{FHM.theoremA} (``Checked 20501 declarations with no errors'', the same three axioms); \p{leanchecker} passed on all 18
+modules. Negative controls: with one proof replaced by \p{sorry}, the audit reports \p{sorryAx} and nanoda rejects; with
+\p{Fin 5} in place of \p{Fin 4} in \p{AlphaLeThree} the proof no longer type-checks. The auditor also proved in Lean
+(\p{experiments/check5/Bridge5.lean}, accepted by nanoda, 22{,}068 declarations) that \p{EPositive G} implies the
+manuscript's wording --- the expansion $X_G=\sum_{\lambda\vdash n}c_\lambda e_\lambda$ exists, is unique, and has all
+$c_\lambda\ge0$ --- without assuming the fundamental theorem of symmetric functions.

@@ -14,7 +14,7 @@ rewritten each time.
 |---|---|
 | Manuscript `manuscript/fhm-proof.pdf` (47 pp., version 2) | written; built from `manuscript/{preamble,front,part-A,part-B}.tex` by `manuscript/assemble.sh` |
 | Verification report `manuscript/verification-report.pdf` (10 pp.) | built; rebuilt as the items below finish |
-| Theorem A (α ≤ 3) | **machine-checked in Lean** (`lean/TheoremA/`, `FHM.theoremA`, axioms propext / Classical.choice / Quot.sound; director's clean rebuild 05:54 UTC). Independent audit of the formal statement + second kernel: RUNNING |
+| Theorem A (α ≤ 3) | **machine-checked in Lean** (`lean/TheoremA/`, `FHM.theoremA`, axioms propext / Classical.choice / Quot.sound; director's clean rebuild 05:54 UTC). Independent audit (reviews/check5-lean-theoremA-audit.md): statement matches the manuscript, no escape hatch, nanoda accepts (20,501 declarations), negative controls behave; the bridge to "all c_λ ≥ 0" is also proved in Lean (experiments/check5/Bridge5.lean) |
 | External theorem V (Vailaya: PCA graphs are e-positive) | machine-checked (two kernels, comparator run exit 0); statement matched to our use (check 4) |
 | Theorem B (connected, α ≥ 4; conditional on V) | NOT machine-checked. Blind review: no break. Exhaustive on all graphs of the class n ≤ 12. Lean formalization: STARTED 06:00 UTC (architecture stage). Extension of exhaustive checks to n = 13/14: RUNNING |
 | Assembly (main theorem from A, B, V) | proved in the manuscript; in Lean `conditionalMain_of_alpha_ge_four` reduces it to the α ≥ 4 case; the rest is part of the Theorem B formalization |
@@ -35,7 +35,7 @@ Weakest remaining link: Theorem B is not machine-checked (verification report §
 4. Vailaya statement fidelity — PASS, no mismatch; comparator + nanoda ran (exit 0); negative controls rejected.
    verify.sh not run unmodified (blocked host; same pins). `reviews/check4-vailaya-fidelity.md`, `experiments/check4/`.
 5. Lean formalization of Theorem A — PASS: complete, no sorry, no added axioms. `lean/TheoremA/` (+REPORT.md),
-   `experiments/check5/director-clean-rebuild.log`. Audit of the statement: running → `reviews/check5-lean-theoremA-audit.md`.
+   `experiments/check5/`. Statement audit + second kernel (nanoda) + negative controls: PASS (`reviews/check5-lean-theoremA-audit.md`).
 6. External citations — PASS for the mathematics; bibliographic defects corrected (author initial, conjecture number,
    tagging); unverifiable here: Macdonald's item number, journal numbering of the conjecture. `reviews/check6-citations.md`.
 7. Blind review of Theorem B and of the five outside α ≥ 4 routes — PASS (no break in any). `reviews/check7-theoremB.md`,
@@ -43,7 +43,6 @@ Weakest remaining link: Theorem B is not machine-checked (verification report §
 
 ## Running now (background agents; results arrive as hand-backs; all Opus, fresh contexts)
 
-- Lean audit of Theorem A's formal statement (fidelity, escape hatches, rebuild, nanoda, negative controls).
 - Deep blind review of the weighted-insertion section of Part A (manuscript v2), 60–75 min brief, with computation in
   the three-peelable-pairs regime → scratchpad `h/deepA/REPORT.md`, to be filed as `reviews/check7-partA-insertion.md`.
 - Lean Theorem B, stage 1 (architect): project `lean/FHM/` with Defs, the components as Props, the assembly proved from

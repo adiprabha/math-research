@@ -182,3 +182,4 @@
   - manuscript/verification-report.pdf first build (10 pp.): one row per check, evidence separated by kind; the Lean
     audit of Theorem A's statement and the deep review of the insertion section are marked as still running.
   - STATE.md rewritten for phase 2 and the overnight instruction.
+  - 06:12 UTC check 5 audit (reviews/check5-lean-theoremA-audit.md; experiments/check5): fresh auditor — Lean statement of Theorem A matches the manuscript's definitions (HasInduced ⇔ induced copy, AlphaLeThree ⇔ indepNum ≤ 3, tests on small graphs), no escape hatch, own clean rebuild OK, nanoda accepts FHM.theoremA (20,501 declarations; axioms propext, Classical.choice, Quot.sound), leanchecker OK on 18 modules, negative controls (sorry; Fin 5) behave. The auditor additionally proved in Lean that EPositive implies existence, uniqueness and non-negativity of the c_λ (Bridge5.lean; nanoda 22,068 declarations). Verification report rebuilt.

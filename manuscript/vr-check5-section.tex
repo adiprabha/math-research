@@ -24,9 +24,8 @@ copied the committed sources into an empty directory, ran \p{lake build} (succes
 
 \emph{What is and is not covered.}
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-\item Covered: the \emph{statement} of Theorem~A, for all finite graphs, in the formal sense above. With the bridge lemma of
-the manuscript (front matter) this gives $c_\lambda(G)\ge0$ for all $\lambda$; the bridge itself uses the fundamental theorem of
-symmetric functions and truncation to finitely many variables, which are not formalized.
+\item Covered: the \emph{statement} of Theorem~A, for all finite graphs, in the formal sense above. The step from this formal sense to the manuscript's wording ($c_\lambda(G)\ge0$ for all $\lambda$) is machine-checked
+separately (\p{experiments/check5/Bridge5.lean}, written by the auditor).
 \item The Lean proof follows the earlier internal write-up \p{memos/writeup/alpha3-proof.md}, on which Part~A of the
 manuscript is based, with these departures from the text: heaps are formalized as level functions rather than acyclic
 orientations, and only the square-zero form of the heap identity that the proof needs is proved (the general statement about
@@ -34,7 +33,7 @@ $-\log J$ is not stated in Lean); the lemma $i_3\le s_3^2$ is proved as an ident
 combination of monomials, by a kernel-checked finite search instead of the five-row table; big pieces carry rational weights;
 the weighted insertion is proved one insertion at a time rather than over whole paths. So the machine check certifies
 Theorem~A and the strategy, \emph{not} each sentence of Part~A of the manuscript.
-\item Not formalized in this check: Theorem~B, the assembly, and the bridge lemma.
+\item Not formalized in this check: Theorem~B and the assembly.
 \item Trusted: the Lean kernel, the three axioms, the Mathlib definitions of \p{SimpleGraph}, \p{MvPolynomial}, \p{esymm}, \p{aeval},
 and the prebuilt Mathlib object files (rebuilt nowhere in this phase, but re-checked declaration by declaration by nanoda
 in check~4 for the part \textsf{[EXT~V]} depends on).
