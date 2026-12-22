@@ -43,9 +43,17 @@ Before any claim (none made so far):
  4. outside review by Astra (single-message A7, to be issued) — reviewer and author so far are the same model family;
  5. statement-only referee packet + clean numbered write-up with the L14 reviewer's presentational corrections;
  6. L1–L4, L9 are still `claimed` but are NOT needed for Theorem A (memo re-derives what it uses) nor B.
+Astra reply #2 (received 02:09 UTC; memos/astra/R2-structural/): an independent full draft with the SAME architecture
+  — L300 (claimed): α ≥ 4 via disjoint proper homogeneous pairs + averaging to proper Helly circular-arc graphs;
+  L301 (claimed): α ≤ 3 via orientations on stable pairs + Hall-matching sink insertion (= the L12 construction).
+  Different model family ⇒ strong corroboration, still not `verified` (rule 2). Script re-run by director, n ≤ 9, passes.
+  QUEUED: blind referee for L300 (Lemmas 2.2–2.5, Thm 2.1) when an agent slot frees; L301 is covered by referee_alpha3
+  (same construction as L12) — give that referee's verdict to both.
+  Astra A7 (referee of L14) is now lower priority; better use of scarce Astra usage: literature/priority search with
+  full web access and an independent look at Vailaya's proof.
 Other claimed results: L15 (c_(n−1,1) ≥ 0 all graphs; c_(n−2,2) ≥ 0 all claw-free), L16 (recurrence; b=3,4; exact check
   n ≤ 12 for CN-free α ≤ 3). L6(c) unreviewed, unused.
-Workers running: counterexample engineer (scratchpad/cex), referee_alpha3, vailaya audit.
+Workers running: counterexample engineer (scratchpad/cex), referee_alpha3, vailaya audit, literature2 (priority re-check #2).
 Astra: owner runs five own prompts; A6 held back; replies arrive by paste or astra/responses/.
 
 ## Reduction chain (all links claimed, none verified)
