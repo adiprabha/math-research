@@ -1,0 +1,148 @@
+\title{Claw-free, net-free graphs are $e$-positive,\\ given that proper circular arc graphs are}
+\author{Draft manuscript for outside review}
+\date{22 December 2026}
+\maketitle
+
+\begin{abstract}
+Foley, Ho\`ang and Merkel conjectured that every graph with no induced claw and no induced net has an
+$e$-positive chromatic symmetric function. This manuscript contains a proof of the following two statements.
+(A) Every claw-free, net-free graph with independence number at most $3$ is $e$-positive; the proof is
+self-contained. (B) If every proper circular arc graph is $e$-positive, then every connected claw-free, net-free graph
+with independence number at least $4$ is $e$-positive. Together they give: if every proper circular arc graph is
+$e$-positive, then the conjecture holds. The hypothesis is the statement of Theorem~21 of Vailaya's preprint
+arXiv:2609.33124v3; it is used as an external result and is not proved here.
+\end{abstract}
+
+\section{Statements}\label{F:sec:statements}
+
+All graphs are finite and simple. The definitions of all terms are collected in Section~\ref{F:sec:defs}.
+
+\begin{theorem}[Main theorem, conditional]\label{F:thm:main}
+Assume \EXT{V}: every proper circular arc graph is $e$-positive.
+Then every graph with no induced claw and no induced net is $e$-positive.
+\end{theorem}
+
+\begin{theorem}[Theorem A]\label{F:thm:A}
+Every graph with no induced claw, no induced net and independence number at most $3$ is $e$-positive.
+\end{theorem}
+
+\begin{theorem}[Theorem B]\label{F:thm:B}
+Assume \EXT{V}. Then every connected graph with no induced claw, no induced net and independence number at least $4$ is
+$e$-positive.
+\end{theorem}
+
+Theorem~\ref{F:thm:A} is unconditional. In the text it is called Theorem~A and Theorem~\ref{F:thm:B} is called
+Theorem~B. Theorem~A is proved in Part~A, Theorem~B and Theorem~\ref{F:thm:main} in Part~B.
+The conjecture is Conjecture~4.2 of J.~Foley, C.~Ho\`ang and O.~Merkel, \emph{Classes of graphs with $e$-positive
+chromatic symmetric function}, Electron.\ J.\ Combin.\ 26(3) (2019), P3.51 (arXiv:1808.03391).
+
+\subsection*{External results used}
+
+\begin{description}[leftmargin=1.6em]
+\item[\EXT{V}] A.~Vailaya, \emph{Proper circular arc graphs are $e$-positive}, arXiv:2609.33124v3 (26 October 2026),
+Theorem~21: every proper circular arc graph is $e$-positive. Here ``proper circular arc graph'' and ``$e$-positive''
+are taken in the sense of Definitions~\ref{F:def:pca} and~\ref{F:def:epos} below, which are the definitions of the formal
+statement accompanying that preprint (Remark~\ref{F:rem:formal}). \EXT{V} is used in Part~B only, and every use is
+marked by the tag \EXT{V}.
+\item[\EXT{Sym}] The fundamental theorem of symmetric functions: the products
+$e_\lambda=e_{\lambda_1}e_{\lambda_2}\cdots$, $\lambda$ a partition of $n$, form a basis of the $\Q$-vector space of
+homogeneous symmetric functions of degree $n$ in infinitely many variables with rational coefficients, and the
+elementary symmetric polynomials $e_1,\dots,e_k$ in $k$ variables are algebraically independent over $\Q$ and generate
+the ring of symmetric polynomials in $k$ variables (I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials},
+2nd ed., Oxford 1995, Chapter~I, (2.4)). It is used to define the coefficients $c_\lambda(G)$
+(Definition~\ref{F:def:epos}) and where marked in Part~A.
+\end{description}
+
+No other external theorem is used. In particular, no characterisation of proper circular arc graphs by forbidden
+induced subgraphs is used: Part~B constructs arc representations directly.
+
+\section{Definitions}\label{F:sec:defs}
+
+\begin{definition}[Graphs]\label{F:def:graph}
+A \emph{graph} $G=(V,E)$ consists of a finite set $V=V(G)$ of vertices (possibly empty) and a set $E=E(G)$ of
+two-element subsets of $V$, the edges. We write $n=|V|$, and $u\sim v$ if $\{u,v\}\in E$ (so $u\sim v$ implies
+$u\neq v$); $u\nsim v$ means that $u\neq v$ and $\{u,v\}\notin E$. For $v\in V$, $N(v)=\{u: u\sim v\}$ and
+$N[v]=N(v)\cup\{v\}$. For $S\subseteq V$, the \emph{induced subgraph} $G[S]$ has vertex set $S$ and edge set
+$\{e\in E: e\subseteq S\}$, and $G-S=G[V\setminus S]$. A graph $H$ is an \emph{induced subgraph of} $G$ if $H$ is
+isomorphic to $G[S]$ for some $S\subseteq V$. A set $S\subseteq V$ is \emph{stable} if no two of its vertices are
+adjacent, and a \emph{clique} if every two distinct vertices of it are adjacent. The \emph{independence number}
+$\alpha(G)$ is the largest size of a stable set. $G$ is \emph{connected} if $V\neq\emptyset$ and for all $u,v\in V$
+there is a path from $u$ to $v$; the \emph{components} of $G$ are its maximal connected induced subgraphs.
+\end{definition}
+
+\begin{definition}[Claw and net]\label{F:def:clawnet}
+The \emph{claw} is the graph on $\{c,x,y,z\}$ with edges $cx,cy,cz$. The \emph{net} is the graph on
+$\{a,b,c,a',b',c'\}$ with edges $ab,bc,ca,aa',bb',cc'$. A graph $G$ is \emph{claw-free} (\emph{net-free}) if no
+induced subgraph of $G$ is isomorphic to the claw (to the net).
+\end{definition}
+
+\begin{definition}[Chromatic symmetric function]\label{F:def:X}
+A \emph{proper colouring} of $G$ is a map $\kappa\colon V\to\{1,2,3,\dots\}$ with $\kappa(u)\neq\kappa(v)$ whenever
+$u\sim v$. The \emph{chromatic symmetric function} of $G$ is the formal power series
+\[
+  X_G=\sum_{\kappa}\ \prod_{v\in V}x_{\kappa(v)}
+\]
+in the variables $x_1,x_2,\dots$, the sum being over all proper colourings of $G$. It is homogeneous of degree $n$ and
+invariant under all permutations of the variables, because the set of proper colourings is invariant under permuting
+colours. For the graph with no vertices, $X_G=1$.
+\end{definition}
+
+\begin{definition}[$e$-positivity]\label{F:def:epos}
+For $k\ge 1$ let $e_k=\sum_{i_1<\dots<i_k}x_{i_1}\cdots x_{i_k}$, and $e_0=1$. A \emph{partition} $\lambda$ of $n$ is a
+weakly decreasing sequence $\lambda_1\ge\dots\ge\lambda_\ell\ge 1$ of integers with sum $n$ ($\ell=\ell(\lambda)$ is
+its length; the empty sequence is the partition of $0$); $e_\lambda=e_{\lambda_1}\cdots e_{\lambda_\ell}$. By
+\EXT{Sym} there are unique rational numbers $c_\lambda(G)$, $\lambda$ a partition of $n$, with
+\[
+  X_G=\sum_{\lambda}c_\lambda(G)\,e_\lambda .
+\]
+The graph $G$ is \emph{$e$-positive} if $c_\lambda(G)\ge 0$ for every partition $\lambda$ of $n$.
+\end{definition}
+
+\begin{definition}[Proper circular arc graphs]\label{F:def:pca}
+For real numbers $s$ and $\ell$ with $0\le\ell<1$ let $\mathrm{Arc}(s,\ell)$ be the image of the closed interval
+$[s,s+\ell]$ in the circle $\R/\Z$. A graph $G=(V,E)$ is a \emph{proper circular arc graph} if there are functions
+$s,\ell\colon V\to\R$ with $0\le\ell(v)<1$ for all $v$ such that, writing $A_v=\mathrm{Arc}(s(v),\ell(v))$,
+\begin{enumerate}[label=(\roman*)]
+\item for all $u\ne v$ in $V$, $A_u\not\subseteq A_v$;
+\item for all $u,v\in V$: $u\sim v$ if and only if $u\ne v$ and $A_u\cap A_v\neq\emptyset$.
+\end{enumerate}
+The graph with no vertices is a proper circular arc graph.
+\end{definition}
+
+\begin{remark}[The formal statement of \EXT{V}]\label{F:rem:formal}
+The preprint cited as \EXT{V} is accompanied by a formalisation in Lean~4. Its statement of Theorem~21 uses the
+definition of proper circular arc graphs in Definition~\ref{F:def:pca} for an arbitrary graph on a finite vertex type,
+and expresses $e$-positivity as follows: there is a polynomial $P$ with non-negative rational coefficients in
+variables $y_0,y_1,\dots$ such that for every $N\ge 0$ the polynomial
+$X_G(x_1,\dots,x_N)=\sum_{\kappa\colon V\to\{1,\dots,N\}\ \mathrm{proper}}\prod_v x_{\kappa(v)}$ equals
+$P$ evaluated at $y_j=e_{j+1}(x_1,\dots,x_N)$. Section~\ref{F:sec:bridge} shows that this implies $e$-positivity in the
+sense of Definition~\ref{F:def:epos}.
+\end{remark}
+
+\subsection{From the formal statement to Definition~\ref{F:def:epos}}\label{F:sec:bridge}
+
+\begin{lemma}\label{F:lem:bridge}
+Let $G$ be a graph with $n$ vertices. Suppose there is a polynomial $P\in\Q[y_0,y_1,\dots]$ with non-negative
+coefficients such that for every $N\ge 0$,
+$X_G(x_1,\dots,x_N)=P\bigl(e_1(x_1,\dots,x_N),e_2(x_1,\dots,x_N),\dots\bigr)$, where $y_j$ is replaced by
+$e_{j+1}(x_1,\dots,x_N)$. Then $G$ is $e$-positive in the sense of Definition~\ref{F:def:epos}.
+\end{lemma}
+
+\begin{proof}
+\Step{1} Give $y_j$ the degree $j+1$, and let $P_n$ be the sum of the terms of $P$ of degree $n$; its coefficients are
+non-negative. Let $m$ be larger than $n$ and larger than every $j+1$ with $y_j$ occurring in $P$, and take $N=m$.
+For every monomial $y^{a}=\prod_j y_j^{a_j}$ the polynomial $\prod_j e_{j+1}(x_1,\dots,x_N)^{a_j}$ is homogeneous of
+degree $\sum_j a_j(j+1)$ in $x$. Since $X_G(x_1,\dots,x_N)$ is homogeneous of degree $n$, comparing homogeneous
+components of degree $n$ gives $X_G(x_1,\dots,x_N)=P_n(e_1,\dots,e_N)$.
+
+\Step{2} A monomial $y^a$ of degree $n$ corresponds to the partition $\lambda(a)$ of $n$ having $a_j$ parts equal to
+$j+1$, and its image is $e_{\lambda(a)}(x_1,\dots,x_N)$; different monomials give different partitions. So
+$X_G(x_1,\dots,x_N)=\sum_{\lambda}d_\lambda\,e_\lambda(x_1,\dots,x_N)$, where the sum is over partitions of $n$,
+$d_{\lambda(a)}$ is the coefficient of $y^a$ in $P_n$, and $d_\lambda\ge 0$.
+
+\Step{3} Setting $x_i=0$ for $i>N$ in Definition~\ref{F:def:epos} gives
+$X_G(x_1,\dots,x_N)=\sum_\lambda c_\lambda(G)\,e_\lambda(x_1,\dots,x_N)$. All partitions $\lambda$ of $n$ have parts
+at most $n\le N$. By \EXT{Sym}, $e_1,\dots,e_N$ in $N$ variables are algebraically independent, so the polynomials
+$e_\lambda(x_1,\dots,x_N)$, $\lambda$ a partition of $n$, are linearly independent. Hence $c_\lambda(G)=d_\lambda\ge 0$
+for all $\lambda$.
+\end{proof}

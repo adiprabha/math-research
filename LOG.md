@@ -118,3 +118,10 @@
   Failed approaches this session (one line each; details in STATE "Falsified"): single-G′ reduction for all
   multiplicities (house-graph gap); rooted cut inequality; monotonicity c_(a+1,b−1) ≥ c_(a,b); unit-weight source
   insertion; equal-share transport; bounded-radius reorientation for b = 3; base at 3b − 2; log-concavity in a.
+
+## Round 1, phase 2 — hardening and outside-review packet (started 2026-12-22 04:48 UTC, owner's instruction)
+  - 04:48 UTC LaTeX toolchain installed from Ubuntu mirrors (texlive-latex-base/recommended/extra, lmodern); pdflatex works.
+  - 04:48 UTC launched (all Opus, fresh contexts): two manuscript writers (Part A = Theorem A, Part B = Theorem B +
+    assembly; writers, not reviewers); check 4 agent (Vailaya statement fidelity + comparator); check 5 agent (Lean
+    attempt at Theorem A); two blind reviewers of outside α ≥ 4 routes (Astra #2 = L300, Astra #1 = L303), isolated
+    folders scratchpad/h/revA, revB with neutral file names, no access to earlier reviews by instruction.
